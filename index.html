@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e18">
+<title>Study Gaming</title>
+<style>
+:root{
+--bg:#080e18;--panel:#121e2c;--panel2:#1b2c40;
+--gold:#f4c44e;--cyan:#65ddeb;--muted:#a9b8c8;
+--line:#35485d;--red:#d94c5c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:#f5f7fb;
+font-family:Tahoma,Arial,sans-serif;overflow-x:hidden
+}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.45;cursor:not-allowed}
+header{
+position:sticky;top:0;z-index:20;
+background:#0a111c;border-bottom:1px solid var(--line);
+padding:11px 14px;display:flex;align-items:center;
+justify-content:space-between;gap:8px
+}
+.logo{font-weight:900;color:var(--gold);font-size:1.2rem}
+.btn{
+border:1px solid var(--line);border-radius:11px;
+padding:10px 13px;background:var(--panel2);
+font-weight:bold
+}
+.primary{background:linear-gradient(135deg,#ffdc78,#c78b25);color:#17130a;border:0}
+.soft{background:#103344;border-color:#286477}
+.danger{background:#51242e;border-color:#a64c59}
+main{max-width:1100px;margin:auto;padding:12px}
+.wallet{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:8px;margin-bottom:12px
+}
+.wallet-item{
+background:#18283a;border:1px solid var(--line);
+border-radius:12px;padding:10px 5px;text-align:center;font-size:.82rem
+}
+.wallet-item b{display:block;color:var(--gold);font-size:1rem;margin-top:5px}
+.hero{
+position:relative;width:100%;aspect-ratio:16/9;min-height:300px;
+max-height:600px;overflow:hidden;border-radius:19px;
+border:1px solid #40546b;
+background:
+linear-gradient(0deg,rgba(3,9,17,.9),rgba(3,9,17,.12)),
+url("1796934082419.jpeg") center/cover no-repeat,
+linear-gradient(135deg,#193e58,#172536 55%,#5b4824);
+box-shadow:0 12px 35px #0008
+}
+.hero-content{
+position:absolute;inset:0;padding:clamp(14px,3vw,30px);
+display:flex;flex-direction:column;justify-content:space-between
+}
+.season{color:var(--cyan);font-size:.9rem;letter-spacing:2px;font-weight:bold}
+.hero-title{font-size:clamp(1.3rem,4vw,2.3rem);font-weight:900;margin:9px 0;text-shadow:0 3px 10px #000}
+.hero-desc{max-width:650px;color:#e0e7ee;line-height:1.8;text-shadow:0 2px 6px #000}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:620px}
+.hero-stat{
+background:#07111ddd;border:1px solid #52677b;
+border-radius:12px;padding:10px 5px;text-align:center
+}
+.hero-stat span{display:block;color:var(--muted);font-size:.72rem}
+.hero-stat b{display:block;color:var(--gold);font-size:1.1rem;margin-top:5px}
+.hero-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.section{
+margin-top:13px;padding:15px;background:var(--panel);
+border:1px solid var(--line);border-radius:16px
+}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;margin:0 0 13px;font-size:1.05rem
+}
+.section-title span{color:var(--muted);font-size:.75rem;font-weight:normal}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.map{
+min-height:105px;padding:12px;border-radius:14px;
+border:1px solid #405268;background:linear-gradient(135deg,#203448,#101c2a);
+text-align:right;display:flex;flex-direction:column;justify-content:center;gap:8px
+}
+.map:nth-child(2){background:linear-gradient(135deg,#1c3945,#111c29)}
+.map:nth-child(3){background:linear-gradient(135deg,#3b3047,#172435)}
+.map:nth-child(4){background:linear-gradient(135deg,#234637,#142331)}
+.map.active{border:2px solid var(--gold);box-shadow:0 0 13px #f4c44e55}
+.map b{font-size:.85rem;line-height:1.5}
+.map small{color:#bdc9d4;font-size:.75rem}
+.timer{
+text-align:center;font-size:clamp(2.5rem,10vw,4rem);
+font-weight:900;color:var(--cyan);letter-spacing:3px;
+margin:12px 0;font-variant-numeric:tabular-nums
+}
+.status{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.7}
+.progress-track{height:9px;background:#263648;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#38b9d0,#f4c44e);transition:width .3s}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.info-box{background:#101e2d;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}
+.info-box span{display:block;color:var(--muted);font-size:.75rem}
+.info-box b{display:block;color:var(--gold);font-size:1rem;margin-top:6px}
+.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.controls .btn{flex:1;min-width:100px}
+.page-control{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)
+}
+.page-control b{color:var(--gold);font-size:1.5rem}
+.dashboard{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.dash-item{background:#111e2c;border:1px solid var(--line);border-radius:13px;padding:12px}
+.dash-item span{color:var(--muted);font-size:.78rem}
+.dash-item b{display:block;font-size:1.15rem;margin-top:7px}
+.rank-progress{height:8px;border-radius:20px;background:#263648;overflow:hidden;margin-top:9px}
+.rank-progress div{height:100%;width:0;background:var(--gold)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tool{
+background:#142335;border:1px solid var(--line);border-radius:13px;
+padding:12px 4px;text-align:center;min-height:78px
+}
+.tool .emoji{display:block;font-size:1.45rem;margin-bottom:6px}
+.tool strong{font-size:.75rem}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.item{background:#101d2b;border:1px solid var(--line);border-radius:13px;padding:12px}
+.item .emoji{font-size:2rem}
+.item p{font-size:.85rem;line-height:1.5}
+.item small{color:var(--muted)}
+.item button{width:100%;margin-top:9px}
+input,select{
+background:#142335;border:1px solid var(--line);color:white;
+border-radius:10px;padding:11px;width:100%;margin-top:8px
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reward{
+background:#172b3d;border:1px solid #52677b;
+padding:15px;border-radius:14px;text-align:center;margin-top:10px;line-height:1.8
+}
+.reward strong{color:var(--gold)}
+.cal-output{color:var(--cyan);font-size:.8rem;margin-top:9px;display:none}
+.cal-output.show{display:block}
+.toast{
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+z-index:100;background:#20364a;border:1px solid #648097;
+padding:12px 18px;border-radius:12px;opacity:0;
+pointer-events:none;transition:.2s;text-align:center;
+width:max-content;max-width:90%
+}
+.toast.show{opacity:1}
+footer{text-align:center;color:#74879a;padding:20px 10px;font-size:.75rem}
+@media(max-width:600px){
+main{padding:9px}
+.wallet{grid-template-columns:repeat(2,1fr)}
+.hero{aspect-ratio:4/5;min-height:390px}
+.hero-content{padding:14px}
+.hero-stats{grid-template-columns:repeat(3,1fr)}
+.hero-stat{padding:8px 3px}
+.hero-stat b{font-size:1rem}
+.maps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map{min-height:110px;padding:9px}
+.map b{font-size:.77rem}
+.map small{font-size:.68rem}
+.tools-grid{grid-template-columns:repeat(4,1fr)}
+.tool strong{font-size:.67rem}
+}
+@media(max-width:360px){
+.hero{min-height:420px}
+.controls .btn{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+<header>
+<button class="btn soft" id="profileJump">👤 الملف الشخصي</button>
+<div class="logo">STUDY GAMING</div>
+<button class="btn" id="soundBtn">🔊</button>
+</header>
+
+<main>
+<div class="wallet">
+<div class="wallet-item">BP<b id="bpVal">1200</b></div>
+<div class="wallet-item">Silver<b id="silverVal">800</b></div>
+<div class="wallet-item">قسائم<b id="ticketsVal">0</b></div>
+<div class="wallet-item">الرتبة<b id="rankVal">برونزي V</b></div>
+</div>
+
+<section class="hero" id="hero">
+<div class="hero-content">
+<div>
+<div class="season">SEASON 01 • STUDY BATTLE</div>
+<div class="hero-title">استعد للجولة القادمة</div>
+<div class="hero-desc">
+أنجز صفحاتك، أكمل وقت الدراسة، واجمع نقاط الموسم لترتقي في الرتب وتفتح المكافآت.
+</div>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><span>الرتبة الحالية</span><b id="heroRank">برونزي V</b></div>
+<div class="hero-stat"><span>نقاط الموسم</span><b id="heroPoints">0</b></div>
+<div class="hero-stat"><span>الصفحات المنجزة</span><b id="heroKills">0</b></div>
+</div>
+<div class="hero-buttons">
+<button class="btn primary" id="heroStart">START</button>
+<button class="btn soft" id="calToggle">معايرة الإحداثيات</button>
+</div>
+</div>
+</section>
+<div class="cal-output" id="calOutput">اضغط على أي موضع في الصورة لمعرفة إحداثياته.</div>
+
+<section class="section" id="mapsSection">
+<h3 class="section-title">🗺️ خرائط الصيدلة <span>اختر مادة الدراسة</span></h3>
+<div class="maps">
+<button class="map active" data-map="0"><b>Pharmaceutical Organic Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
+<button class="map" data-map="1"><b>Pharmaceutical Analytical Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
+<button class="map" data-map="2"><b>Medicinal Plants</b><small>دراسة 65 د • مكافأة 15 د</small></button>
+<button class="map" data-map="3"><b>Pharmacy orientation</b><small>دراسة 65 د • مكافأة 15 د</small></button>
+</div>
+</section>
+
+<section class="section" id="matchSection">
+<h3 class="section-title">⏱️ مؤقت الجولة <span id="targetTime">الهدف: 70 دقيقة</span></h3>
+<div class="timer" id="clock">00:00</div>
+<div class="status" id="statusText">اختر الخريطة ثم اضغط START</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="info-grid">
+<div class="info-box"><span>الخريطة المختارة</span><b id="selectedMap" style="font-size:.85rem">Pharmaceutical Organic Chemistry</b></div>
+<div class="info-box"><span>وقت المكافأة</span><b id="bonusTime">20 دقيقة</b></div>
+</div>
+<div class="controls">
+<button class="btn primary" id="startBtn">START</button>
+<button class="btn soft" id="finishBtn">إنهاء الجولة</button>
+<button class="btn danger" id="exitBtn">خروج (-50)</button>
+</div>
+<div class="page-control">
+<div><span style="color:var(--muted)">الصفحات المنجزة</span><br><b id="killsVal">0</b></div>
+<button class="btn soft" id="addPageBtn">+ صفحة منجزة</button>
+</div>
+</section>
+
+<section class="section" id="profileSection">
+<h3 class="section-title">👤 بيانات اللاعب <span>تقدمك في الموسم</span></h3>
+<div class="dashboard">
+<div class="dash-item"><span>الرتبة الحالية</span><b id="profileRank">برونزي V</b></div>
+<div class="dash-item"><span>نقاط الموسم</span><b id="profilePoints">0</b></div>
+<div class="dash-item"><span>الجولات المكتملة</span><b id="profileRounds">0</b></div>
+<div class="dash-item"><span>إجمالي الصفحات</span><b id="profileKills">0</b></div>
+</div>
+<div class="reward">
+<div>تقدمك نحو الرتبة التالية</div>
+<strong id="rankProgressText">0 / 100</strong>
+<div class="rank-progress"><div id="rankProgressBar"></div></div>
+</div>
+</section>
+
+<section class="section" id="shopSection">
+<h3 class="section-title">🛒 المتجر <span>استخدم عملاتك</span></h3>
+<div class="shop-grid" id="shopGrid"></div>
+<h4 style="color:var(--gold)">إضافة منتج جديد</h4>
+<input id="newTitle" placeholder="اسم المنتج">
+<div class="form-row">
+<select id="newCur"><option value="silver">Silver</option><option value="bp">BP</option></select>
+<input id="newPrice" type="number" min="1" value="100" placeholder="السعر">
+</div>
+<button class="btn primary" id="addProductBtn" style="width:100%;margin-top:9px">إضافة المنتج</button>
+</section>
+
+<section class="section" id="inventorySection">
+<h3 class="section-title">🎒 المخزون <span>الصناديق والقسائم</span></h3>
+<div class="shop-grid">
+<div class="item">
+<div class="emoji">🎁</div><p>الصندوق العادي</p>
+<small><b id="normalCount">0</b> / 10 قسائم</small>
+<button class="btn soft" id="openNormal">فتح الصندوق</button>
+</div>
+<div class="item">
+<div class="emoji">💎</div><p>الصندوق المميز</p>
+<small><b id="premiumCount">0</b> / 10 قسائم</small>
+<button class="btn primary" id="openPremium">فتح الصندوق</button>
+</div>
+</div>
+<div class="reward" id="rewardOutput">اجمع 10 قسائم لفتح الصندوق.</div>
+</section>
+
+<section class="section">
+<h3 class="section-title">⚙️ أدوات اللعبة</h3>
+<div class="tools-grid">
+<button class="tool" data-scroll="profileSection"><span class="emoji">👤</span><strong>الملف الشخصي</strong></button>
+<button class="tool" data-scroll="inventorySection"><span class="emoji">🎒</span><strong>المخزون</strong></button>
+<button class="tool" data-scroll="shopSection"><span class="emoji">🛒</span><strong>المتجر</strong></button>
+<button class="tool" data-scroll="mapsSection"><span class="emoji">🏆</span><strong>الخرائط</strong></button>
+</div>
+</section>
+</main>
+
+<footer>STUDY GAMING • SEASON 01</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+
+const maps=[
+{name:"Pharmaceutical Organic Chemistry",mins:70,bonus:20},
+{name:"Pharmaceutical Analytical Chemistry",mins:70,bonus:20},
+{name:"Medicinal Plants",mins:65,bonus:15},
+{name:"Pharmacy orientation",mins:65,bonus:15}
+];
+
+const tiers=["برونزي","فضي","ذهبي","بلاتيني","ألماسي","التاج","المتفوق","المتفوق البارع","المتفوق المسيطر"];
+const subs=["V","IV","III","II","I"];
+
+const defaultItems=[
+{id:"normal",title:"قسيمة صندوق عادي",cur:"silver",price:100,icon:"🎁",type:"normal"},
+{id:"reading",title:"جلسة قراءة إضافية",cur:"silver",price:140,icon:"📚"},
+{id:"premium",title:"قسيمة صندوق مميز",cur:"bp",price:150,icon:"💎",type:"premium"},
+{id:"video",title:"مكافأة محتوى علمي",cur:"bp",price:200,icon:"🎓"}
+];
+
+const defaults={
+bp:1200,silver:800,points:0,kills:0,rounds:0,
+normal:0,premium:0,map:0,items:defaultItems
+};
+
+let st;
+try{
+st={...defaults,...JSON.parse(localStorage.getItem("studyGamingData")||"{}")};
+}catch(e){st={...defaults};}
+if(!Array.isArray(st.items))st.items=defaultItems;
+st.map=Math.min(3,Math.max(0,Number(st.map)||0));
+
+let running=false;
+let startTime=0;
+let elapsed=0;
+let timer=null;
+let roundKills=0;
+let sound=true;
+let calibrating=false;
+
+function save(){
+localStorage.setItem("studyGamingData",JSON.stringify(st));
+render();
+}
+
+function rankName(points){
+let p=Math.max(0,points);
+if(p>=4500)return "الغازي";
+let tier=Math.floor(p/500);
+let sub=Math.floor((p%500)/100);
+return tiers[Math.min(tier,8)]+" "+subs[sub];
+}
+
+function rankProgress(){
+if(st.points>=4500)return 100;
+return st.points%100;
+}
+
+function notify(message){
+const el=$("toast");
+el.textContent=message;
+el.classList.add("show");
+clearTimeout(notify.timer);
+notify.timer=setTimeout(()=>el.classList.remove("show"),2000);
+}
+
+function beep(){
+if(!sound)return;
+try{
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+const osc=ctx.createOscillator();
+const gain=ctx.createGain();
+osc.connect(gain);gain.connect(ctx.destination);
+osc.frequency.value=650;
+gain.gain.value=.04;
+osc.start();
+osc.stop(ctx.currentTime+.09);
+}catch(e){}
+}
+
+function render(){
+const rank=rankName(st.points);
+const values={
+bpVal:st.bp,silverVal:st.silver,
+ticketsVal:st.normal+st.premium,rankVal:rank,
+heroRank:rank,heroPoints:st.points,heroKills:st.kills,
+killsVal:st.kills,profileRank:rank,profilePoints:st.points,
+profileRounds:st.rounds,profileKills:st.kills,
+normalCount:st.normal,premiumCount:st.premium
+};
+Object.keys(values).forEach(id=>$(id).textContent=values[id]);
+
+$("rankProgressText").textContent=st.points>=4500?"الرتبة النهائية":rankProgress()+" / 100";
+$("rankProgressBar").style.width=rankProgress()+"%";
+
+document.querySelectorAll(".map").forEach((b,i)=>{
+b.classList.toggle("active",i===st.map);
+});
+$("selectedMap").textContent=maps[st.map].name;
+$("targetTime").textContent="الهدف: "+maps[st.map].mins+" دقيقة";
+$("bonusTime").textContent=maps[st.map].bonus+" دقيقة";
+
+renderShop();
+}
+
+function renderShop(){
+const grid=$("shopGrid");
+grid.innerHTML="";
+st.items.forEach(item=>{
+const card=document.createElement("div");
+card.className="item";
+const icon=document.createElement("div");
+icon.className="emoji";
+icon.textContent=item.icon||"🎁";
+const title=document.createElement("p");
+title.textContent=item.title;
+const price=document.createElement("small");
+price.textContent="السعر: "+item.price+" "+(item.cur==="bp"?"BP":"Silver");
+const buy=document.createElement("button");
+buy.className="btn primary";
+buy.textContent="شراء";
+buy.addEventListener("click",()=>buyItem(item.id));
+card.append(icon,title,price,buy);
+grid.appendChild(card);
+});
+}
+
+function formatTime(seconds){
+seconds=Math.max(0,Math.floor(seconds));
+const h=Math.floor(seconds/3600);
+const m=Math.floor((seconds%3600)/60);
+const s=seconds%60;
+if(h>0)return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function currentElapsed(){
+return elapsed+(running?(Date.now()-startTime)/1000:0);
+}
+
+function updateClock(){
+const total=currentElapsed();
+const target=maps[st.map].mins*60;
+$("clock").textContent=formatTime(total);
+$("progressFill").style.width=Math.min(100,total/target*100)+"%";
+if(running&&total>=target)finishRound(true);
+}
+
+function startRound(){
+if(running)return notify("الجولة جارية بالفعل");
+roundKills=0;
+elapsed=0;
+startTime=Date.now();
+running=true;
+$("statusText").textContent="الجولة جارية: "+maps[st.map].name;
+$("startBtn").textContent="الجولة جارية";
+$("startBtn").disabled=true;
+timer=setInterval(updateClock,500);
+beep();
+notify("بدأت الجولة بنجاح");
+}
+
+function stopTimer(){
+if(timer){clearInterval(timer);timer=null;}
+running=false;
+$("startBtn").textContent="START";
+$("startBtn").disabled=false;
+}
+
+function finishRound(auto=false){
+if(!running)return notify("لا توجد جولة نشطة");
+elapsed=currentElapsed();
+stopTimer();
+const minutes=Math.max(elapsed/60,1/60);
+const points=Math.floor((roundKills*10*20)/minutes);
+st.points+=Math.max(0,points);
+st.rounds++;
+st.bp+=25;
+st.silver+=25;
+$("statusText").textContent="اكتملت الجولة! حصلت على "+points+" نقطة.";
+$("progressFill").style.width="100%";
+notify(auto?"انتهى وقت الدراسة تلقائيًا":"تم إنهاء الجولة");
+beep();
+save();
+}
+
+function exitRound(){
+if(!running)return notify("لا توجد جولة نشطة");
+stopTimer();
+st.points=Math.max(0,st.points-50);
+$("statusText").textContent="تم الخروج وخصم 50 نقطة.";
+notify("تم خصم 50 نقطة");
+save();
+}
+
+function addPage(){
+if(!running)return notify("ابدأ الجولة أولاً");
+roundKills++;
+st.kills++;
+save();
+notify("تم تسجيل صفحة منجزة");
+beep();
+}
+
+function buyItem(id){
+const item=st.items.find(x=>x.id===id);
+if(!item)return;
+if(item.cur==="bp"){
+if(st.bp<item.price)return notify("رصيد BP غير كافٍ");
+st.bp-=item.price;
+}else{
+if(st.silver<item.price)return notify("رصيد Silver غير كافٍ");
+st.silver-=item.price;
+}
+if(item.type==="normal")st.normal++;
+if(item.type==="premium")st.premium++;
+notify("تم شراء "+item.title);
+save();
+}
+
+function addProduct(){
+const title=$("newTitle").value.trim();
+const cur=$("newCur").value;
+const price=Math.max(1,parseInt($("newPrice").value,10)||1);
+if(!title)return notify("اكتب اسم المنتج أولاً");
+st.items.push({
+id:"custom_"+Date.now(),title,cur,price,icon:"🎁"
+});
+$("newTitle").value="";
+notify("تمت إضافة المنتج");
+save();
+}
+
+function openBox(type){
+const key=type==="premium"?"premium":"normal";
+if(st[key]<10)return notify("تحتاج إلى 10 قسائم");
+st[key]-=10;
+const normalRewards=[
+"مكافأة عادية: جلسة قراءة إضافية.",
+"مكافأة عادية: استراحة قصيرة بعد إنجاز الدراسة.",
+"مكافأة عادية: تحدي مراجعة عشر صفحات."
+];
+const premiumRewards=[
+"مكافأة مميزة: اختيار موضوع علمي لمشاهدته.",
+"مكافأة مميزة: جلسة مراجعة إضافية.",
+"مكافأة مميزة: وقت ترفيهي بعد إنجاز المهام."
+];
+const list=type==="premium"?premiumRewards:normalRewards;
+const reward=list[Math.floor(Math.random()*list.length)];
+$("rewardOutput").innerHTML="<strong>🎉 تم فتح الصندوق!</strong><br>"+reward;
+notify("تم فتح الصندوق");
+save();
+}
+
+function scrollToSection(id){
+$(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("startBtn").addEventListener("click",startRound);
+$("heroStart").addEventListener("click",()=>{
+scrollToSection("matchSection");
+startRound();
+});
+$("finishBtn").addEventListener("click",()=>finishRound(false));
+$("exitBtn").addEventListener("click",exitRound);
+$("addPageBtn").addEventListener("click",addPage);
+$("addProductBtn").addEventListener("click",addProduct);
+$("openNormal").addEventListener("click",()=>openBox("normal"));
+$("openPremium").addEventListener("click",()=>openBox("premium"));
+
+document.querySelectorAll(".map").forEach(button=>{
+button.addEventListener("click",()=>{
+if(running)return notify("لا يمكن تغيير الخريطة أثناء الجولة");
+st.map=Number(button.dataset.map);
+$("statusText").textContent="تم اختيار الخريطة: "+maps[st.map].name;
+$("clock").textContent="00:00";
+$("progressFill").style.width="0%";
+save();
+});
+});
+
+document.querySelectorAll("[data-scroll]").forEach(button=>{
+button.addEventListener("click",()=>scrollToSection(button.dataset.scroll));
+});
+
+$("profileJump").addEventListener("click",()=>scrollToSection("profileSection"));
+
+$("soundBtn").addEventListener("click",()=>{
+sound=!sound;
+$("soundBtn").textContent=sound?"🔊":"🔇";
+notify(sound?"تم تشغيل الصوت":"تم إيقاف الصوت");
+});
+
+$("calToggle").addEventListener("click",()=>{
+calibrating=!calibrating;
+$("calOutput").classList.toggle("show",calibrating);
+$("calOutput").textContent=calibrating?
+"اضغط على أي موضع في الصورة لمعرفة إحداثياته.":
+"تم إيقاف المعايرة.";
+$("hero").style.outline=calibrating?"2px dashed var(--gold)":"none";
+});
+
+$("hero").addEventListener("click",event=>{
+if(!calibrating)return;
+const rect=$("hero").getBoundingClientRect();
+const x=((event.clientX-rect.left)/rect.width*100).toFixed(1);
+const y=((event.clientY-rect.top)/rect.height*100).toFixed(1);
+$("calOutput").textContent="X: "+x+"% ، Y: "+y+"%";
+});
+
+document.addEventListener("visibilitychange",()=>{
+if(running)updateClock();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
