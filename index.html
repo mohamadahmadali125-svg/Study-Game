@@ -23,7 +23,7 @@
   .addon-row { display: flex; justify-content: space-between; align-items: center; background: #222730; padding: 10px; border-radius: 8px; margin-top: 8px; }
   .penalty { background: #3b1313; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; margin-top: 10px; }
 
-  /* حاوية الصورة والمناطق التفاعلية */
+  /* حاوية الصورة الرئيسية والمناطق التفاعلية */
   .scene-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid #334155; background: #141820; }
   .scene-img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hotspot {
@@ -39,67 +39,130 @@
   }
   .hotspot:active { background: rgba(250, 204, 21, 0.25); }
 
-  /* المواقع المطابقة للصورة */
   .hs-profile { top: 2%; left: 1.5%; width: 22%; height: 22%; }
   .hs-shop { top: 11.5%; right: 1.5%; width: 13.5%; height: 9.5%; }
   .hs-royal { top: 11.5%; right: 15.5%; width: 15%; height: 9.5%; }
   .hs-map { bottom: 23%; left: 2%; width: 26%; height: 34%; }
   .hs-start { bottom: 8.5%; left: 2%; width: 26%; height: 13.5%; }
   .hs-season { bottom: 0%; left: 42.5%; width: 15%; height: 11%; }
+
+  /* بطاقات الخرائط والموسم */
+  .map-card {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #2b323d;
+    margin-top: 10px;
+    background-size: cover;
+    background-position: center;
+  }
+  .map-card.selected { border-color: #facc15; }
+  .map-overlay {
+    background: rgba(14, 17, 22, 0.78);
+    padding: 12px;
+  }
+  .map-title { font-weight: bold; color: #fde047; font-size: 1rem; }
+  .map-meta { font-size: 0.85rem; color: #e5e7eb; margin-top: 4px; }
+  .round-bg-banner {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #374151;
+    margin-bottom: 10px;
+    background-size: cover;
+    background-position: center;
+  }
+  .round-bg-inner {
+    background: rgba(14, 17, 22, 0.78);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .mode-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; margin-top: 6px; }
+  .mode-study { background: #1d4ed8; color: #fff; }
+  .mode-reward { background: #15803d; color: #fff; }
+  .rank-item { display: flex; justify-content: space-between; align-items: center; background: #222730; padding: 8px 10px; border-radius: 8px; margin-top: 6px; font-size: 0.88rem; }
+  .rank-item.current { border: 1px solid #facc15; background: #2a2818; }
 </style>
 </head>
 <body>
 
 <div class="top-bar">
   <strong>Study Battle - محاكي المذاكرة</strong>
-  <button class="sec small" onclick="openView('home')">الرئيسية</button>
+  <button class="sec small" onclick="navigateTo('home')">الرئيسية</button>
 </div>
 
-<!-- الواجهة الرئيسية بالصورة -->
+<!-- الواجهة الرئيسية -->
 <div id="view-home" class="view active">
   <div class="card" style="padding:8px;">
     <div class="grid-3">
-      <div class="box"><div>النقاط</div><div class="num" id="s-points">0</div></div>
+      <div class="box"><div>نقاط الموسم</div><div class="num" id="s-season-points">0</div></div>
       <div class="box"><div>السلسلة</div><div class="num" id="s-streak">0</div></div>
       <div class="box"><div>الجولات</div><div class="num" id="s-done">0</div></div>
+    </div>
+    <div class="box" style="margin-top:8px; text-align:center;">
+      الرتبة الحالية: <strong id="home-rank-label" style="color:#fde047;">-</strong>
     </div>
   </div>
 
   <div class="scene-wrap">
     <img src="1796925908960.jpg" alt="واجهة اللعبة" class="scene-img" onerror="this.style.display='none'">
 
-    <button class="hotspot hs-profile" title="الحساب" onclick="openView('backup')"></button>
-    <button class="hotspot hs-shop" title="المتجر" onclick="openView('shop')"></button>
-    <button class="hotspot hs-royal" title="الرويال باس" onclick="openView('penalties')"></button>
-    <button class="hotspot hs-map" title="اختيار الخريطة" onclick="openView('map')"></button>
-    <button class="hotspot hs-start" title="START" onclick="openView('rounds')"></button>
-    <button class="hotspot hs-season" title="الموسم" onclick="openView('penalties')"></button>
+    <button class="hotspot hs-profile" title="الحساب" onclick="navigateTo('backup')"></button>
+    <button class="hotspot hs-shop" title="المتجر" onclick="navigateTo('shop')"></button>
+    <button class="hotspot hs-royal" title="الرويال باس" onclick="navigateTo('season')"></button>
+    <button class="hotspot hs-map" title="الخرائط" onclick="navigateTo('season')"></button>
+    <button class="hotspot hs-start" title="START" onclick="navigateTo('rounds')"></button>
+    <button class="hotspot hs-season" title="الموسم" onclick="navigateTo('season')"></button>
   </div>
 
   <div class="card" style="margin-top:10px;">
-    <label style="display:block; font-size:0.9rem;">الواجهة الافتراضية عند فتح التطبيق:</label>
+    <div class="box" style="margin-bottom:8px;">
+      الخريطة الحالية: <strong id="home-map-name">-</strong> — <strong id="home-map-mins">-</strong> د دراسة + <strong id="home-map-reward">-</strong> د مكافأة
+    </div>
+    <button onclick="navigateTo('season')">الموسم والخرائط</button>
+    <label style="display:block; font-size:0.9rem; margin-top:8px;">الواجهة الافتراضية عند فتح التطبيق:</label>
     <select id="defaultViewSelect" onchange="setDefaultView(this.value)">
       <option value="home">الواجهة الرئيسية (الصورة)</option>
+      <option value="season">الموسم والخرائط</option>
       <option value="rounds">الجولات والمؤقت (START)</option>
-      <option value="map">اختيار الخريطة</option>
       <option value="shop">المتجر</option>
-      <option value="penalties">الموسم / الرويال باس / العقوبات</option>
       <option value="addons">الإضافات</option>
       <option value="backup">الحساب والنسخ الاحتياطي</option>
     </select>
     <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
-      <button class="sec" onclick="openView('addons')">الإضافات</button>
-      <button class="sec" onclick="openView('backup')">النسخ الاحتياطي</button>
+      <button class="sec" onclick="navigateTo('addons')">الإضافات</button>
+      <button class="sec" onclick="navigateTo('backup')">النسخ الاحتياطي</button>
     </div>
   </div>
 </div>
 
-<!-- واجهة الخريطة -->
-<div id="view-map" class="view">
+<!-- واجهة الموسم والخرائط والرتب -->
+<div id="view-season" class="view">
   <div class="card">
-    <h2>اختيار الخريطة</h2>
-    <div class="box">اختر خريطة المذاكرة ثم ابدأ الجولة من زر START.</div>
-    <button onclick="openView('rounds')">بدء جولة في الخريطة (START)</button>
+    <h2>الموسم ورتب ببجي</h2>
+    <div class="grid-3">
+      <div class="box"><div>نقاط الموسم</div><div class="num" id="season-pts-display">0</div></div>
+      <div class="box"><div>الرتبة الحالية</div><div class="num" id="season-rank-display" style="font-size:0.92rem;">-</div></div>
+      <div class="box"><div>خصم الخروج</div><div class="num" id="season-exit-penalty">-25</div></div>
+    </div>
+    <div class="box" style="margin-top:8px; font-size:0.85rem; color:#d1d5db;">
+      تنبيه: الدخول في خريطة الموسم والخروج خارجها أو إغلاق/مغادرة الجلسة قبل إتمامها يخصم نقاطاً من الموسم.
+    </div>
+    <div id="penaltyStatus"></div>
+    <div id="addon-rewards-box" class="box" style="margin-top:10px;">
+      <strong>مكافأة السلسلة:</strong> كل 3 جولات متتالية تمنح مكافأة قراءة إضافية (<span id="rewardStatus">غير مفعّلة بعد</span>).
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>خرائط الموسم (اختر خريطة وعدّل خلفيتها أو وقتها)</h2>
+    <div id="mapsList"></div>
+  </div>
+
+  <div class="card">
+    <h2>سلم الرتب الكامل (كل مستوى 100 نقطة)</h2>
+    <div id="ranksList"></div>
   </div>
 </div>
 
@@ -107,45 +170,49 @@
 <div id="view-shop" class="view">
   <div class="card">
     <h2>المتجر</h2>
-    <div class="box">نقاطك الحالية: <strong id="shop-points">0</strong></div>
+    <div class="box">نقاط الموسم الحالية: <strong id="shop-points">0</strong></div>
     <button onclick="buyItem(100, 'مكافأة قراءة إضافية')">شراء مكافأة قراءة (100 نقطة)</button>
     <button class="sec" onclick="buyItem(150, 'بطاقة تخطي مهمة')">شراء بطاقة تخطي (150 نقطة)</button>
-    <div id="shopMsg" class="box" style="margin-top:10px;">اختر عنصراً للشراء بالنقاط.</div>
+    <div id="shopMsg" class="box" style="margin-top:10px;">اختر عنصراً للشراء بنقاط الموسم.</div>
   </div>
 </div>
 
 <!-- واجهة الجولات والمؤقت -->
 <div id="view-rounds" class="view">
   <div class="card">
-    <h2>جولة مذاكرة (START)</h2>
-    <input type="text" id="taskInput" placeholder="اسم المادة أو المهمة">
-    <input type="number" id="ptsInput" value="50" min="1" placeholder="نقاط الإنجاز">
+    <h2>جولة خريطة الموسم</h2>
+
+    <div id="roundMapBanner" class="round-bg-banner">
+      <div class="round-bg-inner">
+        <div>
+          <div>الخريطة: <strong id="round-map-name">-</strong></div>
+          <div style="font-size:0.85rem; color:#fde047;">
+            مدة المذاكرة: <span id="round-map-mins">70</span> د | المكافأة: <span id="round-map-reward">20</span> د
+          </div>
+          <span id="phaseBadge" class="mode-badge mode-study">مرحلة المذاكرة</span>
+        </div>
+        <button class="sec small" onclick="navigateTo('season')">الخرائط</button>
+      </div>
+    </div>
+
+    <input type="text" id="taskInput" placeholder="اسم الدرس أو المهمة">
+    <input type="number" id="ptsInput" value="50" min="1" placeholder="نقاط الموسم عند الإتمام">
 
     <div id="addon-timer-box" style="margin-top:10px;">
       <div class="box" style="text-align:center;">
-        <div>المؤقت</div>
-        <div class="num" id="timerDisplay">25:00</div>
+        <div id="timerStageTitle">مؤقت المذاكرة</div>
+        <div class="num" id="timerDisplay">70:00</div>
         <div style="display:flex; gap:8px; margin-top:8px;">
-          <button class="sec" onclick="startTimer()">بدء</button>
+          <button class="sec" onclick="startTimer()">بدء الجولة</button>
           <button class="sec" onclick="pauseTimer()">إيقاف</button>
-          <button class="sec" onclick="resetTimer()">إعادة</button>
+          <button class="sec" onclick="resetTimerToStudy()">إعادة المذاكرة</button>
+          <button class="sec" onclick="startRewardPhase()">بدء المكافأة</button>
         </div>
       </div>
     </div>
 
-    <button onclick="completeRound()">إتمام الجولة (+نقاط)</button>
+    <button onclick="completeRound()">إتمام الجولة (+نقاط الموسم)</button>
     <button class="warn" onclick="failRound()">إخفاق في المهمة (عقوبة)</button>
-  </div>
-</div>
-
-<!-- واجهة الموسم / الرويال باس / العقوبات -->
-<div id="view-penalties" class="view">
-  <div class="card">
-    <h2>الموسم والرويال باس والعقوبات</h2>
-    <div id="penaltyStatus"></div>
-    <div id="addon-rewards-box" class="box" style="margin-top:10px;">
-      <strong>مكافأة السلسلة والموسم:</strong> كل 3 جولات متتالية تمنح مكافأة قراءة إضافية (<span id="rewardStatus">غير مفعّلة بعد</span>).
-    </div>
   </div>
 </div>
 
@@ -175,94 +242,288 @@
 </div>
 
 <script>
+  const TIER_NAMES = [
+    'برونزي',
+    'فضي',
+    'ذهبي',
+    'بلاتيني',
+    'ألماسي',
+    'التاج',
+    'المتفوق',
+    'المتفوق البارع',
+    'المتفوق المسيطر'
+  ];
+  const SUB_LEVELS = ['V', 'IV', 'III', 'II', 'I'];
+  const POINTS_PER_SUBLEVEL = 100;
+
+  function buildRanks() {
+    const list = [];
+    let cursor = 0;
+    for (const tier of TIER_NAMES) {
+      for (const sub of SUB_LEVELS) {
+        const min = cursor;
+        const max = cursor + POINTS_PER_SUBLEVEL - 1;
+        list.push({ label: `${tier} ${sub}`, min, max });
+        cursor += POINTS_PER_SUBLEVEL;
+      }
+    }
+    list.push({ label: 'الغازي', min: cursor, max: Infinity });
+    return list;
+  }
+
+  const RANKS = buildRanks();
+
+  function getRankForPoints(pts) {
+    const safePts = Math.max(0, Number(pts) || 0);
+    for (const r of RANKS) {
+      if (safePts >= r.min && safePts <= r.max) return r;
+    }
+    return RANKS[0];
+  }
+
+  const defaultMaps = [
+    {
+      id: 'org-chem',
+      name: 'Pharmaceutical Organic Chemistry',
+      minutes: 70,
+      rewardMinutes: 20,
+      bg: 'linear-gradient(135deg, #1e3a8a, #0f172a)'
+    },
+    {
+      id: 'ana-chem',
+      name: 'Pharmaceutical Analytical Chemistry',
+      minutes: 70,
+      rewardMinutes: 20,
+      bg: 'linear-gradient(135deg, #065f46, #0f172a)'
+    },
+    {
+      id: 'med-plants',
+      name: 'Medicinal Plants',
+      minutes: 65,
+      rewardMinutes: 15,
+      bg: 'linear-gradient(135deg, #3f6212, #111827)'
+    },
+    {
+      id: 'pharm-orient',
+      name: 'Pharmacy orientation',
+      minutes: 65,
+      rewardMinutes: 15,
+      bg: 'linear-gradient(135deg, #7c2d12, #111827)'
+    }
+  ];
+
   const defaultState = {
-    points: 0,
+    seasonPoints: 0,
+    exitPenalty: 25,
     streak: 0,
     done: 0,
     failCount: 0,
     pendingPushups: 0,
     pendingSitups: 0,
     defaultView: 'home',
+    selectedMapId: 'org-chem',
+    maps: defaultMaps,
     addons: { timer: true, rewards: true }
   };
 
   let state = JSON.parse(localStorage.getItem('studyMultiApp')) || defaultState;
-  state = { ...defaultState, ...state, addons: { ...defaultState.addons, ...(state.addons || {}) } };
+  state = {
+    ...defaultState,
+    ...state,
+    seasonPoints: Math.max(0, Number(state.seasonPoints ?? state.points ?? 0)),
+    maps: Array.isArray(state.maps) && state.maps.length ? state.maps : defaultMaps,
+    addons: { ...defaultState.addons, ...(state.addons || {}) }
+  };
 
-  let secondsLeft = 25 * 60;
+  function getActiveMap() {
+    return state.maps.find(m => m.id === state.selectedMapId) || state.maps[0];
+  }
+
+  let currentViewName = 'home';
+  let sessionActive = false;
+  let phase = 'study';
+  let secondsLeft = getActiveMap().minutes * 60;
   let timerInterval = null;
 
-  function save() {
+  function applyBgStyle(el, bgValue) {
+    if (!el || !bgValue) return;
+    const val = bgValue.trim();
+    if (!val) {
+      el.style.backgroundImage = 'none';
+      el.style.backgroundColor = '#181c22';
+      return;
+    }
+    if (val.includes('gradient') || val.startsWith('#') || val.startsWith('rgb')) {
+      el.style.backgroundImage = val.includes('gradient') ? val : 'none';
+      el.style.backgroundColor = val.includes('gradient') ? '#181c22' : val;
+    } else {
+      el.style.backgroundColor = '#181c22';
+      el.style.backgroundImage = `url("${val}")`;
+    }
+  }
+
+  function save(resetClock = false) {
+    state.seasonPoints = Math.max(0, Math.round(state.seasonPoints));
     localStorage.setItem('studyMultiApp', JSON.stringify(state));
+    if (resetClock) {
+      pauseTimer();
+      phase = 'study';
+      secondsLeft = getActiveMap().minutes * 60;
+      updateTimerDisplay();
+    }
     render();
   }
 
-  function openView(name) {
+  function penalizeSeasonExit() {
+    if (!sessionActive) return;
+    sessionActive = false;
+    pauseTimer();
+    const drop = Math.max(1, Number(state.exitPenalty) || 25);
+    state.seasonPoints = Math.max(0, state.seasonPoints - drop);
+    phase = 'study';
+    secondsLeft = getActiveMap().minutes * 60;
+    updateTimerDisplay();
+    save(false);
+  }
+
+  function navigateTo(targetName) {
+    if (currentViewName === 'rounds' && targetName !== 'rounds' && sessionActive) {
+      penalizeSeasonExit();
+    }
+    currentViewName = targetName;
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    const target = document.getElementById('view-' + name);
-    if (target) target.classList.add('active');
+    const el = document.getElementById('view-' + targetName);
+    if (el) el.classList.add('active');
+    render();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && sessionActive) {
+      penalizeSeasonExit();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (sessionActive) {
+      penalizeSeasonExit();
+    }
+  });
+
+  function selectMap(id) {
+    state.selectedMapId = id;
+    save(true);
+  }
+
+  function updateMapBg(id, bgVal) {
+    const target = state.maps.find(m => m.id === id);
+    if (!target) return;
+    target.bg = bgVal;
+    save(false);
+  }
+
+  function updateMapMinutes(id, minsVal) {
+    const mins = Math.max(1, parseInt(minsVal, 10) || 1);
+    const target = state.maps.find(m => m.id === id);
+    if (!target) return;
+    target.minutes = mins;
+    save(state.selectedMapId === id && phase === 'study');
+  }
+
+  function updateMapReward(id, rewVal) {
+    const rew = Math.max(0, parseInt(rewVal, 10) || 0);
+    const target = state.maps.find(m => m.id === id);
+    if (!target) return;
+    target.rewardMinutes = rew;
+    save(state.selectedMapId === id && phase === 'reward');
   }
 
   function setDefaultView(v) {
     state.defaultView = v;
-    save();
+    save(false);
   }
 
   function toggleAddon(key) {
     state.addons[key] = !state.addons[key];
-    save();
+    save(false);
   }
 
   function buyItem(cost, title) {
     const msg = document.getElementById('shopMsg');
-    if (state.points < cost) {
-      msg.textContent = 'نقاطك غير كافية حالياً.';
+    if (state.seasonPoints < cost) {
+      msg.textContent = 'نقاط الموسم غير كافية حالياً.';
       return;
     }
-    state.points -= cost;
+    state.seasonPoints -= cost;
     msg.textContent = `تم شراء: ${title}`;
-    save();
+    save(false);
   }
 
   function completeRound() {
-    const pts = parseInt(document.getElementById('ptsInput').value, 10) || 10;
-    state.points += pts;
+    const pts = parseInt(document.getElementById('ptsInput').value, 10) || 50;
+    sessionActive = false;
+    pauseTimer();
+    state.seasonPoints += pts;
     state.streak += 1;
     state.done += 1;
     state.failCount = 0;
     document.getElementById('taskInput').value = '';
-    save();
+    phase = 'reward';
+    secondsLeft = (getActiveMap().rewardMinutes || 0) * 60;
+    updateTimerDisplay();
+    save(false);
   }
 
   function failRound() {
+    sessionActive = false;
+    pauseTimer();
+    const drop = Math.max(1, Number(state.exitPenalty) || 25);
+    state.seasonPoints = Math.max(0, state.seasonPoints - drop);
     state.failCount += 1;
     state.streak = 0;
     const mult = Math.pow(2, state.failCount - 1);
     state.pendingPushups = 100 * mult;
     state.pendingSitups = 100 * mult;
-    save();
+    phase = 'study';
+    secondsLeft = getActiveMap().minutes * 60;
+    updateTimerDisplay();
+    save(false);
   }
 
   function clearPenalty() {
     state.pendingPushups = 0;
     state.pendingSitups = 0;
-    save();
+    save(false);
   }
 
   function updateTimerDisplay() {
     const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
     const s = String(secondsLeft % 60).padStart(2, '0');
     document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    document.getElementById('timerStageTitle').textContent = phase === 'reward' ? 'مؤقت المكافأة' : 'مؤقت المذاكرة';
+    const badge = document.getElementById('phaseBadge');
+    if (phase === 'reward') {
+      badge.textContent = 'مرحلة المكافأة';
+      badge.className = 'mode-badge mode-reward';
+    } else {
+      badge.textContent = 'مرحلة المذاكرة';
+      badge.className = 'mode-badge mode-study';
+    }
   }
 
   function startTimer() {
+    sessionActive = true;
     if (timerInterval) return;
     timerInterval = setInterval(() => {
       if (secondsLeft > 0) {
         secondsLeft--;
         updateTimerDisplay();
+      } else if (phase === 'study') {
+        phase = 'reward';
+        secondsLeft = (getActiveMap().rewardMinutes || 0) * 60;
+        updateTimerDisplay();
       } else {
         pauseTimer();
+        sessionActive = false;
       }
     }, 1000);
   }
@@ -272,10 +533,20 @@
     timerInterval = null;
   }
 
-  function resetTimer() {
+  function resetTimerToStudy() {
     pauseTimer();
-    secondsLeft = 25 * 60;
+    sessionActive = false;
+    phase = 'study';
+    secondsLeft = getActiveMap().minutes * 60;
     updateTimerDisplay();
+  }
+
+  function startRewardPhase() {
+    pauseTimer();
+    phase = 'reward';
+    secondsLeft = (getActiveMap().rewardMinutes || 0) * 60;
+    updateTimerDisplay();
+    startTimer();
   }
 
   function exportData() {
@@ -295,19 +566,92 @@
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        state = { ...defaultState, ...parsed, addons: { ...defaultState.addons, ...(parsed.addons || {}) } };
-        save();
+        state = {
+          ...defaultState,
+          ...parsed,
+          seasonPoints: Math.max(0, Number(parsed.seasonPoints ?? parsed.points ?? 0)),
+          maps: Array.isArray(parsed.maps) && parsed.maps.length ? parsed.maps : defaultMaps,
+          addons: { ...defaultState.addons, ...(parsed.addons || {}) }
+        };
+        save(true);
       } catch (_) {}
     };
     reader.readAsText(file);
   }
 
+  function renderMaps() {
+    const container = document.getElementById('mapsList');
+    container.innerHTML = '';
+    const active = getActiveMap();
+
+    state.maps.forEach(map => {
+      const isSelected = map.id === active.id;
+      const card = document.createElement('div');
+      card.className = 'map-card' + (isSelected ? ' selected' : '');
+      applyBgStyle(card, map.bg);
+
+      card.innerHTML = `
+        <div class="map-overlay">
+          <div class="map-title">${map.name} ${isSelected ? '(مفعّلة)' : ''}</div>
+          <div class="map-meta">الوقت: ${map.minutes} دقيقة | المكافأة بعدها: ${map.rewardMinutes} دقيقة</div>
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:8px;">
+            <div>
+              <div style="font-size:0.78rem; color:#d1d5db;">دقائق الخريطة</div>
+              <input type="number" min="1" value="${map.minutes}" style="margin-top:4px;" onchange="updateMapMinutes('${map.id}', this.value)">
+            </div>
+            <div>
+              <div style="font-size:0.78rem; color:#d1d5db;">دقائق المكافأة</div>
+              <input type="number" min="0" value="${map.rewardMinutes}" style="margin-top:4px;" onchange="updateMapReward('${map.id}', this.value)">
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <div style="font-size:0.78rem; color:#d1d5db;">خلفية الخريطة (اسم صورة / رابط / لون أو تدرج)</div>
+            <input type="text" value="${map.bg.replace(/"/g, '&quot;')}" style="margin-top:4px;" onchange="updateMapBg('${map.id}', this.value)">
+          </div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="${isSelected ? 'sec' : ''}" style="margin-top:0;" onclick="selectMap('${map.id}')">${isSelected ? 'مختارة' : 'اختيار الخريطة'}</button>
+            <button style="margin-top:0;" onclick="selectMap('${map.id}'); navigateTo('rounds');">دخول الخريطة</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+
+    document.getElementById('home-map-name').textContent = active.name;
+    document.getElementById('home-map-mins').textContent = active.minutes;
+    document.getElementById('home-map-reward').textContent = active.rewardMinutes;
+    document.getElementById('round-map-name').textContent = active.name;
+    document.getElementById('round-map-mins').textContent = active.minutes;
+    document.getElementById('round-map-reward').textContent = active.rewardMinutes;
+    applyBgStyle(document.getElementById('roundMapBanner'), active.bg);
+  }
+
+  function renderRanks(currentRank) {
+    const container = document.getElementById('ranksList');
+    container.innerHTML = '';
+    RANKS.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'rank-item' + (r.label === currentRank.label ? ' current' : '');
+      const rangeText = Number.isFinite(r.max) ? `${r.min} - ${r.max} ن` : `${r.min}+ ن`;
+      row.innerHTML = `<strong>${r.label}</strong><span>${rangeText}</span>`;
+      container.appendChild(row);
+    });
+  }
+
   function render() {
-    document.getElementById('s-points').textContent = state.points;
-    document.getElementById('shop-points').textContent = state.points;
+    const rank = getRankForPoints(state.seasonPoints);
+    document.getElementById('s-season-points').textContent = state.seasonPoints;
+    document.getElementById('shop-points').textContent = state.seasonPoints;
+    document.getElementById('season-pts-display').textContent = state.seasonPoints;
+    document.getElementById('season-rank-display').textContent = rank.label;
+    document.getElementById('home-rank-label').textContent = rank.label;
+    document.getElementById('season-exit-penalty').textContent = `-${state.exitPenalty}`;
     document.getElementById('s-streak').textContent = state.streak;
     document.getElementById('s-done').textContent = state.done;
     document.getElementById('defaultViewSelect').value = state.defaultView;
+
+    renderMaps();
+    renderRanks(rank);
 
     document.getElementById('addon-timer-box').style.display = state.addons.timer ? 'block' : 'none';
     document.getElementById('addon-rewards-box').style.display = state.addons.rewards ? 'block' : 'none';
@@ -321,14 +665,13 @@
     if (state.pendingPushups > 0) {
       pDiv.innerHTML = `<div class="penalty">عقوبة مستحقة: ${state.pendingPushups} ضغط + ${state.pendingSitups} بطن<button class="sec" onclick="clearPenalty()">تم تنفيذ العقوبة</button></div>`;
     } else {
-      pDiv.innerHTML = '<div class="box">لا توجد عقوبات معلقة حالياً.</div>';
+      pDiv.innerHTML = '';
     }
   }
 
   updateTimerDisplay();
   render();
-  openView(state.defaultView || 'home');
+  navigateTo(state.defaultView || 'home');
 </script>
 </body>
 </html>
-
