@@ -973,4 +973,203 @@
     state.shopItems.push({
       id: 'item_' + Date.now(),
       name,
-      
+      currency,
+      price,
+      img
+    });
+    nameEl.value = '';
+    imgEl.value = '';
+    tempShopUploadImg = '';
+    playSound('click');
+    save(false);
+  }
+
+  function clearPenalty() {
+    playSound('click');
+    state.pendingPushups = 0;
+    state.pendingSitups = 0;
+    save(false);
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+    const s = String(secondsLeft % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    document.getElementById('timerStageTitle').textContent = phase === 'reward' ? 'مؤقت المكافأة' : 'مؤقت المذاكرة';
+    const badge = document.getElementById('phaseBadge');
+    if (phase === 'reward') {
+      badge.textContent = 'مرحلة المكافأة';
+      badge.className = 'mode-badge mode-reward';
+    } else {
+      badge.textContent = matchRunning ? 'المؤقت يعمل تلقائياً' : 'جاهز للبدء';
+      badge.className = 'mode-badge mode-study';
+    }
+  }
+
+  function exportData() {
+    playSound('click');
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'study-multi-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        state = {
+          ...defaultState,
+          ...parsed,
+          seasonPoints: Math.max(0, Number(parsed.seasonPoints ?? parsed.points ?? 0)),
+          silver: Math.max(0, Number(parsed.silver ?? 0)),
+          bp: Math.max(0, Number(parsed.bp ?? 0)),
+          kills: Math.max(0, Number(parsed.kills ?? 0)),
+          maps: Array.isArray(parsed.maps) && parsed.maps.length ? parsed.maps : defaultMaps,
+          shopItems: Array.isArray(parsed.shopItems) && parsed.shopItems.length ? parsed.shopItems : defaultShopItems,
+          addons: { ...defaultState.addons, ...(parsed.addons || {}) }
+        };
+        save(true);
+      } catch (_) {}
+    };
+    reader.readAsText(file);
+  }
+
+  function renderMaps() {
+    const grid = document.getElementById('mapsGrid');
+    grid.innerHTML = '';
+    const active = getActiveMap();
+
+    state.maps.forEach(map => {
+      const isSelected = map.id === active.id;
+      const tile = document.createElement('div');
+      tile.className = 'map-tile' + (isSelected ? ' selected' : '');
+      applyBgStyle(tile, map.bg);
+      tile.onclick = () => pickMapAndGoHome(map.id);
+
+      tile.innerHTML = `
+        <div class="map-tile-body">
+          <div class="map-tile-title">${map.name}</div>
+          <div class="map-tile-sub">${map.minutes} د + ${map.rewardMinutes} د ${isSelected ? '• مختارة' : ''}</div>
+        </div>
+      `;
+      grid.appendChild(tile);
+    });
+
+    document.getElementById('edit-map-title').textContent = active.name;
+    document.getElementById('editMapMins').value = active.minutes;
+    document.getElementById('editMapReward').value = active.rewardMinutes;
+    document.getElementById('editMapBg').value = active.bg.startsWith('data:image') ? 'صورة مرفوعة من الجهاز' : active.bg;
+
+    document.getElementById('home-map-name').textContent = active.name;
+    document.getElementById('home-map-mins').textContent = active.minutes;
+    document.getElementById('home-map-reward').textContent = active.rewardMinutes;
+    document.getElementById('round-map-name').textContent = active.name;
+    document.getElementById('round-map-mins').textContent = active.minutes;
+    document.getElementById('round-map-reward').textContent = active.rewardMinutes;
+    applyBgStyle(document.getElementById('roundMapBanner'), active.bg);
+
+    document.getElementById('match-kills').textContent = matchKills;
+    document.getElementById('predicted-win-pts').textContent = calcFormulaPoints(matchKills, active.minutes);
+  }
+
+  function renderShop() {
+    const silverWrap = document.getElementById('silverShopItems');
+    const bpWrap = document.getElementById('bpShopItems');
+    silverWrap.innerHTML = '';
+    bpWrap.innerHTML = '';
+
+    state.shopItems.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'shop-item-row';
+      const thumbHtml = item.img
+        ? `<img src="${item.img}" alt="${item.name}" class="item-thumb" onerror="this.style.display='none'">`
+        : `<div class="item-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🎁</div>`;
+      const curLabel = item.currency === 'bp' ? 'BP' : 'Silver';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;">
+          ${thumbHtml}
+          <div>
+            <div style="font-weight:bold; font-size:0.88rem;">${item.name}</div>
+            <div style="font-size:0.78rem; color:#fde047;">السعر: ${item.price} ${curLabel}</div>
+          </div>
+        </div>
+        <button type="button" class="small" onclick="buyShopItem('${item.id}')">شراء</button>
+      `;
+      if (item.currency === 'bp') bpWrap.appendChild(row);
+      else silverWrap.appendChild(row);
+    });
+  }
+
+  function renderInventory() {
+    const classicCrates = Math.floor(state.classicCoupons / 10);
+    const premiumCrates = Math.floor(state.premiumCoupons / 10);
+    document.getElementById('inv-classic-coupons').textContent = state.classicCoupons;
+    document.getElementById('inv-premium-coupons').textContent = state.premiumCoupons;
+    document.getElementById('inv-classic-crates').textContent = classicCrates;
+    document.getElementById('inv-premium-crates').textContent = premiumCrates;
+    document.getElementById('selectedCrateLabel').textContent =
+      state.selectedCrate === 'premium' ? 'صندوق مميز (وهج أصفر)' : 'صندوق كلاسيكي (وهج أبيض)';
+  }
+
+  function renderRanks(currentRank) {
+    const container = document.getElementById('ranksList');
+    container.innerHTML = '';
+    RANKS.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'rank-item' + (r.label === currentRank.label ? ' current' : '');
+      const rangeText = Number.isFinite(r.max) ? `${r.min} - ${r.max} ن` : `${r.min}+ ن`;
+      row.innerHTML = `<strong>${r.label}</strong><span>${rangeText}</span>`;
+      container.appendChild(row);
+    });
+  }
+
+  function render() {
+    const rank = getRankForPoints(state.seasonPoints);
+    document.getElementById('s-season-points').textContent = state.seasonPoints;
+    document.getElementById('s-silver').textContent = state.silver;
+    document.getElementById('s-bp').textContent = state.bp;
+    document.getElementById('shop-silver').textContent = state.silver;
+    document.getElementById('shop-bp').textContent = state.bp;
+    document.getElementById('shop-points') && (document.getElementById('shop-points').textContent = state.seasonPoints);
+    document.getElementById('season-pts-display').textContent = state.seasonPoints;
+    document.getElementById('season-rank-display').textContent = rank.label;
+    document.getElementById('home-rank-label').textContent = rank.label;
+    document.getElementById('s-kills').textContent = state.kills;
+    document.getElementById('s-done').textContent = state.done;
+    document.getElementById('defaultViewSelect').value = state.defaultView;
+
+    renderMaps();
+    renderShop();
+    renderInventory();
+    renderRanks(rank);
+
+    document.getElementById('addon-timer-box').style.display = state.addons.timer ? 'block' : 'none';
+    document.getElementById('addon-rewards-box').style.display = state.addons.rewards ? 'block' : 'none';
+    document.getElementById('btn-addon-timer').textContent = state.addons.timer ? 'إيقاف' : 'تشغيل';
+    document.getElementById('btn-addon-rewards').textContent = state.addons.rewards ? 'إيقاف' : 'تشغيل';
+    document.getElementById('btn-addon-sound').textContent = state.addons.sound ? 'إيقاف' : 'تشغيل';
+
+    const unlocked = Math.floor(state.streak / 3);
+    document.getElementById('rewardStatus').textContent = unlocked > 0 ? `مستحقة (${unlocked} مرات)` : 'غير مفعّلة بعد';
+
+    const pDiv = document.getElementById('penaltyStatus');
+    if (state.pendingPushups > 0) {
+      pDiv.innerHTML = `<div class="penalty">عقوبة مستحقة: ${state.pendingPushups} ضغط + ${state.pendingSitups} بطن<button type="button" class="sec" onclick="clearPenalty()">تم تنفيذ العقوبة</button></div>`;
+    } else {
+      pDiv.innerHTML = '';
+    }
+  }
+
+  updateTimerDisplay();
+  render();
+  navigateTo(state.defaultView || 'home');
+</script>
+</body>
+  </html>
