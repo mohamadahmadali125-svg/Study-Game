@@ -1,1011 +1,883 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Gaming - محاكي المذاكرة</title>
-<style>
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    font-family: Tahoma, Arial, sans-serif;
-    background: #0e1116;
-    color: #f3f4f6;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d14">
+  <title>Study Gaming</title>
+  <style>
+    :root {
+      --bg: #090d14;
+      --panel: #121a26;
+      --panel2: #1a2635;
+      --gold: #f4c44e;
+      --cyan: #62d9e8;
+      --muted: #9aabba;
+      --line: #2b3a4d;
+      --danger: #f16c72;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: #f4f7fb;
+      font-family: Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      color: inherit;
+    }
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    .app {
+      min-height: 100vh;
+      position: relative;
+    }
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #000;
+      display: grid;
+      place-items: center;
+      animation: introOut 2.8s forwards;
+    }
+    .intro strong {
+      font-size: clamp(2rem, 8vw, 4.8rem);
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 24px #70d9ee;
+      animation: glow 1.3s infinite alternate;
+    }
+    @keyframes glow {
+      to { text-shadow: 0 0 42px #70d9ee, 0 0 70px #287a9a; }
+    }
+    @keyframes introOut {
+      0%, 65% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px clamp(12px, 3vw, 28px);
+      position: relative;
+      z-index: 3;
+      background: linear-gradient(#080d15ef, #080d1580);
+    }
+    .brand {
+      font-weight: 900;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--gold);
+      letter-spacing: .5px;
+    }
+    .wallet {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .currency, .pill {
+      background: #182535;
+      border: 1px solid #34475d;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: .83rem;
+    }
+    .currency b {
+      color: var(--gold);
+      margin-inline-start: 5px;
+    }
+    .top-actions { display: flex; gap: 8px; }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--panel2);
+      border: 1px solid #40546b;
+      font-weight: 700;
+      transition: .18s;
+    }
+    .btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+    .primary {
+      background: linear-gradient(135deg, #f7d36d, #c68a25);
+      color: #16130b;
+      border: 0;
+    }
+    .danger { background: #51242c; border-color: #a64a54; }
+    .soft { background: #102d3a; border-color: #286277; }
+    .small { padding: 7px 10px; font-size: .8rem; }
 
-  /* شاشة البداية المتحركة السوداء */
-  #splash-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #000000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    opacity: 1;
-    transition: opacity 0.9s ease, visibility 0.9s ease;
-  }
-  #splash-screen.fade-out {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-  .splash-title {
-    color: #ffffff;
-    font-size: 2rem;
-    font-weight: bold;
-    animation: pulseTitle 1.2s ease infinite alternate;
-  }
-  .splash-sub {
-    color: #facc15;
-    font-size: 0.9rem;
-  }
-  @keyframes pulseTitle {
-    from { transform: scale(0.96); opacity: 0.85; }
-    to { transform: scale(1.04); opacity: 1; }
-  }
+    main {
+      padding: 12px clamp(10px, 2.5vw, 26px) 30px;
+      max-width: 1400px;
+      margin: auto;
+    }
+    .hero {
+      min-height: clamp(260px, 43vw, 430px);
+      border: 1px solid #35495d;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(90deg, #0911bd9, #09111b55),
+                  radial-gradient(ellipse at 75% 20%, #376477 0, #1a3447 24%, #101c2b 58%, #080d14 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(16px, 3vw, 30px);
+      isolation: isolate;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, #070c14 0%, transparent 55%),
+                  repeating-linear-gradient(125deg, transparent 0 45px, #ffffff08 46px 48px);
+    }
+    .hero-art {
+      position: absolute;
+      inset: 0;
+      opacity: .6;
+      background: radial-gradient(circle at 70% 50%, #5c9aa555, transparent 30%),
+                  linear-gradient(135deg, transparent 40%, #9bd5df12 41% 42%, transparent 43%);
+      pointer-events: none;
+    }
+    .hero-copy { max-width: 520px; }
+    .eyebrow { color: var(--cyan); font-size: .8rem; letter-spacing: 1px; }
+    .hero h1 { font-size: clamp(1.6rem, 5vw, 3.4rem); margin: 8px 0; }
+    .hero p { color: #c5d3df; line-height: 1.8; margin: 0 0 16px; }
+    .stats { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
+    .stat {
+      background: #0c1521d9;
+      border: 1px solid #42576c;
+      border-radius: 12px;
+      padding: 9px 13px;
+      min-width: 110px;
+    }
+    .stat span { display: block; color: var(--muted); font-size: .72rem; }
+    .stat b { display: block; margin-top: 5px; color: var(--gold); font-size: 1.05rem; }
+    .hero-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 
-  .app-shell { width: 100%; padding: 10px; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .card { background: #181c22; border: 1px solid #2b323d; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-  h2 { margin: 0 0 10px; color: #facc15; font-size: 1.05rem; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .box { background: #222730; padding: 10px; border-radius: 8px; }
-  .num { font-size: 1.05rem; font-weight: bold; color: #fde047; }
-  input, select, button {
-    width: 100%;
-    padding: 9px;
-    margin-top: 6px;
-    border-radius: 8px;
-    border: none;
-    font-size: 0.9rem;
-  }
-  input, select { background: #232933; color: #fff; border: 1px solid #374151; }
-  button { background: #eab308; color: #111827; font-weight: bold; cursor: pointer; }
-  button.sec { background: #334155; color: #f8fafc; }
-  button.warn { background: #dc2626; color: #fff; }
-  button.small { padding: 6px 10px; margin-top: 0; width: auto; font-size: 0.82rem; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 22px 2px 10px;
+    }
+    .section-title h2 { font-size: 1.05rem; margin: 0; }
+    .section-title small { color: var(--muted); }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .quick {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick b { font-size: .88rem; }
+    .quick span { font-size: .75rem; color: var(--muted); }
 
-  .view { display: none; width: 100%; }
-  .view.active { display: block; animation: viewFadeSlide 0.32s ease; }
-  .view.slide-left.active { animation: slideLeftIn 0.35s ease; }
-  @keyframes viewFadeSlide {
-    from { opacity: 0.25; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes slideLeftIn {
-    from { opacity: 0.25; transform: translateX(-34px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .panel {
+      background: linear-gradient(145deg, #162231, #101722);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .panel h3 { margin: 0 0 12px; font-size: 1rem; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .map-card {
+      min-height: 110px;
+      text-align: right;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #405268;
+      background: linear-gradient(135deg, #1d3c4a, #152333 55%, #101722);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-card:nth-child(2) { background: linear-gradient(135deg, #473c25, #253142 60%, #111923); }
+    .map-card:nth-child(3) { background: linear-gradient(135deg, #274532, #172d32 60%, #111923); }
+    .map-card:nth-child(4) { background: linear-gradient(135deg, #433047, #243044 60%, #111923); }
+    .map-card:after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border: 1px solid #ffffff22;
+      border-radius: 50%;
+      left: -30px;
+      top: -35px;
+      box-shadow: 0 0 15px #ffffff08, 0 0 30px #ffffff06;
+    }
+    .map-card b, .map-card small { position: relative; z-index: 1; display: block; }
+    .map-card b { font-size: .87rem; line-height: 1.5; max-width: 90%; }
+    .map-card small { color: #c2d0dc; margin-top: 7px; }
+    .map-card.selected { outline: 2px solid var(--gold); border-color: var(--gold); }
 
-  .hero-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .profile-nav-btn {
-    margin-top: 0;
-    width: auto;
-    padding: 8px 14px;
-    background: #2563eb;
-    color: #ffffff;
-    border-radius: 8px;
-    font-size: 0.88rem;
-  }
+    .timer-face {
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-align: center;
+      color: var(--cyan);
+      margin: 12px 0;
+    }
+    .timer-sub { text-align: center; color: var(--muted); font-size: .8rem; }
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .session-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .kill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kill-count { font-size: 1.5rem; color: var(--gold); font-weight: 900; }
 
-  /* شريط العملات (BP و Silver) بالاسم والعدد */
-  .currency-strip {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .currency-pill {
-    background: #222730;
-    border: 1px solid #374151;
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.88rem;
-  }
-  .currency-name { font-weight: bold; color: #e5e7eb; }
-  .currency-val { font-weight: bold; color: #fde047; font-size: 0.98rem; }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .nav-tile {
+      padding: 13px 8px;
+      background: #111d2a;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+    }
+    .nav-tile span { display: block; font-size: 1.2rem; margin-bottom: 5px; }
+    .nav-tile b { font-size: .82rem; }
 
-  /* صفحة الملف الشخصي */
-  .profile-top-strip {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .kills-top-right {
-    background: #222730;
-    border: 1px solid #facc15;
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 0.9rem;
-    color: #fde047;
-    font-weight: bold;
-  }
+    .page {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: #0b111b;
+      overflow-y: auto;
+      transform: translateX(-105%);
+      transition: transform .35s ease;
+      padding: 14px clamp(12px, 3vw, 30px) 30px;
+    }
+    .page.open { transform: translateX(0); }
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-head h2 { margin: 0; font-size: 1.25rem; }
+    .profile-kill { color: var(--gold); font-weight: 900; }
+    .profile-card {
+      margin: 22px auto;
+      max-width: 650px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      margin: auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #f6d36b, #6bd4e5);
+      color: #101722;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+    .profile-card h3 { margin: 12px 0 4px; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .profile-stats div {
+      background: #0c1521;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .profile-stats b { display: block; color: var(--gold); font-size: 1.2rem; }
+    .profile-stats span { font-size: .75rem; color: var(--muted); }
 
-  /* المشهد الرئيسي والإحداثيات */
-  .scene-wrap {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    min-height: 220px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid #334155;
-    background: #141820;
-  }
-  .scene-img { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; }
-  .hotspot {
-    position: absolute;
-    background: transparent;
-    color: transparent;
-    border: none;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-    border-radius: 6px;
-  }
-  .scene-wrap.debug-coords .hotspot {
-    background: rgba(250, 204, 21, 0.22);
-    border: 1px dashed #facc15;
-    color: #ffffff;
-    font-size: 0.68rem;
-    font-weight: bold;
-  }
-  .hotspot:active { background: rgba(250, 204, 21, 0.35); }
+    .rank-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rank-item {
+      padding: 10px;
+      background: #0d1723;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: .83rem;
+    }
+    .rank-item.active { border-color: var(--gold); color: var(--gold); }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .shop-item {
+      background: #0d1723;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .shop-item p { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+    .shop-item .btn { width: 100%; margin-top: 7px; }
+    .inventory-count { font-size: 1.4rem; color: var(--gold); font-weight: 900; }
+    .crate {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #172434;
+      border: 1px solid #4a5e73;
+      text-align: center;
+    }
+    .crate-glow {
+      font-size: 3rem;
+      filter: drop-shadow(0 0 14px #fff);
+      animation: cratePulse 1.4s infinite alternate;
+    }
+    .crate.premium .crate-glow { filter: drop-shadow(0 0 18px #ffd84d); }
+    @keyframes cratePulse {
+      to { transform: rotate(7deg) scale(1.08); }
+    }
+    .reward {
+      margin-top: 10px;
+      color: var(--gold);
+      font-weight: 700;
+      min-height: 24px;
+    }
+    .calibration {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+    }
+    .calibration.on { display: block; }
+    .hotspot {
+      position: absolute;
+      border: 2px dashed #f4d15c;
+      background: #f4d15c18;
+      border-radius: 8px;
+    }
+    .calibration-readout {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      z-index: 8;
+      background: #000d;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: .8rem;
+      display: none;
+    }
+    .calibration-readout.show { display: block; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 50%;
+      transform: translateX(50%);
+      z-index: 80;
+      background: #172738;
+      border: 1px solid #4a657c;
+      border-radius: 10px;
+      padding: 10px 15px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+    .toast.show { opacity: 1; }
+    .muted { color: var(--muted); }
+    .hidden { display: none !important; }
 
-  .hs-profile { top: 2%; left: 1.5%; width: 22%; height: 22%; }
-  .hs-shop    { top: 11.5%; right: 1.5%; width: 13.5%; height: 9.5%; }
-  .hs-royal   { top: 11.5%; right: 15.5%; width: 15%; height: 9.5%; }
-  .hs-map     { bottom: 23%; left: 2%; width: 26%; height: 34%; }
-  .hs-start   { bottom: 8.5%; left: 2%; width: 26%; height: 13.5%; }
-  .hs-season  { bottom: 5.5%; left: 41.5%; width: 17%; height: 13.5%; }
-
-  .maps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .map-tile {
-    border-radius: 10px;
-    overflow: hidden;
-    border: 2px solid #2b323d;
-    background-size: cover;
-    background-position: center;
-    cursor: pointer;
-  }
-  .map-tile.selected { border-color: #facc15; }
-  .map-tile-body {
-    background: rgba(14, 17, 22, 0.72);
-    padding: 8px;
-    min-height: 98px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .map-tile-title { font-weight: bold; color: #fde047; font-size: 0.84rem; }
-  .map-tile-sub { font-size: 0.75rem; color: #f3f4f6; margin-top: 4px; }
-  .map-edit-box { background: #222730; border-radius: 8px; padding: 8px; margin-top: 8px; font-size: 0.82rem; }
-  .round-bg-banner {
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #374151;
-    margin-bottom: 10px;
-    background-size: cover;
-    background-position: center;
-  }
-  .round-bg-inner {
-    background: rgba(14, 17, 22, 0.75);
-    padding: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  .mode-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: bold; margin-top: 4px; }
-  .mode-study { background: #1d4ed8; color: #fff; }
-  .mode-reward { background: #15803d; color: #fff; }
-  .rank-item { display: flex; justify-content: space-between; align-items: center; background: #222730; padding: 7px 10px; border-radius: 8px; margin-top: 5px; font-size: 0.85rem; }
-  .rank-item.current { border: 1px solid #facc15; background: #2a2818; }
-  .penalty { background: #3b1313; border: 1px solid #ef4444; padding: 10px; border-radius: 8px; margin-top: 8px; }
-  .addon-row { display: flex; justify-content: space-between; align-items: center; background: #222730; padding: 10px; border-radius: 8px; margin-top: 8px; }
-
-  /* الصندوق وحركة الدوران والوهج */
-  .crate-stage {
-    background: #141820;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    margin-top: 10px;
-  }
-  .crate-box-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 80px;
-    height: 80px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #334155, #1e293b);
-    border: 2px solid #facc15;
-    font-size: 2rem;
-    cursor: pointer;
-    user-select: none;
-  }
-  .crate-spin { animation: crateSpinOpen 1.05s ease-in-out; }
-  @keyframes crateSpinOpen {
-    0% { transform: rotate(0deg) scale(1); }
-    45% { transform: rotate(360deg) scale(1.15); }
-    75% { transform: rotate(720deg) scale(0.95); }
-    100% { transform: rotate(720deg) scale(1.06); }
-  }
-  .glow-common { box-shadow: 0 0 26px 8px rgba(255, 255, 255, 0.85); border-color: #ffffff !important; }
-  .glow-premium { box-shadow: 0 0 32px 11px rgba(250, 204, 21, 0.95); border-color: #facc15 !important; }
-</style>
+    @media (max-width: 760px) {
+      header { flex-wrap: wrap; }
+      .brand { order: 0; }
+      .top-actions { order: 1; }
+      .wallet { order: 2; width: 100%; }
+      .content-grid { grid-template-columns: 1fr; }
+      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .hero { min-height: 300px; }
+      .rank-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .map-grid { gap: 7px; }
+      .map-card { min-height: 120px; padding: 9px; }
+      .map-card b { font-size: .78rem; }
+      .nav-tile { padding: 10px 3px; }
+      .nav-tile b { font-size: .7rem; }
+      .shop-grid { grid-template-columns: 1fr; }
+      .stat { min-width: calc(50% - 5px); flex: 1; }
+    }
+  </style>
 </head>
 <body>
-
-<!-- شاشة البداية المتحركة السوداء -->
-<div id="splash-screen">
-  <div class="splash-title">Study Gaming</div>
-  <div class="splash-sub">جاري التحميل...</div>
-</div>
-
-<div class="app-shell">
-  <div class="top-bar">
-    <strong>Study Gaming</strong>
-    <button type="button" class="sec small" onclick="navigateTo('home')">الرئيسية</button>
-  </div>
-
-  <!-- الواجهة الرئيسية -->
-  <div id="view-home" class="view active">
-    <div class="hero-header-row">
-      <button type="button" class="profile-nav-btn" onclick="openProfileSlideLeft()">الملف الشخصي</button>
-      <div style="font-size:0.85rem; color:#fde047;">الرتبة: <strong id="home-rank-label">-</strong></div>
-    </div>
-
-    <!-- مكان العملات: BP و Silver (الاسم والعدد) -->
-    <div class="currency-strip">
-      <div class="currency-pill">
-        <span class="currency-name">BP</span>
-        <span class="currency-val" id="home-bp-count">0</span>
+  <div class="intro" id="intro"><strong>Study Gaming</strong></div>
+  <div class="app">
+    <header>
+      <div class="brand">STUDY GAMING</div>
+      <div class="top-actions"><button class="btn small" id="profileBtn">الملف الشخصي</button></div>
+      <div class="wallet">
+        <div class="currency">BP <b id="bp">1200</b></div>
+        <div class="currency">Silver <b id="silver">800</b></div>
+        <div class="currency">قسائم <b id="tickets">0</b></div>
       </div>
-      <div class="currency-pill">
-        <span class="currency-name">Silver</span>
-        <span class="currency-val" id="home-silver-count">0</span>
-      </div>
-    </div>
+    </header>
 
-    <div class="card" style="padding:8px;">
-      <div class="grid-3">
-        <div class="box"><div>نقاط الموسم</div><div class="num" id="s-season-points">0</div></div>
-        <div class="box"><div>الكيلات</div><div class="num" id="s-kills">0</div></div>
-        <div class="box"><div>الجولات</div><div class="num" id="s-done">0</div></div>
-      </div>
-    </div>
-
-    <div id="sceneWrap" class="scene-wrap">
-      <img src="1796925908960.jpg" alt="واجهة اللعبة" class="scene-img" onerror="this.style.display='none'">
-
-      <button type="button" class="hotspot hs-profile" title="الملف الشخصي" onclick="openProfileSlideLeft()">الملف</button>
-      <button type="button" class="hotspot hs-shop" title="المتجر" onclick="navigateTo('shop')">المتجر</button>
-      <button type="button" class="hotspot hs-royal" title="الموسم" onclick="navigateTo('season')">الموسم</button>
-      <button type="button" class="hotspot hs-map" title="الخرائط" onclick="navigateTo('map')">الخرائط</button>
-      <button type="button" class="hotspot hs-start" title="START" onclick="startMatchFromHome()">START</button>
-      <button type="button" class="hotspot hs-season" title="الموسم" onclick="navigateTo('season')">الموسم</button>
-    </div>
-
-    <div id="coordReadout" class="box" style="margin-top:8px; font-size:0.78rem; color:#cbd5e1; display:none;"></div>
-
-    <div class="card" style="margin-top:10px;">
-      <div class="box" style="margin-bottom:8px;">
-        الخريطة المختارة: <strong id="home-map-name">-</strong> (<strong id="home-map-mins">-</strong> د + <strong id="home-map-reward">-</strong> د مكافأة)
-      </div>
-      <div class="grid-2">
-        <button type="button" onclick="navigateTo('map')">الخرائط</button>
-        <button type="button" class="sec" onclick="navigateTo('season')">الموسم والرتب</button>
-      </div>
-      <div class="grid-2">
-        <button type="button" onclick="navigateTo('shop')">المتجر (BP / Silver)</button>
-        <button type="button" class="sec" onclick="navigateTo('inventory')">المخزون والصناديق</button>
-      </div>
-      <div class="grid-2">
-        <button type="button" class="sec" onclick="toggleCoordDebug()">معايرة الإحداثيات</button>
-        <button type="button" class="sec" onclick="replaySplash()">إعادة الواجهة المتحركة</button>
-      </div>
-      <div class="grid-2">
-        <button type="button" class="sec" onclick="navigateTo('addons')">الإضافات</button>
-        <button type="button" class="sec" onclick="navigateTo('backup')">النسخ الاحتياطي</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- صفحة الملف الشخصي -->
-  <div id="view-profile" class="view slide-left">
-    <div class="card">
-      <div class="profile-top-strip">
-        <button type="button" class="sec small" onclick="navigateTo('home')">← العودة للرئيسية</button>
-        <div class="kills-top-right">قتل الموسم: <span id="profile-season-kills">0</span></div>
-      </div>
-      <h2>الملف الشخصي</h2>
-      <div class="currency-strip">
-        <div class="currency-pill">
-          <span class="currency-name">BP</span>
-          <span class="currency-val" id="profile-bp-count">0</span>
-        </div>
-        <div class="currency-pill">
-          <span class="currency-name">Silver</span>
-          <span class="currency-val" id="profile-silver-count">0</span>
-        </div>
-      </div>
-      <div class="box">نقاط الموسم الحالية: <strong id="profile-season-pts" style="color:#fde047;">0</strong></div>
-      <div class="box" style="margin-top:8px;">الرتبة الحالية: <strong id="profile-rank" style="color:#fde047;">-</strong></div>
-    </div>
-  </div>
-
-  <!-- صفحة الخرائط -->
-  <div id="view-map" class="view">
-    <div class="card">
-      <h2>اختر الخريطة (ضغطة واحدة للعودة للرئيسية)</h2>
-      <div id="mapsGrid" class="maps-grid"></div>
-
-      <div class="map-edit-box">
-        <div>تعديل الخريطة المختارة: <strong id="edit-map-title">-</strong></div>
-        <div class="grid-2">
-          <div>
-            <span style="font-size:0.75rem; color:#d1d5db;">وقت الخريطة (دقائق)</span>
-            <input type="number" id="editMapMins" min="1" onchange="updateSelectedMapMins(this.value)">
+    <main id="home">
+      <section class="hero" id="hero">
+        <div class="hero-art"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">SEASON 01 • STUDY BATTLE</div>
+          <h1>استعد للجولة القادمة</h1>
+          <p>أنجز صفحاتك، أكمل وقت الدراسة، واجمع نقاط الموسم لترتقي في الرتب.</p>
+          <div class="stats">
+            <div class="stat"><span>نقاط الموسم</span><b id="seasonPoints">0</b></div>
+            <div class="stat"><span>الرتبة الحالية</span><b id="rankName">برونزي V</b></div>
+            <div class="stat"><span>قتل الموسم</span><b id="seasonKills">0</b></div>
           </div>
-          <div>
-            <span style="font-size:0.75rem; color:#d1d5db;">وقت المكافأة (دقائق)</span>
-            <input type="number" id="editMapReward" min="0" onchange="updateSelectedMapReward(this.value)">
+          <div class="hero-buttons">
+            <button class="btn primary" id="startBtn">START</button>
+            <button class="btn soft" id="calibrateBtn">معايرة الإحداثيات</button>
           </div>
         </div>
-        <span style="font-size:0.75rem; color:#d1d5db; display:block; margin-top:6px;">صورة الخريطة (اسم ملف في المستودع أو رابط)</span>
-        <input type="text" id="editMapBg" placeholder="مثال: organic.jpg أو رابط صورة" onchange="updateSelectedMapBg(this.value)">
-      </div>
-    </div>
-  </div>
-
-  <!-- صفحة الموسم والرتب -->
-  <div id="view-season" class="view">
-    <div class="card">
-      <h2>الموسم ورتب ببجي</h2>
-      <div class="grid-3">
-        <div class="box"><div>نقاط الموسم</div><div class="num" id="season-pts-display">0</div></div>
-        <div class="box"><div>الرتبة الحالية</div><div class="num" id="season-rank-display" style="font-size:0.9rem;">-</div></div>
-        <div class="box"><div>خصم الخروج</div><div class="num">-50</div></div>
-      </div>
-      <div id="penaltyStatus"></div>
-    </div>
-
-    <div class="card">
-      <h2>سلم الرتب (كل مستوى 100 نقطة)</h2>
-      <div id="ranksList"></div>
-    </div>
-  </div>
-
-  <!-- صفحة المتجر (خياران تحت بعض بعملتي BP و Silver) -->
-  <div id="view-shop" class="view">
-    <div class="card">
-      <h2>المتجر</h2>
-      <div class="currency-strip">
-        <div class="currency-pill">
-          <span class="currency-name">BP</span>
-          <span class="currency-val" id="shop-bp-count">0</span>
+        <div class="calibration" id="calibration">
+          <div class="hotspot" style="left:3%;top:8%;width:24%;height:17%"></div>
+          <div class="hotspot" style="left:3%;top:65%;width:40%;height:25%"></div>
+          <div class="hotspot" style="left:65%;top:8%;width:30%;height:25%"></div>
+          <div class="hotspot" style="left:60%;top:65%;width:35%;height:25%"></div>
         </div>
-        <div class="currency-pill">
-          <span class="currency-name">Silver</span>
-          <span class="currency-val" id="shop-silver-count">0</span>
-        </div>
-      </div>
-      <button type="button" onclick="buyWithCurrency('silver', 60, 'قسيمة صندوق كلاسيكي')">1. شراء بعملة Silver (60 Silver)</button>
-      <button type="button" class="sec" onclick="buyWithCurrency('bp', 100, 'قسيمة صندوق مميز')">2. شراء بعملة BP (100 BP)</button>
-      <div id="shopMsg" class="box" style="margin-top:10px;">اختر أحد الخيارين للشراء.</div>
-    </div>
-  </div>
+      </section>
 
-  <!-- صفحة المخزون والصناديق (10 قسائم لكل صندوق) -->
-  <div id="view-inventory" class="view">
-    <div class="card">
-      <h2>المخزون والصناديق</h2>
-      <div class="grid-2">
-        <div class="box">
-          <div>قسائم الكلاسيكي</div>
-          <div class="num"><span id="inv-classic-coupons">0</span> / 10</div>
-        </div>
-        <div class="box">
-          <div>قسائم المميز</div>
-          <div class="num"><span id="inv-premium-coupons">0</span> / 10</div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:8px;">
-        <button type="button" class="sec" onclick="addCoupon('classic')">+1 قسيمة كلاسيكية</button>
-        <button type="button" class="sec" onclick="addCoupon('premium')">+1 قسيمة مميزة</button>
-      </div>
-      <div class="grid-2">
-        <button type="button" onclick="selectCrateType('classic')">اختيار كلاسيكي (وهج أبيض)</button>
-        <button type="button" onclick="selectCrateType('premium')">اختيار مميز (وهج أصفر)</button>
-      </div>
-      <div class="crate-stage">
-        <div style="font-size:0.85rem; margin-bottom:8px;">الصندوق المختار: <strong id="selectedCrateLabel" style="color:#fde047;">كلاسيكي</strong></div>
-        <div id="crateVisual" class="crate-box-icon" onclick="openSelectedCrate()">📦</div>
-        <button type="button" onclick="openSelectedCrate()">لف وفتح الصندوق</button>
-        <div id="crateRewardBox" class="box" style="margin-top:10px; display:none; text-align:right;"></div>
-      </div>
-    </div>
-  </div>
+      <div class="calibration-readout" id="readout">X: -% , Y: -%</div>
 
-  <!-- صفحة المباراة والمؤقت -->
-  <div id="view-rounds" class="view">
-    <div class="card">
-      <h2>المباراة والمؤقت</h2>
-      <div id="roundMapBanner" class="round-bg-banner">
-        <div class="round-bg-inner">
-          <div>
-            <div>الخريطة: <strong id="round-map-name">-</strong></div>
-            <div style="font-size:0.82rem; color:#fde047;">
-              المدة الكلية: <span id="round-map-mins">70</span> د | المكافأة: <span id="round-map-reward">20</span> د
-            </div>
-            <span id="phaseBadge" class="mode-badge mode-study">المؤقت يعمل تلقائياً</span>
+      <div class="section-title"><h2>بيانات اللاعب</h2><small>تقدمك في الموسم الحالي</small></div>
+      <div class="quick-grid">
+        <div class="quick"><div><b>نقاط الموسم</b><br><span>Season points</span></div><b id="pointsMini">0</b></div>
+        <div class="quick"><div><b>الرتبة</b><br><span>Current rank</span></div><b id="rankMini">برونزي V</b></div>
+        <div class="quick"><div><b>الكيلات</b><br><span>صفحات منجزة</span></div><b id="killsMini">0</b></div>
+        <div class="quick"><div><b>الجولات المكتملة</b><br><span>Completed</span></div><b id="roundsMini">0</b></div>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <h3>خرائط الصيدلة</h3>
+          <div class="map-grid" id="mapGrid">
+            <button class="map-card" data-map="0"><b>Pharmaceutical Organic Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
+            <button class="map-card" data-map="1"><b>Pharmaceutical Analytical Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
+            <button class="map-card" data-map="2"><b>Medicinal Plants</b><small>دراسة 65 د • مكافأة 15 د</small></button>
+            <button class="map-card" data-map="3"><b>Pharmacy orientation</b><small>دراسة 65 د • مكافأة 15 د</small></button>
           </div>
-        </div>
+          <p class="muted" style="font-size:.78rem;margin:10px 2px 0">اختر الخريطة أولاً، ثم اضغط START لبدء الجولة.</p>
+        </section>
+
+        <section class="panel">
+          <h3>مؤقت الجولة</h3>
+          <div class="timer-face" id="timer">00:00</div>
+          <div class="timer-sub" id="timerStatus">لم تبدأ الجولة بعد</div>
+          <div class="session-line"><span>الخريطة: <b id="selectedMapLabel">غير محددة</b></span><span>المكافأة: <b id="bonusLabel">-</b></span></div>
+          <div class="timer-controls">
+            <button class="btn primary" id="startTimerBtn">START</button>
+            <button class="btn danger small" id="exitBtn">خروج من المباراة (-50)</button>
+          </div>
+          <div class="kill-row">
+            <div><span class="muted" style="font-size:.78rem">الصفحات المنجزة</span><div class="kill-count" id="killCount">0</div></div>
+            <button class="btn soft" id="addKillBtn">+ صفحة منجزة</button>
+          </div>
+        </section>
       </div>
 
-      <input type="text" id="taskInput" placeholder="اسم الدرس أو المهمة">
-
-      <div class="box" style="margin-top:8px; text-align:center;">
-        <div id="timerStageTitle">مؤقت المباراة</div>
-        <div class="num" id="timerDisplay" style="font-size:1.4rem;">70:00</div>
+      <div class="nav-grid">
+        <button class="nav-tile" data-page="ranks"><span>🏆</span><b>الرتب</b></button>
+        <button class="nav-tile" data-page="shop"><span>🛒</span><b>المتجر</b></button>
+        <button class="nav-tile" data-page="inventory"><span>🎒</span><b>المخزون</b></button>
+        <button class="nav-tile" data-page="settings"><span>⚙️</span><b>الإعدادات</b></button>
       </div>
+    </main>
 
-      <div class="box" style="margin-top:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>الكيلات (الصفحات المنجزة): <strong id="match-kills" style="color:#fde047;">0</strong></div>
-          <button type="button" class="small" onclick="addKill()">+1 كيل (صفحة)</button>
-        </div>
-        <div style="font-size:0.8rem; color:#d1d5db; margin-top:6px;">
-          نقاط الفوز المتوقعة بالمعادلة: <strong id="predicted-win-pts" style="color:#4ade80;">0</strong> نقطة موسم
+    <section class="page" id="profilePage">
+      <div class="page-head">
+        <button class="btn small" data-back>العودة للرئيسية</button>
+        <div class="profile-kill">قتل الموسم: <span id="profileKills">0</span></div>
+      </div>
+      <div class="profile-card">
+        <div class="avatar">SG</div>
+        <h3>لاعب Study Gaming</h3>
+        <p id="profilerank">برونزي V</p>
+        <div class="profile-stats">
+          <div><b id="profilePoints">0</b><span>نقاط الموسم</span></div>
+          <div><b id="profilePages">0</b><span>الصفحات</span></div>
+          <div><b id="profileRounds">0</b><span>الجولات</span></div>
         </div>
       </div>
+    </section>
 
-      <button type="button" onclick="winMatch()">إتمام الجولة والفوز (+نقاط الموسم + عملات)</button>
-      <button type="button" class="warn" onclick="exitMatchWithPenalty()">خروج من المباراة (-50 نقطة موسم)</button>
-    </div>
+    <section class="page" id="ranksPage">
+      <div class="page-head"><h2>نظام الرتب</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
+      <p class="muted">كل مستوى فرعي يحتاج 100 نقطة، الغزاة رتبة مستقلة بعد المتفوق المسيطر.</p>
+      <div class="rank-list" id="rankList"></div>
+    </section>
+
+    <section class="page" id="shopPage">
+      <div class="page-head"><h2>المتجر</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
+      <div class="shop-grid">
+        <div class="shop-item">
+          <h3>صندوق القراءة العادي</h3>
+          <p>اشترِ قسيمة صندوق عادي باستخدام Silver. كل 10 قسائم تفتح صندوقاً.</p>
+          <button class="btn primary" id="buyNormal">شراء قسيمة • 100 Silver</button>
+        </div>
+        <div class="shop-item">
+          <h3>صندوق المكافآت المميز</h3>
+          <p>اشترِ قسيمة مميزة باستخدام BP. كل 10 قسائم مميزة تفتح صندوقاً.</p>
+          <button class="btn primary" id="buyPremium">شراء قسيمة • 150 BP</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="inventoryPage">
+      <div class="page-head"><h2>المخزون</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
+      <div class="shop-grid">
+        <div class="shop-item">
+          <h3>قسائم الصندوق العادي</h3>
+          <div class="inventory-count" id="normalTickets">0 / 10</div>
+          <button class="btn soft" id="openNormal">فتح الصندوق العادي</button>
+          <p>مكافآت قراءة ومهام دراسية.</p>
+        </div>
+        <div class="shop-item">
+          <h3>قسائم الصندوق المميز</h3>
+          <div class="inventory-count" id="premiumTickets">0 / 10</div>
+          <button class="btn soft" id="openPremium">فتح الصندوق المميز</button>
+          <p>مكافآت رقمية مرتبطة بالهاتف.</p>
+        </div>
+      </div>
+      <div class="crate" id="crate">
+        <div class="crate-glow">🎁</div>
+        <b>صندوق المكافآت</b>
+        <div class="reward" id="rewardText">اجمع 10 قسائم لفتح صندوق.</div>
+      </div>
+    </section>
+
+    <section class="page" id="settingsPage">
+      <div class="page-head"><h2>الإعدادات</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
+      <div class="panel">
+        <h3>الصوت</h3>
+        <button class="btn soft" id="soundToggle">الصوت: مفعل</button>
+        <p class="muted">تحفظ إعداداتك وتقدمك تلقائياً على هذا الجهاز.</p>
+        <button class="btn danger" id="resetBtn">إعادة ضبط بيانات اللعبة</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
   </div>
 
-  <!-- صفحة الإضافات -->
-  <div id="view-addons" class="view">
-    <div class="card">
-      <h2>الإضافات</h2>
-      <div class="addon-row">
-        <span>إضافة المؤقت داخل المباريات</span>
-        <button type="button" class="sec small" onclick="toggleAddon('timer')" id="btn-addon-timer">تشغيل</button>
-      </div>
-    </div>
-  </div>
+  <script>
+    (() => {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const maps = [
+        { name: "Pharmaceutical Organic Chemistry", study: 70, bonus: 20 },
+        { name: "Pharmaceutical Analytical Chemistry", study: 70, bonus: 20 },
+        { name: "Medicinal Plants", study: 65, bonus: 15 },
+        { name: "Pharmacy orientation", study: 65, bonus: 15 }
+      ];
+      const rankNames = ["برونزي", "فضي", "ذهبي", "بلاتيني", "ألماسي", "التاج", "المتفوق", "المتفوق البارع", "المتفوق المسيطر"];
+      const subLevels = ["V", "IV", "III", "II", "I"];
+      const defaultState = { bp: 1200, silver: 800, points: 0, kills: 0, rounds: 0, normal: 0, premium: 0, selected: 0, sound: true };
+      let state = { ...defaultState, ...JSON.parse(localStorage.getItem("studyGamingSave") || "{}") };
+      let running = false, startedAt = 0, elapsed = 0, tick = null, sessionKills = 0, sessionMap = null, audioCtx = null;
 
-  <!-- صفحة النسخ الاحتياطي -->
-  <div id="view-backup" class="view">
-    <div class="card">
-      <h2>النسخ الاحتياطي</h2>
-      <button type="button" class="sec" onclick="exportData()">تصدير نسخة احتياطية (JSON)</button>
-      <input type="file" id="importFile" accept=".json" onchange="importData(event)">
-    </div>
-  </div>
-</div>
-
-<script>
-  const TIER_NAMES = [
-    'برونزي', 'فضي', 'ذهبي', 'بلاتيني', 'ألماسي',
-    'التاج', 'المتفوق', 'المتفوق البارع', 'المتفوق المسيطر'
-  ];
-  const SUB_LEVELS = ['V', 'IV', 'III', 'II', 'I'];
-  const POINTS_PER_SUBLEVEL = 100;
-  const EXIT_PENALTY_POINTS = 50;
-  const NORMAL_MINS_PER_PAGE = 10;
-
-  function buildRanks() {
-    const list = [];
-    let cursor = 0;
-    for (const tier of TIER_NAMES) {
-      for (const sub of SUB_LEVELS) {
-        const min = cursor;
-        const max = cursor + POINTS_PER_SUBLEVEL - 1;
-        list.push({ label: `${tier} ${sub}`, min, max });
-        cursor += POINTS_PER_SUBLEVEL;
+      function save() {
+        localStorage.setItem("studyGamingSave", JSON.stringify(state));
+        render();
       }
-    }
-    list.push({ label: 'الغازي', min: cursor, max: Infinity });
-    return list;
-  }
 
-  const RANKS = buildRanks();
-
-  function getRankForPoints(pts) {
-    const safePts = Math.max(0, Number(pts) || 0);
-    for (const r of RANKS) {
-      if (safePts >= r.min && safePts <= r.max) return r;
-    }
-    return RANKS[0];
-  }
-
-  const defaultMaps = [
-    { id: 'org-chem', name: 'Pharmaceutical Organic Chemistry', minutes: 70, rewardMinutes: 20, bg: 'linear-gradient(135deg, #1e3a8a, #0f172a)' },
-    { id: 'ana-chem', name: 'Pharmaceutical Analytical Chemistry', minutes: 70, rewardMinutes: 20, bg: 'linear-gradient(135deg, #065f46, #0f172a)' },
-    { id: 'med-plants', name: 'Medicinal Plants', minutes: 65, rewardMinutes: 15, bg: 'linear-gradient(135deg, #3f6212, #111827)' },
-    { id: 'pharm-orient', name: 'Pharmacy orientation', minutes: 65, rewardMinutes: 15, bg: 'linear-gradient(135deg, #7c2d12, #111827)' }
-  ];
-
-  const defaultState = {
-    seasonPoints: 0,
-    bp: 120,
-    silver: 120,
-    kills: 0,
-    streak: 0,
-    done: 0,
-    failCount: 0,
-    pendingPushups: 0,
-    pendingSitups: 0,
-    classicCoupons: 0,
-    premiumCoupons: 0,
-    selectedCrate: 'classic',
-    selectedMapId: 'org-chem',
-    maps: defaultMaps,
-    addons: { timer: true }
-  };
-
-  let state = JSON.parse(localStorage.getItem('studyMultiApp')) || defaultState;
-  state = {
-    ...defaultState,
-    ...state,
-    seasonPoints: Math.max(0, Number(state.seasonPoints ?? state.points ?? 0)),
-    bp: Math.max(0, Number(state.bp ?? 0)),
-    silver: Math.max(0, Number(state.silver ?? 0)),
-    kills: Math.max(0, Number(state.kills ?? 0)),
-    classicCoupons: Math.max(0, Number(state.classicCoupons ?? 0)),
-    premiumCoupons: Math.max(0, Number(state.premiumCoupons ?? 0)),
-    maps: Array.isArray(state.maps) && state.maps.length ? state.maps : defaultMaps,
-    addons: { ...defaultState.addons, ...(state.addons || {}) }
-  };
-
-  function runSplashFade() {
-    const splash = document.getElementById('splash-screen');
-    splash.classList.remove('fade-out');
-    setTimeout(() => {
-      splash.classList.add('fade-out');
-    }, 1150);
-  }
-
-  function replaySplash() {
-    runSplashFade();
-  }
-
-  let debugCoordsOn = false;
-  function toggleCoordDebug() {
-    debugCoordsOn = !debugCoordsOn;
-    const wrap = document.getElementById('sceneWrap');
-    const readout = document.getElementById('coordReadout');
-    wrap.classList.toggle('debug-coords', debugCoordsOn);
-    readout.style.display = debugCoordsOn ? 'block' : 'none';
-    readout.textContent = debugCoordsOn ? 'وضع المعايرة نشط: المس أي مكان في الصورة لعرض إحداثياته (X%, Y%).' : '';
-  }
-
-  document.getElementById('sceneWrap').addEventListener('click', (e) => {
-    if (!debugCoordsOn) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
-    const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
-    document.getElementById('coordReadout').textContent = `الإحداثيات الدقيقة: left: ${xPct}% | top: ${yPct}%`;
-  });
-
-  function getActiveMap() {
-    return state.maps.find(m => m.id === state.selectedMapId) || state.maps[0];
-  }
-
-  let currentViewName = 'home';
-  let matchRunning = false;
-  let matchKills = 0;
-  let phase = 'study';
-  let secondsLeft = getActiveMap().minutes * 60;
-  let timerInterval = null;
-
-  function calcFormulaPoints(killsCount, totalSessionMinutes) {
-    const k = Math.max(0, Number(killsCount) || 0);
-    const totalMins = Math.max(1, Number(totalSessionMinutes) || 1);
-    return Math.round((k * NORMAL_MINS_PER_PAGE * 20) / totalMins);
-  }
-
-  function applyBgStyle(el, bgValue) {
-    if (!el || !bgValue) return;
-    const val = bgValue.trim();
-    if (!val) {
-      el.style.backgroundImage = 'none';
-      el.style.backgroundColor = '#181c22';
-      return;
-    }
-    if (val.includes('gradient') || val.startsWith('#') || val.startsWith('rgb')) {
-      el.style.backgroundImage = val.includes('gradient') ? val : 'none';
-      el.style.backgroundColor = val.includes('gradient') ? '#181c22' : val;
-    } else {
-      el.style.backgroundColor = '#181c22';
-      el.style.backgroundImage = `url("${val}")`;
-    }
-  }
-
-  function save(resetClock = false) {
-    state.seasonPoints = Math.max(0, Math.round(state.seasonPoints));
-    localStorage.setItem('studyMultiApp', JSON.stringify(state));
-    if (resetClock) {
-      stopTimerLoop();
-      phase = 'study';
-      secondsLeft = getActiveMap().minutes * 60;
-      updateTimerDisplay();
-    }
-    render();
-  }
-
-  function stopTimerLoop() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-
-  function runTimerLoop() {
-    stopTimerLoop();
-    timerInterval = setInterval(() => {
-      if (!matchRunning) return;
-      if (secondsLeft > 0) {
-        secondsLeft--;
-        updateTimerDisplay();
-      } else if (phase === 'study') {
-        phase = 'reward';
-        secondsLeft = (getActiveMap().rewardMinutes || 0) * 60;
-        updateTimerDisplay();
-      } else {
-        winMatch();
+      function rankInfo(points) {
+        const p = Math.max(0, points);
+        const tierPoints = 9 * 5 * 100;
+        if (p >= tierPoints) return { name: "الغازي", next: 0 };
+        const tier = Math.floor(p / 500), within = p % 500, sub = Math.floor(within / 100);
+        return { name: `${rankNames[tier]} ${subLevels[sub]}`, next: 100 - (within % 100) };
       }
-    }, 1000);
-  }
 
-  function exitMatchWithPenalty() {
-    matchRunning = false;
-    stopTimerLoop();
-    state.seasonPoints = Math.max(0, state.seasonPoints - EXIT_PENALTY_POINTS);
-    state.streak = 0;
-    matchKills = 0;
-    phase = 'study';
-    secondsLeft = getActiveMap().minutes * 60;
-    updateTimerDisplay();
-    save(false);
-    navigateTo('home');
-  }
-
-  function navigateTo(targetName) {
-    if (currentViewName === 'rounds' && targetName !== 'rounds' && matchRunning) {
-      exitMatchWithPenalty();
-      return;
-    }
-    currentViewName = targetName;
-    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-    const el = document.getElementById('view-' + targetName);
-    if (el) el.classList.add('active');
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function openProfileSlideLeft() {
-    navigateTo('profile');
-  }
-
-  function startMatchFromHome() {
-    const active = getActiveMap();
-    matchRunning = true;
-    matchKills = 0;
-    phase = 'study';
-    secondsLeft = active.minutes * 60;
-    updateTimerDisplay();
-    navigateTo('rounds');
-    runTimerLoop();
-  }
-
-  function addKill() {
-    matchKills += 1;
-    render();
-  }
-
-  function winMatch() {
-    const active = getActiveMap();
-    const earned = calcFormulaPoints(matchKills, active.minutes);
-    matchRunning = false;
-    stopTimerLoop();
-    state.seasonPoints += earned;
-    state.bp += 20 + matchKills * 5;
-    state.silver += 20 + matchKills * 5;
-    state.classicCoupons += 1;
-    if (matchKills >= 2) state.premiumCoupons += 1;
-    state.kills += matchKills;
-    state.streak += 1;
-    state.done += 1;
-    state.failCount = 0;
-    matchKills = 0;
-    document.getElementById('taskInput').value = '';
-    phase = 'study';
-    secondsLeft = active.minutes * 60;
-    updateTimerDisplay();
-    save(false);
-    navigateTo('home');
-  }
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && matchRunning) {
-      exitMatchWithPenalty();
-    }
-  });
-
-  window.addEventListener('pagehide', () => {
-    if (matchRunning) {
-      exitMatchWithPenalty();
-    }
-  });
-
-  function pickMapAndGoHome(id) {
-    state.selectedMapId = id;
-    save(true);
-    navigateTo('home');
-  }
-
-  function updateSelectedMapMins(minsVal) {
-    const active = getActiveMap();
-    active.minutes = Math.max(1, parseInt(minsVal, 10) || 1);
-    save(!matchRunning && phase === 'study');
-  }
-
-  function updateSelectedMapReward(rewVal) {
-    const active = getActiveMap();
-    active.rewardMinutes = Math.max(0, parseInt(rewVal, 10) || 0);
-    save(!matchRunning && phase === 'reward');
-  }
-
-  function updateSelectedMapBg(bgVal) {
-    const active = getActiveMap();
-    active.bg = bgVal;
-    save(false);
-  }
-
-  function toggleAddon(key) {
-    state.addons[key] = !state.addons[key];
-    save(false);
-  }
-
-  function buyWithCurrency(currency, cost, title) {
-    const msg = document.getElementById('shopMsg');
-    if (currency === 'bp') {
-      if (state.bp < cost) {
-        msg.textContent = 'رصيد BP غير كافٍ.';
-        return;
+      function render() {
+        $("bp").textContent = state.bp;
+        $("silver").textContent = state.silver;
+        $("tickets").textContent = state.normal + state.premium;
+        $("seasonPoints").textContent = state.points;
+        $("pointsMini").textContent = state.points;
+        $("rankName").textContent = rankInfo(state.points).name;
+        $("rankMini").textContent = rankInfo(state.points).name;
+        $("seasonKills").textContent = state.kills;
+        $("killsMini").textContent = state.kills;
+        $("roundsMini").textContent = state.rounds;
+        $("killCount").textContent = state.kills;
+        $("profileKills").textContent = state.kills;
+        $("profilerank").textContent = rankInfo(state.points).name;
+        $("profilePoints").textContent = state.points;
+        $("profilePages").textContent = state.kills;
+        $("profileRounds").textContent = state.rounds;
+        $("normalTickets").textContent = `${state.normal} / 10`;
+        $("premiumTickets").textContent = `${state.premium} / 10`;
+        document.querySelectorAll(".map-card").forEach((el, i) => el.classList.toggle("selected", i === state.selected));
+        $("selectedMapLabel").textContent = maps[state.selected]?.name || "غير محددة";
+        $("bonusLabel").textContent = maps[state.selected]?.bonus + " دقيقة";
+        $("soundToggle").textContent = "الصوت: " + (state.sound ? "مفعل" : "متوقف");
       }
-      state.bp -= cost;
-      state.premiumCoupons += 1;
-    } else {
-      if (state.silver < cost) {
-        msg.textContent = 'رصيد Silver غير كافٍ.';
-        return;
+
+      function beep(freq = 540, duration = .07) {
+        if (!state.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          osc.type = "sine";
+          gain.gain.setValueAtTime(.045, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
       }
-      state.silver -= cost;
-      state.classicCoupons += 1;
-    }
-    msg.textContent = `تم شراء: ${title}`;
-    save(false);
-  }
 
-  function addCoupon(type) {
-    if (type === 'premium') state.premiumCoupons += 1;
-    else state.classicCoupons += 1;
-    save(false);
-  }
-
-  function selectCrateType(type) {
-    state.selectedCrate = type === 'premium' ? 'premium' : 'classic';
-    document.getElementById('crateRewardBox').style.display = 'none';
-    document.getElementById('crateVisual').classList.remove('glow-common', 'glow-premium');
-    save(false);
-  }
-
-  function openSelectedCrate() {
-    const isPremium = state.selectedCrate === 'premium';
-    const coupons = isPremium ? state.premiumCoupons : state.classicCoupons;
-    const rewardBox = document.getElementById('crateRewardBox');
-    const crateEl = document.getElementById('crateVisual');
-
-    if (coupons < 10) {
-      rewardBox.style.display = 'block';
-      rewardBox.innerHTML = `تحتاج <strong>10 قسائم</strong> لفتح هذا الصندوق (لديك الآن ${coupons} من 10).`;
-      return;
-    }
-
-    if (isPremium) state.premiumCoupons -= 10;
-    else state.classicCoupons -= 10;
-
-    crateEl.classList.remove('crate-spin', 'glow-common', 'glow-premium');
-    void crateEl.offsetWidth;
-    crateEl.classList.add('crate-spin');
-
-    setTimeout(() => {
-      crateEl.classList.add(isPremium ? 'glow-premium' : 'glow-common');
-      rewardBox.style.display = 'block';
-      if (isPremium) {
-        rewardBox.innerHTML = `
-          <div style="color:#fde047; font-weight:bold;">مكافأة مميزة (وهج أصفر):</div>
-          <div style="margin-top:6px;">مكافأة مرتبطة بالهاتف: سماع فيديو للدحيح على الهاتف.</div>
-          <a href="https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D8%AD%D9%8A%D8%AD" target="_blank" rel="noopener" style="display:inline-block; margin-top:8px; background:#eab308; color:#111827; padding:7px 12px; border-radius:8px; text-decoration:none; font-weight:bold;">فتح فيديو الدحيح</a>
-        `;
-      } else {
-        rewardBox.innerHTML = `
-          <div style="color:#ffffff; font-weight:bold;">مكافأة كلاسيكية (وهج أبيض):</div>
-          <div style="margin-top:6px;">مكافأة قراءة: قراءة 10 صفحات من مرجع أو ملخص.</div>
-        `;
+      function toast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2100);
       }
-      save(false);
-    }, 650);
-  }
 
-  function clearPenalty() {
-    state.pendingPushups = 0;
-    state.pendingSitups = 0;
-    save(false);
-  }
+      function openPage(name) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("open"));
+        $("home").style.visibility = "hidden";
+        $(name + "Page").classList.add("open");
+        beep(420);
+      }
 
-  function updateTimerDisplay() {
-    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-    const s = String(secondsLeft % 60).padStart(2, '0');
-    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    document.getElementById('timerStageTitle').textContent = phase === 'reward' ? 'مؤقت المكافأة' : 'مؤقت المذاكرة';
-    const badge = document.getElementById('phaseBadge');
-    if (phase === 'reward') {
-      badge.textContent = 'مرحلة المكافأة';
-      badge.className = 'mode-badge mode-reward';
-    } else {
-      badge.textContent = matchRunning ? 'المؤقت يعمل تلقائياً' : 'جاهز للبدء';
-      badge.className = 'mode-badge mode-study';
-    }
-  }
+      function closePages() {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("open"));
+        $("home").style.visibility = "visible";
+        beep(500);
+      }
 
-  function exportData() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'study-multi-backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
-  }
+      function timeString(s) {
+        s = Math.max(0, Math.floor(s));
+        return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+      }
 
-  function importData(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const parsed = JSON.parse(reader.result);
-        state = {
-          ...defaultState,
-          ...parsed,
-          seasonPoints: Math.max(0, Number(parsed.seasonPoints ?? parsed.points ?? 0)),
-          bp: Math.max(0, Number(parsed.bp ?? 0)),
-          silver: Math.max(0, Number(parsed.silver ?? 0)),
-          kills: Math.max(0, Number(parsed.kills ?? 0)),
-          maps: Array.isArray(parsed.maps) && parsed.maps.length ? parsed.maps : defaultMaps,
-          addons: { ...defaultState.addons, ...(parsed.addons || {}) }
-        };
-        save(true);
-      } catch (_) {}
-    };
-    reader.readAsText(file);
-  }
+      function updateTimer() {
+        const total = elapsed + (running ? (Date.now() - startedAt) / 1000 : 0);
+        $("timer").textContent = timeString(total);
+        if (running) {
+          const target = maps[sessionMap].study * 60;
+          if (total >= target) finishRound();
+        }
+      }
 
-  function renderMaps() {
-    const grid = document.getElementById('mapsGrid');
-    grid.innerHTML = '';
-    const active = getActiveMap();
+      function startRound() {
+        if (running) { toast("الجولة تعمل بالفعل"); return; }
+        if (state.selected === null) { toast("اختر خريطة أولاً"); return; }
+        sessionMap = state.selected;
+        sessionKills = 0;
+        elapsed = 0;
+        startedAt = Date.now();
+        running = true;
+        $("timerStatus").textContent = "جولة نشطة • لا تتوقف إلا بالإكمال أو الخروج";
+        tick = setInterval(updateTimer, 250);
+        beep(700, .12);
+        toast("بدأت الجولة! بالتوفيق");
+      }
 
-    state.maps.forEach(map => {
-      const isSelected = map.id === active.id;
-      const tile = document.createElement('div');
-      tile.className = 'map-tile' + (isSelected ? ' selected' : '');
-      applyBgStyle(tile, map.bg);
-      tile.onclick = () => pickMapAndGoHome(map.id);
+      function finishRound() {
+        if (!running) return;
+        elapsed += (Date.now() - startedAt) / 1000;
+        running = false;
+        clearInterval(tick);
+        tick = null;
+        const totalMinutes = Math.max(elapsed / 60, 1 / 60);
+        const earned = Math.max(0, Math.floor((sessionKills * 10 * 20) / totalMinutes));
+        state.points += earned;
+        state.rounds++;
+        state.bp += Math.max(5, Math.floor(earned / 5));
+        $("timerStatus").textContent = `اكتملت الجولة • +${earned} نقطة`;
+        toast(`انتهت الجولة! حصلت على ${earned} نقطة`);
+        beep(880, .18);
+        save();
+      }
 
-      tile.innerHTML = `
-        <div class="map-tile-body">
-          <div class="map-tile-title">${map.name}</div>
-          <div class="map-tile-sub">${map.minutes} د + ${map.rewardMinutes} د ${isSelected ? '• مختارة' : ''}</div>
-        </div>
-      `;
-      grid.appendChild(tile);
-    });
+      function exitRound() {
+        if (!running) { toast("لا توجد مباراة نشطة"); return; }
+        elapsed += (Date.now() - startedAt) / 1000;
+        running = false;
+        clearInterval(tick);
+        tick = null;
+        state.points = Math.max(0, state.points - 50);
+        $("timerStatus").textContent = "خرجت من المباراة • تم خصم 50 نقطة";
+        toast("تم الخروج وخصم 50 نقطة");
+        beep(240, .12);
+        save();
+      }
 
-    document.getElementById('edit-map-title').textContent = active.name;
-    document.getElementById('editMapMins').value = active.minutes;
-    document.getElementById('editMapReward').value = active.rewardMinutes;
-    document.getElementById('editMapBg').value = active.bg;
+      function addKill() {
+        if (!running) { toast("ابدأ الجولة أولاً"); return; }
+        sessionKills++;
+        state.kills++;
+        $("killCount").textContent = state.kills;
+        beep(620, .05);
+        save();
+      }
 
-    document.getElementById('home-map-name').textContent = active.name;
-    document.getElementById('home-map-mins').textContent = active.minutes;
-    document.getElementById('home-map-reward').textContent = active.rewardMinutes;
-    document.getElementById('round-map-name').textContent = active.name;
-    document.getElementById('round-map-mins').textContent = active.minutes;
-    document.getElementById('round-map-reward').textContent = active.rewardMinutes;
-    applyBgStyle(document.getElementById('roundMapBanner'), active.bg);
+      function buy(type) {
+        if (type === "normal") {
+          if (state.silver < 100) return toast("Silver غير كافٍ");
+          state.silver -= 100;
+          state.normal++;
+        } else {
+          if (state.bp < 150) return toast("BP غير كافٍ");
+          state.bp -= 150;
+          state.premium++;
+        }
+        beep(600);
+        toast("تم شراء قسيمة");
+        save();
+      }
 
-    document.getElementById('match-kills').textContent = matchKills;
-    document.getElementById('predicted-win-pts').textContent = calcFormulaPoints(matchKills, active.minutes);
-  }
+      function openCrate(type) {
+        const key = type === "normal" ? "normal" : "premium";
+        if (state[key] < 10) return toast("تحتاج إلى 10 قسائم من النوع نفسه");
+        state[key] -= 10;
+        const normalRewards = ["25 دقيقة قراءة مركزة", "مراجعة 10 صفحات", "حل 15 سؤالاً", "جلسة مراجعة إضافية"];
+        const premiumRewards = ["شاهد فيديو علمي تعليمي على هاتفك", "استمع إلى محاضرة تعليمية قصيرة", "استراحة ترفيهية محددة بوقت", "اختر محتوى تعليمياً مفضلاً"];
+        const rewards = type === "normal" ? normalRewards : premiumRewards;
+        const crate = $("crate");
+        crate.classList.toggle("premium", type === "premium");
+        $("rewardText").textContent = "جاري فتح الصندوق...";
+        crate.animate([
+          { transform: "rotate(0) scale(1)" },
+          { transform: "rotate(5deg) scale(1.04)" },
+          { transform: "rotate(-5deg) scale(1.04)" },
+          { transform: "rotate(0) scale(1)" }
+        ], { duration: 850 });
+        setTimeout(() => {
+          $("rewardText").textContent = "مكافأتك: " + rewards[Math.floor(Math.random() * rewards.length)];
+        }, 850);
+        beep(type === "normal" ? 780 : 980, .2);
+        save();
+      }
 
-  function renderRanks(currentRank) {
-    const container = document.getElementById('ranksList');
-    container.innerHTML = '';
-    RANKS.forEach(r => {
-      const row = document.createElement('div');
-      row.className = 'rank-item' + (r.label === currentRank.label ? ' current' : '');
-      const rangeText = Number.isFinite(r.max) ? `${r.min} - ${r.max} ن` : `${r.min}+ ن`;
-      row.innerHTML = `<strong>${r.label}</strong><span>${rangeText}</span>`;
-      container.appendChild(row);
-    });
-  }
+      function buildRanks() {
+        const list = $("rankList");
+        list.innerHTML = "";
+        [...rankNames.flatMap(n => subLevels.map(s => `${n} ${s}`)), "الغازي"].forEach((name, i) => {
+          const el = document.createElement("div");
+          el.className = "rank-item";
+          if (rankInfo(state.points).name === name) el.classList.add("active");
+          el.innerHTML = `<span>${name}</span><b>${i === 45 ? "مستوى مستقل" : "100 نقطة"}</b>`;
+          list.appendChild(el);
+        });
+      }
 
-  function render() {
-    const rank = getRankForPoints(state.seasonPoints);
-    document.getElementById('s-season-points').textContent = state.seasonPoints;
-    document.getElementById('home-bp-count').textContent = state.bp;
-    document.getElementById('home-silver-count').textContent = state.silver;
-    document.getElementById('profile-bp-count').textContent = state.bp;
-    document.getElementById('profile-silver-count').textContent = state.silver;
-    document.getElementById('shop-bp-count').textContent = state.bp;
-    document.getElementById('shop-silver-count').textContent = state.silver;
+      $("profileBtn").addEventListener("click", () => { render(); openPage("profile"); });
+      document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", closePages));
+      document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => openPage(b.dataset.page)));
+      document.querySelectorAll(".map-card").forEach(b => b.addEventListener("click", () => {
+        if (running) return toast("لا يمكن تغيير الخريطة أثناء الجولة");
+        state.selected = Number(b.dataset.map);
+        render();
+        toast("تم اختيار الخريطة");
+        beep(640);
+      }));
+      $("startBtn").addEventListener("click", startRound);
+      $("startTimerBtn").addEventListener("click", startRound);
+      $("exitBtn").addEventListener("click", exitRound);
+      $("addKillBtn").addEventListener("click", addKill);
+      $("buyNormal").addEventListener("click", () => buy("normal"));
+      $("buyPremium").addEventListener("click", () => buy("premium"));
+      $("openNormal").addEventListener("click", () => openCrate("normal"));
+      $("openPremium").addEventListener("click", () => openCrate("premium"));
+      $("soundToggle").addEventListener("click", () => { state.sound = !state.sound; save(); beep(); });
+      $("resetBtn").addEventListener("click", () => {
+        if (confirm("هل تريد حذف تقدمك وإعادة ضبط اللعبة؟")) {
+          localStorage.removeItem("studyGamingSave");
+          state = { ...defaultState };
+          running = false;
+          clearInterval(tick);
+          elapsed = 0;
+          $("timer").textContent = "00:00";
+          $("timerStatus").textContent = "تمت إعادة ضبط البيانات • لم تبدأ الجولة بعد";
+          render();
+          toast("تمت إعادة الضبط");
+        }
+      });
+      $("calibrateBtn").addEventListener("click", () => {
+        const c = $("calibration");
+        c.classList.toggle("on");
+        $("readout").classList.toggle("show", c.classList.contains("on"));
+        $("calibrateBtn").textContent = c.classList.contains("on") ? "إخفاء المعايرة" : "معايرة الإحداثيات";
+      });
+      $("hero").addEventListener("click", e => {
+        if (!$("calibration").classList.contains("on")) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+        const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+        $("readout").textContent = `X: ${x}% , Y: ${y}%`;
+      });
 
-    document.getElementById('season-pts-display').textContent = state.seasonPoints;
-    document.getElementById('profile-season-pts').textContent = state.seasonPoints;
-    document.getElementById('profile-season-kills').textContent = state.kills;
-    document.getElementById('profile-rank').textContent = rank.label;
-    document.getElementById('season-rank-display').textContent = rank.label;
-    document.getElementById('home-rank-label').textContent = rank.label;
-    document.getElementById('s-kills').textContent = state.kills;
-    document.getElementById('s-done').textContent = state.done;
-
-    document.getElementById('inv-classic-coupons').textContent = state.classicCoupons;
-    document.getElementById('inv-premium-coupons').textContent = state.premiumCoupons;
-    document.getElementById('selectedCrateLabel').textContent =
-      state.selectedCrate === 'premium' ? 'مميز (وهج أصفر)' : 'كلاسيكي (وهج أبيض)';
-
-    renderMaps();
-    renderRanks(rank);
-
-    document.getElementById('btn-addon-timer').textContent = state.addons.timer ? 'إيقاف' : 'تشغيل';
-
-    const pDiv = document.getElementById('penaltyStatus');
-    if (state.pendingPushups > 0) {
-      pDiv.innerHTML = `<div class="penalty">عقوبة مستحقة: ${state.pendingPushups} ضغط + ${state.pendingSitups} بطن<button type="button" class="sec" onclick="clearPenalty()">تم تنفيذ العقوبة</button></div>`;
-    } else {
-      pDiv.innerHTML = '';
-    }
-  }
-
-  updateTimerDisplay();
-  render();
-  runSplashFade();
-</script>
+      buildRanks();
+      render();
+      setTimeout(() => { $("intro").remove(); }, 2900);
+    })();
+  </script>
 </body>
- </html>
+</html>
