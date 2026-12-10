@@ -1,1 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاكي المذاكرة - Study Battle</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #0e1116; color: #f3f4f6; margin: 0; padding: 10px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .card { background: #181c22; border: 1px solid #2b323d; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  h2 { margin: 0 0 10px; color: #facc15; font-size: 1.05rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .box { background: #222730; padding: 10px; border-radius: 8px; }
+  .num { font-size: 1.05rem; font-weight: bold; color: #fde047; }
+  input, select, button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 8px; border: none; font-size: 0.95rem; box-sizing: border-box; }
+  input, select { background: #232933; color: #fff; border: 1px solid #374151; }
+  button { background: #eab308; color: #111827; font-weight: bold; cursor: pointer; }
+  button.sec { background: #334155; color: #f8fafc; }
+  button.warn { background: #dc2626; color: #fff; }
+  button.small { padding: 7px 10px; margin-top: 0; width: auto; font-size: 0.85rem; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .addon-row { display: flex; justify-content: space-between; align-items: center; background: #222730; padding: 10px; border-radius: 8px; margin-top: 8px; }
+  .penalty { background: #3b1313; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; margin-top: 10px; }
+
+  /* حاوية الصورة والمناطق التفاعلية */
+  .scene-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 230px; border-radius: 12px; overflow: hidden; border: 1px solid #334155; background: #141820; }
+  .scene-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hotspot {
+    position: absolute;
+    background: transparent;
+    color: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .hotspot:active { background: rgba(250, 204, 21, 0.25); }
+
+  /* المواقع المطابقة للصورة */
+  .hs-profile { top: 2%; left: 1.5%; width: 22%; height: 22%; }
+  .hs-shop { top: 11.5%; right: 1.5%; width: 13.5%; height: 9.5%; }
+  .hs-royal { top: 11.5%; right: 15.5%; width: 15%; height: 9.5%; }
+  .hs-map { bottom: 23%; left: 2%; width: 26%; height: 34%; }
+  .hs-start { bottom: 8.5%; left: 2%; width: 26%; height: 13.5%; }
+  .hs-season { bottom: 0%; left: 42.5%; width: 15%; height: 11%; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <strong>Study Battle - محاكي المذاكرة</strong>
+  <button class="sec small" onclick="openView('home')">الرئيسية</button>
+</div>
+
+<!-- الواجهة الرئيسية بالصورة -->
+<div id="view-home" class="view active">
+  <div class="card" style="padding:8px;">
+    <div class="grid-3">
+      <div class="box"><div>النقاط</div><div class="num" id="s-points">0</div></div>
+      <div class="box"><div>السلسلة</div><div class="num" id="s-streak">0</div></div>
+      <div class="box"><div>الجولات</div><div class="num" id="s-done">0</div></div>
+    </div>
+  </div>
+
+  <div class="scene-wrap">
+    <img src="1796925908960.jpg" alt="واجهة اللعبة" class="scene-img" onerror="this.style.display='none'">
+
+    <button class="hotspot hs-profile" title="الحساب" onclick="openView('backup')"></button>
+    <button class="hotspot hs-shop" title="المتجر" onclick="openView('shop')"></button>
+    <button class="hotspot hs-royal" title="الرويال باس" onclick="openView('penalties')"></button>
+    <button class="hotspot hs-map" title="اختيار الخريطة" onclick="openView('map')"></button>
+    <button class="hotspot hs-start" title="START" onclick="openView('rounds')"></button>
+    <button class="hotspot hs-season" title="الموسم" onclick="openView('penalties')"></button>
+  </div>
+
+  <div class="card" style="margin-top:10px;">
+    <label style="display:block; font-size:0.9rem;">الواجهة الافتراضية عند فتح التطبيق:</label>
+    <select id="defaultViewSelect" onchange="setDefaultView(this.value)">
+      <option value="home">الواجهة الرئيسية (الصورة)</option>
+      <option value="rounds">الجولات والمؤقت (START)</option>
+      <option value="map">اختيار الخريطة</option>
+      <option value="shop">المتجر</option>
+      <option value="penalties">الموسم / الرويال باس / العقوبات</option>
+      <option value="addons">الإضافات</option>
+      <option value="backup">الحساب والنسخ الاحتياطي</option>
+    </select>
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px;">
+      <button class="sec" onclick="openView('addons')">الإضافات</button>
+      <button class="sec" onclick="openView('backup')">النسخ الاحتياطي</button>
+    </div>
+  </div>
+</div>
+
+<!-- واجهة الخريطة -->
+<div id="view-map" class="view">
+  <div class="card">
+    <h2>اختيار الخريطة</h2>
+    <div class="box">اختر خريطة المذاكرة ثم ابدأ الجولة من زر START.</div>
+    <button onclick="openView('rounds')">بدء جولة في الخريطة (START)</button>
+  </div>
+</div>
+
+<!-- واجهة المتجر -->
+<div id="view-shop" class="view">
+  <div class="card">
+    <h2>المتجر</h2>
+    <div class="box">نقاطك الحالية: <strong id="shop-points">0</strong></div>
+    <button onclick="buyItem(100, 'مكافأة قراءة إضافية')">شراء مكافأة قراءة (100 نقطة)</button>
+    <button class="sec" onclick="buyItem(150, 'بطاقة تخطي مهمة')">شراء بطاقة تخطي (150 نقطة)</button>
+    <div id="shopMsg" class="box" style="margin-top:10px;">اختر عنصراً للشراء بالنقاط.</div>
+  </div>
+</div>
+
+<!-- واجهة الجولات والمؤقت -->
+<div id="view-rounds" class="view">
+  <div class="card">
+    <h2>جولة مذاكرة (START)</h2>
+    <input type="text" id="taskInput" placeholder="اسم المادة أو المهمة">
+    <input type="number" id="ptsInput" value="50" min="1" placeholder="نقاط الإنجاز">
+
+    <div id="addon-timer-box" style="margin-top:10px;">
+      <div class="box" style="text-align:center;">
+        <div>المؤقت</div>
+        <div class="num" id="timerDisplay">25:00</div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="sec" onclick="startTimer()">بدء</button>
+          <button class="sec" onclick="pauseTimer()">إيقاف</button>
+          <button class="sec" onclick="resetTimer()">إعادة</button>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="completeRound()">إتمام الجولة (+نقاط)</button>
+    <button class="warn" onclick="failRound()">إخفاق في المهمة (عقوبة)</button>
+  </div>
+</div>
+
+<!-- واجهة الموسم / الرويال باس / العقوبات -->
+<div id="view-penalties" class="view">
+  <div class="card">
+    <h2>الموسم والرويال باس والعقوبات</h2>
+    <div id="penaltyStatus"></div>
+    <div id="addon-rewards-box" class="box" style="margin-top:10px;">
+      <strong>مكافأة السلسلة والموسم:</strong> كل 3 جولات متتالية تمنح مكافأة قراءة إضافية (<span id="rewardStatus">غير مفعّلة بعد</span>).
+    </div>
+  </div>
+</div>
+
+<!-- واجهة الإضافات -->
+<div id="view-addons" class="view">
+  <div class="card">
+    <h2>إدارة الإضافات</h2>
+    <div class="addon-row">
+      <span>إضافة المؤقت داخل الجولات</span>
+      <button class="sec small" onclick="toggleAddon('timer')" id="btn-addon-timer">تشغيل</button>
+    </div>
+    <div class="addon-row">
+      <span>إضافة مكافأة السلسلة (كل 3 جولات)</span>
+      <button class="sec small" onclick="toggleAddon('rewards')" id="btn-addon-rewards">تشغيل</button>
+    </div>
+  </div>
+</div>
+
+<!-- واجهة الحساب والنسخ الاحتياطي -->
+<div id="view-backup" class="view">
+  <div class="card">
+    <h2>الحساب والنسخ الاحتياطي</h2>
+    <div class="box" style="margin-bottom:8px;">الحساب: محمد — Lv. 99</div>
+    <button class="sec" onclick="exportData()">تصدير نسخة احتياطية (JSON)</button>
+    <input type="file" id="importFile" accept=".json" onchange="importData(event)">
+  </div>
+</div>
+
+<script>
+  const defaultState = {
+    points: 0,
+    streak: 0,
+    done: 0,
+    failCount: 0,
+    pendingPushups: 0,
+    pendingSitups: 0,
+    defaultView: 'home',
+    addons: { timer: true, rewards: true }
+  };
+
+  let state = JSON.parse(localStorage.getItem('studyMultiApp')) || defaultState;
+  state = { ...defaultState, ...state, addons: { ...defaultState.addons, ...(state.addons || {}) } };
+
+  let secondsLeft = 25 * 60;
+  let timerInterval = null;
+
+  function save() {
+    localStorage.setItem('studyMultiApp', JSON.stringify(state));
+    render();
+  }
+
+  function openView(name) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById('view-' + name);
+    if (target) target.classList.add('active');
+  }
+
+  function setDefaultView(v) {
+    state.defaultView = v;
+    save();
+  }
+
+  function toggleAddon(key) {
+    state.addons[key] = !state.addons[key];
+    save();
+  }
+
+  function buyItem(cost, title) {
+    const msg = document.getElementById('shopMsg');
+    if (state.points < cost) {
+      msg.textContent = 'نقاطك غير كافية حالياً.';
+      return;
+    }
+    state.points -= cost;
+    msg.textContent = `تم شراء: ${title}`;
+    save();
+  }
+
+  function completeRound() {
+    const pts = parseInt(document.getElementById('ptsInput').value, 10) || 10;
+    state.points += pts;
+    state.streak += 1;
+    state.done += 1;
+    state.failCount = 0;
+    document.getElementById('taskInput').value = '';
+    save();
+  }
+
+  function failRound() {
+    state.failCount += 1;
+    state.streak = 0;
+    const mult = Math.pow(2, state.failCount - 1);
+    state.pendingPushups = 100 * mult;
+    state.pendingSitups = 100 * mult;
+    save();
+  }
+
+  function clearPenalty() {
+    state.pendingPushups = 0;
+    state.pendingSitups = 0;
+    save();
+  }
+
+  function updateTimerDisplay() {
+    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+    const s = String(secondsLeft % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        updateTimerDisplay();
+      } else {
+        pauseTimer();
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  function resetTimer() {
+    pauseTimer();
+    secondsLeft = 25 * 60;
+    updateTimerDisplay();
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'study-multi-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        state = { ...defaultState, ...parsed, addons: { ...defaultState.addons, ...(parsed.addons || {}) } };
+        save();
+      } catch (_) {}
+    };
+    reader.readAsText(file);
+  }
+
+  function render() {
+    document.getElementById('s-points').textContent = state.points;
+    document.getElementById('shop-points').textContent = state.points;
+    document.getElementById('s-streak').textContent = state.streak;
+    document.getElementById('s-done').textContent = state.done;
+    document.getElementById('defaultViewSelect').value = state.defaultView;
+
+    document.getElementById('addon-timer-box').style.display = state.addons.timer ? 'block' : 'none';
+    document.getElementById('addon-rewards-box').style.display = state.addons.rewards ? 'block' : 'none';
+    document.getElementById('btn-addon-timer').textContent = state.addons.timer ? 'إيقاف' : 'تشغيل';
+    document.getElementById('btn-addon-rewards').textContent = state.addons.rewards ? 'إيقاف' : 'تشغيل';
+
+    const unlocked = Math.floor(state.streak / 3);
+    document.getElementById('rewardStatus').textContent = unlocked > 0 ? `مستحقة (${unlocked} مرات)` : 'غير مفعّلة بعد';
+
+    const pDiv = document.getElementById('penaltyStatus');
+    if (state.pendingPushups > 0) {
+      pDiv.innerHTML = `<div class="penalty">عقوبة مستحقة: ${state.pendingPushups} ضغط + ${state.pendingSitups} بطن<button class="sec" onclick="clearPenalty()">تم تنفيذ العقوبة</button></div>`;
+    } else {
+      pDiv.innerHTML = '<div class="box">لا توجد عقوبات معلقة حالياً.</div>';
+    }
+  }
+
+  updateTimerDisplay();
+  render();
+  openView(state.defaultView || 'home');
+</script>
+</body>
+</html>
 
