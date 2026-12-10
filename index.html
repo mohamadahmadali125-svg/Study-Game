@@ -29,6 +29,7 @@
     button { cursor: pointer; border: 0; color: inherit; }
     button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
     .app { min-height: 100vh; position: relative; }
+
     .intro {
       position: fixed;
       inset: 0;
@@ -36,43 +37,115 @@
       background: #000;
       display: grid;
       place-items: center;
-      animation: introOut 2.8s forwards;
+      animation: introOut 2.4s forwards;
     }
     .intro strong {
-      font-size: clamp(2rem, 8vw, 4.8rem);
+      font-size: clamp(2rem, 8vw, 4.5rem);
       letter-spacing: 2px;
       color: #fff;
       text-shadow: 0 0 24px #70d9ee;
-      animation: glow 1.3s infinite alternate;
-    }
-    @keyframes glow {
-      to { text-shadow: 0 0 42px #70d9ee, 0 0 70px #287a9a; }
     }
     @keyframes introOut {
       0%, 65% { opacity: 1; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
-    header {
+
+    /* الشريط العلوي: الرئيسية، اسم اللعبة في النص، الملف الشخصي */
+    .top-center-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px clamp(12px, 3vw, 28px);
-      position: relative;
-      z-index: 3;
-      background: linear-gradient(#080d15ef, #080d1580);
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0b111b;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .brand { font-weight: 900; font-size: clamp(1rem, 3vw, 1.5rem); color: var(--gold); }
-    .wallet { display: flex; gap: 8px; flex-wrap: wrap; }
+    .top-brand-center {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--gold);
+      text-align: center;
+      flex: 1;
+    }
+
+    main {
+      padding: 12px clamp(10px, 2.5vw, 24px) 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .wallet-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
     .currency {
       background: #182535;
       border: 1px solid #34475d;
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: .83rem;
+      padding: 7px 12px;
+      font-size: .85rem;
+      flex: 1;
+      text-align: center;
     }
     .currency b { color: var(--gold); margin-inline-start: 5px; }
-    .top-actions { display: flex; gap: 8px; }
+
+    /* حاوية الصورة الرئيسية والإحداثيات الدقيقة */
+    .scene-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 210px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #35495d;
+      background: #101722;
+    }
+    .scene-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+    }
+    .hotspot {
+      position: absolute;
+      background: transparent;
+      color: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      border-radius: 8px;
+    }
+    .scene-box.cal-on .hotspot {
+      background: rgba(244, 196, 78, 0.24);
+      border: 2px dashed var(--gold);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    /* إحداثيات واضحة ومضبوطة على المشهد */
+    .hs-profile   { left: 2%;  top: 4%;  width: 22%; height: 22%; }
+    .hs-shop      { right: 2%; top: 8%;  width: 22%; height: 18%; }
+    .hs-inventory { left: 4%;  top: 48%; width: 22%; height: 26%; }
+    .hs-start     { left: 28%; top: 55%; width: 24%; height: 24%; }
+
+    .cal-readout {
+      margin-top: 8px;
+      background: #121a26;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: .82rem;
+      color: var(--cyan);
+      display: none;
+    }
+    .cal-readout.show { display: block; }
+
     .btn {
       padding: 10px 14px;
       border-radius: 10px;
@@ -81,185 +154,119 @@
       font-weight: 700;
       transition: .18s;
     }
-    .btn:hover { filter: brightness(1.2); transform: translateY(-1px); }
+    .btn:hover { filter: brightness(1.18); }
     .primary { background: linear-gradient(135deg, #f7d36d, #c68a25); color: #16130b; border: 0; }
     .danger { background: #51242c; border-color: #a64a54; }
     .soft { background: #102d3a; border-color: #286277; }
-    .small { padding: 7px 10px; font-size: .8rem; }
+    .small { padding: 7px 11px; font-size: .82rem; }
 
-    main { padding: 12px clamp(10px, 2.5vw, 26px) 30px; max-width: 1400px; margin: auto; }
-    .hero {
-      min-height: clamp(260px, 43vw, 430px);
-      border: 1px solid #35495d;
-      border-radius: 18px;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(90deg, #09111bd9, #09111b55),
-                  url("1796925908960.jpg") center / cover no-repeat,
-                  radial-gradient(ellipse at 75% 20%, #376477 0, #1a3447 24%, #101c2b 58%, #080d14 100%);
-      display: flex;
-      align-items: flex-end;
-      padding: clamp(16px, 3vw, 30px);
-      isolation: isolate;
-    }
-    .hero-copy { max-width: 520px; }
-    .eyebrow { color: var(--cyan); font-size: .8rem; letter-spacing: 1px; }
-    .hero h1 { font-size: clamp(1.6rem, 5vw, 3.4rem); margin: 8px 0; }
-    .hero p { color: #c5d3df; line-height: 1.8; margin: 0 0 16px; }
-    .stats { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 12px; }
-    .stat {
-      background: #0c1521d9;
-      border: 1px solid #42576c;
-      border-radius: 12px;
-      padding: 9px 13px;
-      min-width: 110px;
-    }
-    .stat span { display: block; color: var(--muted); font-size: .72rem; }
-    .stat b { display: block; margin-top: 5px; color: var(--gold); font-size: 1.05rem; }
-    .hero-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .action-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin: 22px 2px 10px;
+      margin-top: 10px;
     }
-    .section-title h2 { font-size: 1.05rem; margin: 0; }
-    .section-title small { color: var(--muted); }
-    .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    .quick {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .quick b { font-size: .88rem; }
-    .quick span { font-size: .75rem; color: var(--muted); }
+    .action-strip .btn { width: 100%; }
 
-    .content-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin-top: 14px; }
     .panel {
       background: linear-gradient(145deg, #162231, #101722);
       border: 1px solid var(--line);
       border-radius: 15px;
       padding: 14px;
-      min-width: 0;
+      margin-top: 12px;
     }
-    .panel h3 { margin: 0 0 12px; font-size: 1rem; }
-    .map-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .panel h3 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
     .map-card {
-      min-height: 110px;
+      min-height: 95px;
       text-align: right;
-      padding: 12px;
+      padding: 11px;
       border-radius: 12px;
       border: 1px solid #405268;
-      background: linear-gradient(135deg, #1d3c4a, #152333 55%, #101722);
-      position: relative;
-      overflow: hidden;
+      background: #182535;
     }
-    .map-card:nth-child(2) { background: linear-gradient(135deg, #473c25, #253142 60%, #111923); }
-    .map-card:nth-child(3) { background: linear-gradient(135deg, #274532, #172d32 60%, #111923); }
-    .map-card:nth-child(4) { background: linear-gradient(135deg, #433047, #243044 60%, #111923); }
-    .map-card b, .map-card small { position: relative; z-index: 1; display: block; }
-    .map-card b { font-size: .87rem; line-height: 1.5; max-width: 90%; }
-    .map-card small { color: #c2d0dc; margin-top: 7px; }
-    .map-card.selected { outline: 2px solid var(--gold); border-color: var(--gold); }
+    .map-card b, .map-card small { display: block; }
+    .map-card b { font-size: .86rem; }
+    .map-card small { color: var(--muted); margin-top: 6px; font-size: .76rem; }
+    .map-card.selected { border-color: var(--gold); outline: 2px solid var(--gold); }
 
     .timer-face {
-      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-size: clamp(2rem, 7vw, 3.2rem);
       font-weight: 900;
-      letter-spacing: 2px;
       text-align: center;
       color: var(--cyan);
-      margin: 12px 0;
+      margin: 10px 0;
     }
-    .timer-sub { text-align: center; color: var(--muted); font-size: .8rem; }
-    .timer-controls { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-    .session-line { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .82rem; }
-    .kill-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
-    .kill-count { font-size: 1.5rem; color: var(--gold); font-weight: 900; }
-
-    .nav-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 14px; }
-    .nav-tile {
-      padding: 13px 8px;
-      background: #111d2a;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      text-align: center;
+    .timer-sub { text-align: center; color: var(--muted); font-size: .82rem; margin-bottom: 8px; }
+    .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .kill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
     }
-    .nav-tile span { display: block; font-size: 1.2rem; margin-bottom: 5px; }
-    .nav-tile b { font-size: .82rem; }
+    .kill-count { font-size: 1.4rem; font-weight: 900; color: var(--gold); }
 
     .page {
       position: fixed;
       inset: 0;
-      z-index: 10;
+      z-index: 30;
       background: #0b111b;
       overflow-y: auto;
       transform: translateX(-105%);
       transition: transform .35s ease;
-      padding: 14px clamp(12px, 3vw, 30px) 30px;
+      padding: 14px clamp(12px, 3vw, 28px) 30px;
     }
     .page.open { transform: translateX(0); }
     .page-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0 18px;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
-    .page-head h2 { margin: 0; font-size: 1.25rem; }
+    .page-head h2 { margin: 0; font-size: 1.15rem; }
     .profile-kill { color: var(--gold); font-weight: 900; }
 
-    /* تقسيم المتجر: قسم Silver في الأعلى جهة اليمين وقسم BP أسفله */
-    .shop-sections { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
-    .shop-section-top-right { display: flex; justify-content: flex-end; }
-    .shop-section-box {
+    .profile-card {
+      margin: 18px auto;
+      max-width: 600px;
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
     }
-    .shop-section-box.active-sec { border-color: var(--gold); }
-    .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-    .shop-item {
-      background: #0d1723;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .shop-item-head { display: flex; align-items: center; gap: 10px; }
-    .shop-thumb {
-      width: 46px;
-      height: 46px;
-      border-radius: 8px;
-      object-fit: cover;
+    .avatar-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
       background: #182535;
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
+      font-size: 1.8rem;
+      font-weight: 900;
     }
-    .shop-item p { color: var(--muted); font-size: .8rem; margin: 2px 0 0; }
-    .shop-item .btn { width: 100%; }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .add-item-form {
-      background: #0d1723;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 14px;
-    }
-    .form-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .shop-sections { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .shop-top-right { display: flex; justify-content: flex-end; margin-top: 10px; }
+    .shop-box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .shop-card { background: #0d1723; border: 1px solid var(--line); border-radius: 12px; padding: 11px; }
+    .shop-card .btn { width: 100%; margin-top: 8px; }
+
     input, select {
       width: 100%;
       padding: 9px 10px;
@@ -269,48 +276,10 @@
       border: 1px solid #35495d;
       margin-top: 8px;
     }
+    .form-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
     .form-row input, .form-row select { margin-top: 0; }
 
-    .profile-card {
-      margin: 22px auto;
-      max-width: 650px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 22px;
-      text-align: center;
-    }
-    .avatar {
-      width: 76px;
-      height: 76px;
-      margin: auto;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #f6d36b, #6bd4e5);
-      color: #101722;
-      font-size: 2rem;
-      font-weight: 900;
-    }
-    .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
-    .profile-stats div { background: #0c1521; padding: 12px; border-radius: 10px; }
-    .profile-stats b { display: block; color: var(--gold); font-size: 1.2rem; }
-    .profile-stats span { font-size: .75rem; color: var(--muted); }
-
-    .rank-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .rank-item {
-      padding: 10px;
-      background: #0d1723;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: .83rem;
-    }
-    .rank-item.active { border-color: var(--gold); color: var(--gold); }
-    .inventory-count { font-size: 1.4rem; color: var(--gold); font-weight: 900; }
-    .crate {
+    .crate-box {
       margin-top: 14px;
       padding: 16px;
       border-radius: 14px;
@@ -318,26 +287,15 @@
       border: 1px solid #4a5e73;
       text-align: center;
     }
-    .crate-glow { font-size: 3rem; filter: drop-shadow(0 0 14px #fff); animation: cratePulse 1.4s infinite alternate; }
-    .crate.premium .crate-glow { filter: drop-shadow(0 0 18px #ffd84d); }
-    @keyframes cratePulse { to { transform: rotate(7deg) scale(1.08); } }
-    .reward { margin-top: 10px; color: var(--gold); font-weight: 700; min-height: 24px; }
-
-    .calibration { position: absolute; inset: 0; display: none; pointer-events: none; }
-    .calibration.on { display: block; }
-    .hotspot { position: absolute; border: 2px dashed #f4d15c; background: #f4d15c18; border-radius: 8px; }
-    .calibration-readout {
-      position: fixed;
-      bottom: 12px;
-      left: 12px;
-      z-index: 8;
-      background: #000d;
-      padding: 9px 12px;
-      border-radius: 9px;
-      font-size: .8rem;
-      display: none;
+    .crate-icon {
+      font-size: 3rem;
+      filter: drop-shadow(0 0 14px #fff);
+      animation: cratePulse 1.4s infinite alternate;
     }
-    .calibration-readout.show { display: block; }
+    .crate-box.premium .crate-icon { filter: drop-shadow(0 0 18px #ffd84d); }
+    @keyframes cratePulse { to { transform: rotate(7deg) scale(1.08); } }
+    .reward-text { margin-top: 10px; color: var(--gold); font-weight: 700; min-height: 24px; }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -353,192 +311,154 @@
       transition: .2s;
     }
     .toast.show { opacity: 1; }
-    .muted { color: var(--muted); }
+    .muted { color: var(--muted); font-size: .82rem; }
 
-    @media (max-width: 760px) {
-      header { flex-wrap: wrap; }
-      .brand { order: 0; }
-      .top-actions { order: 1; }
-      .wallet { order: 2; width: 100%; }
-      .content-grid { grid-template-columns: 1fr; }
-      .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nav-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .hero { min-height: 300px; }
-      .rank-list, .shop-grid, .form-row { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      .action-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shop-grid, .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="intro" id="intro"><strong>Study Gaming</strong></div>
-  <div class="app">
-    <header>
-      <div class="brand">STUDY GAMING</div>
-      <div class="top-actions"><button class="btn small" id="profileBtn">الملف الشخصي</button></div>
-      <div class="wallet">
+
+  <div class="app" id="appRoot">
+    <!-- شريط علوي: الرئيسية شمال/يمين، اسم اللعبة في النص، الملف الشخصي -->
+    <div class="top-center-bar">
+      <button class="btn small soft" id="topHomeBtn">الرئيسية</button>
+      <div class="top-brand-center">Study Gaming</div>
+      <button class="btn small primary" id="topProfileBtn">الملف الشخصي</button>
+    </div>
+
+    <main id="home">
+      <div class="wallet-bar">
         <div class="currency">BP <b id="bp">1200</b></div>
         <div class="currency">Silver <b id="silver">800</b></div>
         <div class="currency">قسائم <b id="tickets">0</b></div>
+        <div class="currency">الرتبة <b id="rankName">برونزي V</b></div>
       </div>
-    </header>
 
-    <main id="home">
-      <section class="hero" id="hero">
-        <div class="hero-copy">
-          <div class="eyebrow">SEASON 01 • STUDY BATTLE</div>
-          <h1>استعد للجولة القادمة</h1>
-          <p>أنجز صفحاتك، أكمل وقت الدراسة، واجمع نقاط الموسم لترتقي في الرتب.</p>
-          <div class="stats">
-            <div class="stat"><span>نقاط الموسم</span><b id="seasonPoints">0</b></div>
-            <div class="stat"><span>الرتبة الحالية</span><b id="rankName">برونزي V</b></div>
-            <div class="stat"><span>قتل الموسم</span><b id="seasonKills">0</b></div>
-          </div>
-          <div class="hero-buttons">
-            <button class="btn primary" id="startBtn">START</button>
-            <button class="btn soft" id="calibrateBtn">معايرة الإحداثيات</button>
-          </div>
+      <!-- الصورة الرئيسية ومناطق اللمس المتوافقة مع الإحداثيات -->
+      <div class="scene-box" id="sceneBox">
+        <img src="1796934082419.jpeg" alt="Study Gaming" onerror="this.style.display='none'">
+        <button type="button" class="hotspot hs-profile" id="hsProfile">الملف الشخصي</button>
+        <button type="button" class="hotspot hs-shop" id="hsShop">المتجر</button>
+        <button type="button" class="hotspot hs-inventory" id="hsInventory">المخزون</button>
+        <button type="button" class="hotspot hs-start" id="hsStart">START</button>
+      </div>
+
+      <div class="cal-readout" id="calReadout">X: -% , Y: -%</div>
+
+      <!-- أزرار سريعة واضحة للمتجر والمخزون والمباريات والمعايرة -->
+      <div class="action-strip">
+        <button type="button" class="btn primary" id="btnOpenStart">إبدأ المباراة</button>
+        <button type="button" class="btn soft" id="btnOpenShop">المتجر</button>
+        <button type="button" class="btn soft" id="btnOpenInv">المخزون</button>
+        <button type="button" class="btn" id="btnCal">معايرة الإحداثيات</button>
+      </div>
+
+      <!-- قسم الخرائط والمباراة والمؤقت -->
+      <div class="panel" id="matchPanel">
+        <h3>المباريات والخرائط والمؤقت</h3>
+        <div class="map-grid" id="mapGrid">
+          <button type="button" class="map-card" data-map="0"><b>Pharmaceutical Organic Chemistry</b><small>70 د دراسة + 20 د مكافأة</small></button>
+          <button type="button" class="map-card" data-map="1"><b>Pharmaceutical Analytical Chemistry</b><small>70 د دراسة + 20 د مكافأة</small></button>
+          <button type="button" class="map-card" data-map="2"><b>Medicinal Plants</b><small>65 د دراسة + 15 د مكافأة</small></button>
+          <button type="button" class="map-card" data-map="3"><b>Pharmacy orientation</b><small>65 د دراسة + 15 د مكافأة</small></button>
         </div>
-        <div class="calibration" id="calibration">
-          <div class="hotspot" style="left:3%;top:8%;width:24%;height:17%"></div>
-          <div class="hotspot" style="left:3%;top:65%;width:40%;height:25%"></div>
-          <div class="hotspot" style="left:65%;top:8%;width:30%;height:25%"></div>
-          <div class="hotspot" style="left:60%;top:65%;width:35%;height:25%"></div>
+
+        <div class="timer-face" id="timer">00:00</div>
+        <div class="timer-sub" id="timerStatus">اختر خريطة واضغط START لبدء المباراة</div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn primary" id="startTimerBtn">START</button>
+          <button type="button" class="btn soft" id="finishRoundBtn">إتمام الجولة</button>
+          <button type="button" class="btn danger small" id="exitRoundBtn">خروج (-50 نقطة)</button>
         </div>
-      </section>
 
-      <div class="calibration-readout" id="readout">X: -% , Y: -%</div>
-
-      <div class="section-title"><h2>بيانات اللاعب</h2><small>تقدمك في الموسم الحالي</small></div>
-      <div class="quick-grid">
-        <div class="quick"><div><b>نقاط الموسم</b><br><span>Season points</span></div><b id="pointsMini">0</b></div>
-        <div class="quick"><div><b>الرتبة</b><br><span>Current rank</span></div><b id="rankMini">برونزي V</b></div>
-        <div class="quick"><div><b>الكيلات</b><br><span>صفحات منجزة</span></div><b id="killsMini">0</b></div>
-        <div class="quick"><div><b>الجولات المكتملة</b><br><span>Completed</span></div><b id="roundsMini">0</b></div>
-      </div>
-
-      <div class="content-grid">
-        <section class="panel">
-          <h3>خرائط الصيدلة</h3>
-          <div class="map-grid" id="mapGrid">
-            <button class="map-card" data-map="0"><b>Pharmaceutical Organic Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
-            <button class="map-card" data-map="1"><b>Pharmaceutical Analytical Chemistry</b><small>دراسة 70 د • مكافأة 20 د</small></button>
-            <button class="map-card" data-map="2"><b>Medicinal Plants</b><small>دراسة 65 د • مكافأة 15 د</small></button>
-            <button class="map-card" data-map="3"><b>Pharmacy orientation</b><small>دراسة 65 د • مكافأة 15 د</small></button>
-          </div>
-          <p class="muted" style="font-size:.78rem;margin:10px 2px 0">اختر الخريطة أولاً، ثم اضغط START لبدء الجولة.</p>
-        </section>
-
-        <section class="panel">
-          <h3>مؤقت الجولة</h3>
-          <div class="timer-face" id="timer">00:00</div>
-          <div class="timer-sub" id="timerStatus">لم تبدأ الجولة بعد</div>
-          <div class="session-line"><span>الخريطة: <b id="selectedMapLabel">غير محددة</b></span><span>المكافأة: <b id="bonusLabel">-</b></span></div>
-          <div class="timer-controls">
-            <button class="btn primary" id="startTimerBtn">START</button>
-            <button class="btn danger small" id="exitBtn">خروج من المباراة (-50)</button>
-          </div>
-          <div class="kill-row">
-            <div><span class="muted" style="font-size:.78rem">الصفحات المنجزة</span><div class="kill-count" id="killCount">0</div></div>
-            <button class="btn soft" id="addKillBtn">+ صفحة منجزة</button>
-          </div>
-        </section>
-      </div>
-
-      <div class="nav-grid">
-        <button class="nav-tile" data-page="ranks"><span>🏆</span><b>الرتب</b></button>
-        <button class="nav-tile" data-page="shop"><span>🛒</span><b>المتجر</b></button>
-        <button class="nav-tile" data-page="inventory"><span>🎒</span><b>المخزون</b></button>
-        <button class="nav-tile" data-page="settings"><span>⚙️</span><b>الإعدادات</b></button>
+        <div class="kill-row">
+          <div><span class="muted">قتل الموسم / الصفحات:</span> <span class="kill-count" id="killCount">0</span></div>
+          <button type="button" class="btn soft small" id="addKillBtn">+1 كيل (صفحة)</button>
+        </div>
       </div>
     </main>
 
+    <!-- صفحة الملف الشخصي (تفتح عند الضغط على الملف الشخصي أو السحب شمالاً) -->
     <section class="page" id="profilePage">
       <div class="page-head">
-        <button class="btn small" data-back>العودة للرئيسية</button>
+        <button type="button" class="btn small" data-back>العودة للرئيسية</button>
         <div class="profile-kill">قتل الموسم: <span id="profileKills">0</span></div>
       </div>
       <div class="profile-card">
-        <div class="avatar">SG</div>
-        <h3>لاعب Study Gaming</h3>
-        <p id="profilerank">برونزي V</p>
-        <div class="profile-stats">
-          <div><b id="profilePoints">0</b><span>نقاط الموسم</span></div>
-          <div><b id="profilePages">0</b><span>الصفحات</span></div>
-          <div><b id="profileRounds">0</b><span>الجولات</span></div>
+        <div class="avatar-box" id="profileAvatarBox">
+          <img src="1796934082419.jpeg" alt="الملف الشخصي" onerror="this.style.display='none'">
         </div>
+        <h3>لاعب Study Gaming</h3>
+        <p class="muted" id="profileRankLabel">برونزي V</p>
+        <p class="muted">نقاط الموسم: <strong id="profilePoints" style="color:var(--gold)">0</strong> | الجولات: <strong id="profileRounds" style="color:var(--gold)">0</strong></p>
       </div>
     </section>
 
-    <section class="page" id="ranksPage">
-      <div class="page-head"><h2>نظام الرتب</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
-      <p class="muted">كل مستوى فرعي يحتاج 100 نقطة، الغزاة رتبة مستقلة بعد المتفوق المسيطر.</p>
-      <div class="rank-list" id="rankList"></div>
-    </section>
-
-    <!-- صفحة المتجر: قسم Silver في الأعلى جهة اليمين وقسم BP أسفله + إضافة عناصر جديدة -->
+    <!-- صفحة المتجر: قسم Silver أعلى اليمين وقسم BP أسفله + إضافة عناصر -->
     <section class="page" id="shopPage">
-      <div class="page-head"><h2>المتجر</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
+      <div class="page-head">
+        <h2>المتجر</h2>
+        <button type="button" class="btn small" data-back>العودة للرئيسية</button>
+      </div>
 
-      <div class="shop-section-top-right" style="margin-top:10px;">
-        <button class="btn primary small" id="tabSilverBtn">Silver</button>
+      <div class="shop-top-right">
+        <button type="button" class="btn primary small" id="jumpSilverBtn">Silver</button>
       </div>
 
       <div class="shop-sections">
-        <div class="shop-section-box" id="silverSection">
-          <h3>قسم Silver — رصيدك: <span id="shopSilverBal">800</span> Silver</h3>
-          <div class="shop-grid" id="silverItemsGrid"></div>
+        <div class="shop-box" id="silverSection">
+          <h3 style="margin:0;color:var(--gold)">قسم Silver — رصيدك: <span id="shopSilverBal">800</span></h3>
+          <div class="shop-grid" id="silverGrid"></div>
         </div>
 
-        <div class="shop-section-box" id="bpSection">
-          <h3>قسم BP — رصيدك: <span id="shopBpBal">1200</span> BP</h3>
-          <div class="shop-grid" id="bpItemsGrid"></div>
+        <div class="shop-box" id="bpSection">
+          <h3 style="margin:0;color:var(--gold)">قسم BP — رصيدك: <span id="shopBpBal">1200</span></h3>
+          <div class="shop-grid" id="bpGrid"></div>
         </div>
       </div>
 
-      <div class="add-item-form">
-        <h3 style="margin:0 0 6px;">إضافة عنصر جديد للمتجر</h3>
-        <input type="text" id="newItemTitle" placeholder="اسم العنصر أو المكافأة">
+      <div class="shop-box" style="margin-top:12px;">
+        <h3 style="margin:0 0 6px;color:var(--cyan)">إضافة عنصر جديد للمتجر</h3>
+        <input type="text" id="newItemTitle" placeholder="اسم العنصر أو القسيمة">
         <div class="form-row">
-          <select id="newItemCurrency">
+          <select id="newItemCur">
             <option value="silver">Silver</option>
             <option value="bp">BP</option>
           </select>
           <input type="number" id="newItemPrice" min="1" value="80" placeholder="السعر">
-          <input type="text" id="newItemImg" placeholder="اسم صورة أو رابط (اختياري)">
+          <input type="text" id="newItemImg" placeholder="اسم صورة (اختياري)">
         </div>
-        <button class="btn primary" style="width:100%;margin-top:10px;" id="addShopItemBtn">إضافة للمتجر</button>
+        <button type="button" class="btn primary" style="width:100%;margin-top:10px;" id="addItemBtn">إضافة للمتجر</button>
       </div>
     </section>
 
+    <!-- صفحة المخزون والصناديق (10 قسائم لكل صندوق) -->
     <section class="page" id="inventoryPage">
-      <div class="page-head"><h2>المخزون</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
-      <div class="shop-grid">
-        <div class="shop-item">
-          <h3>قسائم الصندوق العادي</h3>
-          <div class="inventory-count" id="normalTickets">0 / 10</div>
-          <button class="btn soft" id="openNormal">فتح الصندوق العادي</button>
-          <p>مكافآت قراءة ومهام دراسية.</p>
+      <div class="page-head">
+        <h2>المخزون</h2>
+        <button type="button" class="btn small" data-back>العودة للرئيسية</button>
+      </div>
+      <div class="shop-grid" style="margin-top:12px;">
+        <div class="shop-card">
+          <strong>قسائم الصندوق العادي</strong>
+          <div class="muted" style="margin-top:4px;"><span id="normalTickets">0</span> / 10 قسائم</div>
+          <button type="button" class="btn soft" id="openNormalBtn">فتح الصندوق العادي</button>
         </div>
-        <div class="shop-item">
-          <h3>قسائم الصندوق المميز</h3>
-          <div class="inventory-count" id="premiumTickets">0 / 10</div>
-          <button class="btn soft" id="openPremium">فتح الصندوق المميز</button>
-          <p>مكافآت رقمية مرتبطة بالهاتف.</p>
+        <div class="shop-card">
+          <strong>قسائم الصندوق المميز</strong>
+          <div class="muted" style="margin-top:4px;"><span id="premiumTickets">0</span> / 10 قسائم</div>
+          <button type="button" class="btn soft" id="openPremiumBtn">فتح الصندوق المميز</button>
         </div>
       </div>
-      <div class="crate" id="crate">
-        <div class="crate-glow">🎁</div>
-        <b>صندوق المكافآت</b>
-        <div class="reward" id="rewardText">اجمع 10 قسائم لفتح صندوق.</div>
-      </div>
-    </section>
-
-    <section class="page" id="settingsPage">
-      <div class="page-head"><h2>الإعدادات</h2><button class="btn small" data-back>العودة للرئيسية</button></div>
-      <div class="panel">
-        <h3>الصوت</h3>
-        <button class="btn soft" id="soundToggle">الصوت: مفعل</button>
-        <p class="muted">تحفظ إعداداتك وتقدمك تلقائياً على هذا الجهاز.</p>
-        <button class="btn danger" id="resetBtn">إعادة ضبط بيانات اللعبة</button>
+      <div class="crate-box" id="crateBox">
+        <div class="crate-icon">🎁</div>
+        <div style="margin-top:6px;"><strong>صندوق المكافآت</strong></div>
+        <div class="reward-text" id="rewardText">اجمع 10 قسائم لفتح صندوق.</div>
       </div>
     </section>
 
@@ -557,21 +477,20 @@
       ];
       const rankNames = ["برونزي", "فضي", "ذهبي", "بلاتيني", "ألماسي", "التاج", "المتفوق", "المتفوق البارع", "المتفوق المسيطر"];
       const subLevels = ["V", "IV", "III", "II", "I"];
-      const defaultShopItems = [
-        { id: "s1", title: "قسيمة صندوق القراءة العادي", currency: "silver", price: 100, rewardType: "normal", img: "" },
-        { id: "s2", title: "جلسة قراءة إضافية", currency: "silver", price: 140, rewardType: "none", img: "" },
-        { id: "b1", title: "قسيمة صندوق المكافآت المميز", currency: "bp", price: 150, rewardType: "premium", img: "" },
-        { id: "b2", title: "مكافأة فيديو الدحيح على الهاتف", currency: "bp", price: 200, rewardType: "none", img: "" }
+      const defaultItems = [
+        { id: "s1", title: "قسيمة صندوق عادي", currency: "silver", price: 100, img: "" },
+        { id: "s2", title: "جلسة قراءة إضافية", currency: "silver", price: 140, img: "" },
+        { id: "b1", title: "قسيمة صندوق مميز", currency: "bp", price: 150, img: "" },
+        { id: "b2", title: "مكافأة فيديو الدحيح على الهاتف", currency: "bp", price: 200, img: "" }
       ];
       const defaultState = {
         bp: 1200, silver: 800, points: 0, kills: 0, rounds: 0,
-        normal: 0, premium: 0, selected: 0, sound: true,
-        shopItems: defaultShopItems
+        normal: 0, premium: 0, selected: 0, shopItems: defaultItems
       };
       let state = { ...defaultState, ...JSON.parse(localStorage.getItem("studyGamingSave") || "{}") };
-      if (!Array.isArray(state.shopItems) || !state.shopItems.length) state.shopItems = defaultShopItems;
+      if (!Array.isArray(state.shopItems) || !state.shopItems.length) state.shopItems = defaultItems;
 
-      let running = false, startedAt = 0, elapsed = 0, tick = null, sessionKills = 0, sessionMap = null, audioCtx = null;
+      let running = false, startedAt = 0, elapsed = 0, tick = null, sessionKills = 0, sessionMap = 0;
 
       function save() {
         localStorage.setItem("studyGamingSave", JSON.stringify(state));
@@ -581,130 +500,88 @@
       function rankInfo(points) {
         const p = Math.max(0, points);
         const tierPoints = 9 * 5 * 100;
-        if (p >= tierPoints) return { name: "الغازي", next: 0 };
+        if (p >= tierPoints) return { name: "الغازي" };
         const tier = Math.floor(p / 500), within = p % 500, sub = Math.floor(within / 100);
-        return { name: `${rankNames[tier]} ${subLevels[sub]}`, next: 100 - (within % 100) };
-      }
-
-      function renderShop() {
-        $("shopSilverBal").textContent = state.silver;
-        $("shopBpBal").textContent = state.bp;
-        const silverGrid = $("silverItemsGrid");
-        const bpGrid = $("bpItemsGrid");
-        silverGrid.innerHTML = "";
-        bpGrid.innerHTML = "";
-
-        state.shopItems.forEach(item => {
-          const card = document.createElement("div");
-          card.className = "shop-item";
-          const unit = item.currency === "bp" ? "BP" : "Silver";
-          const thumbHtml = item.img
-            ? `<img src="${item.img}" alt="${item.title}" class="shop-thumb" onerror="this.style.display='none'">`
-            : `<div class="shop-thumb">🎁</div>`;
-          card.innerHTML = `
-            <div class="shop-item-head">
-              ${thumbHtml}
-              <div>
-                <strong>${item.title}</strong>
-                <p>السعر: ${item.price} ${unit}</p>
-              </div>
-            </div>
-            <button class="btn primary small">شراء • ${item.price} ${unit}</button>
-          `;
-          card.querySelector("button").addEventListener("click", () => buyCustomItem(item.id));
-          if (item.currency === "bp") bpGrid.appendChild(card);
-          else silverGrid.appendChild(card);
-        });
-      }
-
-      function render() {
-        $("bp").textContent = state.bp;
-        $("silver").textContent = state.silver;
-        $("tickets").textContent = state.normal + state.premium;
-        $("seasonPoints").textContent = state.points;
-        $("pointsMini").textContent = state.points;
-        $("rankName").textContent = rankInfo(state.points).name;
-        $("rankMini").textContent = rankInfo(state.points).name;
-        $("seasonKills").textContent = state.kills;
-        $("killsMini").textContent = state.kills;
-        $("roundsMini").textContent = state.rounds;
-        $("killCount").textContent = state.kills;
-        $("profileKills").textContent = state.kills;
-        $("profilerank").textContent = rankInfo(state.points).name;
-        $("profilePoints").textContent = state.points;
-        $("profilePages").textContent = state.kills;
-        $("profileRounds").textContent = state.rounds;
-        $("normalTickets").textContent = `${state.normal} / 10`;
-        $("premiumTickets").textContent = `${state.premium} / 10`;
-        document.querySelectorAll(".map-card").forEach((el, i) => el.classList.toggle("selected", i === state.selected));
-        $("selectedMapLabel").textContent = maps[state.selected]?.name || "غير محددة";
-        $("bonusLabel").textContent = maps[state.selected]?.bonus + " دقيقة";
-        $("soundToggle").textContent = "الصوت: " + (state.sound ? "مفعل" : "متوقف");
-        renderShop();
-      }
-
-      function beep(freq = 540, duration = .07) {
-        if (!state.sound) return;
-        try {
-          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.frequency.value = freq;
-          osc.type = "sine";
-          gain.gain.setValueAtTime(.045, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + duration);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + duration);
-        } catch (e) {}
+        return { name: `${rankNames[tier]} ${subLevels[sub]}` };
       }
 
       function toast(msg) {
         const t = $("toast");
         t.textContent = msg;
         t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 2100);
+        setTimeout(() => t.classList.remove("show"), 2000);
       }
 
-      function openPage(name) {
+      function openPage(id) {
         document.querySelectorAll(".page").forEach(p => p.classList.remove("open"));
-        $("home").style.visibility = "hidden";
-        $(name + "Page").classList.add("open");
-        beep(420);
+        $(id).classList.add("open");
       }
 
       function closePages() {
         document.querySelectorAll(".page").forEach(p => p.classList.remove("open"));
-        $("home").style.visibility = "visible";
-        beep(500);
       }
 
-      function timeString(s) {
-        s = Math.max(0, Math.floor(s));
+      function renderShop() {
+        $("shopSilverBal").textContent = state.silver;
+        $("shopBpBal").textContent = state.bp;
+        $("silverGrid").innerHTML = "";
+        $("bpGrid").innerHTML = "";
+
+        state.shopItems.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "shop-card";
+          const unit = item.currency === "bp" ? "BP" : "Silver";
+          const imgHtml = item.img ? `<img src="${item.img}" alt="${item.title}" style="width:42px;height:42px;border-radius:8px;object-fit:cover;margin-bottom:6px;" onerror="this.style.display='none'">` : "";
+          card.innerHTML = `${imgHtml}<div><strong>${item.title}</strong></div><div class="muted">السعر: ${item.price} ${unit}</div>`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn primary small";
+          btn.textContent = `شراء (${item.price} ${unit})`;
+          btn.addEventListener("click", () => buyItem(item.id));
+          card.appendChild(btn);
+          if (item.currency === "bp") $("bpGrid").appendChild(card);
+          else $("silverGrid").appendChild(card);
+        });
+      }
+
+      function render() {
+        const r = rankInfo(state.points).name;
+        $("bp").textContent = state.bp;
+        $("silver").textContent = state.silver;
+        $("tickets").textContent = state.normal + state.premium;
+        $("rankName").textContent = r;
+        $("killCount").textContent = state.kills;
+        $("profileKills").textContent = state.kills;
+        $("profileRankLabel").textContent = r;
+        $("profilePoints").textContent = state.points;
+        $("profileRounds").textContent = state.rounds;
+        $("normalTickets").textContent = state.normal;
+        $("premiumTickets").textContent = state.premium;
+        document.querySelectorAll(".map-card").forEach((el, idx) => el.classList.toggle("selected", idx === state.selected));
+        renderShop();
+      }
+
+      function timeString(sec) {
+        const s = Math.max(0, Math.floor(sec));
         return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
       }
 
       function updateTimer() {
         const total = elapsed + (running ? (Date.now() - startedAt) / 1000 : 0);
         $("timer").textContent = timeString(total);
-        if (running) {
-          const target = maps[sessionMap].study * 60;
-          if (total >= target) finishRound();
-        }
+        if (running && total >= maps[sessionMap].study * 60) finishRound();
       }
 
       function startRound() {
-        if (running) { toast("الجولة تعمل بالفعل"); return; }
-        if (state.selected === null) { toast("اختر خريطة أولاً"); return; }
+        if (running) return toast("المباراة جارية بالفعل");
         sessionMap = state.selected;
         sessionKills = 0;
         elapsed = 0;
         startedAt = Date.now();
         running = true;
-        $("timerStatus").textContent = "جولة نشطة • لا تتوقف إلا بالإكمال أو الخروج";
+        $("timerStatus").textContent = `جارية الآن: ${maps[sessionMap].name}`;
         tick = setInterval(updateTimer, 250);
-        beep(700, .12);
-        toast("بدأت الجولة! بالتوفيق");
+        toast("بدأت المباراة!");
       }
 
       function finishRound() {
@@ -713,167 +590,134 @@
         running = false;
         clearInterval(tick);
         tick = null;
-        const totalMinutes = Math.max(elapsed / 60, 1 / 60);
-        const earned = Math.max(0, Math.floor((sessionKills * 10 * 20) / totalMinutes));
+        const mins = Math.max(elapsed / 60, 1 / 60);
+        const earned = Math.max(0, Math.floor((sessionKills * 10 * 20) / mins));
         state.points += earned;
-        state.rounds++;
-        state.bp += Math.max(5, Math.floor(earned / 5));
-        $("timerStatus").textContent = `اكتملت الجولة • +${earned} نقطة`;
-        toast(`انتهت الجولة! حصلت على ${earned} نقطة`);
-        beep(880, .18);
+        state.rounds += 1;
+        state.bp += 25;
+        state.silver += 25;
+        $("timerStatus").textContent = `انتهت الجولة • +${earned} نقطة`;
+        toast(`حصلت على ${earned} نقطة`);
         save();
       }
 
       function exitRound() {
-        if (!running) { toast("لا توجد مباراة نشطة"); return; }
+        if (!running) return toast("لا توجد مباراة نشطة");
         elapsed += (Date.now() - startedAt) / 1000;
         running = false;
         clearInterval(tick);
         tick = null;
         state.points = Math.max(0, state.points - 50);
-        $("timerStatus").textContent = "خرجت من المباراة • تم خصم 50 نقطة";
-        toast("تم الخروج وخصم 50 نقطة");
-        beep(240, .12);
+        $("timerStatus").textContent = "تم الخروج وخصم 50 نقطة";
+        toast("تم خصم 50 نقطة");
         save();
       }
 
       function addKill() {
-        if (!running) { toast("ابدأ الجولة أولاً"); return; }
-        sessionKills++;
-        state.kills++;
-        $("killCount").textContent = state.kills;
-        beep(620, .05);
+        if (!running) return toast("ابدأ المباراة أولاً");
+        sessionKills += 1;
+        state.kills += 1;
         save();
       }
 
-      function buyCustomItem(itemId) {
-        const item = state.shopItems.find(x => x.id === itemId);
+      function buyItem(id) {
+        const item = state.shopItems.find(x => x.id === id);
         if (!item) return;
         if (item.currency === "bp") {
-          if (state.bp < item.price) return toast("BP غير كافٍ");
+          if (state.bp < item.price) return toast("رصيد BP غير كافٍ");
           state.bp -= item.price;
-          if (item.rewardType === "premium" || item.title.includes("مميز")) state.premium++;
+          if (item.title.includes("مميز")) state.premium += 1;
         } else {
-          if (state.silver < item.price) return toast("Silver غير كافٍ");
+          if (state.silver < item.price) return toast("رصيد Silver غير كافٍ");
           state.silver -= item.price;
-          if (item.rewardType === "normal" || item.title.includes("عادي")) state.normal++;
+          if (item.title.includes("عادي")) state.normal += 1;
         }
-        beep(600);
-        toast(`تم شراء: ${item.title}`);
+        toast(`تم شراء ${item.title}`);
         save();
       }
 
-      function addShopItem() {
+      function addItem() {
         const title = $("newItemTitle").value.trim();
-        const currency = $("newItemCurrency").value === "bp" ? "bp" : "silver";
+        const currency = $("newItemCur").value === "bp" ? "bp" : "silver";
         const price = Math.max(1, parseInt($("newItemPrice").value, 10) || 1);
         const img = $("newItemImg").value.trim();
-        if (!title) return toast("اكتب اسم العنصر أولاً");
-        state.shopItems.push({
-          id: "item_" + Date.now(),
-          title,
-          currency,
-          price,
-          rewardType: "none",
-          img
-        });
+        if (!title) return toast("اكتب اسم العنصر");
+        state.shopItems.push({ id: "i_" + Date.now(), title, currency, price, img });
         $("newItemTitle").value = "";
         $("newItemImg").value = "";
-        beep(650);
-        toast("تمت إضافة العنصر للمتجر");
+        toast("تمت الإضافة");
         save();
       }
 
       function openCrate(type) {
-        const key = type === "normal" ? "normal" : "premium";
-        if (state[key] < 10) return toast("تحتاج إلى 10 قسائم من النوع نفسه");
+        const key = type === "premium" ? "premium" : "normal";
+        if (state[key] < 10) return toast("تحتاج 10 قسائم لفتح الصندوق");
         state[key] -= 10;
-        const normalRewards = ["25 دقيقة قراءة مركزة", "مراجعة 10 صفحات", "حل 15 سؤالاً", "جلسة مراجعة إضافية"];
-        const premiumRewards = ["شاهد فيديو علمي تعليمي على هاتفك", "استمع إلى محاضرة تعليمية قصيرة", "استراحة ترفيهية محددة بوقت", "اختر محتوى تعليمياً مفضلاً"];
-        const rewards = type === "normal" ? normalRewards : premiumRewards;
-        const crate = $("crate");
-        crate.classList.toggle("premium", type === "premium");
+        const box = $("crateBox");
+        box.classList.toggle("premium", type === "premium");
         $("rewardText").textContent = "جاري فتح الصندوق...";
-        crate.animate([
-          { transform: "rotate(0) scale(1)" },
-          { transform: "rotate(5deg) scale(1.04)" },
-          { transform: "rotate(-5deg) scale(1.04)" },
-          { transform: "rotate(0) scale(1)" }
-        ], { duration: 850 });
         setTimeout(() => {
-          $("rewardText").textContent = "مكافأتك: " + rewards[Math.floor(Math.random() * rewards.length)];
-        }, 850);
-        beep(type === "normal" ? 780 : 980, .2);
+          $("rewardText").textContent = type === "premium"
+            ? "مكافأة مميزة: مشاهدة فيديو للدحيح على الهاتف"
+            : "مكافأة كلاسيكية: قراءة 10 صفحات من المرجع";
+        }, 700);
         save();
       }
 
-      function buildRanks() {
-        const list = $("rankList");
-        list.innerHTML = "";
-        [...rankNames.flatMap(n => subLevels.map(s => `${n} ${s}`)), "الغازي"].forEach((name, i) => {
-          const el = document.createElement("div");
-          el.className = "rank-item";
-          if (rankInfo(state.points).name === name) el.classList.add("active");
-          el.innerHTML = `<span>${name}</span><b>${i === 45 ? "مستوى مستقل" : "100 نقطة"}</b>`;
-          list.appendChild(el);
-        });
-      }
+      $("topHomeBtn").addEventListener("click", () => { closePages(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      $("topProfileBtn").addEventListener("click", () => openPage("profilePage"));
+      $("hsProfile").addEventListener("click", () => openPage("profilePage"));
+      $("hsShop").addEventListener("click", () => openPage("shopPage"));
+      $("hsInventory").addEventListener("click", () => openPage("inventoryPage"));
+      $("hsStart").addEventListener("click", () => { $("matchPanel").scrollIntoView({ behavior: "smooth" }); startRound(); });
 
-      $("profileBtn").addEventListener("click", () => { render(); openPage("profile"); });
+      $("btnOpenStart").addEventListener("click", () => { $("matchPanel").scrollIntoView({ behavior: "smooth" }); startRound(); });
+      $("btnOpenShop").addEventListener("click", () => openPage("shopPage"));
+      $("btnOpenInv").addEventListener("click", () => openPage("inventoryPage"));
+
       document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", closePages));
-      document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => openPage(b.dataset.page)));
-      $("tabSilverBtn").addEventListener("click", () => {
-        $("silverSection").classList.add("active-sec");
-        $("bpSection").classList.remove("active-sec");
-        $("silverSection").scrollIntoView({ behavior: "smooth" });
-        beep(600);
-      });
-      $("addShopItemBtn").addEventListener("click", addShopItem);
       document.querySelectorAll(".map-card").forEach(b => b.addEventListener("click", () => {
         if (running) return toast("لا يمكن تغيير الخريطة أثناء الجولة");
         state.selected = Number(b.dataset.map);
-        render();
-        toast("تم اختيار الخريطة");
-        beep(640);
+        toast(`تم اختيار: ${maps[state.selected].name}`);
+        save();
       }));
-      $("startBtn").addEventListener("click", startRound);
+
       $("startTimerBtn").addEventListener("click", startRound);
-      $("exitBtn").addEventListener("click", exitRound);
+      $("finishRoundBtn").addEventListener("click", finishRound);
+      $("exitRoundBtn").addEventListener("click", exitRound);
       $("addKillBtn").addEventListener("click", addKill);
-      $("openNormal").addEventListener("click", () => openCrate("normal"));
-      $("openPremium").addEventListener("click", () => openCrate("premium"));
-      $("soundToggle").addEventListener("click", () => { state.sound = !state.sound; save(); beep(); });
-      $("resetBtn").addEventListener("click", () => {
-        if (confirm("هل تريد حذف تقدمك وإعادة ضبط اللعبة؟")) {
-          localStorage.removeItem("studyGamingSave");
-          state = { ...defaultState, shopItems: [...defaultShopItems] };
-          running = false;
-          clearInterval(tick);
-          elapsed = 0;
-          $("timer").textContent = "00:00";
-          $("timerStatus").textContent = "تمت إعادة ضبط البيانات • لم تبدأ الجولة بعد";
-          render();
-          toast("تمت إعادة الضبط");
-        }
+      $("jumpSilverBtn").addEventListener("click", () => $("silverSection").scrollIntoView({ behavior: "smooth" }));
+      $("addItemBtn").addEventListener("click", addItem);
+      $("openNormalBtn").addEventListener("click", () => openCrate("normal"));
+      $("openPremiumBtn").addEventListener("click", () => openCrate("premium"));
+
+      /* سحب بإصبعك شمالاً على الصفحة الرئيسية للدخول على الملف الشخصي */
+      let touchStartX = 0;
+      $("home").addEventListener("touchstart", e => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      $("home").addEventListener("touchend", e => {
+        const diffX = touchStartX - e.changedTouches[0].clientX;
+        if (diffX > 65) openPage("profilePage");
+      }, { passive: true });
+
+      /* معايرة الإحداثيات */
+      $("btnCal").addEventListener("click", () => {
+        const on = $("sceneBox").classList.toggle("cal-on");
+        $("calReadout").classList.toggle("show", on);
       });
-      $("calibrateBtn").addEventListener("click", () => {
-        const c = $("calibration");
-        c.classList.toggle("on");
-        $("readout").classList.toggle("show", c.classList.contains("on"));
-        $("calibrateBtn").textContent = c.classList.contains("on") ? "إخفاء المعايرة" : "معايرة الإحداثيات";
-      });
-      $("hero").addEventListener("click", e => {
-        if (!$("calibration").classList.contains("on")) return;
+      $("sceneBox").addEventListener("click", e => {
+        if (!$("sceneBox").classList.contains("cal-on")) return;
         const r = e.currentTarget.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
-        const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
-        $("readout").textContent = `X: ${x}% , Y: ${y}%`;
+        const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+        const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+        $("calReadout").textContent = `X: ${x}% , Y: ${y}%`;
       });
 
-      buildRanks();
       render();
-      setTimeout(() => { $("intro").remove(); }, 2900);
+      setTimeout(() => { const intro = $("intro"); if (intro) intro.remove(); }, 2500);
     })();
   </script>
 </body>
-                                                                                         </html>
+</html>
