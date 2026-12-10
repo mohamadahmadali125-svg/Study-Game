@@ -624,4 +624,33 @@
       $("startBtn").addEventListener("click", startRound);
       $("finishBtn").addEventListener("click", finishRound);
       $("exitBtn").addEventListener("click", exitRound);
-      $("addKillBtn").addEventListener("click",
+      $("addKillBtn").addEventListener("click", addKill);
+      $("silverTopBtn").addEventListener("click", () => $("silverBox").scrollIntoView({ behavior: "smooth" }));
+      $("addProductBtn").addEventListener("click", addProduct);
+      $("openNormBtn").addEventListener("click", () => openBox("normal"));
+      $("openPremBtn").addEventListener("click", () => openBox("premium"));
+
+      let swipeX = 0;
+      $("homeMain").addEventListener("touchstart", e => { swipeX = e.changedTouches[0].clientX; }, { passive: true });
+      $("homeMain").addEventListener("touchend", e => {
+        if (swipeX - e.changedTouches[0].clientX > 65) openDrawer("profilePage");
+      }, { passive: true });
+
+      $("calToggleBtn").addEventListener("click", () => {
+        const on = $("sceneBox").classList.toggle("cal");
+        $("calBox").classList.toggle("show", on);
+      });
+      $("sceneBox").addEventListener("click", e => {
+        if (!$("sceneBox").classList.contains("cal")) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = (((e.clientX - r.left) / r.width) * 100).toFixed(1);
+        const y = (((e.clientY - r.top) / r.height) * 100).toFixed(1);
+        $("calBox").textContent = `X: ${x}% , Y: ${y}%`;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+
