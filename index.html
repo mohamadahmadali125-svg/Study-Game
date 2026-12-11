@@ -450,28 +450,18 @@ function render3DCharacterToCanvas(canvas,timeSec){
   const pantsItem=st.sgEquipped?.pants||'pants_default';
   const shoesItem=st.sgEquipped?.shoes||'shoes_default';
 
-  const findW=id=>Array.isArray(st.sgWardrobe)?st.sgWardrobe.find(v=>v.id===id):null;
-  const outfitObj=findW(outfit);
-  const headObj=findW(headItem);
-  const accObj=findW(accItem);
-  const pantsObj=findW(pantsItem);
-  const shoesObj=findW(shoesItem);
-
   let torsoColor='#64748b',innerShirt='#94a3b8',sleeveColor='#64748b',isCoat=false;
   if(outfit==='labcoat'){torsoColor='#f4f7fb';innerShirt='#1e293b';sleeveColor='#f4f7fb';isCoat=true}
   else if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';sleeveColor='#2563eb';isCoat=false}
   else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';sleeveColor='#7c2d12';isCoat=false}
   else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';sleeveColor='#111827';isCoat=true}
   else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';sleeveColor='#3f6212';isCoat=false}
-  else if(outfitObj&&outfitObj.color){torsoColor=outfitObj.color;innerShirt=shadeColor(outfitObj.color,0.7);sleeveColor=outfitObj.color;isCoat=false}
 
   let pantsColor='#1e242b';
   if(pantsItem==='joggers')pantsColor='#0f172a';
-  else if(pantsObj&&pantsObj.color)pantsColor=pantsObj.color;
 
   let shoeColor='#ffffff';
   if(shoesItem==='boots')shoeColor='#d97706';
-  else if(shoesObj&&shoesObj.color)shoeColor=shoesObj.color;
 
   const parts=[];
   const add=(opts,isHead=false)=>{
@@ -553,11 +543,6 @@ function render3DCharacterToCanvas(canvas,timeSec){
   }else if(accItem==='backpack'){
     add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
     add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
-  }else if(accObj&&accObj.color){
-    add({x:0,y:-0.02,z:-0.28,w:0.46,h:0.60,d:0.22,color:accObj.color});
-  }
-  if(headObj&&!['cap','gradcap','helmet','crown','none_head'].includes(headItem)&&headObj.color){
-    add({x:0,y:0.99,z:0,w:0.52,h:0.16,d:0.52,color:headObj.color},true);
   }
 
   parts.sort((a,b)=>b.rz-a.rz);
@@ -698,21 +683,7 @@ function openPanel(type){
   if(type==='pass'){$('modalTitle').textContent='🎖 الرويال باس';body.innerHTML=`<div class="card"><h3>المستوى ${Math.min(45,Math.floor(st.points/100))} / 45</h3><p>كل 100 نقطة موسم ترفع مستواك.</p></div>`}
   if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p></div>`}
   if(type==='crates'){$('modalTitle').textContent='🎁 الصناديق';body.innerHTML=`<div class="grid"><div class="item"><b>الصندوق العادي</b><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح</button></div><div class="item"><b>الصندوق المميز</b><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح</button></div></div>`}
-  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();body.innerHTML=`
-    <div class="card">
-      <h3>➕ إضافة قطعة يدوية إلى المتجر</h3>
-      <div class="grid">
-        <div><label style="font-size:10px;color:var(--muted)">اسم القطعة</label><input id="customShopTitle" maxlength="36" placeholder="مثال: هودي الليل"></div>
-        <div><label style="font-size:10px;color:var(--muted)">النوع</label><select id="customShopKind"><option value="outfits">ملابس علوية (Shirt/Outfit)</option><option value="pants">بنطال (Pants)</option><option value="shoes">حذاء (Shoes)</option><option value="head">طواقي / قبعات (Head)</option><option value="accessories">إكسسوار / شنطة (Accessories)</option></select></div>
-        <div><label style="font-size:10px;color:var(--muted)">العملة</label><select id="customShopCur"><option value="bp">BP</option><option value="silver">Silver</option></select></div>
-        <div><label style="font-size:10px;color:var(--muted)">السعر</label><input id="customShopPrice" type="number" min="0" value="350"></div>
-        <div><label style="font-size:10px;color:var(--muted)">أيقونة</label><input id="customShopIcon" maxlength="4" value="👕"></div>
-        <div><label style="font-size:10px;color:var(--muted)">اللون</label><input id="customShopColor" type="color" value="#38bdf8" style="height:34px;padding:2px"></div>
-        <div><label style="font-size:10px;color:var(--muted)">الندرة</label><select id="customShopRarity"><option value="عادي">عادي</option><option value="نادر">نادر</option><option value="ملحمي">ملحمي</option><option value="أسطوري">أسطوري</option></select></div>
-      </div>
-      <button class="btn gold full" onclick="addCustomShopItem()">＋ إضافة للمتجر</button>
-    </div>
-    <div class="grid">${st.items.map(x=>{
+  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();body.innerHTML=`<div class="grid">${st.items.map(x=>{
     const wItem=x.type==='wardrobe'?st.sgWardrobe.find(v=>v.id===x.wardrobeId):null;
     const alreadyOwned=Boolean(wItem&&wItem.owned);
     return `<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p>${alreadyOwned?`<button class="btn full" onclick="equipSGCosmetic('${wItem.id}');openPanel('inventory')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buy('${x.id}')">شراء</button>`}</div>`;
@@ -747,59 +718,8 @@ function chooseMap(i){st.map=i;save();closePanel();note('تم اختيار ال�
 let soundOn=true;
 function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
 
-
-function addCustomShopItem(){
-  const titleEl=$('customShopTitle');
-  const kindEl=$('customShopKind');
-  const curEl=$('customShopCur');
-  const priceEl=$('customShopPrice');
-  const iconEl=$('customShopIcon');
-  const rarityEl=$('customShopRarity');
-  const colorEl=$('customShopColor');
-  if(!titleEl||!kindEl||!curEl||!priceEl)return;
-
-  const title=titleEl.value.trim();
-  const kind=kindEl.value||'outfits';
-  const cur=curEl.value==='silver'?'silver':'bp';
-  const price=Math.max(0,parseInt(priceEl.value,10)||0);
-  const icon=(iconEl&&iconEl.value.trim())||(kind==='pants'?'👖':kind==='shoes'?'👟':kind==='head'?'🧢':kind==='accessories'?'🎒':'👕');
-  const rarity=(rarityEl&&rarityEl.value)||'نادر';
-  const color=(colorEl&&colorEl.value)||'#38bdf8';
-
-  if(!title)return note('اكتب اسم القطعة أولاً');
-
-  sgInitWardrobe();
-  const slug='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
-  st.sgWardrobe.push({
-    id:slug,
-    name:title,
-    icon:icon,
-    kind:kind,
-    owned:false,
-    price:price,
-    rarity:rarity,
-    color:color,
-    custom:true
-  });
-
-  st.items.push({
-    id:'shop_'+slug,
-    title:title,
-    cur:cur,
-    price:price,
-    type:'wardrobe',
-    wardrobeId:slug,
-    icon:icon,
-    custom:true
-  });
-
-  save();
-  openPanel('shop');
-  note('تمت إضافة "'+title+'" إلى المتجر');
-}
-
 window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.toggleSound=toggleSound;
-window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.addCustomShopItem=addCustomShopItem;window.openCrate=openCrate;
+window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.openCrate=openCrate;
 
 render();
 setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(showLogin,350)},500);
@@ -807,4 +727,4 @@ setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setT
 </script>
 </body>
 
-  </html>
+     </html>
