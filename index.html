@@ -210,11 +210,10 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
    <div class="wallet"><span>BP <b id="bp">1200</b></span><span>Silver <b id="silver">800</b></span><span>🎟 <b id="tickets">0</b></span></div>
   </div>
 
-  <!-- منصة الشخصية ثلاثية الأبعاد: تدعم ملف GLB عبر model-viewer مع بديل الرسم التفاعلي -->
   <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية 360°">
    <model-viewer
      id="sgModelViewer"
-     src="./character.glb?v=310"
+     src="./character.glb?v=340"
      alt="3D Character"
      camera-controls
      auto-rotate
@@ -357,11 +356,8 @@ function sgInitWardrobe(){
 }
 sgInitWardrobe();
 
-/* =========================================================================
-   محرك دعم GLB عبر model-viewer مع بديل الرسم التفاعلي تلقائياً
-   ========================================================================= */
 let glbLoadedOk=false;
-const glbVersion='310';
+const glbVersion='340';
 
 function sync3DSource(){
   const mv=$('sgModelViewer');
@@ -405,9 +401,6 @@ function sync3DSource(){
   });
 })();
 
-/* =========================================================================
-   محرك شخصية إنسانية واقعية/أنيقة (Smooth Anatomical + Shading + Idle Motion)
-   ========================================================================= */
 let charYaw=0.18;
 let charAutoSpin=true;
 
@@ -930,4 +923,4 @@ setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setT
 })();
 </script>
 </body>
-      </html>
+  </html>
