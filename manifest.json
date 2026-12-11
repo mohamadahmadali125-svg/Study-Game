@@ -5,7 +5,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "landscape-primary",
+  android:screenOrientation="landscape",
   "background_color": "#090d14",
   "theme_color": "#090d14",
   "dir": "rtl",
