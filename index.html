@@ -1,161 +1,933 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Gaming - Lobby</title>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<meta name="screen-orientation" content="landscape">
+<link rel="manifest" href="./manifest.json">
+<title>Study Gaming • 3D Human Edition</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--gold:#f4c34f;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b12;color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1e293b, #090d16 75%);
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px;
-    }
+#viewport{
+  position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;
+  background:#08111d;transform-origin:center center;
+}
+@media screen and (orientation:portrait){
+  #viewport{
+    width:100vh;height:100vw;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%) rotate(90deg);
+  }
+}
 
-    header {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-    }
+#intro{position:absolute;inset:0;z-index:100;background:#030405;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-title{text-align:center;font-weight:1000;letter-spacing:4px;font-size:clamp(28px,6vw,58px);color:#f5ca62;text-shadow:0 0 25px #e8a52a55}
+.intro-title small{display:block;color:#d9e0e8;font-size:11px;letter-spacing:6px;margin-top:12px}
 
-    .brand {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.4px;
-    }
+#app{
+  position:relative;width:100%;height:100%;overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(28,82,114,0.34) 0%, rgba(5,11,20,0.84) 74%),
+    linear-gradient(180deg, rgba(4,10,18,0.78) 0%, rgba(4,10,18,0.22) 30%, rgba(4,10,18,0.22) 70%, rgba(4,10,18,0.92) 100%),
+    url('./lobby.webp') center center / cover no-repeat;
+}
 
-    .status {
-      font-size: 0.85rem;
-      color: #38bdf8;
-    }
+#app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(8,18,30,0.88) 0%, rgba(8,18,30,0.45) 26%, rgba(8,18,30,0.12) 55%),
+    linear-gradient(90deg, rgba(6,13,22,0.55) 0%, rgba(6,13,22,0.08) 50%, rgba(6,13,22,0.65) 100%);
+}
 
-    .lobby-stage {
-      width: 100%;
-      max-width: 720px;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 14px 0;
-    }
+.hud{position:absolute;inset:0;padding:8px 14px;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
 
-    model-viewer {
-      width: 100%;
-      height: 440px;
-      background: transparent;
-      border-radius: 18px;
-    }
+.topline{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:5px 12px;background:linear-gradient(90deg,rgba(5,13,23,.92),rgba(5,13,23,.55));
+  border:1px solid #ffffff26;border-right:3px solid var(--gold);border-radius:4px;z-index:10;
+}
+.brand{font-weight:1000;font-size:clamp(13px,1.9vw,20px);color:var(--gold);letter-spacing:1px}
+.brand small{display:block;font-size:8px;letter-spacing:2.5px;color:#cbd6e2}
+.wallet{display:flex;gap:6px;align-items:center}
+.wallet span{background:#09121de6;border:1px solid #ffffff44;border-radius:4px;padding:4px 9px;font-size:11px;font-weight:bold}
+.wallet b{color:var(--gold);margin-inline-start:4px}
 
-    .controls {
-      width: 100%;
-      max-width: 720px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+.sg-char-stage{
+  position:absolute;left:50%;top:50px;bottom:88px;transform:translateX(-50%);
+  width:min(340px,38%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  touch-action:none;cursor:grab;
+}
+.sg-char-stage:active{cursor:grabbing}
+#sgCharCanvas,#sgModelViewer{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.9));
+}
+#sgModelViewer{
+  background:transparent;
+  --poster-color:transparent;
+}
+.sg-char-pedestal{
+  position:absolute;bottom:10px;width:185px;height:30px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(97,217,232,.48) 0%,rgba(244,195,79,.22) 55%,transparent 75%);
+  border:1px solid rgba(97,217,232,.55);box-shadow:0 0 22px rgba(97,217,232,.35);
+  pointer-events:none;z-index:-1;animation:pedestalPulse 2.4s ease-in-out infinite alternate;
+}
+@keyframes pedestalPulse{to{transform:scale(1.05);opacity:.85}}
+.sg-char-hint{
+  position:absolute;bottom:-2px;font-size:9px;color:#e2eef8;background:#06111de6;
+  padding:2px 10px;border-radius:20px;border:1px solid #ffffff28;pointer-events:none;white-space:nowrap;
+}
 
-    .controls-title {
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
+.player-info{
+  position:absolute;right:14px;top:52px;width:min(26%,265px);
+  padding:8px 11px;background:linear-gradient(270deg,rgba(4,12,22,.9),rgba(4,12,22,.42));
+  border-right:3px solid var(--gold);border-radius:4px;z-index:7;
+}
+.season{font-size:9px;color:var(--cyan);letter-spacing:1.5px;font-weight:bold}
+.player-info h1{font-size:clamp(15px,2vw,22px);margin:3px 0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-info p{font-size:10px;line-height:1.35;margin:0;color:#dce6ef}
+.account-level{margin-top:6px;padding:5px 8px;background:#06101de6;border:1px solid #ffffff28;border-radius:3px}
+.account-level-head{display:flex;justify-content:space-between;font-size:9px}
+.account-level-head strong{color:var(--gold)}
+.account-level-track{height:5px;background:#ffffff25;margin:3px 0;overflow:hidden}
+.account-level-track i{display:block;height:100%;background:linear-gradient(90deg,#bd842b,#ffe08b);width:0}
+.account-level small{font-size:8px;color:#b8c6d4}
+.rank-panel{margin-top:5px;padding:5px 8px;background:#07111de8;border:1px solid #ffffff28;border-radius:3px}
+.rank-panel .rank{font-size:12px;color:var(--gold);font-weight:bold;margin:2px 0}
+.bar{height:4px;background:#ffffff30;margin-top:3px}.bar i{display:block;height:100%;background:var(--gold);width:0}
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+.right-bottom{position:absolute;left:16px;bottom:94px;z-index:9}
+.big-start{
+  min-width:136px;padding:9px 20px;font-size:clamp(16px,2vw,23px);font-weight:1000;
+  color:#17120a;background:linear-gradient(180deg,#ffe9a4 0%,#e4b34f 48%,#a86b1b 100%);
+  border:2px solid #fff2c7;border-radius:4px;box-shadow:0 6px 20px #000b,0 0 20px #eab94b55;
+}
+.big-start:active{transform:scale(.97)}
 
-    button {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      flex: 1 1 120px;
-    }
+.bottom-panel{
+  position:absolute;left:14px;right:14px;bottom:44px;height:40px;padding:3px 9px;
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(90deg,rgba(4,11,20,.94),rgba(4,11,20,.8));
+  border:1px solid #ffffff28;border-bottom:2px solid #d7ad59;border-radius:4px;z-index:8;
+}
+.map-launch{display:flex;align-items:center;gap:7px;min-width:175px;max-width:240px}
+.map-open{background:linear-gradient(180deg,#f1d17c,#b57a27);border:1px solid #fff0bd;color:#17120a;padding:4px 9px;border-radius:3px;font-size:10px;font-weight:900;white-space:nowrap}
+.map-launch>small{font-size:9px;color:#e6edf4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matchbar{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pages{display:flex;align-items:center;gap:5px;font-size:10px;color:#cbd4de}
+.pages b{color:var(--gold);font-size:13px}
+.pagebtn{border:1px solid #ffffff55;background:#16283c;padding:3px 7px;border-radius:3px;font-size:10px}
+.timer{display:flex;align-items:center;gap:6px}
+.timer b{font-size:16px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.timer small{font-size:9px;color:#d3dce5}
+.match-controls{display:flex;gap:5px}
+.match-controls button{border:1px solid #ffffff44;background:#142235;padding:4px 9px;border-radius:3px;font-size:10px;font-weight:bold}
+.match-controls .finish{background:#d39b37;color:#1b1408;border:0}
+.match-controls .exit{background:#642c32}
 
-    button.active {
-      background: #0284c7;
-      border-color: #38bdf8;
-      font-weight: 600;
-    }
-  </style>
+.sg-bottom-dock{
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:3px;
+  padding:2px 5px;max-width:calc(100% - 20px);
+  background:rgba(5,13,23,.96);border:1px solid #d7ad5977;border-radius:5px;z-index:12;
+}
+.sg-bottom-dock button{
+  display:flex;align-items:center;gap:4px;padding:4px 8px;border:0;border-radius:3px;
+  background:transparent;color:#eaf1f8;font-size:10px;font-weight:800;white-space:nowrap;
+}
+.sg-bottom-dock button:active{background:#d7ad5933}
+.sg-bottom-dock i{font-style:normal;font-size:12px}
+
+.season-dock{
+  position:absolute;left:14px;top:52px;z-index:11;display:flex;align-items:center;gap:6px;
+  background:#071321eb;border:1px solid #dcb65b;border-radius:4px;padding:3px 8px 3px 4px;
+}
+.season-ring{--progress:0%;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress),#ffffff30 0);position:relative}
+.season-ring:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#101a27}
+.season-ring b{position:relative;font-size:6.5px}
+.season-caption{font-size:10px;color:#f5d477;font-weight:bold}
+.sound-toggle{position:absolute;left:104px;top:52px;z-index:11;background:#0a1725eb;border:1px solid #d9bd78;border-radius:4px;width:32px;height:32px;font-size:13px}
+
+#modal{position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.95);backdrop-filter:blur(10px);display:none;overflow:auto;padding:12px 16px}
+#modal.open{display:block}
+.modal-inner{max-width:880px;margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px}
+.modal-head h2{margin:0;color:var(--gold);font-size:16px}
+.close{background:#602c35;border:1px solid #bb6269;padding:5px 11px;border-radius:4px;font-size:11px}
+.card{background:#111d2c;border:1px solid var(--line);padding:12px;margin-bottom:10px;border-radius:5px}
+.card h3{color:var(--gold);font-size:13px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}
+.item{background:#18283a;border:1px solid var(--line);padding:10px;border-radius:5px;text-align:center}
+.btn{background:#233b54;border:1px solid #ffffff44;padding:7px 11px;border-radius:4px;font-size:11px;font-weight:bold}
+.btn.gold{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}
+.btn.full{width:100%;margin-top:6px}.btn.red{background:#642c32}
+input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}
+
+.sg-inv-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px}
+.sg-inv-tab{flex:1;min-width:75px;padding:7px 6px;border:1px solid #ffffff2c;border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800}
+.sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
+.sg-wardrobe-layout{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:start}
+.sg-wardrobe-3d-box{background:radial-gradient(circle at 50% 40%,#244b6666,#08121e 85%);border:1px solid #6ed6e566;border-radius:8px;padding:8px;text-align:center}
+#sgModalCharCanvas{width:100%;height:200px;display:block;cursor:grab;touch-action:none}
+.sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:7px}
+.sg-inv-item{padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)}
+.sg-inv-art{height:44px;display:grid;place-items:center;font-size:28px}
+.sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:3px}
+.sg-equip{width:100%;padding:6px 3px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:10px;font-weight:900}
+.sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}
+.sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}
+
+.toast{position:absolute;z-index:50;top:16%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:8px 15px;border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+
+.game-overlay{position:absolute;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 35%,#183b55 0%,#08111e 60%,#03070d 100%)}
+.game-overlay.show{display:flex}
+.login-card{width:min(380px,90%);padding:20px;border:1px solid #f4c34f88;border-radius:14px;background:#0b1726f2;text-align:center}
+.login-title{font-size:26px;font-weight:1000;color:var(--gold);letter-spacing:2px}
+.battle-overlay{background:linear-gradient(135deg,#07101bf5,#0b2234f5);z-index:125}
+.battle-hud{width:min(820px,95%);padding:18px;border:1px solid #8bb7ca55;background:#0a1828e8;text-align:center;border-radius:8px}
+.battle-clock{display:flex;justify-content:center;gap:36px;margin:14px 0}
+.battle-clock b{font-size:36px;color:var(--gold);display:block}
+.battle-progress{height:8px;max-width:520px;margin:10px auto;background:#ffffff20;border-radius:10px;overflow:hidden}
+.battle-progress i{display:block;height:100%;background:linear-gradient(90deg,#3bd5e4,#f4c34f);width:0}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">STUDY GAMING</div>
-    <div id="modelStatus" class="status">جاري تحميل الشخصية...</div>
-  </header>
+<div id="viewport">
+<div id="intro"><div class="intro-title">STUDY GAMING<small>LAND • STUDY • LEVEL UP</small></div></div>
+<div id="app">
+ <div class="hud">
+  <div class="topline">
+   <div class="brand">STUDY GAMING<small>SEASON 01 • PHARMACY BATTLE</small></div>
+   <div class="wallet"><span>BP <b id="bp">1200</b></span><span>Silver <b id="silver">800</b></span><span>🎟 <b id="tickets">0</b></span></div>
+  </div>
 
-  <main class="lobby-stage">
-    <model-viewer
-      id="lobbyCharacter"
-      src="character.glb?v=290"
-      alt="3D Character"
-      camera-controls
-      auto-rotate
-      shadow-intensity="1"
-      exposure="1">
-    </model-viewer>
-  </main>
+  <!-- منصة الشخصية ثلاثية الأبعاد: تدعم ملف GLB عبر model-viewer مع بديل الرسم التفاعلي -->
+  <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية 360°">
+   <model-viewer
+     id="sgModelViewer"
+     src="./character.glb?v=310"
+     alt="3D Character"
+     camera-controls
+     auto-rotate
+     shadow-intensity="1"
+     exposure="1"
+     style="display:none">
+   </model-viewer>
+   <canvas id="sgCharCanvas"></canvas>
+   <div class="sg-char-pedestal"></div>
+   <div class="sg-char-hint" id="sgCharHint">↻ اسحب لتدوير الشخصية 3D</div>
+  </div>
 
-  <section class="controls">
-    <div class="controls-title">تبديل المظهر / العتاد (ارفع ملفات `.glb` الإضافية بجانب `index.html`):</div>
-    <div class="btn-row">
-      <button type="button" class="active" onclick="switchOutfit('character.glb', this)">الجسم الأساسي</button>
-      <button type="button" onclick="switchOutfit('outfit_tactical.glb', this)">طقم تكتيكي</button>
-      <button type="button" onclick="switchOutfit('outfit_casual.glb', this)">طقم كاجوال</button>
-    </div>
-  </section>
+  <div class="player-info">
+   <div class="season">SURVIVOR • STUDY EDITION</div>
+   <h1 id="lobbyPlayerTitle">مستعد للتحدي؟</h1>
+   <p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
+   <div class="account-level">
+    <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">0 / 100</strong></div>
+    <div class="account-level-track"><i id="accountLevelBar"></i></div>
+    <small id="accountXpText">0 / 100 XP إلى المستوى التالي</small>
+   </div>
+   <div class="rank-panel">
+    <small style="font-size:8px;color:var(--cyan)">SEASON RANK</small>
+    <div class="rank" id="rank">برونزي V</div>
+    <small style="font-size:9px">نقاط الموسم: <b id="points">0</b></small>
+    <div class="bar"><i id="rankbar"></i></div>
+   </div>
+  </div>
 
-  <script>
-    const viewer = document.getElementById('lobbyCharacter');
-    const statusText = document.getElementById('modelStatus');
-    const versionTag = '290';
+  <button class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0/100</b></span><span class="season-caption">الموسم</span></button>
+  <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
 
-    viewer.addEventListener('load', () => {
-      statusText.textContent = 'تم تحميل المجسم بنجاح';
-    });
+  <div class="right-bottom"><button class="big-start" onclick="startRound()">▶ START</button></div>
 
-    viewer.addEventListener('error', () => {
-      statusText.textContent = 'تعذر تحميل ملف .glb — تحقق من وجوده';
-    });
+  <div class="bottom-panel">
+   <div class="map-launch"><button class="map-open" onclick="openPanel('maps')">🗺 الخرائط ▾</button><small id="mapName">Pharmaceutical Organic Chemistry</small></div>
+   <div class="matchbar">
+    <div class="pages"><span>الصفحات:</span><b id="kills">0</b><button class="pagebtn" onclick="addPage()">+ صفحة</button></div>
+    <div class="timer"><b id="clock">00:00</b><small id="status">اختر الخريطة ثم ابدأ</small></div>
+    <div class="match-controls"><button class="finish" onclick="finishRound()">إنهاء</button><button class="exit" onclick="exitRound()">خروج −50</button></div>
+   </div>
+  </div>
 
-    function switchOutfit(fileName, btnElement) {
-      statusText.textContent = 'جاري تبديل النموذج...';
-      viewer.src = `${fileName}?v=${versionTag}`;
+  <nav class="sg-bottom-dock">
+   <button onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
+   <button onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
+   <button onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
+   <button onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
+   <button onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
+   <button onclick="openPanel('profile')"><i>👤</i><span>الملف</span></button>
+   <button onclick="openPanel('settings')"><i>⚙️</i><span>الإعدادات</span></button>
+  </nav>
+ </div>
 
-      document.querySelectorAll('.btn-row button').forEach((btn) => {
-        btn.classList.remove('active');
-      });
-      if (btnElement) {
-        btnElement.classList.add('active');
-      }
+ <div class="toast" id="toast"></div>
+ <div id="loginScreen" class="game-overlay"><div class="login-card"><div class="login-title">STUDY GAMING</div><p style="font-size:12px;color:#b9cadb">ساحة المعركة الدراسية 3D</p><input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب"><button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button></div></div>
+ <div id="battleScreen" class="game-overlay battle-overlay"><div class="battle-hud"><div style="color:var(--gold);font-weight:bold" id="battleMap">الخريطة</div><h2 style="margin:6px 0">⚔ المعركة الدراسية جارية</h2><div class="battle-clock"><div><b id="battleElapsed">00:00</b><small>المنقضي</small></div><div><b id="battleRemaining">70:00</b><small>المتبقي</small></div></div><div class="battle-progress"><i id="battleProgress"></i></div><div style="margin:10px 0">صفحات الجولة: <b id="battlePages" style="color:var(--gold)">0</b></div><div style="display:flex;justify-content:center;gap:8px"><button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button><button class="btn" onclick="returnToStudy()">العودة للوبي</button><button class="btn red" onclick="exitRound()">انسحاب −50</button></div></div></div>
+ <div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">المخزون</h2><button class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
+</div>
+</div>
+
+<script>
+(()=>{'use strict';
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+}
+
+function forceLandscape(){
+  try{
+    if(screen.orientation && screen.orientation.lock){
+      screen.orientation.lock('landscape').catch(()=>{});
     }
-  </script>
+  }catch(e){}
+}
+forceLandscape();
+window.addEventListener('pointerdown',forceLandscape,{once:true});
+
+const localStorage=(()=>{const mem=Object.create(null);let native=null;try{native=window.localStorage;const p='__sg_'+Date.now();native.setItem(p,'1');native.removeItem(p)}catch(e){native=null}return{getItem(k){try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem(k,v){v=String(v);try{if(native){native.setItem(k,v);return}}catch(e){}mem[k]=v}}})();
+const $=id=>document.getElementById(id);
+
+let maps=[
+  {name:'Pharmaceutical Organic Chemistry',mins:70,bonus:20,cat:'pharmacy'},
+  {name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20,cat:'pharmacy'},
+  {name:'Medicinal Plants',mins:65,bonus:15,cat:'pharmacy'},
+  {name:'Pharmacy orientation',mins:65,bonus:15,cat:'pharmacy'},
+  {name:'Medical Terminology',mins:50,bonus:15,cat:'pharmacy'},
+  {name:'Social Issues',mins:45,bonus:10,cat:'general'},
+  {name:'It',mins:50,bonus:10,cat:'general'},
+  {name:'Mathematics',mins:25,bonus:10,cat:'general'}
+];
+try{
+  let sm=JSON.parse(localStorage.getItem('studyGamingMaps')||'null');
+  if(Array.isArray(sm)&&sm.length){
+    maps=sm.map(m=>({...m,cat:m.cat||(/pharm|medic|chem|medical/i.test(m.name)?'pharmacy':'general')}));
+  }
+}catch(e){}
+
+const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];
+const subs=['V','IV','III','II','I'];
+const defaults={
+  bp:1200,silver:800,points:0,kills:0,rounds:0,supply:0,
+  accountLevel:0,accountXp:0,accountXpTotal:0,normal:0,premium:0,map:0,avgPageSec:10,
+  rewardPool:[{title:'20 Silver',weight:30},{title:'50 BP',weight:25},{title:'قسيمة صندوق عادي',weight:15},{title:'قسيمة صندوق مميز',weight:8},{title:'100 BP',weight:12}],
+  passPremium:false,claimedPass:[],
+  items:[{id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},{id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'},{id:'r',title:'جلسة قراءة إضافية',cur:'silver',price:140,icon:'📚'},{id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'}],
+  sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'},
+  useGlbModel:true,
+  glbFile:'character.glb'
+};
+
+let st;
+try{st={...defaults,...JSON.parse(localStorage.getItem('studyGamingFull')||'{}')}}catch(e){st={...defaults}}
+if(!st.sgAppearance)st.sgAppearance={skin:'#f1c29b',hair:'#1e1b18'};
+if(typeof st.useGlbModel!=='boolean')st.useGlbModel=true;
+if(!st.glbFile)st.glbFile='character.glb';
+
+function sgInitWardrobe(){
+  const catalog=[
+    {id:'labcoat',name:'معطف الصيدلي الأبيض',icon:'🥼',kind:'outfits',owned:true,rarity:'نادر'},
+    {id:'campus',name:'تيشيرت الجامعة الأزرق',icon:'👕',kind:'outfits',owned:true,rarity:'عادي'},
+    {id:'hoodie',name:'هودي الساحة الرياضي',icon:'🧥',kind:'outfits',owned:false,price:450,rarity:'ملحمي'},
+    {id:'formal',name:'بدلة النخبة الذهبية',icon:'🕴️',kind:'outfits',owned:false,price:800,rarity:'أسطوري'},
+    {id:'tactical',name:'درع محارب المذاكرة',icon:'🦺',kind:'outfits',owned:false,price:1100,rarity:'أسطوري'},
+    {id:'none_head',name:'بدون طاقية',icon:'💇',kind:'head',owned:true,rarity:'عادي'},
+    {id:'cap',name:'طاقية الأكاديمية',icon:'🧢',kind:'head',owned:true,rarity:'عادي'},
+    {id:'gradcap',name:'قبعة التخرج الملكية',icon:'🎓',kind:'head',owned:false,price:350,rarity:'نادر'},
+    {id:'helmet',name:'خوذة الساحة المستوى 3',icon:'🪖',kind:'head',owned:false,price:700,rarity:'ملحمي'},
+    {id:'crown',name:'تاج الغازي الذهبي',icon:'👑',kind:'head',owned:false,price:1200,rarity:'أسطوري'},
+    {id:'none_acc',name:'بدون إكسسوار',icon:'✨',kind:'accessories',owned:true,rarity:'عادي'},
+    {id:'glasses',name:'نظارة المختبر الواقية',icon:'🥽',kind:'accessories',owned:true,rarity:'نادر'},
+    {id:'sunglasses',name:'نظارة شمسية تكتيكية',icon:'🕶️',kind:'accessories',owned:false,price:300,rarity:'نادر'},
+    {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',owned:false,price:500,rarity:'ملحمي'},
+    {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',owned:false,price:650,rarity:'ملحمي'}
+  ];
+  if(!Array.isArray(st.sgWardrobe)||st.sgWardrobe.length<10){
+    const oldOwned=new Set((st.sgWardrobe||[]).filter(x=>x.owned).map(x=>x.id));
+    st.sgWardrobe=catalog.map(item=>({...item,owned:item.owned||oldOwned.has(item.id)}));
+  }
+  if(!st.sgEquipped)st.sgEquipped={outfits:'labcoat',head:'cap',accessories:'glasses'};
+}
+sgInitWardrobe();
+
+/* =========================================================================
+   محرك دعم GLB عبر model-viewer مع بديل الرسم التفاعلي تلقائياً
+   ========================================================================= */
+let glbLoadedOk=false;
+const glbVersion='310';
+
+function sync3DSource(){
+  const mv=$('sgModelViewer');
+  const cv=$('sgCharCanvas');
+  const hint=$('sgCharHint');
+  if(!mv||!cv)return;
+
+  if(st.useGlbModel){
+    const targetSrc=`./${st.glbFile}?v=${glbVersion}`;
+    if(mv.getAttribute('src')!==targetSrc){
+      glbLoadedOk=false;
+      mv.setAttribute('src',targetSrc);
+    }
+    if(glbLoadedOk){
+      mv.style.display='block';
+      cv.style.display='none';
+      if(hint)hint.textContent=`3D GLB (${st.glbFile}) • اسحب للتدوير`;
+    }else{
+      mv.style.display='none';
+      cv.style.display='block';
+      if(hint)hint.textContent='جاري فحص character.glb (عرض احتياطي نشط)';
+    }
+  }else{
+    mv.style.display='none';
+    cv.style.display='block';
+    if(hint)hint.textContent='↻ اسحب لتدوير الشخصية 3D';
+  }
+}
+
+(function bindModelViewerEvents(){
+  const mv=$('sgModelViewer');
+  if(!mv)return;
+  mv.addEventListener('load',()=>{
+    glbLoadedOk=true;
+    sync3DSource();
+    note('تم تحميل مجسم GLB ثلاثي الأبعاد');
+  });
+  mv.addEventListener('error',()=>{
+    glbLoadedOk=false;
+    sync3DSource();
+  });
+})();
+
+/* =========================================================================
+   محرك شخصية إنسانية واقعية/أنيقة (Smooth Anatomical + Shading + Idle Motion)
+   ========================================================================= */
+let charYaw=0.18;
+let charAutoSpin=true;
+
+function hexToRgb(hex){
+  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');
+  return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[210,210,210];
+}
+function shadeHex(hex,factor){
+  const [r,g,b]=hexToRgb(hex);
+  const c=v=>Math.max(0,Math.min(255,Math.round(v*factor)));
+  return `rgb(${c(r)},${c(g)},${c(b)})`;
+}
+
+function projPt(x,y,z,yaw,cx,cy,scale){
+  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
+  const rx=x*cosY-z*sinY;
+  const rz=x*sinY+z*cosY;
+  const fov=4.6;
+  const p=fov/(fov+rz);
+  return {sx:cx+rx*scale*p, sy:cy-y*scale*p, z:rz, p};
+}
+
+function drawSmoothLimb(ctx,p1,p2,r1,r2,baseColor,yaw,cx,cy,scale){
+  const a=projPt(p1.x,p1.y,p1.z,yaw,cx,cy,scale);
+  const b=projPt(p2.x,p2.y,p2.z,yaw,cx,cy,scale);
+  const dx=b.sx-a.sx, dy=b.sy-a.sy;
+  const len=Math.hypot(dx,dy)||1;
+  const nx=-dy/len, ny=dx/len;
+  const radA=r1*scale*a.p, radB=r2*scale*b.p;
+
+  const grad=ctx.createLinearGradient(a.sx-nx*radA,a.sy-ny*radA,a.sx+nx*radA,a.sy+ny*radA);
+  grad.addColorStop(0,shadeHex(baseColor,0.68));
+  grad.addColorStop(0.38,shadeHex(baseColor,1.14));
+  grad.addColorStop(0.75,shadeHex(baseColor,0.94));
+  grad.addColorStop(1,shadeHex(baseColor,0.58));
+
+  ctx.beginPath();
+  ctx.moveTo(a.sx+nx*radA,a.sy+ny*radA);
+  ctx.lineTo(b.sx+nx*radB,b.sy+ny*radB);
+  ctx.arc(b.sx,b.sy,radB,Math.atan2(ny,nx),Math.atan2(-ny,-nx),false);
+  ctx.lineTo(a.sx-nx*radA,a.sy-ny*radA);
+  ctx.arc(a.sx,a.sy,radA,Math.atan2(-ny,-nx),Math.atan2(ny,nx),false);
+  ctx.closePath();
+  ctx.fillStyle=grad;
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.28)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+}
+
+function renderHumanCharacter(canvas,timeSec){
+  if(!canvas||canvas.style.display==='none')return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const W=canvas.offsetWidth||canvas.clientWidth||260;
+  const H=canvas.offsetHeight||canvas.clientHeight||320;
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
+    canvas.width=Math.round(W*dpr);
+    canvas.height=Math.round(H*dpr);
+  }
+  const ctx=canvas.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,W,H);
+
+  const cx=W*0.5;
+  const cy=H*0.54;
+  const scale=Math.min(W*0.42,H*0.255);
+
+  const breath=Math.sin(timeSec*2.4)*0.022;
+  const sway=Math.sin(timeSec*1.3)*0.025;
+  const headTurn=Math.sin(timeSec*1.1)*0.09;
+  const armWave=Math.sin(timeSec*1.9)*0.07;
+  const isBlinking=(timeSec%4.4)>4.22;
+
+  const skin=st.sgAppearance?.skin||'#f1c29b';
+  const hair=st.sgAppearance?.hair||'#1e1b18';
+  const outfit=st.sgEquipped?.outfits||'labcoat';
+  const headItem=st.sgEquipped?.head||'cap';
+  const accItem=st.sgEquipped?.accessories||'glasses';
+
+  let coatColor='#f8fafc', shirtColor='#1e293b', pantsColor='#1e293b', shoeColor='#f8fafc', hasCoat=true;
+  if(outfit==='campus'){coatColor='#2563eb';shirtColor='#ffffff';pantsColor='#1e293b';shoeColor='#e2e8f0';hasCoat=false}
+  else if(outfit==='hoodie'){coatColor='#7c2d12';shirtColor='#f59e0b';pantsColor='#18181b';shoeColor='#fbbf24';hasCoat=false}
+  else if(outfit==='formal'){coatColor='#111827';shirtColor='#f8fafc';pantsColor='#111827';shoeColor='#0f172a';hasCoat=true}
+  else if(outfit==='tactical'){coatColor='#3f6212';shirtColor='#1a2e05';pantsColor='#292524';shoeColor='#57534e';hasCoat=false}
+
+  const cosY=Math.cos(charYaw);
+  const frontFacing=cosY>=0;
+
+  const hipL={x:-0.16,y:-0.36,z:0}, kneeL={x:-0.18,y:-0.82,z:0.03}, ankleL={x:-0.19,y:-1.26,z:0.01};
+  const hipR={x:0.16,y:-0.36,z:0}, kneeR={x:0.18,y:-0.82,z:0.03}, ankleR={x:0.19,y:-1.26,z:0.01};
+
+  drawSmoothLimb(ctx,hipL,kneeL,0.125,0.10,pantsColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,kneeL,ankleL,0.098,0.075,pantsColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,hipR,kneeR,0.125,0.10,pantsColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,kneeR,ankleR,0.098,0.075,pantsColor,charYaw,cx,cy,scale);
+
+  const shL=projPt(-0.19,-1.30,0.08,charYaw,cx,cy,scale);
+  const shR=projPt(0.19,-1.30,0.08,charYaw,cx,cy,scale);
+  [shL,shR].forEach(s=>{
+    ctx.beginPath();
+    ctx.ellipse(s.sx,s.sy,0.16*scale*s.p,0.075*scale*s.p,0,0,Math.PI*2);
+    ctx.fillStyle=shoeColor;
+    ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.35)';
+    ctx.stroke();
+  });
+
+  const torsoTop=projPt(sway,0.36+breath,0,charYaw,cx,cy,scale);
+  const torsoBot=projPt(0,-0.40,0,charYaw,cx,cy,scale);
+  const wTop=(hasCoat?0.36:0.32)*scale*torsoTop.p;
+  const wBot=(hasCoat?0.34:0.26)*scale*torsoBot.p;
+
+  const torsoGrad=ctx.createLinearGradient(torsoTop.sx-wTop,torsoTop.sy,torsoTop.sx+wTop,torsoTop.sy);
+  torsoGrad.addColorStop(0,shadeHex(coatColor,0.65));
+  torsoGrad.addColorStop(0.45,shadeHex(coatColor,1.12));
+  torsoGrad.addColorStop(1,shadeHex(coatColor,0.58));
+
+  ctx.beginPath();
+  ctx.moveTo(torsoTop.sx-wTop,torsoTop.sy);
+  ctx.quadraticCurveTo(torsoTop.sx,torsoTop.sy-10*torsoTop.p,torsoTop.sx+wTop,torsoTop.sy);
+  ctx.lineTo(torsoBot.sx+wBot,torsoBot.sy);
+  ctx.quadraticCurveTo(torsoBot.sx,torsoBot.sy+8*torsoBot.p,torsoBot.sx-wBot,torsoBot.sy);
+  ctx.closePath();
+  ctx.fillStyle=torsoGrad;
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.3)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  if(frontFacing){
+    const innerW=(hasCoat?0.13:0.18)*scale*torsoTop.p;
+    ctx.beginPath();
+    ctx.moveTo(torsoTop.sx-innerW,torsoTop.sy+2);
+    ctx.lineTo(torsoTop.sx+innerW,torsoTop.sy+2);
+    ctx.lineTo(torsoBot.sx+innerW*0.7,torsoBot.sy-6);
+    ctx.lineTo(torsoBot.sx-innerW*0.7,torsoBot.sy-6);
+    ctx.closePath();
+    ctx.fillStyle=shirtColor;
+    ctx.fill();
+
+    if(outfit==='formal'){
+      ctx.fillStyle='#f4c34f';
+      ctx.fillRect(torsoTop.sx-2.5,torsoTop.sy+8,5,36*torsoTop.p);
+    }
+    if(outfit==='tactical'){
+      ctx.strokeStyle='#eab308';
+      ctx.lineWidth=2;
+      ctx.strokeRect(torsoTop.sx-wTop*0.65,torsoTop.sy+10,wTop*1.3,32*torsoTop.p);
+    }
+  }
+
+  const shPtL={x:-0.34+sway,y:0.30+breath,z:0};
+  const elPtL={x:-0.42+sway,y:-0.08+breath,z:0.06+armWave*0.2};
+  const haPtL={x:-0.36+sway,y:-0.42+breath,z:0.14+armWave*0.35};
+
+  const shPtR={x:0.34+sway,y:0.30+breath,z:0};
+  const elPtR={x:0.42+sway,y:-0.08+breath,z:0.06-armWave*0.2};
+  const haPtR={x:0.36+sway,y:-0.42+breath,z:0.14-armWave*0.35};
+
+  drawSmoothLimb(ctx,shPtL,elPtL,0.105,0.085,coatColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,elPtL,haPtL,0.084,0.068,coatColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,shPtR,elPtR,0.105,0.085,coatColor,charYaw,cx,cy,scale);
+  drawSmoothLimb(ctx,elPtR,haPtR,0.084,0.068,coatColor,charYaw,cx,cy,scale);
+
+  [haPtL,haPtR].forEach(h=>{
+    const hp=projPt(h.x,h.y,h.z,charYaw,cx,cy,scale);
+    ctx.beginPath();
+    ctx.arc(hp.sx,hp.sy,0.072*scale*hp.p,0,Math.PI*2);
+    ctx.fillStyle=skin;
+    ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.28)';
+    ctx.stroke();
+  });
+
+  drawSmoothLimb(ctx,{x:sway,y:0.36+breath,z:0},{x:sway,y:0.52+breath,z:0},0.095,0.082,skin,charYaw,cx,cy,scale);
+
+  const headYaw=charYaw+headTurn;
+  const hSin=Math.sin(headYaw);
+  const headFront=Math.cos(headYaw)>=0;
+  const hp=projPt(sway,0.74+breath,0.02,charYaw,cx,cy,scale);
+  const hrX=0.25*scale*hp.p;
+  const hrY=0.31*scale*hp.p;
+
+  const hairGrad=ctx.createRadialGradient(hp.sx-hrX*0.25,hp.sy-hrY*0.35,hrX*0.1,hp.sx,hp.sy,hrY*1.15);
+  hairGrad.addColorStop(0,shadeHex(hair,1.25));
+  hairGrad.addColorStop(0.6,hair);
+  hairGrad.addColorStop(1,shadeHex(hair,0.55));
+
+  ctx.beginPath();
+  ctx.ellipse(hp.sx-hSin*hrX*0.35,hp.sy-hrY*0.08,hrX*1.06,hrY*1.08,0,0,Math.PI*2);
+  ctx.fillStyle=hairGrad;
+  ctx.fill();
+
+  const faceGrad=ctx.createRadialGradient(hp.sx-hrX*0.25,hp.sy-hrY*0.2,hrX*0.1,hp.sx,hp.sy,hrY*1.05);
+  faceGrad.addColorStop(0,shadeHex(skin,1.12));
+  faceGrad.addColorStop(0.7,skin);
+  faceGrad.addColorStop(1,shadeHex(skin,0.74));
+
+  ctx.beginPath();
+  ctx.ellipse(hp.sx+hSin*hrX*0.18,hp.sy,hrX*0.92,hrY*0.96,0,0,Math.PI*2);
+  ctx.fillStyle=faceGrad;
+  ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,0.22)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  if(headFront){
+    ctx.beginPath();
+    ctx.moveTo(hp.sx-hrX*0.88,hp.sy-hrY*0.25);
+    ctx.quadraticCurveTo(hp.sx-hrX*0.2,hp.sy-hrY*1.15,hp.sx+hrX*0.88,hp.sy-hrY*0.25);
+    ctx.quadraticCurveTo(hp.sx+hrX*0.2,hp.sy-hrY*0.62,hp.sx-hrX*0.88,hp.sy-hrY*0.25);
+    ctx.fillStyle=hairGrad;
+    ctx.fill();
+
+    const eyeOffsetX=hrX*0.38+hSin*hrX*0.22;
+    const eyeY=hp.sy-hrY*0.04;
+    const eyeSpacing=hrX*0.34;
+
+    [-1,1].forEach(side=>{
+      const ex=eyeOffsetX+side*eyeSpacing;
+      ctx.beginPath();
+      ctx.moveTo(ex-hrX*0.15,eyeY-hrY*0.18);
+      ctx.quadraticCurveTo(ex,eyeY-hrY*0.24,ex+hrX*0.15,eyeY-hrY*0.17);
+      ctx.strokeStyle=shadeHex(hair,0.8);
+      ctx.lineWidth=2;
+      ctx.stroke();
+
+      if(!isBlinking){
+        ctx.beginPath();
+        ctx.ellipse(ex,eyeY,hrX*0.14,hrY*0.08,0,0,Math.PI*2);
+        ctx.fillStyle='#ffffff';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ex+hSin*hrX*0.04,eyeY,hrX*0.068,0,Math.PI*2);
+        ctx.fillStyle='#1e293b';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ex+hSin*hrX*0.04-1.2,eyeY-1.2,hrX*0.025,0,Math.PI*2);
+        ctx.fillStyle='#ffffff';
+        ctx.fill();
+      }else{
+        ctx.beginPath();
+        ctx.moveTo(ex-hrX*0.14,eyeY);
+        ctx.lineTo(ex+hrX*0.14,eyeY);
+        ctx.strokeStyle=shadeHex(hair,0.8);
+        ctx.lineWidth=1.8;
+        ctx.stroke();
+      }
+    });
+
+    const noseX=eyeOffsetX+hSin*hrX*0.08;
+    ctx.beginPath();
+    ctx.moveTo(noseX,eyeY+hrY*0.02);
+    ctx.lineTo(noseX-hrX*0.06,eyeY+hrY*0.24);
+    ctx.lineTo(noseX+hrX*0.06,eyeY+hrY*0.26);
+    ctx.strokeStyle=shadeHex(skin,0.68);
+    ctx.lineWidth=1.6;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(noseX-hrX*0.18,eyeY+hrY*0.44);
+    ctx.quadraticCurveTo(noseX,eyeY+hrY*0.51,noseX+hrX*0.18,eyeY+hrY*0.44);
+    ctx.strokeStyle='#9a3412';
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    if(headItem==='cap'){
+      ctx.beginPath();
+      ctx.arc(hp.sx,hp.sy-hrY*0.35,hrX*0.95,Math.PI,0);
+      ctx.fillStyle='#1d4ed8';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(hp.sx+hSin*hrX*0.4,hp.sy-hrY*0.38,hrX*0.85,hrY*0.14,0,0,Math.PI);
+      ctx.fillStyle='#f4c34f';
+      ctx.fill();
+    }else if(headItem==='gradcap'){
+      ctx.beginPath();
+      ctx.moveTo(hp.sx,hp.sy-hrY*1.28);
+      ctx.lineTo(hp.sx+hrX*1.35,hp.sy-hrY*0.92);
+      ctx.lineTo(hp.sx,hp.sy-hrY*0.58);
+      ctx.lineTo(hp.sx-hrX*1.35,hp.sy-hrY*0.92);
+      ctx.closePath();
+      ctx.fillStyle='#0f172a';
+      ctx.fill();
+      ctx.strokeStyle='#f4c34f';
+      ctx.lineWidth=1.5;
+      ctx.stroke();
+    }else if(headItem==='helmet'){
+      ctx.beginPath();
+      ctx.arc(hp.sx,hp.sy-hrY*0.1,hrX*1.12,Math.PI*0.95,Math.PI*2.05);
+      ctx.fillStyle='#334155';
+      ctx.fill();
+      ctx.fillStyle='rgba(56,189,248,0.45)';
+      ctx.fillRect(hp.sx-hrX*0.75,eyeY-hrY*0.08,hrX*1.5,hrY*0.2);
+    }else if(headItem==='crown'){
+      ctx.beginPath();
+      ctx.moveTo(hp.sx-hrX*0.75,hp.sy-hrY*0.85);
+      ctx.lineTo(hp.sx-hrX*0.85,hp.sy-hrY*1.32);
+      ctx.lineTo(hp.sx-hrX*0.35,hp.sy-hrY*1.02);
+      ctx.lineTo(hp.sx,hp.sy-hrY*1.42);
+      ctx.lineTo(hp.sx+hrX*0.35,hp.sy-hrY*1.02);
+      ctx.lineTo(hp.sx+hrX*0.85,hp.sy-hrY*1.32);
+      ctx.lineTo(hp.sx+hrX*0.75,hp.sy-hrY*0.85);
+      ctx.closePath();
+      ctx.fillStyle='#f4c34f';
+      ctx.fill();
+    }
+
+    if(accItem==='glasses'||accItem==='sunglasses'){
+      const gColor=accItem==='sunglasses'?'rgba(15,23,42,0.88)':'rgba(103,232,249,0.28)';
+      const gBorder=accItem==='sunglasses'?'#f4c34f':'#67e8f9';
+      [-1,1].forEach(side=>{
+        const gx=eyeOffsetX+side*eyeSpacing;
+        ctx.beginPath();
+        ctx.roundRect(gx-hrX*0.24,eyeY-hrY*0.12,hrX*0.48,hrY*0.22,4);
+        ctx.fillStyle=gColor;
+        ctx.fill();
+        ctx.strokeStyle=gBorder;
+        ctx.lineWidth=1.8;
+        ctx.stroke();
+      });
+      ctx.beginPath();
+      ctx.moveTo(eyeOffsetX-hrX*0.24,eyeY);
+      ctx.lineTo(eyeOffsetX+hrX*0.24,eyeY);
+      ctx.strokeStyle=gBorder;
+      ctx.lineWidth=1.6;
+      ctx.stroke();
+    }else if(accItem==='stethoscope'){
+      ctx.beginPath();
+      ctx.arc(torsoTop.sx,torsoTop.sy+26*torsoTop.p,wTop*0.52,0,Math.PI);
+      ctx.strokeStyle='#38bdf8';
+      ctx.lineWidth=3;
+      ctx.stroke();
+    }else if(accItem==='backpack'){
+      ctx.beginPath();
+      ctx.roundRect(torsoTop.sx-wTop*0.6,torsoTop.sy+10,wTop*1.2,34*torsoTop.p,6);
+      ctx.strokeStyle='#f59e0b';
+      ctx.lineWidth=3;
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+function bindDragRotate(el){
+  if(!el||el.dataset.dragBound)return;
+  el.dataset.dragBound='1';
+  let dragging=false,lastPos=0;
+  const getPos=e=>window.matchMedia('(orientation:portrait)').matches?e.clientY:e.clientX;
+  const down=p=>{dragging=true;lastPos=p;charAutoSpin=false};
+  const move=p=>{if(!dragging)return;charYaw+=(p-lastPos)*0.015;lastPos=p};
+  const up=()=>{dragging=false};
+  el.addEventListener('mousedown',e=>down(getPos(e)));
+  window.addEventListener('mousemove',e=>move(getPos(e)));
+  window.addEventListener('mouseup',up);
+  el.addEventListener('touchstart',e=>{if(e.touches[0])down(getPos(e.touches[0]))},{passive:true});
+  el.addEventListener('touchmove',e=>{if(e.touches[0])move(getPos(e.touches[0]))},{passive:true});
+  el.addEventListener('touchend',up);
+}
+bindDragRotate($('sgLobbyStage'));
+
+function start3DLoop(){
+  function frame(now){
+    const t=now*0.001;
+    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.35;
+    renderHumanCharacter($('sgCharCanvas'),t);
+    const modalCanvas=$('sgModalCharCanvas');
+    if(modalCanvas)renderHumanCharacter(modalCanvas,t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+start3DLoop();
+
+let running=false,startAt=0,elapsed=0,timer=null,roundPages=0;
+let mapFilter='all';
+function accountXpNeeded(level){return 100+Math.max(0,level)*25}
+function grantAccountXp(amount){let gain=Math.max(0,Math.floor(+amount||0));st.accountXpTotal=(+st.accountXpTotal||0)+gain;st.accountXp=(+st.accountXp||0)+gain;while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){st.accountXp-=accountXpNeeded(st.accountLevel);st.accountLevel++}if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}return gain}
+function accountXpForRound(pages,seconds){return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2)}
+function save(){localStorage.setItem('studyGamingFull',JSON.stringify(st));render()}
+function rank(){if(st.points>=4500)return'الغازي';let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);return tiers[Math.min(n,8)]+' '+subs[s]}
+function render(){
+  $('bp').textContent=st.bp;$('silver').textContent=st.silver;$('tickets').textContent=st.normal+st.premium;
+  $('points').textContent=st.points;$('rank').textContent=rank();$('kills').textContent=roundPages;
+  if($('lobbyPlayerTitle')&&st.playerName)$('lobbyPlayerTitle').textContent=st.playerName;
+  if($('battlePages'))$('battlePages').textContent=roundPages;
+  $('rankbar').style.width=(st.points>=4500?100:st.points%100)+'%';
+  $('mapName').textContent=maps[st.map]?.name||'اختر خريطة';
+  let pct=st.points>=4500?100:st.points%100;$('seasonPct').textContent=pct+'/100';
+  $('seasonRing').style.setProperty('--progress',pct+'%');
+  let al=Math.min(100,+st.accountLevel||0),ax=Math.max(0,+st.accountXp||0),need=accountXpNeeded(al);
+  $('accountLevel').textContent=al+' / 100';
+  $('accountLevelBar').style.width=(al>=100?100:Math.min(100,ax/need*100))+'%';
+  $('accountXpText').textContent=al>=100?'وصلت إلى المستوى الأقصى':ax+' / '+need+' XP';
+  sync3DSource();
+}
+function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}
+function clock(){let t=total(),limit=(maps[st.map].mins||60)*60,remain=Math.max(0,limit-t);$('clock').textContent=fmt(t);if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);if($('battleProgress'))$('battleProgress').style.width=Math.min(100,t/limit*100)+'%';if(running&&t>=limit)finishRound()}
+function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');forceLandscape();note('أهلاً بك يا '+n)}
+function showLogin(){$('loginScreen').classList.add('show');$('playerNameInput').value=st.playerName||''}
+function startRound(){if(running)return note('الجولة جارية');roundPages=0;elapsed=0;startAt=Date.now();running=true;$('battleMap').textContent=maps[st.map].name;$('battleScreen').classList.add('show');timer=setInterval(clock,500);clock()}
+function stop(){if(timer)clearInterval(timer);timer=null;running=false}
+function returnToStudy(){$('battleScreen').classList.remove('show')}
+function finishRound(){if(!running)return;elapsed=total();stop();let mins=Math.max(elapsed/60,1/60),earned=Math.max(0,Math.floor((roundPages*20*10)/mins));st.points+=earned;st.bp+=roundPages*10;st.rounds++;grantAccountXp(accountXpForRound(roundPages,elapsed));$('battleScreen').classList.remove('show');save();note('انتهت الجولة • +'+earned+' نقطة')}
+function exitRound(){if(!running)return;stop();st.points=Math.max(0,st.points-50);$('battleScreen').classList.remove('show');save();note('تم الانسحاب −50')}
+function addPage(){if(!running)return note('ابدأ الجولة أولاً');roundPages++;st.kills++;save();note('صفحة منجزة: '+roundPages)}
+
+function renderMapsPanel(body){
+  $('modalTitle').textContent='🗺 اختيار الخريطة وتقسيم المواد';
+  const cats=[['all','الكل'],['pharmacy','الصيدلة والعلوم'],['general','مواد عامة وتقنية']];
+  const tabs=`<div class="sg-inv-tabs">${cats.map(([id,label])=>`<button class="sg-inv-tab ${mapFilter===id?'active':''}" onclick="setMapFilter('${id}')">${label}</button>`).join('')}</div>`;
+  const list=maps.map((m,i)=>({...m,idx:i})).filter(m=>mapFilter==='all'||m.cat===mapFilter);
+  body.innerHTML=tabs+`<div class="grid">${list.map(m=>`
+    <div class="item">
+      <small style="color:var(--cyan)">${m.cat==='pharmacy'?'صيدلة وعلوم':'عام / تقني'}</small>
+      <b style="display:block;margin:4px 0">${safe(m.name)}</b>
+      <p style="font-size:11px;color:var(--muted);margin:4px 0">${m.mins} دقيقة</p>
+      <button class="btn gold full" onclick="chooseMap(${m.idx})">اختيار</button>
+    </div>`).join('')}</div>`;
+}
+function setMapFilter(cat){mapFilter=cat;renderMapsPanel($('modalBody'))}
+
+let sgInvTab='outfits';
+function renderSGInventory(body){
+  sgInitWardrobe();
+  $('modalTitle').textContent='🎒 المخزون وتخصيص الشخصية';
+  const tabs=[
+    ['outfits','👕 الملابس'],
+    ['head','🧢 الطواقي'],
+    ['accessories','🥽 الإكسسوارات'],
+    ['appearance','🎨 الملامح'],
+    ['vouchers','🎟 القسائم']
+  ];
+  const tabbar=tabs.map(([id,label])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${label}</button>`).join('');
+
+  let rightContent='';
+  if(['outfits','head','accessories'].includes(sgInvTab)){
+    let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
+    rightContent=`<div class="sg-inv-grid">${list.map(x=>`
+      <article class="sg-inv-item">
+        <div class="sg-inv-art">${x.icon}</div>
+        <b>${safe(x.name)}</b>
+        <small>${safe(x.rarity||'عادي')}</small>
+        ${x.owned
+          ?`<button class="sg-equip ${st.sgEquipped[sgInvTab]===x.id?'equipped':''}" onclick="equipSGCosmetic('${x.id}')">${st.sgEquipped[sgInvTab]===x.id?'مجهز ✓':'ارتداء'}</button>`
+          :`<button class="sg-equip buy" onclick="buySGCosmetic('${x.id}')">${x.price} BP • شراء</button>`}
+      </article>`).join('')}</div>`;
+  }else if(sgInvTab==='appearance'){
+    const skins=[['#f8d3b4','فاتح'],['#f1c29b','قمحي'],['#d49b6a','أسمر'],['#8d5524','داكن']];
+    const hairs=[['#1e1b18','أسود'],['#5c3a21','بني'],['#d97706','ذهبي'],['#2563eb','أزرق'],['#dc2626','أحمر']];
+    rightContent=`<div class="card"><h3>وضع المجسم ثلاثي الأبعاد</h3>
+      <p style="font-size:11px;color:var(--muted);margin:0 0 8px">حالة ملف GLB (${safe(st.glbFile)}): <b>${glbLoadedOk?'تم التحميل بنجاح ✓':'غير محمّل بعد (يتم استخدام العرض التفاعلي)'}</b></p>
+      <button class="btn gold" onclick="toggleGlbMode()">${st.useGlbModel?'وضع GLB مفعّل (تبديل للرسم التفاعلي)':'وضع الرسم التفاعلي مفعّل (تجربة GLB)'}</button>
+    </div>
+    <div class="card"><h3>لون البشرة</h3><div class="grid">${skins.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('skin','${c}')">${n} ${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
+    <div class="card"><h3>لون الشعر</h3><div class="grid">${hairs.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('hair','${c}')">${n} ${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
+  }else{
+    rightContent=`<div class="grid">
+      <div class="item"><b>قسائم عادية</b><h2 style="color:var(--gold)">${+st.normal||0}</h2></div>
+      <div class="item"><b>قسائم مميزة</b><h2 style="color:var(--gold)">${+st.premium||0}</h2></div>
+    </div>`;
+  }
+
+  body.innerHTML=`
+    <div class="sg-inv-tabs">${tabbar}</div>
+    <div class="sg-wardrobe-layout">
+      <div class="sg-wardrobe-3d-box">
+        <canvas id="sgModalCharCanvas"></canvas>
+        <small style="color:var(--muted);font-size:10px">اسحب لتدوير الشخصية 360°</small>
+      </div>
+      <div>${rightContent}</div>
+    </div>`;
+  bindDragRotate($('sgModalCharCanvas'));
+}
+
+function toggleGlbMode(){
+  st.useGlbModel=!st.useGlbModel;
+  save();
+  renderSGInventory($('modalBody'));
+  note(st.useGlbModel?'تم تفعيل وضع GLB':'تم التبديل إلى الرسم التفاعلي');
+}
+
+function setSGAppearance(key,val){st.sgAppearance[key]=val;save();renderSGInventory($('modalBody'));note('تم تحديث المظهر')}
+function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم ارتداء '+x.name)}
+function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم شراء وارتداء '+x.name)}
+
+function openPanel(type){
+  let body=$('modalBody');$('modal').classList.add('open');
+  if(type==='inventory'){renderSGInventory(body);return}
+  if(type==='maps'){renderMapsPanel(body);return}
+  if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم';body.innerHTML=`<div class="card" style="text-align:center"><h2>${rank()}</h2><p>نقاط الموسم: ${st.points} (${pct}/100)</p></div>`}
+  if(type==='pass'){$('modalTitle').textContent='🎖 الرويال باس';body.innerHTML=`<div class="card"><h3>المستوى ${Math.min(45,Math.floor(st.points/100))} / 45</h3><p>كل 100 نقطة موسم ترفع مستواك.</p></div>`}
+  if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p></div>`}
+  if(type==='crates'){$('modalTitle').textContent='🎁 الصناديق';body.innerHTML=`<div class="grid"><div class="item"><b>الصندوق العادي</b><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح</button></div><div class="item"><b>الصندوق المميز</b><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح</button></div></div>`}
+  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';body.innerHTML=`<div class="grid">${st.items.map(x=>`<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p><button class="btn gold full" onclick="buy('${x.id}')">شراء</button></div>`).join('')}</div>`}
+  if(type==='profile'){$('modalTitle').textContent='👤 الملف الشخصي';body.innerHTML=`<div class="card" style="text-align:center"><h3>${safe(st.playerName||'لاعب Study Gaming')}</h3><h2 style="color:var(--gold)">${rank()}</h2><p>المستوى: ${st.accountLevel} • الصفحات: ${st.kills}</p></div>`}
+  if(type==='settings'){$('modalTitle').textContent='⚙️ الإعدادات';body.innerHTML=`<div class="card"><button class="btn full" onclick="toggleSound()">تشغيل / كتم الصوت</button></div>`}
+}
+
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function closePanel(){$('modal').classList.remove('open')}
+function buy(id){let x=st.items.find(i=>i.id===id);if(!x)return;if(x.cur==='bp'){if(st.bp<x.price)return note('BP غير كافٍ');st.bp-=x.price}else{if(st.silver<x.price)return note('Silver غير كافٍ');st.silver-=x.price}if(x.type==='normal')st.normal++;if(x.type==='premium')st.premium++;save();openPanel('shop');note('تم الشراء')}
+function openCrate(type){let k=type==='premium'?'premium':'normal';if(st[k]<10)return note('تحتاج 10 قسائم');st[k]-=10;st.bp+=100;save();openPanel('crates');note('حصلت على 100 BP!')}
+function chooseMap(i){st.map=i;save();closePanel();note('تم اختيار الخريطة')}
+
+let soundOn=true;
+function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
+
+window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.toggleSound=toggleSound;
+window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.toggleGlbMode=toggleGlbMode;window.setMapFilter=setMapFilter;window.buy=buy;window.openCrate=openCrate;
+
+render();
+setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(showLogin,350)},500);
+})();
+</script>
 </body>
-</html>
+      </html>
