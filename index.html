@@ -1,496 +1,597 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="sg-build" content="6.0-lobby-redesign">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="sg-build" content="7.0-3d-character">
 <meta name="theme-color" content="#080d15"><meta name="description" content="Study Gaming — منصة دراسة تفاعلية بنظام مواسم ومهام ومكافآت تعمل دون اتصال بعد تحميلها."><link rel="manifest" href="./manifest.json"><title>Study Gaming</title>
 <style>
 :root{--gold:#f4c34f;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b12;color:#fff;font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}#intro{position:fixed;inset:0;z-index:100;background:#030405;display:grid;place-items:center;transition:opacity 1.5s ease,visibility 1.5s}#intro.hide{opacity:0;visibility:hidden}.intro-title{text-align:center;font-weight:1000;letter-spacing:4px;font-size:clamp(30px,8vw,66px);color:#f5ca62;text-shadow:0 0 25px #e8a52a55;animation:pulse 1.8s infinite alternate}.intro-title small{display:block;color:#d9e0e8;font-size:12px;letter-spacing:7px;margin-top:16px}@keyframes pulse{to{filter:brightness(1.5);text-shadow:0 0 32px #ffca55}}
-#app{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;background:#101722 url('./1796969112823.jpg') center 48%/cover no-repeat;isolation:isolate}#app:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#020711a8 0%,#07101a12 30%,#06101a22 60%,#020711d9 100%),linear-gradient(90deg,#0207118a,transparent 65%)}
+#app{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;background:#101722 url('./lobby.webp') center 48%/cover no-repeat;isolation:isolate}
 .hud{position:absolute;inset:0;padding:clamp(9px,1.8vw,20px);display:flex;flex-direction:column;justify-content:space-between}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.brand{font-weight:1000;font-size:clamp(17px,2.4vw,27px);color:var(--gold);text-shadow:0 2px 8px #000;letter-spacing:1px}.brand small{display:block;font-size:9px;letter-spacing:3px;color:#fff}.wallet{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.wallet span{background:#09121dcc;border:1px solid #ffffff55;border-radius:5px;padding:7px 10px;font-size:clamp(10px,1.2vw,13px);box-shadow:0 2px 8px #0008}.wallet b{color:var(--gold);margin-inline-start:5px}
-.left-tools{position:absolute;left:2%;top:19%;display:flex;flex-direction:column;gap:8px}.tool{background:#09121dd9;border:1px solid #ffffff65;border-right:3px solid var(--gold);padding:9px 13px;min-width:112px;text-align:right;font-weight:bold;font-size:12px;backdrop-filter:blur(5px);clip-path:polygon(0 0,100% 0,100% 100%,8% 100%)}.tool:active{transform:scale(.97)}.player-info{position:absolute;right:3%;top:17%;width:min(33%,340px);text-shadow:0 2px 7px #000}.season{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:bold}.player-info h1{font-size:clamp(20px,3.5vw,42px);margin:8px 0;color:#fff}.player-info p{font-size:clamp(10px,1.25vw,14px);line-height:1.7;margin:0;color:#f0f3f7}.rank-panel{margin-top:12px;padding:10px;background:#07111dcc;border:1px solid #ffffff55;max-width:230px}.rank-panel .rank{font-size:18px;color:var(--gold);font-weight:bold;margin:5px 0}.bar{height:5px;background:#ffffff40;margin-top:7px}.bar i{display:block;height:100%;background:var(--gold);width:0}.right-bottom{position:absolute;right:2%;bottom:22%;display:flex;gap:8px;align-items:flex-end}.big-start{background:linear-gradient(135deg,#ffe69a,#d1942e);color:#211707;border:2px solid #fff4;border-radius:4px;padding:14px 26px;font-size:clamp(19px,3vw,30px);font-weight:1000;box-shadow:0 4px 18px #0009;min-width:145px}.sub-actions{display:flex;flex-direction:column;gap:6px}.sub-actions button{background:#0a1421dc;border:1px solid #ffffff66;padding:9px 12px;border-radius:3px;font-size:11px;font-weight:bold}
-.bottom-panel{background:linear-gradient(0deg,#050a12f5,#08111ddf 80%,#08111d00);margin:0 -10px -10px;padding:30px 12px max(10px,env(safe-area-inset-bottom));}.bottom-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.bottom-head strong{font-size:12px;color:var(--gold)}.bottom-head small{font-size:10px;color:var(--muted)}.maps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.map{background:#101d2cdd;border:1px solid #ffffff55;border-radius:3px;min-height:55px;padding:7px 4px;font-size:clamp(9px,1.15vw,13px);line-height:1.5;text-align:center}.map small{display:block;color:#b9c5d1;font-size:9px}.map.active{border:2px solid var(--gold);background:#5c4828d9;box-shadow:0 0 12px #eebc4d55}.matchbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}.timer{text-align:center;min-width:90px}.timer b{display:block;font-size:clamp(24px,4vw,37px);color:var(--cyan);font-variant-numeric:tabular-nums}.timer small{font-size:9px;color:#d3dce5}.pages{text-align:center;font-size:10px;color:#cbd4de}.pages b{display:block;color:var(--gold);font-size:20px}.pagebtn{border:1px solid #ffffff55;background:#16283c;padding:6px 9px;border-radius:3px;font-size:10px}.status{font-size:10px;color:#d8e0e8;text-align:center;flex:1}.match-controls{display:flex;gap:6px}.match-controls button{border:1px solid #ffffff55;background:#142235;padding:9px 11px;border-radius:3px;font-size:10px}.match-controls .finish{background:#d39b37;color:#1b1408;border:0;font-weight:bold}.match-controls .exit{background:#642c32}
-#modal{position:absolute;inset:0;z-index:20;background:#030812eF;backdrop-filter:blur(9px);display:none;overflow:auto;padding:clamp(12px,3vw,28px)}#modal.open{display:block}.modal-inner{max-width:760px;margin:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.modal-head h2{margin:0;color:var(--gold);font-size:20px}.close{background:#602c35;border:1px solid #bb6269;padding:8px 13px;border-radius:4px}.card{background:#111d2c;border:1px solid var(--line);padding:13px;margin-bottom:10px;border-radius:5px}.card h3{color:var(--gold);font-size:14px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{background:#18283a;border:1px solid var(--line);padding:12px;border-radius:5px}.item .ico{font-size:27px}.item p{font-size:13px;min-height:30px}.item small,.muted{color:var(--muted);font-size:11px}.btn{background:#233b54;border:1px solid #ffffff44;padding:9px 12px;border-radius:4px;font-size:11px;font-weight:bold}.btn.gold{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}.btn.full{width:100%;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#192a3c;padding:12px;border:1px solid var(--line)}.stat small{color:var(--muted)}.stat b{display:block;color:var(--gold);font-size:20px;margin-top:5px}input,select{width:100%;padding:10px;margin:5px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}.toast{position:absolute;z-index:40;top:18%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:10px 16px;border-radius:4px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}.calibration{display:none;position:absolute;inset:0;z-index:15;border:2px dashed var(--gold);pointer-events:none}.calibration.show{display:block}.cal-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#07111ddd;padding:10px;font-size:12px;color:var(--gold)}
-@media(max-width:600px){.player-info{top:16%;right:3%;width:43%}.player-info h1{font-size:21px}.player-info p{font-size:10px}.left-tools{top:17%;left:2%;gap:5px}.tool{min-width:94px;padding:8px 9px;font-size:10px}.right-bottom{bottom:34%;right:3%;display:block}.big-start{min-width:120px;padding:10px 15px;font-size:19px}.sub-actions{display:none}.bottom-panel{padding-top:23px}.maps{gap:4px}.map{min-height:48px;font-size:9px}.map small{font-size:8px}.matchbar{gap:5px}.match-controls{gap:3px}.match-controls button{padding:8px 6px;font-size:9px}.status{font-size:9px}.wallet span{padding:6px 7px;font-size:9px}.brand{font-size:15px}}
-@media(max-height:620px) and (orientation:landscape){.player-info{top:14%;width:30%}.player-info h1{font-size:23px}.left-tools{top:15%}.right-bottom{bottom:24%}.bottom-panel{padding-top:17px}.map{min-height:42px}.rank-panel{margin-top:6px;padding:7px}}
-
-/* landscape HUD, season dock, maps, sound and 3D supply crate */
-.left-tools{left:1.4%;top:17%;gap:6px;z-index:4}.tool{min-width:clamp(105px,13vw,165px);padding:9px 12px;font-size:clamp(10px,1vw,13px)}.chest-tool{border-right-color:#63d9e8;color:#ffe29a}
-.right-bottom{left:1.8%;right:auto;bottom:24%;z-index:5}.big-start{min-width:clamp(125px,17vw,205px);padding:12px 20px;font-size:clamp(20px,2.4vw,31px)}
-.bottom-panel{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 2% max(8px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:14px;min-height:clamp(100px,19vh,145px);background:linear-gradient(0deg,#03070df5,#07111de8 78%,#07111d00);z-index:3}.map-launch{display:flex;flex-direction:column;gap:5px;min-width:clamp(125px,19vw,220px)}.map-open{background:linear-gradient(135deg,#f8d879,#bd8122);color:#211707;border:1px solid #fff8;padding:9px 12px;font-weight:900}.map-open span{display:block;font-size:9px;font-weight:400}.map-launch>small{font-size:9px;color:#d7e0e9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.matchbar{flex:1;margin:0;min-width:0}.timer{min-width:100px}.match-controls button{padding:9px 11px}
-.season-dock{position:absolute;z-index:7;left:50%;bottom:5px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#07111ddd;border:1px solid #f4c34f99;border-radius:30px;padding:4px 12px 4px 5px}.season-ring{--progress:0%;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress),#ffffff30 0);position:relative}.season-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#101a27}.season-ring b{position:relative;font-size:9px}.season-caption{font-size:11px;color:#f5d477;font-weight:bold}.season-ring.large{width:120px;height:120px;margin:auto}.season-ring.large:before{inset:9px}.season-ring.large b{font-size:18px}.sound-toggle{position:absolute;right:1.5%;bottom:calc(clamp(100px,19vh,145px) + 8px);z-index:8;background:#091521dd;border:1px solid #ffffff66;border-radius:50%;width:38px;height:38px}
-.map-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.map-choice{background:#142337;border:1px solid #ffffff44;padding:14px;text-align:right;border-radius:5px}.map-choice b,.map-choice small,.map-choice span{display:block}.map-choice small{color:#bdc9d5;margin:7px 0;font-size:11px}.map-choice span{color:var(--gold);font-size:10px}.settings-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.map-admin-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid #ffffff22}.map-admin-row span{flex:1;font-size:12px}.map-admin-row small{display:block;color:var(--muted);font-size:10px}.btn.red{background:#642c35}.season-detail{text-align:center;padding:15px}.season-detail h2{color:var(--gold)}.wide-progress{height:9px;background:#ffffff25;border-radius:20px;overflow:hidden}.wide-progress i{display:block;height:100%;background:linear-gradient(90deg,#e8a52c,#ffe48a)}
-.crate-stage{perspective:700px;text-align:center;padding:18px 10px 24px;background:radial-gradient(ellipse,#d99c3533,transparent 65%)}.crate-3d{position:relative;width:112px;height:82px;margin:15px auto 24px;transform-style:preserve-3d;animation:crateFloat 3s ease-in-out infinite}.crate-3d:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f5d36a,#a96619);border:3px solid #ffdf83;box-shadow:inset 0 0 0 5px #6d3e16,0 18px 28px #0009;transform:translateZ(18px)}.crate-3d:after{content:"";position:absolute;left:0;right:0;top:-19px;height:24px;background:linear-gradient(135deg,#ffe58b,#9b5d17);border:3px solid #ffdf83;transform:rotateX(55deg) translateZ(15px);transform-origin:bottom}.crate-3d i{position:absolute;top:0;bottom:0;left:50%;width:14px;background:#4b2d18;z-index:2;transform:translateZ(20px)}.crate-3d b{position:absolute;inset:0;border:3px solid #ffe28a;transform:translateZ(23px);z-index:2}.crate-3d em{position:absolute;right:-24px;top:12px;width:28px;height:70px;background:linear-gradient(90deg,#764516,#c58a32);transform:rotateY(90deg);transform-origin:left}.crate-3d span{position:absolute;z-index:3;left:35px;top:25px;color:#fff1b0;font-weight:1000;font-size:18px}@keyframes crateFloat{0%,100%{transform:rotateX(-12deg) rotateY(-28deg) translateY(0)}50%{transform:rotateX(-8deg) rotateY(-18deg) translateY(-8px)}}
-.portrait-hint{display:none}@media(orientation:portrait){.portrait-hint{position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;background:#050a12ee;backdrop-filter:blur(10px);font-size:18px}.portrait-hint div{font-size:48px;color:var(--gold)}.portrait-hint small{font-size:12px;color:#bac7d5}}
-@media(orientation:landscape) and (max-height:520px){.hud{padding:8px 12px}.left-tools{top:16%;gap:4px}.tool{padding:6px 8px;min-width:100px;font-size:10px}.player-info{top:12%;width:31%}.player-info h1{font-size:22px;margin:4px 0}.player-info p{font-size:9px}.rank-panel{margin-top:5px;padding:6px}.right-bottom{bottom:25%}.big-start{padding:8px 14px;min-width:120px;font-size:19px}.bottom-panel{min-height:100px;padding:7px 1.5%;gap:8px}.map-launch{min-width:115px}.map-open{padding:7px;font-size:10px}.timer b{font-size:26px}.season-dock{bottom:2px}.season-ring{width:34px;height:34px}.sound-toggle{bottom:108px}}
-
-/* Study Gaming season update */
+.player-info{position:absolute;right:3%;top:17%;width:min(33%,340px);text-shadow:0 2px 7px #000}.season{font-size:10px;color:var(--cyan);letter-spacing:2px;font-weight:bold}.player-info h1{font-size:clamp(20px,3.5vw,42px);margin:8px 0;color:#fff}.player-info p{font-size:clamp(10px,1.25vw,14px);line-height:1.7;margin:0;color:#f0f3f7}.rank-panel{margin-top:12px;padding:10px;background:#07111dcc;border:1px solid #ffffff55;max-width:230px}.rank-panel .rank{font-size:18px;color:var(--gold);font-weight:bold;margin:5px 0}.bar{height:5px;background:#ffffff40;margin-top:7px}.bar i{display:block;height:100%;background:var(--gold);width:0}.right-bottom{position:absolute;right:2%;bottom:22%;display:flex;gap:8px;align-items:flex-end}.big-start{background:linear-gradient(135deg,#ffe69a,#d1942e);color:#211707;border:2px solid #fff4;border-radius:4px;padding:14px 26px;font-size:clamp(19px,3vw,30px);font-weight:1000;box-shadow:0 4px 18px #0009;min-width:145px}
+.bottom-panel{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 2% max(8px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:14px;min-height:clamp(100px,19vh,145px);background:linear-gradient(0deg,#03070df5,#07111de8 78%,#07111d00);z-index:3}.map-launch{display:flex;flex-direction:column;gap:5px;min-width:clamp(125px,19vw,220px)}.map-open{background:linear-gradient(135deg,#f8d879,#bd8122);color:#211707;border:1px solid #fff8;padding:9px 12px;font-weight:900}.map-open span{display:block;font-size:9px;font-weight:400}.map-launch>small{font-size:9px;color:#d7e0e9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.matchbar{flex:1;margin:0;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px}.timer{text-align:center;min-width:90px}.timer b{display:block;font-size:clamp(24px,4vw,37px);color:var(--cyan);font-variant-numeric:tabular-nums}.timer small{font-size:9px;color:#d3dce5}.pages{text-align:center;font-size:10px;color:#cbd4de}.pages b{display:block;color:var(--gold);font-size:20px}.pagebtn{border:1px solid #ffffff55;background:#16283c;padding:6px 9px;border-radius:3px;font-size:10px}.status{font-size:10px;color:#d8e0e8;text-align:center;flex:1}.match-controls{display:flex;gap:6px}.match-controls button{border:1px solid #ffffff55;background:#142235;padding:9px 11px;border-radius:3px;font-size:10px}.match-controls .finish{background:#d39b37;color:#1b1408;border:0;font-weight:bold}.match-controls .exit{background:#642c32}
+#modal{position:absolute;inset:0;z-index:30;background:#030812ef;backdrop-filter:blur(9px);display:none;overflow:auto;padding:clamp(12px,3vw,28px)}#modal.open{display:block}.modal-inner{max-width:850px;margin:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}.modal-head h2{margin:0;color:var(--gold);font-size:20px}.close{background:#602c35;border:1px solid #bb6269;padding:8px 13px;border-radius:4px}.card{background:#111d2c;border:1px solid var(--line);padding:13px;margin-bottom:10px;border-radius:5px}.card h3{color:var(--gold);font-size:14px;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.item{background:#18283a;border:1px solid var(--line);padding:12px;border-radius:5px}.item .ico{font-size:27px}.item p{font-size:13px;min-height:30px}.item small,.muted{color:var(--muted);font-size:11px}.btn{background:#233b54;border:1px solid #ffffff44;padding:9px 12px;border-radius:4px;font-size:11px;font-weight:bold}.btn.gold{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}.btn.full{width:100%;margin-top:8px}.btn.red{background:#642c35}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#192a3c;padding:12px;border:1px solid var(--line)}.stat small{color:var(--muted)}.stat b{display:block;color:var(--gold);font-size:20px;margin-top:5px}input,select{width:100%;padding:10px;margin:5px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}.toast{position:absolute;z-index:40;top:18%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:10px 16px;border-radius:4px;font-size:12px;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}.toast.show{opacity:1}
+.season-dock{position:absolute;z-index:11;left:16px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;background:linear-gradient(100deg,#071321f2,#17283bf2);border:1px solid #dcb65b;border-radius:4px;padding:3px 8px 3px 3px}.season-ring{--progress:0%;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress),#ffffff30 0);position:relative}.season-ring:before{content:"";position:absolute;inset:4px;border-radius:50%;background:#101a27}.season-ring b{position:relative;font-size:8px}.season-caption{font-size:9px;color:#f5d477;font-weight:bold}.season-ring.large{width:120px;height:120px;margin:auto}.season-ring.large:before{inset:9px}.season-ring.large b{font-size:18px}.sound-toggle{position:absolute;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:12;background:#0a1725ef;border:1px solid #d9bd78;border-radius:3px;width:31px;height:31px}
 .game-overlay{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 35%,#183b55 0%,#08111e 55%,#03070d 100%);overflow:auto}.game-overlay.show{display:flex;animation:overlayIn .45s ease both}@keyframes overlayIn{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 .login-card{width:min(440px,94vw);padding:28px;border:1px solid #f4c34f88;border-radius:18px;background:linear-gradient(145deg,#18283aee,#07101cee);box-shadow:0 25px 90px #000b;text-align:center}.login-emblem{width:76px;height:76px;margin:auto;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#ffe18a,#b8791e);color:#17100a;font-size:30px;font-weight:1000;transform:rotate(-7deg);box-shadow:0 0 35px #f4c34f66}.login-title{font-size:clamp(26px,5vw,38px);font-weight:1000;color:var(--gold);letter-spacing:3px;margin-top:20px}.login-card p{color:#b9cadb;margin:8px 0 22px}.login-card label{display:block;text-align:right;color:#dbe6f2;margin:12px 0 5px}.login-card input{width:100%;padding:13px;border-radius:9px;background:#071321;color:#fff;border:1px solid #60758a}.login-loading{height:6px;background:#ffffff20;border-radius:10px;overflow:hidden;margin:20px 0 8px}.login-loading i{display:block;width:0;height:100%;background:linear-gradient(90deg,#d9972e,#ffe18a);transition:width 1.4s}.login-card small{display:block;color:#aebdca;margin-bottom:16px}
-.battle-overlay{background:linear-gradient(135deg,#07101beF,#0b2234f2),radial-gradient(circle at 50% 40%,#1a5366,#060b13);z-index:125}.battle-overlay:before,.battle-overlay:after{content:"";position:absolute;width:70vw;height:70vw;border:1px solid #63d9e833;border-radius:50%;animation:radar 8s linear infinite;pointer-events:none}.battle-overlay:after{width:48vw;height:48vw;animation-direction:reverse}@keyframes radar{to{transform:rotate(360deg)}}.battle-hud{position:relative;z-index:2;width:min(1050px,96vw);min-height:min(620px,90vh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,3vw,28px);border:1px solid #8bb7ca55;background:linear-gradient(135deg,#102337bb,#07101ddd);box-shadow:0 20px 80px #000b;clip-path:polygon(0 0,97% 0,100% 5%,100% 100%,3% 100%,0 95%)}.battle-top{display:flex;justify-content:space-between;gap:10px;color:#f4c34f;font-weight:900;letter-spacing:1px;font-size:clamp(11px,2vw,16px)}.battle-center{text-align:center;padding:20px 0}.battle-pulse{color:var(--cyan);letter-spacing:5px;font-size:12px;animation:blink 1.5s infinite}.battle-center h1{font-size:clamp(28px,6vw,58px);margin:14px 0;color:#fff;text-shadow:0 5px 22px #000}.battle-clock{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 18px;flex-wrap:wrap}.battle-clock b{font-size:clamp(28px,6vw,54px);color:var(--gold);font-variant-numeric:tabular-nums}.battle-clock span{color:#aabccc;font-size:12px}.battle-progress{height:10px;max-width:680px;margin:0 auto;background:#ffffff20;border-radius:20px;overflow:hidden}.battle-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#3bd5e4,#f4c34f);transition:width .4s}.battle-stats{display:flex;justify-content:center;gap:30px;color:#c6d2df;margin-top:18px}.battle-stats b{color:#fff;font-size:22px;margin-inline-start:8px}.battle-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.battle-actions button{min-width:145px}.battle-actions .red,.btn.red{background:#672b35;border:1px solid #b75c68}.crate-reel{min-height:180px;display:grid;place-items:center;perspective:800px}.crate-reel .crate-3d{transform:scale(1.4);animation:crateReveal 1.2s ease-in-out infinite}@keyframes crateReveal{0%,100%{transform:scale(1.35) rotateY(-25deg) rotateX(-8deg)}50%{transform:scale(1.5) rotateY(335deg) rotateX(8deg)}}.reward-pool-row{display:flex;gap:8px;align-items:center;margin:7px 0}.reward-pool-row span{flex:1}.reward-pool-row button{padding:5px 10px}.bulk-open{background:linear-gradient(120deg,#e7b43d,#ffe18b);color:#211605;border:0;border-radius:8px;padding:10px;font-weight:900}.round-mini{font-size:12px;color:#aebdca}.rank-panel{cursor:pointer}.rank-panel:active{transform:scale(.99)}
+.battle-overlay{background:linear-gradient(135deg,#07101bef,#0b2234f2),radial-gradient(circle at 50% 40%,#1a5366,#060b13);z-index:125}.battle-hud{position:relative;z-index:2;width:min(1050px,96vw);min-height:min(620px,90vh);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,3vw,28px);border:1px solid #8bb7ca55;background:linear-gradient(135deg,#102337bb,#07101ddd);box-shadow:0 20px 80px #000b}.battle-top{display:flex;justify-content:space-between;gap:10px;color:#f4c34f;font-weight:900;letter-spacing:1px;font-size:clamp(11px,2vw,16px)}.battle-center{text-align:center;padding:20px 0}.battle-pulse{color:var(--cyan);letter-spacing:5px;font-size:12px}.battle-center h1{font-size:clamp(28px,6vw,58px);margin:14px 0;color:#fff}.battle-clock{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,48px);margin:24px auto 18px;flex-wrap:wrap}.battle-clock b{font-size:clamp(28px,6vw,54px);color:var(--gold);font-variant-numeric:tabular-nums}.battle-clock span{color:#aabccc;font-size:12px}.battle-progress{height:10px;max-width:680px;margin:0 auto;background:#ffffff20;border-radius:20px;overflow:hidden}.battle-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#3bd5e4,#f4c34f);transition:width .4s}.battle-stats{display:flex;justify-content:center;gap:30px;color:#c6d2df;margin-top:18px}.battle-stats b{color:#fff;font-size:22px;margin-inline-start:8px}.battle-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.battle-actions button{min-width:145px}
+.account-level{margin:6px 0 0;max-width:230px;padding:6px 8px;background:#06101dcc;border:1px solid #d7e4f044}.account-level-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#e3eaf1}.account-level-head strong{color:var(--gold);font-size:12px}.account-level-track{height:6px;background:#ffffff30;overflow:hidden;margin:5px 0}.account-level-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#bd842b,#ffe08b)}.account-level small{font-size:8px;color:#c5cfda}
+.sg-bottom-dock{position:absolute;z-index:12;left:50%;bottom:max(7px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:4px;background:rgba(5,13,23,.94);border:1px solid #d7ad5966;border-radius:5px;box-shadow:0 5px 20px #000b;backdrop-filter:blur(10px)}.sg-bottom-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:62px;padding:4px 7px;border:0;border-radius:3px;background:transparent;color:#eaf1f8;font-size:9px;font-weight:800}.sg-bottom-dock button:active{background:#d7ad5930}.sg-bottom-dock i{font-style:normal;font-size:16px;line-height:1.1}
 
-/* Royale Pass, achievements, weighted rewards and crate opening polish */
-.pass-hero{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #e8b94b66;background:linear-gradient(110deg,#172b42,#101722);margin-bottom:14px}.pass-emblem{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:1000;color:#101722;background:radial-gradient(circle,#ffe9a0,#d99b27 65%,#754814);box-shadow:0 0 24px #f4c34f55}.pass-hero h2{margin:5px 0;color:var(--gold)}.pass-hero small{color:var(--cyan);letter-spacing:2px}.pass-hero p{margin:0;color:var(--muted);font-size:12px}.pass-tracks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.pass-track{padding:12px;background:#142337;border:1px solid #ffffff22}.pass-track b,.pass-track span{display:block}.pass-track b{color:var(--gold);margin-bottom:5px}.pass-track span{font-size:11px;color:var(--muted)}.pass-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}.pass-level{min-height:78px;padding:9px 5px;text-align:center;background:#111b29;border:1px solid #ffffff22;display:flex;flex-direction:column;justify-content:center;gap:4px}.pass-level b{font-size:19px;color:#8794a2}.pass-level span,.pass-level small{font-size:9px;color:var(--muted)}.pass-level.unlocked{border-color:#f4c34f99;background:linear-gradient(145deg,#3a2b13,#172333)}.pass-level.unlocked b{color:var(--gold)}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement{padding:13px;background:#111b29;border:1px solid #ffffff22;display:flex;flex-direction:column;gap:6px;opacity:.62}.achievement.earned{opacity:1;border-color:#f4c34f99;background:linear-gradient(145deg,#352911,#111b29)}.achievement div{font-size:27px}.achievement small,.achievement span{font-size:10px;color:var(--muted)}.achievement.earned span{color:var(--gold)}.crate-3d.opening{animation:crateSpin 1.25s cubic-bezier(.2,.8,.2,1) 1,crateGlow .7s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #f4c34f99)}@keyframes crateSpin{0%{transform:rotateX(-12deg) rotateY(-28deg) scale(.8)}35%{transform:rotateX(340deg) rotateY(360deg) scale(1.25)}70%{transform:rotateX(700deg) rotateY(690deg) scale(1.1)}100%{transform:rotateX(708deg) rotateY(692deg) scale(1)}}@keyframes crateGlow{to{filter:drop-shadow(0 0 28px #ffe58b)}}.reward-pool-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}@media(max-width:620px){.pass-tracks{grid-template-columns:1fr}}
+/* 3D Character Lobby Stage */
+.sg-char-stage{position:absolute;left:50%;top:12%;bottom:125px;transform:translateX(-50%);width:min(360px,54vw);z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;cursor:grab}
+.sg-char-stage:active{cursor:grabbing}
+#sgCharCanvas{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 25px rgba(0,0,0,.75))}
+.sg-char-pedestal{position:absolute;bottom:14px;width:190px;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(97,217,232,.42) 0%,rgba(244,195,79,.22) 55%,transparent 75%);border:1px solid rgba(97,217,232,.45);box-shadow:0 0 28px rgba(97,217,232,.35),inset 0 0 14px rgba(244,195,79,.3);pointer-events:none;z-index:-1}
+.sg-char-hint{position:absolute;bottom:2px;font-size:9px;color:#c9dae8cc;background:#06111dcc;padding:2px 9px;border-radius:20px;border:1px solid #ffffff24;pointer-events:none;letter-spacing:.5px}
 
-/* Study Gaming lobby refresh: PUBG-inspired side navigation and account progression */
-.left-tools{left:1.5%;right:auto;top:17%;bottom:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:6}
-.right-tools{position:absolute;right:1.5%;top:17%;display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:6}
-.left-tools .tool,.right-tools .tool{min-width:clamp(100px,12vw,150px);padding:9px 10px;text-align:center;background:linear-gradient(100deg,#071321eF,#142438ed);border:1px solid #ffffff66;border-right:3px solid var(--gold);box-shadow:0 3px 12px #0008}
-.player-info{right:50%;left:auto;transform:translateX(50%);top:13%;width:min(34%,390px);text-align:center}
-.player-info p{max-width:330px;margin-inline:auto}
-.player-info .rank-panel{margin-inline:auto;text-align:center}
-.account-level{margin:9px auto 0;max-width:265px;padding:9px 11px;background:#07111ddd;border:1px solid #f4c34f77;border-radius:4px;text-align:right;box-shadow:0 4px 14px #0008}
-.account-level-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#e3eaf1}
-.account-level-head strong{color:var(--gold);font-size:14px}
-.account-level-track{height:7px;background:#ffffff2c;border-radius:10px;overflow:hidden;margin:7px 0 5px}
-.account-level-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#50d5e3,#ffe18a);transition:width .35s}
-.account-level small{font-size:9px;color:#c5cfda}
-.right-bottom{left:1.8%;right:auto;bottom:clamp(125px,23vh,175px);z-index:5}
-.map-size-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.map-size-group{min-width:0;padding:10px;background:#0d1b2a;border:1px solid #ffffff30;border-radius:5px}
-.map-size-group h3{margin:0 0 5px;color:var(--gold);font-size:13px}
-.map-size-group>small{display:block;min-height:28px;margin-bottom:8px;color:#b9c6d4;font-size:9px}
-.map-size-list{display:flex;flex-direction:column;gap:7px}
-.map-size-choice{padding:10px 8px;background:#16283b;border:1px solid #ffffff35;border-radius:4px;text-align:right}
-.map-size-choice b,.map-size-choice small,.map-size-choice span{display:block}
-.map-size-choice b{font-size:11px}
-.map-size-choice small{margin-top:4px;color:#c0cbd7;font-size:9px}
-.map-size-choice span{margin-top:5px;color:var(--cyan);font-size:9px}
-.map-size-choice.active{border-color:var(--gold);background:#51401fd9}
-@media(max-width:700px){.left-tools{left:1%;top:17%;gap:4px}.right-tools{right:1%;top:17%;gap:4px}.left-tools .tool,.right-tools .tool{min-width:88px;padding:6px 7px;font-size:9px}.player-info{top:12%;width:32%}.account-level{max-width:210px;padding:6px}.map-size-groups{grid-template-columns:1fr}.map-size-group>small{min-height:0}.map-size-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.right-bottom{bottom:clamp(118px,22vh,155px)}}
-@media(orientation:landscape) and (max-height:520px){.player-info{top:10%;width:30%}.account-level{margin-top:5px;padding:5px 8px}.account-level-track{margin:4px 0}.left-tools{top:16%;gap:3px}.right-tools{top:16%;gap:3px}.left-tools .tool,.right-tools .tool{padding:5px 7px;font-size:9px}.right-bottom{bottom:25%}}
+/* Inventory & 3D Preview */
+.sg-inv-head{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border:1px solid #d6ad5966;border-radius:9px;background:linear-gradient(110deg,#172d42,#091522);margin-bottom:8px}.sg-inv-head small{color:#9db3c6;font-size:9px;letter-spacing:2px}.sg-inv-head h2{font-size:16px;margin:2px 0;color:#ffe2a0}.sg-inv-head>span{font-size:12px;color:#ffdf91;font-weight:900}
+.sg-inv-tabs{display:flex;gap:5px;overflow-x:auto;padding:3px 0 9px}.sg-inv-tab{flex:1;min-width:74px;padding:8px 6px;border:1px solid #ffffff2c;border-radius:6px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800;white-space:nowrap}.sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
+.sg-wardrobe-layout{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
+.sg-wardrobe-3d-box{position:sticky;top:0;background:radial-gradient(circle at 50% 40%,#244b6655,#08121e 80%);border:1px solid #6ed6e555;border-radius:10px;padding:10px;text-align:center}
+#sgModalCharCanvas{width:100%;height:230px;display:block;cursor:grab;touch-action:none}
+.sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.sg-inv-item{min-width:0;padding:9px 7px;text-align:center;border:1px solid #ffffff24;border-radius:8px;background:linear-gradient(145deg,#172b3c,#091522)}.sg-inv-item.locked{border-color:#d7b45a55}.sg-inv-art{height:54px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle,#d7b45a22,transparent 70%);margin-bottom:4px}.sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:4px}.sg-equip{width:100%;padding:7px 3px;border:1px solid #6dd7d788;border-radius:5px;background:#123d45;color:#c9fff7;font-size:10px;font-weight:900}.sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}.sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}
+.sg-voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-voucher{display:grid;gap:5px;padding:13px;border-radius:8px;background:linear-gradient(145deg,#243a4e,#0b1724);border:1px solid #ffffff28}.sg-voucher span{font-size:26px}.sg-voucher b{font-size:12px}.sg-voucher strong{font-size:25px;color:#ffe09a}.sg-voucher small,.sg-inv-note{font-size:10px;color:#b3c3d2}
+.sg-crate-row{display:flex;align-items:center;gap:10px;padding:12px;margin:7px 0;border-radius:8px;background:#102237;border:1px solid #ffffff22}.sg-crate-row>span{font-size:28px}.sg-crate-row div{flex:1}.sg-crate-row button{padding:8px 14px;border:0;border-radius:5px;background:#d7a844;color:#1e1607;font-weight:900}
 
-/* STUDY GAMING — full lobby redesign v2 */
-.hud{padding:14px 18px 0;display:block;isolation:isolate}
-.hud:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#06101bc9 0%,transparent 19%,transparent 58%,#050b14b8 100%),linear-gradient(90deg,#06101b88 0%,transparent 24%,transparent 76%,#06101b66 100%)}
-.topline{position:absolute;left:18px;right:18px;top:12px;align-items:center;z-index:10;padding:8px 12px;background:linear-gradient(90deg,#06111bd9,#0a1725a8);border:1px solid #d7e4f044;border-left:3px solid var(--gold);clip-path:polygon(0 0,100% 0,100% 78%,98% 100%,0 100%)}
-.brand{font-size:clamp(17px,2.2vw,25px);letter-spacing:2px;color:#f4d27b;text-shadow:0 2px 12px #000}
-.brand small{font-size:8px;letter-spacing:3px;color:#cbd6e2;margin-top:2px}
-.wallet{gap:7px}.wallet span{min-width:75px;text-align:center;background:linear-gradient(180deg,#172638ed,#07111deF);border:1px solid #c5d4e455;border-radius:2px;padding:7px 12px;font-weight:800;box-shadow:0 3px 12px #0008}.wallet b{color:#ffd36b}
-.left-tools{left:18px;top:19%;bottom:auto;gap:7px;align-items:stretch;width:clamp(122px,14vw,174px)}
-.right-tools{right:18px;top:19%;gap:7px;width:clamp(112px,12vw,150px);align-items:stretch}
-.left-tools .tool,.right-tools .tool{position:relative;min-width:0;width:100%;min-height:42px;padding:10px 12px;text-align:left;direction:rtl;font-size:clamp(10px,1vw,13px);letter-spacing:.2px;color:#f5f7fa;background:linear-gradient(100deg,#091522eF,#1a2c40eF);border:1px solid #b7c8d644;border-left:3px solid #d7a83e;border-right:1px solid #ffffff44;clip-path:polygon(0 0,100% 0,100% 78%,94% 100%,0 100%);box-shadow:0 4px 12px #0009;backdrop-filter:blur(8px);transition:transform .15s,background .15s}
-.left-tools .tool:active,.right-tools .tool:active{transform:translateX(3px);background:#8a672c}
-.left-tools .tool:first-child{border-left-color:#f3c75c;background:linear-gradient(100deg,#49351adf,#152438f2)}
-.player-info{left:19%;right:auto;top:auto;bottom:25%;transform:none;width:min(29%,340px);text-align:left;padding:15px 17px;background:linear-gradient(110deg,#07111de8,#0a1628b8 75%,transparent);border-left:3px solid var(--gold);text-shadow:0 2px 6px #000;clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%)}
-.player-info .season{color:#f1ca70;font-size:9px;letter-spacing:2.5px}.player-info h1{font-size:clamp(21px,3vw,37px);margin:5px 0 3px}.player-info p{font-size:11px;margin:0;line-height:1.5;color:#dce6ef}
-.account-level{margin:9px 0 0;max-width:270px;padding:8px 10px;background:#06101dcc;border:1px solid #d7e4f044}.account-level-head{font-size:10px}.account-level-track{height:6px;background:#ffffff30;border-radius:0}.account-level-track i{background:linear-gradient(90deg,#bd842b,#ffe08b);box-shadow:0 0 8px #e5b64d88}
-.rank-panel{margin:8px 0 0;padding:8px 10px;background:#07111de0;border:1px solid #d7e4f044;max-width:270px;text-align:left}.rank-panel .rank{font-size:15px;margin:3px 0;color:#f4cf73}
-.right-bottom{right:3%;left:auto;bottom:17%;z-index:9;align-items:center}.big-start{min-width:clamp(165px,20vw,245px);padding:15px 30px;font-size:clamp(22px,3.2vw,36px);letter-spacing:2px;color:#17120a;background:linear-gradient(180deg,#ffe9a4 0%,#e4b34f 48%,#a86b1b 100%);border:2px solid #fff2c7;border-radius:2px;box-shadow:0 0 0 3px #171e28aa,0 8px 24px #000b,inset 0 1px #fff;clip-path:polygon(7% 0,100% 0,100% 78%,93% 100%,0 100%,0 20%)}
-.bottom-panel{position:absolute;left:0;right:0;bottom:0;margin:0;padding:12px 18px max(12px,env(safe-area-inset-bottom));min-height:100px;display:flex;align-items:center;gap:16px;background:linear-gradient(0deg,#050a12fa,#081421f2 78%,#081421aa);border-top:1px solid #d8b65b88;z-index:8}
-.map-launch{min-width:clamp(145px,20vw,240px);max-width:270px}.map-open{width:100%;text-align:left;padding:10px 13px;background:linear-gradient(180deg,#f1d17c,#b57a27);border:1px solid #fff0bd;color:#17120a;box-shadow:0 3px 12px #0008}.map-launch>small{display:block;margin-top:5px;font-size:10px;color:#e6edf4}
-.matchbar{flex:1;display:flex;align-items:center;justify-content:space-around;gap:12px;margin:0;padding:8px 12px;background:#0b1724bd;border:1px solid #ffffff22;min-height:68px}.pages,.timer,.status{color:#d8e1eb}.timer b{font-size:clamp(24px,3vw,34px);color:#f3d27d}.pages b{color:#f3d27d}.match-controls button{padding:10px 14px;border-radius:2px}.season-dock{bottom:112px;z-index:11;background:linear-gradient(100deg,#071321f2,#17283bf2);border:1px solid #dcb65b;border-radius:3px;padding:5px 12px 5px 6px;box-shadow:0 4px 16px #0009}.season-caption{letter-spacing:.5px}
-.sound-toggle{bottom:116px;right:18px;z-index:12;border-radius:3px;background:#0a1725eF;border:1px solid #d9bd78;width:38px;height:38px}
-@media(max-width:700px){.topline{left:7px;right:7px;top:6px;padding:6px}.brand{font-size:14px}.brand small{font-size:6px}.wallet{gap:3px}.wallet span{min-width:0;padding:5px 6px;font-size:9px}.left-tools{left:7px;top:17%;width:104px;gap:4px}.right-tools{right:7px;top:17%;width:96px;gap:4px}.left-tools .tool,.right-tools .tool{min-height:33px;padding:7px 6px;font-size:9px}.player-info{left:18%;bottom:26%;width:34%;padding:8px}.player-info h1{font-size:17px}.player-info p{font-size:9px}.account-level{padding:5px;margin-top:5px}.account-level-head,.account-level small{font-size:8px}.rank-panel{padding:5px;margin-top:5px}.rank-panel .rank{font-size:12px}.right-bottom{right:3%;bottom:19%}.big-start{min-width:112px;padding:10px 15px;font-size:20px}.bottom-panel{padding:7px 7px max(7px,env(safe-area-inset-bottom));min-height:83px;gap:6px}.map-launch{min-width:100px;max-width:125px}.map-open{padding:7px 6px;font-size:10px}.map-launch>small{font-size:8px}.matchbar{gap:4px;padding:5px;min-height:58px}.pages{font-size:8px}.pages b{font-size:16px}.pagebtn{padding:4px;font-size:8px}.timer{min-width:55px}.timer b{font-size:21px}.timer small,.status{font-size:7px}.match-controls{gap:3px}.match-controls button{padding:7px 6px;font-size:8px}.season-dock{bottom:91px;padding:3px 7px 3px 4px}.season-ring{width:32px;height:32px}.season-caption{font-size:9px}.sound-toggle{bottom:93px;right:7px;width:30px;height:30px}}
-@media(orientation:landscape) and (max-height:520px){.topline{top:5px;padding:4px 8px}.left-tools,.right-tools{top:17%;gap:3px}.left-tools .tool,.right-tools .tool{min-height:29px;padding:5px 7px;font-size:9px}.player-info{bottom:23%;padding:7px 9px}.player-info h1{font-size:20px}.account-level{margin-top:4px;padding:5px}.rank-panel{margin-top:4px;padding:5px}.right-bottom{bottom:17%}.big-start{padding:8px 18px}.bottom-panel{min-height:72px;padding:6px 12px}.season-dock,.sound-toggle{bottom:79px}}
+/* Layout overrides */
+#app{background-image:linear-gradient(90deg,rgba(3,8,15,.72),rgba(3,8,15,.12) 48%,rgba(3,8,15,.20)),linear-gradient(0deg,rgba(3,8,15,.86),transparent 42%),url('./lobby.webp')!important;background-size:cover!important;background-position:center 48%!important}
+.topline{position:absolute;left:14px;right:14px;top:10px;padding:7px 11px;background:linear-gradient(90deg,rgba(5,13,23,.88),rgba(5,13,23,.45));border:1px solid #ffffff26;border-left:2px solid var(--gold);backdrop-filter:blur(8px);z-index:10;align-items:center}
+.brand{font-size:clamp(13px,1.8vw,21px)}.brand small{font-size:8px;letter-spacing:2px}.wallet span{padding:5px 9px;font-size:10px;border-radius:3px}
+.player-info{left:4%;right:auto;top:auto;bottom:22%;width:min(28vw,310px);padding:12px 14px;text-align:left;background:linear-gradient(90deg,rgba(4,12,22,.78),rgba(4,12,22,.15));border-left:2px solid var(--gold);backdrop-filter:blur(4px);z-index:5}
+.player-info h1{font-size:clamp(18px,2.2vw,30px);margin:5px 0}.player-info p{font-size:11px}
+.right-bottom{left:auto;right:4%;bottom:calc(112px + env(safe-area-inset-bottom));z-index:9}
+.big-start{min-width:150px;padding:10px 24px;font-size:clamp(18px,2vw,25px);border-radius:3px;clip-path:polygon(5% 0,100% 0,100% 78%,94% 100%,0 100%,0 20%);box-shadow:0 5px 18px #0009,0 0 22px #eab94b44}
+.bottom-panel{left:14px;right:14px;bottom:58px;min-height:58px;padding:7px 9px;gap:8px;background:linear-gradient(90deg,rgba(4,11,20,.92),rgba(4,11,20,.70));border:1px solid #ffffff24;border-bottom:2px solid #d7ad59;border-radius:4px;align-items:center;backdrop-filter:blur(8px);z-index:8}
+.map-launch{min-width:130px;max-width:190px}.map-open{padding:7px 9px;font-size:11px}.map-launch>small{font-size:8px}.matchbar{min-height:42px;padding:4px 7px}.pages{font-size:9px}.pages b{display:inline-block;margin:0 5px;font-size:13px}.pagebtn{padding:4px 6px;font-size:9px}.timer{min-width:65px}.timer b{font-size:20px}.timer small,.status{font-size:8px}.match-controls button{padding:6px 8px;font-size:9px}
 
+/* Additional panels styling */
+.map-size-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.map-size-group{padding:10px;background:#0d1b2a;border:1px solid #ffffff30;border-radius:5px}.map-size-group h3{margin:0 0 5px;color:var(--gold);font-size:13px}.map-size-list{display:flex;flex-direction:column;gap:7px}.map-size-choice{padding:10px 8px;background:#16283b;border:1px solid #ffffff35;border-radius:4px;text-align:right;color:#fff}.map-size-choice.active{border-color:var(--gold);background:#51401fd9}.map-size-choice img{display:block;width:100%;height:76px;object-fit:cover;border-radius:3px;margin-bottom:6px}
+.pass-hero{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #e8b94b66;background:linear-gradient(110deg,#172b42,#101722);margin-bottom:14px}.pass-emblem{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:1000;color:#101722;background:radial-gradient(circle,#ffe9a0,#d99b27 65%,#754814)}.pass-tracks{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.pass-track{padding:12px;background:#142337;border:1px solid #ffffff22}.pass-levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}.pass-level{min-height:74px;padding:8px 5px;text-align:center;background:#111b29;border:1px solid #ffffff22;display:flex;flex-direction:column;justify-content:center;gap:4px}.pass-level.unlocked{border-color:#f4c34f99;background:linear-gradient(145deg,#3a2b13,#172333)}
+.task-grid{display:grid;gap:8px;margin:10px 0}.task-card{display:flex;align-items:center;gap:10px;padding:12px;background:#102033;border:1px solid #ffffff22;border-radius:6px}.task-copy{flex:1}.task-progress{height:6px;background:#ffffff20;border-radius:8px;margin-top:7px;overflow:hidden}.task-progress i{display:block;height:100%;background:linear-gradient(90deg,#3bc7d8,#f0bd50)}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement{padding:13px;background:#111b29;border:1px solid #ffffff22;opacity:.62}.achievement.earned{opacity:1;border-color:#f4c34f99;background:linear-gradient(145deg,#352911,#111b29)}
+.wide-progress{height:9px;background:#ffffff25;border-radius:20px;overflow:hidden}.wide-progress i{display:block;height:100%;background:linear-gradient(90deg,#e8a52c,#ffe48a)}
 
-/* Study Gaming HUD refresh v3 */
-.tool{display:flex!important;align-items:center;gap:10px;text-align:right;min-height:48px;background:linear-gradient(110deg,#101d2bdf,#07111ddd)!important;border:1px solid #c6a35b88!important;border-right:3px solid #d4aa55!important;border-radius:5px!important;box-shadow:0 4px 12px #0008!important;color:#f6e8c5!important;backdrop-filter:blur(5px)}
-.tool-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:5px;background:linear-gradient(145deg,#d8b66c,#76501e);border:1px solid #f8e5a6;color:#fff;font-size:17px;box-shadow:inset 0 1px 3px #fff8,0 2px 5px #0008}
-.tool-label{font-weight:900;letter-spacing:.1px}.tool:active{transform:translateY(1px);filter:brightness(1.2)}
-.map-category-summary{padding:11px 13px;margin-bottom:12px;background:#101e2b;border:1px solid #b9934d66;border-radius:5px;color:#e7dfcf;font-size:13px}
-.map-size-group{margin:12px 0;padding:12px;background:linear-gradient(135deg,#0b1725,#111f2e);border:1px solid #ffffff24;border-radius:7px}
-.map-size-group h3{display:flex;align-items:center;gap:8px;margin:0 0 5px;color:#f4d58c}.map-size-group h3 span{font-size:21px}.map-size-group h3 em{margin-right:auto;font-style:normal;font-size:12px;color:#fff;background:#ffffff20;padding:3px 9px;border-radius:20px}.map-size-group>small{display:block;color:#aeb9c6;margin-bottom:9px}.map-size-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.map-size-choice{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px;background:#1a2a3b;border:1px solid #66788b;border-radius:5px;color:#fff;text-align:right}.map-size-choice b{font-size:13px}.map-size-choice small{color:#c4ced8}.map-size-choice span{font-size:11px;color:#e8c46f}.map-size-choice.active{border:2px solid #e6bf62;background:#293b4d;box-shadow:0 0 0 2px #d5a94a33}
-@media(max-width:700px){.tool{min-height:39px;gap:7px;padding:6px 8px!important}.tool-icon{width:25px;height:25px;flex-basis:25px;font-size:15px}.tool-label{font-size:10px}.map-size-list{grid-template-columns:1fr}}
-
-
-
-.command-tool .tool-icon{color:#75e7f4}.command-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.command-card{background:linear-gradient(145deg,#172638,#0d1521);border:1px solid #ffffff20;border-radius:12px;padding:11px;min-height:105px;display:flex;flex-direction:column;gap:5px}.command-card b{font-size:13px}.command-card small{color:#b9c8d8;font-size:11px;line-height:1.5}.command-card button{margin-top:auto}.command-section{margin:14px 0}.command-section h3{color:var(--gold);font-size:15px}.command-toggle{background:#172638;border:1px solid #ffffff22;color:#fff;border-radius:8px;padding:7px 10px}.command-toggle.on{border-color:#55d9a0;color:#76e7b2}.command-summary{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}.command-summary span{background:#ffffff10;padding:7px 10px;border-radius:8px;font-size:12px}
-
-/* SG 3D presentation upgrade: self-contained CSS, WebView friendly */
-.sg3d-crate-stage{position:relative;height:210px;margin:8px auto 16px;display:grid;place-items:center;perspective:900px;overflow:hidden;border:1px solid #f4c34f55;border-radius:14px;background:radial-gradient(ellipse at 50% 70%,#d99b3040,transparent 48%),linear-gradient(145deg,#0b1724,#172b3d 55%,#080e18);isolation:isolate}
-.sg3d-crate-stage:before{content:"";position:absolute;width:210px;height:36px;bottom:24px;border-radius:50%;background:#f5b83c55;filter:blur(18px);animation:sgGlow 2.2s ease-in-out infinite alternate}
-.sg3d-crate{position:relative;width:104px;height:90px;transform-style:preserve-3d;transform:rotateX(-17deg) rotateY(-28deg);animation:sgCrateFloat 3.6s ease-in-out infinite,sgCrateSpin 10s linear infinite;z-index:2}
-.sg3d-crate .face{position:absolute;display:grid;place-items:center;border:2px solid #ffe49a;background:linear-gradient(145deg,#e5b54f,#8c501a 58%,#48270e);box-shadow:inset 0 0 18px #fff4,0 0 12px #e9ae3c44;color:#fff0b6;font-weight:1000;text-shadow:0 2px 4px #321500}
-.sg3d-crate .front,.sg3d-crate .back{width:104px;height:90px}.sg3d-crate .front{transform:translateZ(32px)}.sg3d-crate .back{transform:rotateY(180deg) translateZ(32px)}
-.sg3d-crate .right,.sg3d-crate .left{width:64px;height:90px;left:20px}.sg3d-crate .right{transform:rotateY(90deg) translateZ(52px)}.sg3d-crate .left{transform:rotateY(-90deg) translateZ(52px)}
-.sg3d-crate .top,.sg3d-crate .bottom{width:104px;height:64px;top:13px}.sg3d-crate .top{transform:rotateX(90deg) translateZ(32px);background:linear-gradient(135deg,#ffe18a,#a96720)}.sg3d-crate .bottom{transform:rotateX(-90deg) translateZ(58px)}
-.sg3d-crate .front:after{content:"SG";font-size:25px;letter-spacing:3px;border:2px solid #ffe9a6;padding:8px 12px;background:#4d2c14aa}
-.sg3d-crate-stage.opening .sg3d-crate{animation:sgCrateOpen 1.05s cubic-bezier(.2,.8,.2,1) forwards}
-.sg3d-crate-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#ffe5a1;font-weight:900;letter-spacing:2px;font-size:11px;text-shadow:0 2px 8px #000}
-.sg3d-sparks{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 35%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 78% 22%,#ffd66b 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 28% 78%,#eab54a 0 2px,transparent 3px);animation:sgSpark 2.4s linear infinite}
-#sgMatchIntro{position:fixed;inset:0;z-index:10050;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#365b70 0,#132637 42%,#050a12 100%);font-family:Tahoma,Arial,sans-serif}
-#sgMatchIntro.show{display:grid;animation:sgIntroFade .35s ease-out}
-#sgMatchIntro .sg-horizon{position:absolute;inset:0;background:linear-gradient(180deg,#07111d00 0 45%,#080e18 100%),repeating-linear-gradient(105deg,transparent 0 70px,#b8d9e811 72px 74px);transform:scale(1.15);animation:sgHorizon 3.2s ease-out both}
-#sgMatchIntro .sg-grid{position:absolute;left:-20%;right:-20%;bottom:-35%;height:75%;background:linear-gradient(#56c9df55 1px,transparent 1px),linear-gradient(90deg,#56c9df55 1px,transparent 1px);background-size:52px 52px;transform:perspective(360px) rotateX(62deg);transform-origin:top;mask-image:linear-gradient(transparent,#000 25%);animation:sgGridMove 1.4s linear infinite}
-#sgMatchIntro .sg-ring{position:absolute;width:min(70vw,420px);aspect-ratio:1;border:1px solid #7ceaff88;border-radius:50%;box-shadow:0 0 35px #43d7ff44,inset 0 0 35px #43d7ff22;animation:sgRing 2.8s ease-out infinite}
-#sgMatchIntro .sg-ring:before,#sgMatchIntro .sg-ring:after{content:"";position:absolute;inset:12%;border:1px dashed #f4c34f88;border-radius:50%}#sgMatchIntro .sg-ring:after{inset:25%;border-style:solid;border-color:#72d9eb66}
-#sgMatchIntro .sg-match-card{position:relative;z-index:2;width:min(88vw,440px);padding:26px 22px;text-align:center;border:1px solid #f5d17a88;border-radius:16px;background:linear-gradient(145deg,#14283adf,#07111deF);box-shadow:0 25px 80px #000a,0 0 35px #4acde733;backdrop-filter:blur(9px);animation:sgCardIn .7s cubic-bezier(.15,.8,.2,1) both}
-#sgMatchIntro .sg-emblem{width:74px;height:74px;margin:0 auto 12px;display:grid;place-items:center;border:2px solid #f5d17a;border-radius:22px;transform:rotate(45deg);background:linear-gradient(135deg,#f4c34f,#754516);box-shadow:0 0 32px #f4c34f66}
-#sgMatchIntro .sg-emblem span{transform:rotate(-45deg);font-size:34px}
-#sgMatchIntro h2{margin:12px 0 5px;color:#ffe4a0;font-size:clamp(22px,5vw,32px);letter-spacing:2px}#sgMatchIntro .sg-mapname{color:#dceaf2;font-size:14px;margin-bottom:18px}
-#sgMatchIntro .sg-load-track{height:8px;border-radius:20px;background:#ffffff20;overflow:hidden;border:1px solid #ffffff20}#sgMatchIntro .sg-load-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#49cce5,#ffe18a);box-shadow:0 0 16px #54dffb;animation:sgLoad 2.35s cubic-bezier(.2,.7,.2,1) forwards}
-#sgMatchIntro .sg-load-caption{display:flex;justify-content:space-between;margin-top:9px;color:#b9cad6;font-size:10px;letter-spacing:1px}
-#sgMatchIntro .sg-skip{margin-top:20px;padding:9px 24px;border:1px solid #f4d17b88;border-radius:7px;background:#f4c34f18;color:#ffe6a6;font-weight:900}
-@keyframes sgGlow{to{opacity:.45;transform:scale(1.3)}}@keyframes sgCrateFloat{0%,100%{translate:0 2px}50%{translate:0 -12px}}@keyframes sgCrateSpin{from{rotate:0deg}to{rotate:360deg}}@keyframes sgCrateOpen{0%{transform:rotateX(-17deg) rotateY(-28deg) scale(1)}45%{transform:rotateX(-65deg) rotateY(35deg) scale(1.18)}100%{transform:rotateX(-17deg) rotateY(390deg) scale(1.28);filter:brightness(1.8) drop-shadow(0 0 24px #ffd76b)}}@keyframes sgSpark{0%{opacity:.25;transform:translateY(8px)}50%{opacity:1}100%{opacity:.25;transform:translateY(-8px)}}@keyframes sgIntroFade{from{opacity:0}to{opacity:1}}@keyframes sgHorizon{from{transform:scale(1.45) translateY(5%);filter:blur(5px)}to{transform:scale(1);filter:blur(0)}}@keyframes sgGridMove{from{background-position:0 0}to{background-position:0 52px}}@keyframes sgRing{0%{transform:scale(.72) rotate(0);opacity:.2}50%{opacity:.85}100%{transform:scale(1.16) rotate(90deg);opacity:0}}@keyframes sgCardIn{from{opacity:0;transform:translateY(40px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes sgLoad{0%{width:0}35%{width:42%}75%{width:78%}100%{width:100%}}
-@media(prefers-reduced-motion:reduce){.sg3d-crate,.sg3d-crate-stage:before,.sg3d-sparks,#sgMatchIntro *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-
-
-/* Android WebView safe rendering: 2.5D visuals without continuous 3D compositing or blur filters. */
-#sgMatchIntro{background:linear-gradient(145deg,#07111d,#17354a 55%,#050a12);backdrop-filter:none!important}
-#sgMatchIntro:before{content:"";position:absolute;width:min(68vw,300px);height:min(68vw,300px);border:2px solid #63d9e855;border-radius:50%;box-shadow:0 0 18px #43d7ff33;pointer-events:none}
-#sgMatchIntro .sg-ring,#sgMatchIntro .sg-grid,#sgMatchIntro .sg-horizon{display:none!important}
-#sgMatchIntro .sg-match-card{backdrop-filter:none!important;box-shadow:0 10px 28px #0009;animation:sgCardIn .35s ease-out both}
-#sgMatchIntro .sg-load-track i{animation:sgLoad .85s linear forwards}
-.sg3d-crate-stage{height:160px;perspective:none;filter:none;contain:layout paint;overflow:hidden}
-.sg3d-crate{width:112px;height:82px;transform:none!important;transform-style:flat!important;animation:sgSafeCrateFloat 2.4s ease-in-out infinite!important;filter:none!important}
-.sg3d-crate .face{display:none!important}
-.sg3d-crate-front{width:112px;height:82px;display:grid;place-items:center;border:3px solid #ffe49a;border-radius:8px;background:linear-gradient(145deg,#f3cf70 0%,#b97825 45%,#60340f 100%);box-shadow:inset 0 0 0 6px #704316,inset 0 0 18px #fff5,0 10px 18px #0008;color:#fff0b6;font-size:25px;font-weight:1000;letter-spacing:4px;text-shadow:0 2px 5px #321500;position:relative}
-.sg3d-crate-front:before,.sg3d-crate-front:after{content:"";position:absolute;top:0;bottom:0;width:10px;background:#ffe49a;box-shadow:0 0 7px #fff5}.sg3d-crate-front:before{left:16px}.sg3d-crate-front:after{right:16px}
-.sg3d-crate-stage.opening .sg3d-crate{animation:sgSafeCrateOpen .65s ease-out forwards!important}
-@keyframes sgSafeCrateFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.025)}}
-@keyframes sgSafeCrateOpen{0%{transform:translateY(0) scale(1)}55%{transform:translateY(-12px) scale(1.12)}100%{transform:translateY(0) scale(1.04)}}
-@media(max-width:900px){#sgMatchIntro .sg-match-card{box-shadow:0 8px 22px #0008}.sg3d-crate-stage:before,.sg3d-sparks{display:none!important}}
-@media(prefers-reduced-motion:reduce){#sgMatchIntro *, .sg3d-crate{animation:none!important;transition:none!important}}
-
-
-</style>
-<style id="lobby-v4-fixes">
-/* PUBG-like lobby sides corrected: the previous rails were mirrored. */
-.left-tools{left:auto!important;right:18px!important;align-items:stretch!important;width:clamp(104px,11vw,142px)!important;gap:5px!important}
-.right-tools{right:auto!important;left:18px!important;align-items:stretch!important;width:clamp(92px,10vw,126px)!important;gap:5px!important}
-.left-tools .tool,.right-tools .tool{min-height:35px!important;padding:6px 8px!important;font-size:clamp(9px,.82vw,11px)!important;gap:6px!important}
-.tool-icon{width:23px!important;height:23px!important;flex:0 0 23px!important;font-size:13px!important;border-radius:3px!important}
-.tool-label{font-size:10px!important}
-/* More room for the actual lobby character in the center. */
-.player-info{left:12%!important;right:auto!important;width:min(23%,270px)!important;bottom:24%!important;padding:9px 11px!important;background:linear-gradient(100deg,#07111dd9,#0a16287a 72%,transparent)!important}
-.player-info h1{font-size:clamp(17px,2.2vw,28px)!important}
-.player-info p{font-size:9px!important}
-.account-level{max-width:205px!important;padding:5px 7px!important;margin-top:5px!important}
-.rank-panel{max-width:205px!important;padding:5px 7px!important;margin-top:5px!important}
-.right-bottom{left:auto!important;right:14%!important;bottom:17%!important}
-.big-start{min-width:clamp(125px,15vw,185px)!important;padding:11px 20px!important;font-size:clamp(19px,2.4vw,28px)!important}
-.map-choice-photo{display:block;width:100%;height:92px;object-fit:cover;border-radius:3px;margin-bottom:8px;border:1px solid #ffffff40}
-.map-size-choice{padding:7px!important;overflow:hidden}
-.map-size-choice img{display:block;width:100%;height:76px;object-fit:cover;border-radius:3px;margin-bottom:6px;border:1px solid #ffffff35}
-.crate-photo{width:min(220px,65vw);height:165px;object-fit:contain;filter:drop-shadow(0 12px 16px #000b);animation:crateFloat 3s ease-in-out infinite}
-.supply-crate-card .ico{height:76px;display:grid;place-items:center}.supply-crate-card .ico img{width:100%;height:76px;object-fit:contain;filter:drop-shadow(0 5px 8px #0008)}
 @media(max-width:700px){
- .left-tools{left:auto!important;right:6px!important;width:88px!important;top:17%!important}
- .right-tools{right:auto!important;left:6px!important;width:82px!important;top:17%!important}
- .left-tools .tool,.right-tools .tool{min-height:29px!important;padding:4px 5px!important;font-size:8px!important}
- .tool-icon{width:19px!important;height:19px!important;flex-basis:19px!important;font-size:11px!important}
- .tool-label{font-size:8px!important}
- .player-info{left:10%!important;width:24%!important;bottom:26%!important;padding:5px 7px!important}
- .player-info h1{font-size:14px!important}.player-info p{font-size:8px!important}
- .right-bottom{right:12%!important;bottom:19%!important}
- .big-start{min-width:100px!important;padding:8px 12px!important;font-size:17px!important}
- .map-size-choice img{height:65px}
+ .player-info{left:7px;bottom:174px;width:42%;padding:7px}
+ .player-info h1{font-size:15px}.player-info p{font-size:8px}
+ .sg-char-stage{width:54vw;top:11%;bottom:162px}
+ .right-bottom{right:8px;bottom:calc(165px + env(safe-area-inset-bottom))}
+ .big-start{min-width:105px;padding:8px 13px;font-size:16px}
+ .bottom-panel{left:6px;right:6px;bottom:58px;min-height:52px;padding:5px;gap:4px}
+ .sg-bottom-dock{width:calc(100% - 12px);justify-content:space-around}
+ .sg-bottom-dock button{min-width:0;flex:1;padding:4px 2px;font-size:8px}
+ .sg-wardrobe-layout{grid-template-columns:1fr}
+ .sg-wardrobe-3d-box{position:relative}
+ #sgModalCharCanvas{height:180px}
+ .map-size-groups{grid-template-columns:1fr}
 }
-@media(orientation:landscape) and (max-height:520px){
- .left-tools{right:7px!important;left:auto!important;top:16%!important;width:96px!important}
- .right-tools{left:7px!important;right:auto!important;top:16%!important;width:88px!important}
- .left-tools .tool,.right-tools .tool{min-height:27px!important;padding:3px 5px!important}
- .tool-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
- .player-info{left:10%!important;width:22%!important;bottom:23%!important}
- .right-bottom{right:12%!important;bottom:17%!important}
-}
-/* Season refresh: reliable map artwork, left-bottom launch controls, animated airdrop */
-.left-tools{right:2%!important;left:auto!important;text-align:right}.right-tools{left:2%!important;right:auto!important}
-.right-bottom{left:2%!important;right:auto!important;bottom:clamp(112px,23vh,190px)!important;z-index:6}
-.bottom-panel{padding-left:2%!important;padding-right:2%!important}
-.map-launch{margin-right:auto!important;margin-left:0!important;order:0}
-.map-open{min-width:145px}
-.map-size-choice img{height:105px!important;object-fit:cover;background:#122638}
-.map-size-choice{overflow:hidden}
-.crate-ticket{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(135deg,#f7e6b2,#ad7b29 48%,#38230d);border:2px solid #f8d77d;clip-path:polygon(5% 0,95% 0,100% 18%,100% 82%,95% 100%,5% 100%,0 82%,0 18%);color:#211707;font-weight:900}
-.airdrop-scene{height:285px;overflow:hidden;position:relative;border:1px solid #ffffff35;border-radius:8px;background:linear-gradient(#6aa5c8,#b8d6df 62%,#3c6748 63%,#172e25);perspective:700px}
-.airdrop-sky{height:100%;position:relative;overflow:hidden}
-.cloud{position:absolute;width:110px;height:28px;border-radius:30px;background:#ffffff8c;filter:blur(2px);top:35px;animation:cloudDrift 9s linear infinite}.cloud:before,.cloud:after{content:'';position:absolute;background:inherit;border-radius:50%;width:45px;height:42px;top:-18px;left:18px}.cloud:after{left:55px;top:-10px;width:35px;height:30px}.c2{top:82px;left:65%;transform:scale(.7);animation-duration:13s}
-.parachute{position:absolute;z-index:2;top:-120px;left:calc(50% - 55px);width:110px;height:58px;border-radius:100px 100px 8px 8px;background:repeating-linear-gradient(90deg,#c83b32 0 22px,#eee2bd 22px 44px);border:3px solid #f5e7c2;animation:dropIn 3.2s cubic-bezier(.2,.6,.25,1) forwards}
-.parachute i,.parachute b,.parachute em{position:absolute;top:48px;width:2px;height:72px;background:#f6e6c4;left:20px;transform:rotate(-15deg);transform-origin:top}.parachute b{left:55px;transform:none}.parachute em{left:88px;transform:rotate(15deg)}.parachute span{position:absolute;top:52px;left:53px;width:3px;height:70px;background:#fff}
-.airdrop-box{position:absolute;z-index:3;top:115px;left:calc(50% - 34px);width:68px;height:54px;background:linear-gradient(135deg,#e5b54e,#714016);border:3px solid #ffe49b;box-shadow:0 14px 20px #0008;transform:rotate(-7deg);animation:boxLand 3.2s ease-in forwards}.airdrop-box i{position:absolute;left:27px;top:0;bottom:0;width:10px;background:#4b2d18}.airdrop-box b{position:absolute;left:0;right:0;top:17px;height:7px;background:#f8d778}.airdrop-box em{position:absolute;inset:4px;border:1px solid #ffe8a2}.airdrop-box strong{position:absolute;top:16px;left:22px;color:#fff4c0;font-size:13px}
-@keyframes dropIn{0%{top:-100px;transform:rotate(-4deg)}70%{top:55px;transform:rotate(3deg)}85%,100%{top:48px;transform:rotate(0)}}@keyframes boxLand{0%{top:110px;transform:translateY(-90px) rotate(-7deg)}75%{top:135px;transform:translateY(35px) rotate(5deg)}100%{top:142px;transform:translateY(0) rotate(0)}}@keyframes cloudDrift{from{translate:-140px 0}to{translate:420px 0}}
-.airdrop-caption{text-align:center;position:absolute;bottom:8px;width:100%;font-size:10px;letter-spacing:2px;color:#fff;text-shadow:0 2px 5px #000}
-.reward-win{display:flex;align-items:center;gap:10px;text-align:right;padding:12px;margin-top:8px;background:linear-gradient(90deg,#172c3b,#263c4c);border:1px solid #d8b45b66;border-radius:6px}.reward-win span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b88935;color:#17100a;font-weight:900}.reward-win b{flex:1;color:#ffe3a0}.reward-win small{color:#aab8c4;font-size:9px}.reward-wallet{margin-top:12px;color:#f4d58c;font-weight:900}
-.task-tabs{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#16283b;border:1px solid #ffffff30;border-radius:6px}.task-tabs span,.task-card small{color:#aebdca;font-size:10px}.task-grid{display:grid;gap:8px;margin:10px 0}.task-card{display:flex;align-items:center;gap:10px;padding:12px;background:#102033;border:1px solid #ffffff22;border-radius:6px}.task-icon{font-size:25px}.task-copy{flex:1}.task-copy b,.task-copy small{display:block}.task-progress{height:6px;background:#ffffff20;border-radius:8px;margin-top:7px;overflow:hidden}.task-progress i{display:block;height:100%;background:linear-gradient(90deg,#3bc7d8,#f0bd50)}.task-state{font-size:10px;color:#f0ce79;white-space:nowrap}.achievement-section{margin-bottom:18px}.achievement-section h3{color:#f2d17f;border-bottom:1px solid #ffffff25;padding-bottom:8px}
-@media(max-width:700px){.right-bottom{left:2%!important;right:auto!important;bottom:clamp(116px,27vh,190px)!important}.map-launch{min-width:125px}.map-open{min-width:125px;padding:8px}.map-size-choice img{height:82px!important}.task-card{padding:9px}.task-state{font-size:9px}}
-@media(orientation:landscape) and (max-height:520px){.right-bottom{left:2%!important;right:auto!important;bottom:20%!important}.map-launch{min-width:120px}.map-size-choice img{height:72px!important}}
-
-
-.crate-ticket{min-height:42px;max-width:150px;justify-content:center;font-size:9px;letter-spacing:.5px;box-shadow:0 5px 12px #0007;white-space:nowrap}.crate-ticket span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#6e4a16;color:#ffe7a0;font-size:12px}.premium-ticket{background:linear-gradient(135deg,#d9e5f0,#54718e 48%,#182b47);color:#071321;border-color:#c6e2fa}.premium-ticket span{background:#233c5d;color:#d9efff}.supply-ticket{background:linear-gradient(135deg,#e7e9df,#a33a32 48%,#57211e);color:#fff;border-color:#f1c3a8}.supply-ticket span{background:#712c25;color:#fff}
-</style>
-<style id="sg-offline-refresh-v1">
-#app{background-color:#08111d!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important}
-.hud{isolation:isolate}.topline{box-shadow:0 8px 28px #0005}.tool,.big-start,.map-open,.match-controls button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}.tool:active,.big-start:active,.map-open:active,.match-controls button:active{transform:translateY(1px) scale(.98)}
-.sg-local-crate{display:grid;place-items:center;font-size:94px;filter:drop-shadow(0 12px 14px #0009)}
-.sg-focus-tool{border-color:#6be2e9!important;border-right-color:#6be2e9!important;color:#e9fcff!important;background:linear-gradient(100deg,#0b2635ed,#123b4bed)!important}
-#sgFocusOverlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(3,8,16,.92);overflow:auto}
-#sgFocusOverlay.open{display:flex;animation:sgFocusIn .2s ease both}@keyframes sgFocusIn{from{opacity:0}to{opacity:1}}
-.sg-focus-card{width:min(760px,100%);max-height:94dvh;overflow:auto;border:1px solid #6be2e966;border-radius:16px;background:linear-gradient(145deg,#142b3b,#091321 70%);box-shadow:0 20px 70px #000b;padding:16px;color:#fff}
-.sg-focus-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff25;padding-bottom:12px;margin-bottom:12px}.sg-focus-head h2{font-size:20px;color:#ffe08a;margin:0}.sg-focus-close{border:1px solid #ffffff44;background:#5b2933;padding:8px 12px;border-radius:8px;color:#fff}
-.sg-focus-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sg-focus-stat{background:#ffffff0c;border:1px solid #ffffff20;border-radius:10px;padding:10px;text-align:center}.sg-focus-stat small{display:block;color:#b8c7d5;font-size:10px}.sg-focus-stat b{display:block;color:#ffe08a;font-size:20px;margin-top:5px;font-variant-numeric:tabular-nums}
-.sg-focus-section{margin-top:12px;padding:12px;border:1px solid #ffffff20;border-radius:11px;background:#07132199}.sg-focus-section h3{margin:0 0 10px;color:#73e2ed;font-size:14px}.sg-focus-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sg-focus-actions{display:flex;gap:7px;flex-wrap:wrap}.sg-focus-btn{border:1px solid #ffffff35;border-radius:8px;background:#203b52;padding:9px 12px;color:#fff;font-weight:800}.sg-focus-btn.gold{background:linear-gradient(135deg,#ffe69a,#c78a2b);color:#201707;border:0}.sg-focus-btn:disabled{opacity:.45}.sg-focus-progress{height:9px;border-radius:20px;background:#ffffff1b;overflow:hidden;margin:7px 0 10px}.sg-focus-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#39c5d8,#f5ca69);border-radius:20px;transition:width .25s}.sg-focus-mission{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:12px}.sg-focus-mission:last-child{border:0}.sg-focus-mission b{margin-right:auto;color:#ffe08a}.sg-focus-note{font-size:11px;color:#aebdca;line-height:1.6}.sg-focus-input{width:76px!important;margin:0!important;padding:7px!important}.sg-focus-timer{font-size:clamp(32px,8vw,52px);font-weight:1000;color:#ffe08a;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:2px;margin:5px 0}.sg-focus-pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#1b4b50;color:#aaf3e8}.sg-focus-offline{color:#a7f0c1}.sg-focus-online{color:#9adcf5}
-@media(max-width:560px){.sg-focus-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sg-focus-card{padding:12px}.sg-focus-head h2{font-size:17px}}
-@media(prefers-reduced-motion:reduce){.sg-focus-card,.sg-focus-progress i,.tool,.big-start{animation:none!important;transition:none!important}}
-</style>
-
-<style id="sg-premium-ui-v5">
-#app{background-position:center 48%!important;background-size:cover!important;isolation:isolate}
-#app:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,#030812a8 0%,#03081240 42%,#03081212 72%),linear-gradient(0deg,#030812bd 0%,transparent 42%,#03081275 100%)}
-.hud{z-index:1;padding:clamp(7px,1.25vw,16px)!important}
-.topline{align-items:center!important}.brand{font-size:clamp(13px,1.8vw,23px)!important}.brand small{font-size:8px!important}.wallet{gap:5px!important}.wallet span{font-size:9px!important;padding:5px 7px!important;border-radius:5px;background:#071321c9;border:1px solid #ffffff2b}
-.left-tools,.right-tools{gap:4px!important}.left-tools .tool,.right-tools .tool{min-height:31px!important;padding:4px 7px!important;clip-path:none!important;border-radius:5px!important;background:linear-gradient(100deg,#071321e8,#10263ae8)!important;box-shadow:0 4px 12px #0005!important}.tool-icon{font-size:14px!important}.tool-label{font-size:9px!important}
-.player-info{background:linear-gradient(90deg,#06111ddd,#06111d88 80%,transparent)!important;backdrop-filter:blur(3px);border-left:2px solid #f4c34f;padding:8px 10px!important}.player-info h1{font-size:clamp(15px,2vw,25px)!important;margin:3px 0!important}.player-info p{font-size:9px!important}.account-level,.rank-panel{max-width:180px!important}
-.big-start{border:1px solid #ffe49b!important;border-radius:6px!important;background:linear-gradient(110deg,#ffe59b,#c78b2d 55%,#754414)!important;color:#201505!important;text-shadow:none!important;box-shadow:0 7px 22px #0008,0 0 22px #f6c85a44!important;font-weight:1000!important}
-.bottom-panel{min-height:86px!important;padding:8px 2% max(7px,env(safe-area-inset-bottom))!important;background:linear-gradient(0deg,#03070df7,#07111de8 78%,#07111d00)!important}.map-open{border-radius:5px!important}.matchbar{gap:8px!important}.pages,.timer{font-size:10px!important}
-.sg-bottom-dock{position:absolute;z-index:12;left:50%;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 5px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;background:#071321e8;border:1px solid #ffffff3b;border-radius:12px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(12px)}
-.sg-bottom-dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:54px;padding:4px 7px;border:0;border-radius:7px;background:transparent;color:#eaf1f8;font-size:9px;font-weight:800}.sg-bottom-dock button:active{background:#f4c34f33}.sg-bottom-dock i{font-style:normal;font-size:17px;line-height:1.1}
-/* The old build forced users to rotate the phone and covered the entire app. */
-.portrait-hint{display:none!important}
-#modal{z-index:30!important;padding:12px!important;background:#030812ed!important;backdrop-filter:blur(12px)!important}.modal-inner{width:min(850px,100%)!important;max-width:850px!important;margin:0 auto!important}.modal-head{position:sticky;top:-12px;z-index:5;background:#081321f5;padding:10px 0!important}.modal-head h2{font-size:17px!important}
-.sg-inventory{color:#f5f7fb}.sg-inv-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #d6ad5966;border-radius:9px;background:linear-gradient(110deg,#172d42,#091522);margin-bottom:10px}.sg-inv-head small{color:#9db3c6;font-size:9px;letter-spacing:2px}.sg-inv-head h2{font-size:18px;margin:3px 0;color:#ffe2a0}.sg-inv-head>span{font-size:12px;color:#ffdf91;font-weight:900}.sg-inv-tabs{display:flex;gap:5px;overflow-x:auto;padding:3px 0 9px}.sg-inv-tab{flex:1;min-width:76px;padding:9px 6px;border:1px solid #ffffff2c;border-radius:6px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800;white-space:nowrap}.sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}.sg-wardrobe-preview{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:10px;border-radius:9px;background:radial-gradient(circle at 20% 40%,#2c668044,transparent 55%),linear-gradient(110deg,#10283b,#091522);border:1px solid #6ed6e544}.sg-avatar{width:66px;height:66px;display:grid;place-items:center;font-size:42px;border-radius:8px;background:linear-gradient(145deg,#233d50,#09131f);border:1px solid #ffffff30}.sg-wardrobe-preview b,.sg-wardrobe-preview small{display:block}.sg-wardrobe-preview b{color:#ffe5a0}.sg-wardrobe-preview small{font-size:10px;color:#b6c6d5;margin-top:4px}.sg-inv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sg-inv-item{min-width:0;padding:10px 7px;text-align:center;border:1px solid #ffffff24;border-radius:8px;background:linear-gradient(145deg,#172b3c,#091522)}.sg-inv-item.locked{border-color:#d7b45a55}.sg-inv-art{height:66px;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle,#d7b45a22,transparent 70%);margin-bottom:5px}.sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:4px}.sg-equip{width:100%;padding:7px 3px;border:1px solid #6dd7d788;border-radius:5px;background:#123d45;color:#c9fff7;font-size:10px;font-weight:900}.sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}.sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}.sg-voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sg-voucher{display:grid;gap:5px;padding:13px;border-radius:8px;background:linear-gradient(145deg,#243a4e,#0b1724);border:1px solid #ffffff28}.sg-voucher span{font-size:26px}.sg-voucher b{font-size:12px}.sg-voucher strong{font-size:25px;color:#ffe09a}.sg-voucher small,.sg-inv-note{font-size:10px;color:#b3c3d2}.sg-voucher.premium{border-color:#75d9e477}.sg-crate-row{display:flex;align-items:center;gap:10px;padding:12px;margin:7px 0;border-radius:8px;background:#102237;border:1px solid #ffffff22}.sg-crate-row>span{font-size:28px}.sg-crate-row div{flex:1}.sg-crate-row b,.sg-crate-row small{display:block}.sg-crate-row small{font-size:10px;color:#b5c4d2;margin-top:4px}.sg-crate-row button{padding:8px 14px;border:0;border-radius:5px;background:#d7a844;color:#1e1607;font-weight:900}
-@media(orientation:portrait){.topline{align-items:flex-start!important}.brand{max-width:45vw}.wallet{display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:52vw}.left-tools{top:20%!important;right:7px!important;left:auto!important;width:92px!important}.right-tools{top:20%!important;left:7px!important;right:auto!important;width:78px!important}.left-tools .tool,.right-tools .tool{min-height:30px!important;padding:4px 5px!important}.tool-label{font-size:8px!important}.tool-icon{width:18px!important;height:18px!important;flex-basis:18px!important}.player-info{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:28%!important;top:auto!important;width:48%!important;text-align:center!important;background:#071321a8!important;border:1px solid #ffffff2b!important;border-radius:8px;padding:7px!important}.player-info h1{font-size:15px!important}.player-info p{font-size:8px!important}.account-level,.rank-panel{margin:5px auto!important}.right-bottom{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:19%!important}.big-start{min-width:125px!important;font-size:18px!important;padding:8px 15px!important}.bottom-panel{min-height:90px!important;display:block!important;padding:7px 7px 58px!important}.map-launch{min-width:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}.map-open{min-width:0!important;padding:7px!important;font-size:10px!important}.map-launch small{font-size:8px!important}.matchbar{display:flex!important;justify-content:space-between!important;gap:4px!important}.match-controls button{padding:5px!important;font-size:9px!important}.sg-bottom-dock{bottom:calc(max(5px,env(safe-area-inset-bottom)) + 2px);width:min(94vw,370px);justify-content:space-around}.sg-bottom-dock button{min-width:0;flex:1;font-size:8px}.sg-bottom-dock i{font-size:15px}.season-dock{display:none!important}.sg-inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-height:520px) and (orientation:landscape){.sg-bottom-dock{bottom:4px;left:50%;transform:translateX(-50%)}.sg-bottom-dock button{padding:2px 6px}.bottom-panel{padding-bottom:48px!important}.player-info{bottom:23%!important}.right-bottom{bottom:20%!important}}
-@media(prefers-reduced-motion:reduce){.sg-bottom-dock *{transition:none!important}}
-</style>
-<style id="sg-final-redesign">/* STUDY GAMING — full-screen lobby redesign */
-#app{background-image:linear-gradient(90deg,rgba(3,8,15,.72),rgba(3,8,15,.12) 48%,rgba(3,8,15,.20)),linear-gradient(0deg,rgba(3,8,15,.86),transparent 42%),url('./1796969112823.jpg')!important;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important}
-.hud{padding:12px 16px 0!important}
-.topline{left:14px!important;right:14px!important;top:10px!important;padding:7px 11px!important;background:linear-gradient(90deg,rgba(5,13,23,.88),rgba(5,13,23,.45))!important;border:1px solid #ffffff26!important;border-left:2px solid var(--gold)!important;backdrop-filter:blur(8px)}
-.brand{font-size:clamp(13px,1.8vw,21px)!important}.brand small{font-size:8px!important;letter-spacing:2px!important}
-.wallet span{min-width:unset!important;padding:5px 9px!important;font-size:10px!important;border-radius:3px!important}
-.left-tools,.right-tools{display:none!important}
-.player-info{left:4%!important;right:auto!important;top:auto!important;bottom:22%!important;width:min(28vw,310px)!important;padding:12px 14px!important;text-align:left!important;background:linear-gradient(90deg,rgba(4,12,22,.78),rgba(4,12,22,.15))!important;border-left:2px solid var(--gold)!important;border-right:0!important;clip-path:none!important;backdrop-filter:blur(4px)}
-.player-info h1{font-size:clamp(18px,2.2vw,30px)!important;margin:5px 0!important}.player-info p{font-size:11px!important}.account-level,.rank-panel{max-width:230px!important;padding:6px 8px!important;margin-top:6px!important}.account-level-head,.rank-panel small{font-size:9px!important}.rank-panel .rank{font-size:13px!important}
-.right-bottom{left:auto!important;right:4%!important;bottom:calc(112px + env(safe-area-inset-bottom))!important;z-index:9!important}
-.big-start{min-width:150px!important;padding:10px 24px!important;font-size:clamp(18px,2vw,25px)!important;border-radius:3px!important;clip-path:polygon(5% 0,100% 0,100% 78%,94% 100%,0 100%,0 20%)!important;box-shadow:0 5px 18px #0009,0 0 22px #eab94b44!important}
-.bottom-panel{left:14px!important;right:14px!important;bottom:58px!important;min-height:58px!important;padding:7px 9px!important;gap:8px!important;background:linear-gradient(90deg,rgba(4,11,20,.92),rgba(4,11,20,.70))!important;border:1px solid #ffffff24!important;border-bottom:2px solid #d7ad59!important;border-radius:4px!important;align-items:center!important;backdrop-filter:blur(8px)}
-.map-launch{min-width:130px!important;max-width:190px!important}.map-open{padding:7px 9px!important;font-size:11px!important}.map-launch>small{font-size:8px!important}.matchbar{min-height:42px!important;padding:4px 7px!important;border:0!important;background:transparent!important}.pages{font-size:9px!important}.pages b{display:inline-block;margin:0 5px;font-size:13px}.pagebtn{padding:4px 6px!important;font-size:9px!important}.timer{min-width:65px!important}.timer b{font-size:20px!important}.timer small,.status{font-size:8px!important}.match-controls button{padding:6px 8px!important;font-size:9px!important}
-.sg-bottom-dock{left:50%!important;bottom:max(7px,env(safe-area-inset-bottom))!important;gap:3px!important;padding:4px!important;border-radius:5px!important;background:rgba(5,13,23,.94)!important;border:1px solid #d7ad5966!important;box-shadow:0 5px 20px #000b!important;backdrop-filter:blur(10px)}
-.sg-bottom-dock button{min-width:66px!important;padding:4px 7px!important;gap:1px!important;font-size:9px!important;border-radius:3px!important}.sg-bottom-dock button i{font-size:16px!important}.sg-bottom-dock button:active,.sg-bottom-dock button:focus-visible{background:#d7ad5930!important;outline:1px solid var(--gold)}
-.season-dock{left:16px!important;right:auto!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;transform:none!important;padding:3px 8px 3px 3px!important;border-radius:4px!important}.season-ring{width:32px!important;height:32px!important}.season-caption{font-size:9px!important}.sound-toggle{right:16px!important;bottom:calc(68px + env(safe-area-inset-bottom))!important;width:31px!important;height:31px!important}
-#modal{padding:0!important;background:rgba(3,8,15,.94)!important;backdrop-filter:blur(12px)!important;overflow:hidden!important}
-.modal-inner{width:min(900px,100%)!important;height:100%!important;max-width:900px!important;margin:0 auto!important;padding:12px 14px max(14px,env(safe-area-inset-bottom))!important;overflow-y:auto!important;overscroll-behavior:contain!important}
-.modal-head{top:-12px!important;margin:0 0 10px!important;padding:8px 0!important;background:rgba(6,15,26,.97)!important;border-bottom:1px solid #d7ad5944!important}.modal-head h2{font-size:16px!important}.close{padding:6px 10px!important;font-size:11px!important}
-.sg-inv-head{padding:7px 9px!important;margin-bottom:7px!important}.sg-inv-head h2{font-size:15px!important}.sg-inv-tab{padding:7px 9px!important;font-size:10px!important}.sg-inv-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;gap:7px!important}.sg-inv-item{padding:8px!important;min-height:120px!important}.sg-inv-art{min-height:55px!important;font-size:32px!important}.sg-inv-item b{font-size:11px!important}.sg-inv-item small{font-size:9px!important}.sg-inv-item button{padding:6px!important;font-size:10px!important}
-@media(max-width:700px){
- #app{background-position:58% center!important}
- .hud{padding:7px 7px 0!important}
- .topline{left:6px!important;right:6px!important;top:6px!important;padding:5px 7px!important}.brand{font-size:12px!important}.brand small{font-size:6px!important;letter-spacing:1px!important}.wallet{gap:3px!important}.wallet span{padding:4px 5px!important;font-size:8px!important}.wallet b{margin-inline-start:2px!important}
- .player-info{left:7px!important;bottom:174px!important;width:43%!important;padding:7px!important;background:linear-gradient(90deg,rgba(3,9,17,.74),rgba(3,9,17,.1))!important}.player-info .season{font-size:7px!important;letter-spacing:1px!important}.player-info h1{font-size:16px!important}.player-info p{font-size:8px!important}.account-level,.rank-panel{max-width:145px!important;padding:4px 5px!important;margin-top:4px!important}.account-level-head,.account-level small,.rank-panel small{font-size:7px!important}.account-level-track{height:4px!important}.rank-panel .rank{font-size:10px!important}
- .right-bottom{right:8px!important;bottom:calc(165px + env(safe-area-inset-bottom))!important}.big-start{min-width:105px!important;padding:8px 13px!important;font-size:16px!important}
- .bottom-panel{left:6px!important;right:6px!important;bottom:58px!important;min-height:52px!important;padding:5px!important;gap:4px!important}.map-launch{min-width:82px!important;max-width:100px!important}.map-open{padding:6px 5px!important;font-size:9px!important}.map-open span{font-size:7px!important}.map-launch>small{font-size:7px!important}.matchbar{gap:3px!important;padding:2px!important}.pages{font-size:7px!important}.pages b{font-size:10px!important;margin:0 2px}.pagebtn{padding:3px 4px!important;font-size:7px!important}.timer{min-width:43px!important}.timer b{font-size:15px!important}.timer small,.status{font-size:7px!important}.match-controls{display:flex!important;gap:2px!important}.match-controls button{padding:5px 4px!important;font-size:7px!important}
- .sg-bottom-dock{width:calc(100% - 12px)!important;justify-content:space-around!important;bottom:max(5px,env(safe-area-inset-bottom))!important}.sg-bottom-dock button{min-width:0!important;flex:1!important;padding:4px 2px!important;font-size:8px!important}.sg-bottom-dock button i{font-size:15px!important}
- .season-dock{left:7px!important;bottom:calc(115px + env(safe-area-inset-bottom))!important}.sound-toggle{right:7px!important;bottom:calc(115px + env(safe-area-inset-bottom))!important}
- .modal-inner{padding:8px 9px max(12px,env(safe-area-inset-bottom))!important}.sg-inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-height:430px) and (orientation:landscape){.player-info{bottom:18%!important}.bottom-panel{bottom:54px!important}.right-bottom{bottom:calc(110px + env(safe-area-inset-bottom))!important}.season-dock,.sound-toggle{bottom:62px!important}.sg-bottom-dock{bottom:4px!important}}
 </style>
 </head><body>
 <div id="intro"><div class="intro-title">STUDY GAMING<small>LAND • STUDY • LEVEL UP</small></div></div>
 <div id="app"><div class="hud">
- <div class="topline"><div class="brand">STUDY GAMING<small>SEASON 01 • PHARMACY BATTLE</small></div><div class="wallet"><span>BP <b id="bp">1200</b></span><span>Silver <b id="silver">800</b></span><span>🎟 <b id="tickets">0</b></span></div></div>
- <div class="player-info"><div class="season">SURVIVOR • STUDY EDITION</div><h1>مستعد للتحدي؟</h1><p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p><div class="account-level"><div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">0 / 100</strong></div><div class="account-level-track"><i id="accountLevelBar"></i></div><small id="accountXpText">0 / 100 XP إلى المستوى التالي</small></div><div class="rank-panel"><small>SEASON RANK</small><div class="rank" id="rank">برونزي V</div><small>نقاط الموسم: <b id="points">0</b></small><div class="bar"><i id="rankbar"></i></div></div></div>
- <div class="left-tools"><button class="tool chest-tool" onclick="openPanel('crates')"><span class="tool-icon">🎁</span><span class="tool-label">الصناديق</span></button><button class="tool" onclick="openPanel('shop')"><span class="tool-icon">🛒</span><span class="tool-label">المتجر</span></button><button class="tool" onclick="openPanel('inventory')"><span class="tool-icon">🎒</span><span class="tool-label">المخزون</span></button><button class="tool" onclick="openPanel('pass')"><span class="tool-icon">🏅</span><span class="tool-label">الرويال باس</span></button><button class="tool" onclick="openPanel('tasks')"><span class="tool-icon">🏆</span><span class="tool-label">المهام والإنجازات</span></button></div>
- <div class="right-tools"><button class="tool" onclick="openPanel('profile')"><span class="tool-icon">👤</span><span class="tool-label">الملف الشخصي</span></button><button class="tool" onclick="openPanel('settings')"><span class="tool-icon">⚙️</span><span class="tool-label">الإعدادات</span></button><button class="tool command-tool" onclick="openPanel('command')"><span class="tool-icon">🛰️</span><span class="tool-label">مركز القيادة</span></button></div>
+ <div class="topline">
+  <div class="brand">STUDY GAMING<small>SEASON 01 • PHARMACY BATTLE</small></div>
+  <div class="wallet"><span>BP <b id="bp">1200</b></span><span>Silver <b id="silver">800</b></span><span>🎟 <b id="tickets">0</b></span></div>
+ </div>
+
+ <!-- 3D Character Viewport in Lobby Center -->
+ <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية">
+  <canvas id="sgCharCanvas"></canvas>
+  <div class="sg-char-pedestal"></div>
+  <div class="sg-char-hint">↻ اسحب لتدوير الشخصية 3D</div>
+ </div>
+
+ <div class="player-info">
+  <div class="season">SURVIVOR • STUDY EDITION</div>
+  <h1 id="lobbyPlayerTitle">مستعد للتحدي؟</h1>
+  <p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
+  <div class="account-level">
+   <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">0 / 100</strong></div>
+   <div class="account-level-track"><i id="accountLevelBar"></i></div>
+   <small id="accountXpText">0 / 100 XP إلى المستوى التالي</small>
+  </div>
+  <div class="rank-panel">
+   <small>SEASON RANK</small>
+   <div class="rank" id="rank">برونزي V</div>
+   <small>نقاط الموسم: <b id="points">0</b></small>
+   <div class="bar"><i id="rankbar"></i></div>
+  </div>
+ </div>
+
  <div class="right-bottom"><button class="big-start" onclick="startRound()">▶ START</button></div>
- <div class="bottom-panel"><div class="map-launch"><button class="map-open" onclick="openPanel('maps')">🗺 الخرائط <span>اختيار ساحة الدراسة ▾</span></button><small id="mapName">Pharmaceutical Organic Chemistry</small></div><div class="matchbar"><div class="pages">الصفحات المنجزة<b id="kills">0</b><button class="pagebtn" onclick="addPage()">+ صفحة</button></div><div class="timer"><b id="clock">00:00</b><small id="status">اختر الخريطة ثم ابدأ الجولة</small></div><div class="match-controls"><button class="finish" onclick="finishRound()">إنهاء</button><button class="exit" onclick="exitRound()">خروج −50</button></div></div></div>
- <button class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0/100</b></span><span class="season-caption">الموسم</span></button><button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button><nav class="sg-bottom-dock" aria-label="قائمة اللعبة السفلية">
- <button onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
- <button onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
- <button onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
- <button onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
- <button onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
-</nav>
-<div class="portrait-hint"><div>↻</div><b>اقلب الهاتف للوضع الأفقي</b><small>لأفضل تجربة لعب في Study Gaming</small></div>
- </div><div class="calibration" id="cal"><div class="cal-note">وضع معايرة الواجهة — اضغط إيقاف للعودة</div></div><div class="toast" id="toast"></div>
- <div id="loginScreen" class="game-overlay"><div class="login-card"><div class="login-emblem">SG</div><div class="login-title">STUDY GAMING</div><p>ساحة المعركة الدراسية</p><label>اسم اللاعب</label><input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب"><div class="login-loading"><i id="loginLoadBar"></i></div><small id="loginHint">تهيئة بيانات اللاعب...</small><button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button></div></div>
- <div id="battleScreen" class="game-overlay battle-overlay"><div class="battle-hud"><div class="battle-top"><span>⚔ STUDY BATTLE</span><span id="battleMap">الخريطة</span><span id="battlePhase">المعركة جارية</span></div><div class="battle-center"><div class="battle-pulse">MISSION IN PROGRESS</div><h1>لقد بدأت المعركة</h1><div class="battle-clock"><b id="battleElapsed">00:00</b><span>الوقت المنقضي</span><b id="battleRemaining">70:00</b><span>الوقت المتبقي</span></div><div class="battle-progress"><i id="battleProgress"></i></div><div class="battle-stats"><span>صفحات الجولة <b id="battlePages">0</b></span><span>الهدف <b id="battleGoal">70 دقيقة</b></span></div></div><div class="battle-actions"><button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button><button class="btn" onclick="returnToStudy()">العودة للواجهة</button><button class="btn red" onclick="exitRound()">انسحاب −50</button></div></div></div>
- <div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">الملف الشخصي</h2><button class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
+
+ <div class="bottom-panel">
+  <div class="map-launch"><button class="map-open" onclick="openPanel('maps')">🗺 الخرائط <span>اختيار ساحة الدراسة ▾</span></button><small id="mapName">Pharmaceutical Organic Chemistry</small></div>
+  <div class="matchbar">
+   <div class="pages">الصفحات المنجزة<b id="kills">0</b><button class="pagebtn" onclick="addPage()">+ صفحة</button></div>
+   <div class="timer"><b id="clock">00:00</b><small id="status">اختر الخريطة ثم ابدأ الجولة</small></div>
+   <div class="match-controls"><button class="finish" onclick="finishRound()">إنهاء</button><button class="exit" onclick="exitRound()">خروج −50</button></div>
+  </div>
+ </div>
+
+ <button class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0/100</b></span><span class="season-caption">الموسم</span></button>
+ <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+
+ <nav class="sg-bottom-dock" aria-label="قائمة اللعبة السفلية">
+  <button onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
+  <button onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
+  <button onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
+  <button onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
+  <button onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
+  <button onclick="openPanel('profile')"><i>👤</i><span>الملف</span></button>
+  <button onclick="openPanel('settings')"><i>⚙️</i><span>الإعدادات</span></button>
+ </nav>
 </div>
-<div id="sgRuntimeError" style="display:none;position:fixed;z-index:99999;left:8px;right:8px;bottom:8px;padding:12px;background:#4b1720;color:#fff;border:1px solid #ff8795;border-radius:8px;font:13px Tahoma;direction:rtl"></div>
+
+<div class="toast" id="toast"></div>
+<div id="loginScreen" class="game-overlay"><div class="login-card"><div class="login-emblem">SG</div><div class="login-title">STUDY GAMING</div><p>ساحة المعركة الدراسية</p><label>اسم اللاعب</label><input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب"><div class="login-loading"><i id="loginLoadBar"></i></div><small id="loginHint">تهيئة بيانات اللاعب...</small><button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button></div></div>
+<div id="battleScreen" class="game-overlay battle-overlay"><div class="battle-hud"><div class="battle-top"><span>⚔ STUDY BATTLE</span><span id="battleMap">الخريطة</span><span id="battlePhase">المعركة جارية</span></div><div class="battle-center"><div class="battle-pulse">MISSION IN PROGRESS</div><h1>لقد بدأت المعركة</h1><div class="battle-clock"><b id="battleElapsed">00:00</b><span>الوقت المنقضي</span><b id="battleRemaining">70:00</b><span>الوقت المتبقي</span></div><div class="battle-progress"><i id="battleProgress"></i></div><div class="battle-stats"><span>صفحات الجولة <b id="battlePages">0</b></span><span>الهدف <b id="battleGoal">70 دقيقة</b></span></div></div><div class="battle-actions"><button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button><button class="btn" onclick="returnToStudy()">العودة للواجهة</button><button class="btn red" onclick="exitRound()">انسحاب −50</button></div></div></div>
+<div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">الملف الشخصي</h2><button class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
 
 <script>
-(()=>{'use strict';const localStorage=(()=>{const mem=Object.create(null);let native=null;try{native=window.localStorage;const probe='__sg_probe_'+Date.now();native.setItem(probe,'1');native.removeItem(probe)}catch(e){native=null}return{getItem(k){try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){native=null}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem(k,v){v=String(v);try{if(native){native.setItem(k,v);return}}catch(e){native=null}mem[k]=v},removeItem(k){try{if(native){native.removeItem(k);return}}catch(e){native=null}delete mem[k]}}})();const $=id=>document.getElementById(id);let maps=[{name:'Pharmaceutical Organic Chemistry',mins:70,bonus:20},{name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20},{name:'Medicinal Plants',mins:65,bonus:15},{name:'Pharmacy orientation',mins:65,bonus:15}];try{let sm=JSON.parse(localStorage.getItem('studyGamingMaps')||'null');if(Array.isArray(sm)&&sm.length)maps=sm}catch(e){};const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];const subs=['V','IV','III','II','I'];const defaults={bp:1200,silver:800,points:0,kills:0,rounds:0,supply:0,accountLevel:0,accountXp:0,accountXpTotal:0,normal:0,premium:0,map:0,avgPageSec:10,rewardPool:[{title:'20 Silver',weight:30},{title:'50 BP',weight:25},{title:'قسيمة صندوق عادي',weight:15},{title:'قسيمة صندوق مميز',weight:8},{title:'40 Silver',weight:12},{title:'100 BP',weight:7},{title:'مكافأة نادرة • 150 Silver',weight:3}],passPremium:false,claimedPass:[],items:[{id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},{id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'},{id:'r',title:'جلسة قراءة إضافية',cur:'silver',price:140,icon:'📚'},{id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'}]};let st;try{st={...defaults,...JSON.parse(localStorage.getItem('studyGamingFull')||'{}')}}catch(e){st={...defaults}}if(localStorage.getItem('studyGamingAccountReset_v2')!=='done'){st.accountLevel=0;st.accountXp=0;st.accountXpTotal=0;localStorage.setItem('studyGamingFull',JSON.stringify(st));localStorage.setItem('studyGamingAccountReset_v2','done')}if(localStorage.getItem('studyGamingSeasonReset_v3')!=='done'){
- st.points=0;st.claimedPass=[];localStorage.setItem('studyGamingFull',JSON.stringify(st));localStorage.setItem('studyGamingSeasonReset_v3','done');
+(()=>{'use strict';
+const localStorage=(()=>{const mem=Object.create(null);let native=null;try{native=window.localStorage;const p='__sg_'+Date.now();native.setItem(p,'1');native.removeItem(p)}catch(e){native=null}return{getItem(k){try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem(k,v){v=String(v);try{if(native){native.setItem(k,v);return}}catch(e){}mem[k]=v},removeItem(k){try{if(native){native.removeItem(k);return}}catch(e){}delete mem[k]}}})();
+const $=id=>document.getElementById(id);
+
+let maps=[{name:'Pharmaceutical Organic Chemistry',mins:70,bonus:20},{name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20},{name:'Medicinal Plants',mins:65,bonus:15},{name:'Pharmacy orientation',mins:65,bonus:15}];
+try{let sm=JSON.parse(localStorage.getItem('studyGamingMaps')||'null');if(Array.isArray(sm)&&sm.length)maps=sm}catch(e){}
+
+const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];
+const subs=['V','IV','III','II','I'];
+const defaults={
+  bp:1200,silver:800,points:0,kills:0,rounds:0,supply:0,
+  accountLevel:0,accountXp:0,accountXpTotal:0,normal:0,premium:0,map:0,avgPageSec:10,
+  rewardPool:[{title:'20 Silver',weight:30},{title:'50 BP',weight:25},{title:'قسيمة صندوق عادي',weight:15},{title:'قسيمة صندوق مميز',weight:8},{title:'40 Silver',weight:12},{title:'100 BP',weight:7},{title:'مكافأة نادرة • 150 Silver',weight:3}],
+  passPremium:false,claimedPass:[],
+  items:[{id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},{id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'},{id:'r',title:'جلسة قراءة إضافية',cur:'silver',price:140,icon:'📚'},{id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'},{id:'supply',title:'قسيمة صندوق الإمداد',cur:'bp',price:500,type:'supply',icon:'🪂'}],
+  sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'}
+};
+
+let st;
+try{st={...defaults,...JSON.parse(localStorage.getItem('studyGamingFull')||'{}')}}catch(e){st={...defaults}}
+if(!st.sgAppearance)st.sgAppearance={skin:'#f1c29b',hair:'#1e1b18'};
+
+let running=false,startAt=0,elapsed=0,timer=null,roundPages=0;
+
+function sgInitWardrobe(){
+  const catalog=[
+    // الملابس (Outfits)
+    {id:'labcoat',name:'معطف الصيدلي الأبيض',icon:'🥼',kind:'outfits',owned:true,rarity:'نادر'},
+    {id:'campus',name:'تيشيرت الجامعة الأزرق',icon:'👕',kind:'outfits',owned:true,rarity:'عادي'},
+    {id:'hoodie',name:'هودي الساحة الرياضي',icon:'🧥',kind:'outfits',owned:false,price:450,rarity:'ملحمي'},
+    {id:'formal',name:'بدلة النخبة الذهبية',icon:'🕴️',kind:'outfits',owned:false,price:800,rarity:'أسطوري'},
+    {id:'tactical',name:'درع محارب المذاكرة',icon:'🦺',kind:'outfits',owned:false,price:1100,rarity:'أسطوري'},
+    // الطاقية / الرأس (Head / Hats)
+    {id:'none_head',name:'بدون طاقية',icon:'💇',kind:'head',owned:true,rarity:'عادي'},
+    {id:'cap',name:'طاقية الأكاديمية',icon:'🧢',kind:'head',owned:true,rarity:'عادي'},
+    {id:'gradcap',name:'قبعة التخرج الملكية',icon:'🎓',kind:'head',owned:false,price:350,rarity:'نادر'},
+    {id:'helmet',name:'خوذة الساحة المستوى 3',icon:'🪖',kind:'head',owned:false,price:700,rarity:'ملحمي'},
+    {id:'crown',name:'تاج الغازي الذهبي',icon:'👑',kind:'head',owned:false,price:1200,rarity:'أسطوري'},
+    // الإكسسوارات (Accessories)
+    {id:'none_acc',name:'بدون إكسسوار',icon:'✨',kind:'accessories',owned:true,rarity:'عادي'},
+    {id:'glasses',name:'نظارة المختبر الواقية',icon:'🥽',kind:'accessories',owned:true,rarity:'نادر'},
+    {id:'sunglasses',name:'نظارة شمسية تكتيكية',icon:'🕶️',kind:'accessories',owned:false,price:300,rarity:'نادر'},
+    {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',owned:false,price:500,rarity:'ملحمي'},
+    {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',owned:false,price:650,rarity:'ملحمي'}
+  ];
+  if(!Array.isArray(st.sgWardrobe)||st.sgWardrobe.length<10){
+    const oldOwned=new Set((st.sgWardrobe||[]).filter(x=>x.owned).map(x=>x.id));
+    st.sgWardrobe=catalog.map(item=>({...item,owned:item.owned||oldOwned.has(item.id)}));
+  }
+  if(!st.sgEquipped)st.sgEquipped={outfits:'labcoat',head:'cap',accessories:'glasses'};
 }
-if(!Number.isFinite(+st.accountLevel))st.accountLevel=0;if(!Number.isFinite(+st.accountXp))st.accountXp=0;if(!Number.isFinite(+st.accountXpTotal))st.accountXpTotal=0;if(!Array.isArray(st.items))st.items=defaults.items;if(!Number.isFinite(+st.supply))st.supply=0;if(!st.items.some(x=>x.type==='supply'))st.items.push({id:'supply',title:'قسيمة صندوق الإمداد',cur:'bp',price:500,type:'supply',icon:'🪂'});if(!Array.isArray(st.rewardPool)||!st.rewardPool.length)st.rewardPool=defaults.rewardPool;if(Array.isArray(st.rewardPool)&&st.rewardPool.length&&st.rewardPool.every(r=>['جلسة قراءة إضافية','استراحة قصيرة مستحقة','مراجعة سريعة','اختيار موضوع المراجعة'].includes(typeof r==='string'?r:r.title)))st.rewardPool=defaults.rewardPool.map(r=>({...r}));st.rewardPool=st.rewardPool.map(r=>typeof r==='string'?{title:r,weight:1}:{title:String(r.title||'مكافأة'),weight:Math.max(1,Number(r.weight)||1)});if(!Array.isArray(st.claimedPass))st.claimedPass=[];if(!Number.isFinite(+st.avgPageSec)||st.avgPageSec<1)st.avgPageSec=10;let running=false,startAt=0,elapsed=0,timer=null,roundPages=0;
+sgInitWardrobe();
+
+/* =========================================================================
+   3D CHARACTER RENDERER ENGINE (Real-time Projected 3D Mesh + Lighting)
+   ========================================================================= */
+let charYaw=0.35; // زاوية دوران الشخصية
+let charAutoSpin=true;
+
+function hexToRgb(hex){
+  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');
+  return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[200,200,200];
+}
+function shadeColor(hex,lum){
+  const [r,g,b]=hexToRgb(hex);
+  const f=v=>Math.max(0,Math.min(255,Math.round(v*lum)));
+  return `rgb(${f(r)},${f(g)},${f(b)})`;
+}
+
+// رسم متوازي مستطيلات ثلاثي الأبعاد حقيقي مع إضاءة وتظليل حسب زاوية الكاميرا
+function draw3DBox(ctx,cx,cy,scale,yaw,bob,opts){
+  const {x,y,z,w,h,d,color,rx=0,rz=0}=opts;
+  const hw=w/2,hh=h/2,hd=d/2;
+  const verts=[
+    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
+    [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]
+  ];
+  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
+  const cosX=Math.cos(rx),sinX=Math.sin(rx);
+  const cosZ=Math.cos(rz),sinZ=Math.sin(rz);
+
+  const proj=verts.map(([vx,vy,vz])=>{
+    // دوران محلي (حركة الذراعين/الأرجل)
+    let y1=vy*cosX-vz*sinX, z1=vy*sinX+vz*cosX;
+    let x2=vx*cosZ-y1*sinZ, y2=vx*sinZ+y1*cosZ;
+    // إزاحة لمكان العضو في الجسم
+    let wx=x+x2, wy=y+y2+bob, wz=z+z1;
+    // دوران حول محور الشخصية Y
+    let rxp=wx*cosY-wz*sinY;
+    let rzp=wx*sinY+wz*cosY;
+    // إسقاط منظوري (Perspective Projection)
+    const fov=4.2;
+    const p=fov/(fov+rzp);
+    return {
+      sx:cx+rxp*scale*p,
+      sy:cy-wy*scale*p,
+      z:rzp
+    };
+  });
+
+  const faces=[
+    {idx:[4,5,6,7],shade:1.05,n:[0,0,1]},   // أمام
+    {idx:[1,0,3,2],shade:0.65,n:[0,0,-1]},  // خلف
+    {idx:[5,1,2,6],shade:0.88,n:[1,0,0]},   // يمين
+    {idx:[0,4,7,3],shade:0.78,n:[-1,0,0]},  // يسار
+    {idx:[3,2,6,7],shade:1.18,n:[0,1,0]},   // أعلى
+    {idx:[0,1,5,4],shade:0.55,n:[0,-1,0]}   // أسفل
+  ];
+
+  // ترتيب الأوجه من الأبعد للأقرب (Painter's Algorithm)
+  const sorted=faces.map(f=>{
+    const avgZ=f.idx.reduce((s,i)=>s+proj[i].z,0)/4;
+    // استبعاد الأوجه الخلفية (Backface Culling)
+    const p0=proj[f.idx[0]],p1=proj[f.idx[1]],p2=proj[f.idx[2]];
+    const cross=(p1.sx-p0.sx)*(p2.sy-p0.sy)-(p1.sy-p0.sy)*(p2.sx-p0.sx);
+    return {...f,avgZ,visible:cross<0};
+  }).filter(f=>f.visible).sort((a,b)=>b.avgZ-a.avgZ);
+
+  for(const f of sorted){
+    ctx.beginPath();
+    f.idx.forEach((vi,k)=>{
+      const pt=proj[vi];
+      if(k===0)ctx.moveTo(pt.sx,pt.sy);else ctx.lineTo(pt.sx,pt.sy);
+    });
+    ctx.closePath();
+    ctx.fillStyle=shadeColor(color,f.shade);
+    ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.22)';
+    ctx.lineWidth=0.8;
+    ctx.stroke();
+  }
+}
+
+function render3DCharacterToCanvas(canvas,timeSec){
+  if(!canvas)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const rect=canvas.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){
+    canvas.width=Math.round(rect.width*dpr);
+    canvas.height=Math.round(rect.height*dpr);
+  }
+  const ctx=canvas.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr,dpr);
+  const W=rect.width,H=rect.height;
+  ctx.clearRect(0,0,W,H);
+
+  const cx=W/2;
+  const cy=H*0.56;
+  const scale=Math.min(W*0.42,H*0.26);
+  const breath=Math.sin(timeSec*2.6)*0.025;
+  const armSwing=Math.sin(timeSec*2.2)*0.08;
+
+  const skin=st.sgAppearance?.skin||'#f1c29b';
+  const hair=st.sgAppearance?.hair||'#1e1b18';
+  const outfit=st.sgEquipped?.outfits||'labcoat';
+  const headItem=st.sgEquipped?.head||'cap';
+  const accItem=st.sgEquipped?.accessories||'glasses';
+
+  // ألوان الملابس حسب المختار
+  let torsoColor='#f4f7fb',innerShirt='#1e293b',pantsColor='#1e242b',sleeveColor='#f4f7fb',shoeColor='#ffffff',isCoat=true;
+  if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';pantsColor='#1e293b';sleeveColor='#2563eb';shoeColor='#e2e8f0';isCoat=false}
+  else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';pantsColor='#18181b';sleeveColor='#7c2d12';shoeColor='#f59e0b';isCoat=false}
+  else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';pantsColor='#111827';sleeveColor='#111827';shoeColor='#090d16';isCoat=true}
+  else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';pantsColor='#292524';sleeveColor='#3f6212';shoeColor='#44403c';isCoat=false}
+
+  const parts=[];
+  const add=(opts,zOrderBias=0)=>{
+    // حساب عمق المركز لترتيب الأعضاء بالكامل
+    const cosY=Math.cos(charYaw),sinY=Math.sin(charYaw);
+    const rz=opts.x*sinY+opts.z*cosY+zOrderBias;
+    parts.push({opts,rz});
+  };
+
+  // 1. الأحذية والأرجل
+  add({x:-0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
+  add({x:0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
+  add({x:-0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
+  add({x:0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
+
+  // 2. الجذع والملابس
+  add({x:0,y:-0.05,z:0,w:0.62,h:0.78,d:0.32,color:innerShirt});
+  if(isCoat){
+    // جانبي المعطف/السترة المفتوحة
+    add({x:-0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
+    add({x:0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
+    add({x:0,y:-0.16,z:-0.14,w:0.64,h:0.98,d:0.08,color:torsoColor});
+    if(outfit==='formal'){
+      // ربطة عنق ذهبية
+      add({x:0,y:0.12,z:0.17,w:0.08,h:0.36,d:0.03,color:'#f4c34f'});
+    }
+  }else{
+    add({x:0,y:-0.04,z:0,w:0.65,h:0.80,d:0.35,color:torsoColor});
+    if(outfit==='tactical'){
+      // درع صدري
+      add({x:0,y:0.05,z:0.19,w:0.52,h:0.46,d:0.07,color:'#eab308'});
+    }
+  }
+
+  // 3. الذراعان واليدان
+  add({x:-0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:armSwing,rz:0.08});
+  add({x:0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:-armSwing,rz:-0.08});
+  add({x:-0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:armSwing});
+  add({x:0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:-armSwing});
+
+  // 4. الرقبة والرأس والوجه ثلاثي الأبعاد
+  add({x:0,y:0.40,z:0,w:0.18,h:0.14,d:0.18,color:skin});
+  add({x:0,y:0.70,z:0,w:0.48,h:0.48,d:0.46,color:skin});
+  // الشعر
+  add({x:0,y:0.94,z:-0.02,w:0.51,h:0.14,d:0.50,color:hair});
+  add({x:0,y:0.74,z:-0.22,w:0.50,h:0.42,d:0.08,color:hair});
+  // العيون والحواجب والفم على الوجه الأمامي (z = +0.235)
+  add({x:-0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'});
+  add({x:0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'});
+  add({x:-0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'});
+  add({x:0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'});
+  add({x:-0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair});
+  add({x:0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair});
+  // الأنف والفم
+  add({x:0,y:0.67,z:0.245,w:0.05,h:0.08,d:0.04,color:shadeColor(skin,0.9)});
+  add({x:0,y:0.57,z:0.236,w:0.14,h:0.025,d:0.02,color:'#9a3412'});
+
+  // 5. الطواقي وأغطية الرأس (Headgear)
+  if(headItem==='cap'){
+    add({x:0,y:0.98,z:0,w:0.52,h:0.18,d:0.52,color:'#1d4ed8'});
+    add({x:0,y:0.91,z:0.32,w:0.46,h:0.04,d:0.26,color:'#f4c34f'});
+  }else if(headItem==='gradcap'){
+    add({x:0,y:0.98,z:0,w:0.48,h:0.14,d:0.48,color:'#0f172a'});
+    add({x:0,y:1.07,z:0,w:0.76,h:0.04,d:0.76,color:'#0f172a'});
+    add({x:0.32,y:0.96,z:0.28,w:0.04,h:0.22,d:0.04,color:'#f4c34f'});
+  }else if(headItem==='helmet'){
+    add({x:0,y:0.84,z:-0.01,w:0.58,h:0.42,d:0.56,color:'#334155'});
+    add({x:0,y:0.76,z:0.27,w:0.48,h:0.16,d:0.06,color:'#38bdf8'});
+  }else if(headItem==='crown'){
+    add({x:0,y:1.04,z:0,w:0.46,h:0.16,d:0.46,color:'#f4c34f'});
+    add({x:-0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'});
+    add({x:0,y:1.17,z:0.18,w:0.08,h:0.14,d:0.08,color:'#38bdf8'});
+    add({x:0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'});
+  }
+
+  // 6. الإكسسوارات (Accessories)
+  if(accItem==='glasses'){
+    add({x:-0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'});
+    add({x:0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'});
+    add({x:0,y:0.74,z:0.255,w:0.08,h:0.03,d:0.03,color:'#cbd5e1'});
+  }else if(accItem==='sunglasses'){
+    add({x:-0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'});
+    add({x:0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'});
+    add({x:0,y:0.74,z:0.255,w:0.48,h:0.03,d:0.03,color:'#f4c34f'});
+  }else if(accItem==='stethoscope'){
+    add({x:-0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
+    add({x:0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
+    add({x:0,y:0.05,z:0.18,w:0.34,h:0.05,d:0.05,color:'#38bdf8'});
+    add({x:0,y:-0.06,z:0.19,w:0.09,h:0.09,d:0.04,color:'#e2e8f0'});
+  }else if(accItem==='backpack'){
+    add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
+    add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
+  }
+
+  // ترتيب رسم الأعضاء من الأبعد للكاميرا إلى الأقرب
+  parts.sort((a,b)=>b.rz-a.rz);
+  for(const p of parts){
+    const isHeadOrUpper=p.opts.y>-0.4;
+    draw3DBox(ctx,cx,cy,scale,charYaw,isHeadOrUpper?breath:0,p.opts);
+  }
+  ctx.restore();
+}
+
+// تفعيل السحب لتدوير الشخصية في اللوبي وفي نافذة المخزون
+function bindDragRotate(el){
+  if(!el||el.dataset.dragBound)return;
+  el.dataset.dragBound='1';
+  let dragging=false,lastX=0;
+  const down=x=>{dragging=true;lastX=x;charAutoSpin=false};
+  const move=x=>{if(!dragging)return;charYaw+=(x-lastX)*0.015;lastX=x};
+  const up=()=>{dragging=false};
+  el.addEventListener('mousedown',e=>down(e.clientX));
+  window.addEventListener('mousemove',e=>move(e.clientX));
+  window.addEventListener('mouseup',up);
+  el.addEventListener('touchstart',e=>{if(e.touches[0])down(e.touches[0].clientX)},{passive:true});
+  el.addEventListener('touchmove',e=>{if(e.touches[0])move(e.touches[0].clientX)},{passive:true});
+  el.addEventListener('touchend',up);
+}
+bindDragRotate($('sgLobbyStage'));
+
+function start3DLoop(){
+  function frame(now){
+    const t=now*0.001;
+    if(charAutoSpin)charYaw=Math.sin(t*0.7)*0.42;
+    render3DCharacterToCanvas($('sgCharCanvas'),t);
+    const modalCanvas=$('sgModalCharCanvas');
+    if(modalCanvas)render3DCharacterToCanvas(modalCanvas,t);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+start3DLoop();
+
+/* =========================================================================
+   CORE GAME LOGIC
+   ========================================================================= */
 const MAP_IMAGES={};
-function mapFallback(m,i){let n=String(m&&m.name||'خريطة دراسة').slice(0,42),label=n.replace(/[&<>]/g,' ');let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#183b53"/><stop offset="1" stop-color="#070e19"/></linearGradient><radialGradient id="r"><stop stop-color="#e4b44d" stop-opacity=".55"/><stop offset="1" stop-color="#e4b44d" stop-opacity="0"/></radialGradient></defs><rect width="640" height="300" fill="url(#g)"/><circle cx="490" cy="100" r="170" fill="url(#r)"/><path d="M0 235L130 150 230 220 360 120 490 220 640 140V300H0Z" fill="#142b39"/><path d="M0 260L160 195 300 260 470 185 640 245V300H0Z" fill="#203b43"/><path d="M0 0H640V300H0Z" fill="none" stroke="#e4b44d" stroke-opacity=".35" stroke-width="5"/><text x="28" y="250" fill="#fff" font-size="24" font-family="Arial" font-weight="bold">${label}</text><text x="28" y="278" fill="#f1c65e" font-size="13" font-family="Arial">STUDY GAMING • BATTLE MAP</text></svg>`;return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}function mapImage(m,i){if(m&&typeof m.image==='string'&&m.image.startsWith('data:image/'))return m.image;let n=String(m&&m.name||'');let k=Object.keys(MAP_IMAGES).find(x=>n.toLowerCase().includes(x.toLowerCase())||x.toLowerCase().includes(n.toLowerCase()));return MAP_IMAGES[k]||mapFallback(m,i)}
-function accountXpNeeded(level){return 100+Math.max(0,level)*25}function grantAccountXp(amount){let gain=Math.max(0,Math.floor(+amount||0));st.accountXpTotal=(+st.accountXpTotal||0)+gain;st.accountXp=(+st.accountXp||0)+gain;while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){st.accountXp-=accountXpNeeded(st.accountLevel);st.accountLevel++}if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}return gain}function accountXpForRound(pages,seconds){return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2)}function mapSize(m){let n=Math.max(1,+m.mins||60);return n<=30?'صغرى':n<=60?'متوسطة':'كبرى'}function resetAccountProgress(){if(running)return note('أنه الجولة أولاً قبل إعادة ضبط المستوى');if(!confirm('إعادة مستوى الحساب والخبرة إلى الصفر؟ ستظل العملات والمخزون ونقاط الموسم والصفحات محفوظة.'))return;st.accountLevel=0;st.accountXp=0;st.accountXpTotal=0;save();note('عاد مستوى الحساب إلى 0')}function save(){localStorage.setItem('studyGamingFull',JSON.stringify(st));render();try{window.dispatchEvent(new CustomEvent('sg:save',{detail:window.getStudyGamingCloudProfile?window.getStudyGamingCloudProfile():null}))}catch(e){}}function rank(){if(st.points>=4500)return'الغازي';let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);return tiers[Math.min(n,8)]+' '+subs[s]}function render(){$('bp').textContent=st.bp;$('silver').textContent=st.silver;$('tickets').textContent=st.normal+st.premium;$('points').textContent=st.points;$('rank').textContent=rank();$('kills').textContent=roundPages; if($('battlePages'))$('battlePages').textContent=roundPages;$('rankbar').style.width=(st.points>=4500?100:st.points%100)+'%';$('mapName').textContent=maps[st.map]?.name||'اختر خريطة';let pct=st.points>=4500?100:st.points%100;$('seasonPct').textContent=pct+'/100';$('seasonRing').style.setProperty('--progress',pct+'%');let al=Math.min(100,+st.accountLevel||0),ax=Math.max(0,+st.accountXp||0),need=accountXpNeeded(al);if($('accountLevel'))$('accountLevel').textContent=al+' / 100';if($('accountLevelBar'))$('accountLevelBar').style.width=(al>=100?100:Math.min(100,ax/need*100))+'%';if($('accountXpText'))$('accountXpText').textContent=al>=100?'وصلت إلى المستوى الأقصى':ax+' / '+need+' XP إلى المستوى التالي'}
-function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1900)}function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}function clock(){let t=total(),limit=(maps[st.map].mins||60)*60,remain=Math.max(0,limit-t);$('clock').textContent=fmt(t);if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);if($('battleProgress'))$('battleProgress').style.width=Math.min(100,t/limit*100)+'%';if(running&&t>=limit)finishRound(true)}function speak(text,rate=.88,pitch=.62){if(!soundOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=rate;u.pitch=pitch;u.volume=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function mapFallback(m){let n=String(m&&m.name||'خريطة دراسة').slice(0,42),label=n.replace(/[&<>]/g,' ');let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#183b53"/><stop offset="1" stop-color="#070e19"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/><path d="M0 235L130 150 230 220 360 120 490 220 640 140V300H0Z" fill="#142b39"/><text x="28" y="250" fill="#fff" font-size="24" font-family="Arial" font-weight="bold">${label}</text><text x="28" y="278" fill="#f1c65e" font-size="13" font-family="Arial">STUDY GAMING • BATTLE MAP</text></svg>`;return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg)}
+function mapImage(m,i){if(m&&typeof m.image==='string'&&m.image.startsWith('data:image/'))return m.image;return mapFallback(m,i)}
+function accountXpNeeded(level){return 100+Math.max(0,level)*25}
+function grantAccountXp(amount){let gain=Math.max(0,Math.floor(+amount||0));st.accountXpTotal=(+st.accountXpTotal||0)+gain;st.accountXp=(+st.accountXp||0)+gain;while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){st.accountXp-=accountXpNeeded(st.accountLevel);st.accountLevel++}if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}return gain}
+function accountXpForRound(pages,seconds){return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2)}
+function mapSize(m){let n=Math.max(1,+m.mins||60);return n<=30?'صغرى':n<=60?'متوسطة':'كبرى'}
+function resetAccountProgress(){if(running)return note('أنه الجولة أولاً');if(!confirm('إعادة مستوى الحساب والخبرة إلى الصفر؟'))return;st.accountLevel=0;st.accountXp=0;st.accountXpTotal=0;save();note('عاد مستوى الحساب إلى 0')}
+function save(){localStorage.setItem('studyGamingFull',JSON.stringify(st));render()}
+function rank(){if(st.points>=4500)return'الغازي';let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);return tiers[Math.min(n,8)]+' '+subs[s]}
+function render(){
+  $('bp').textContent=st.bp;$('silver').textContent=st.silver;$('tickets').textContent=st.normal+st.premium;
+  $('points').textContent=st.points;$('rank').textContent=rank();$('kills').textContent=roundPages;
+  if($('lobbyPlayerTitle')&&st.playerName)$('lobbyPlayerTitle').textContent=st.playerName;
+  if($('battlePages'))$('battlePages').textContent=roundPages;
+  $('rankbar').style.width=(st.points>=4500?100:st.points%100)+'%';
+  $('mapName').textContent=maps[st.map]?.name||'اختر خريطة';
+  let pct=st.points>=4500?100:st.points%100;$('seasonPct').textContent=pct+'/100';
+  $('seasonRing').style.setProperty('--progress',pct+'%');
+  let al=Math.min(100,+st.accountLevel||0),ax=Math.max(0,+st.accountXp||0),need=accountXpNeeded(al);
+  if($('accountLevel'))$('accountLevel').textContent=al+' / 100';
+  if($('accountLevelBar'))$('accountLevelBar').style.width=(al>=100?100:Math.min(100,ax/need*100))+'%';
+  if($('accountXpText'))$('accountXpText').textContent=al>=100?'وصلت إلى المستوى الأقصى':ax+' / '+need+' XP إلى المستوى التالي';
+}
+function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1900)}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}
+function clock(){let t=total(),limit=(maps[st.map].mins||60)*60,remain=Math.max(0,limit-t);$('clock').textContent=fmt(t);if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);if($('battleProgress'))$('battleProgress').style.width=Math.min(100,t/limit*100)+'%';if(running&&t>=limit)finishRound(true)}
+function speak(text,rate=.88,pitch=.62){if(!soundOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=rate;u.pitch=pitch;speechSynthesis.speak(u)}catch(e){}}
 function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');note('أهلاً بك يا '+n);speak('أهلاً بك في ستادي جيمينج',.9,.7)}
 function showLogin(){let l=$('loginScreen');l.classList.add('show');$('playerNameInput').value=st.playerName||'';setTimeout(()=>$('loginLoadBar').style.width='100%',80);$('loginHint').textContent='بياناتك محفوظة على هذا الجهاز'}
 function startRound(){if(running)return note('الجولة جارية بالفعل');if(!maps[st.map])return note('اختر خريطة أولاً');roundPages=0;elapsed=0;startAt=Date.now();running=true;$('status').textContent='جارية: '+maps[st.map].name;$('battleMap').textContent=maps[st.map].name;$('battleGoal').textContent=maps[st.map].mins+' دقيقة';$('battlePages').textContent='0';$('battleProgress').style.width='0%';$('battleElapsed').textContent='00:00';$('battleRemaining').textContent=fmt(maps[st.map].mins*60);$('battleScreen').classList.add('show');timer=setInterval(clock,500);clock();note('بدأت الجولة');speak('لقد بدأت المعركة',.78,.48)}
 function stop(){if(timer)clearInterval(timer);timer=null;running=false}
 function returnToStudy(){if(!running)return;$('battleScreen').classList.remove('show');note('الجولة مستمرة — المؤقت لم يتوقف')}
-function finishRound(auto=false){if(!running)return note('لا توجد جولة نشطة');elapsed=total();stop();let mins=Math.max(elapsed/60,1/60),avg=Math.max(1,+st.avgPageSec||10);let earned=Math.max(0,Math.floor((roundPages*20*avg)/mins));let oldPoints=st.points;st.points+=earned;let bpEarned=roundPages*10;st.bp+=bpEarned;let silverSteps=Math.floor(st.points/100)-Math.floor(oldPoints/100);let silverEarned=Math.max(0,silverSteps)*10;st.silver+=silverEarned;st.rounds++;let accountEarned=accountXpForRound(roundPages,elapsed);grantAccountXp(accountEarned);$('battleScreen').classList.remove('show');$('status').textContent='انتهت الجولة • +'+earned+' نقطة موسم';save();note('النقاط +'+earned+' • BP +'+bpEarned+' • Silver +'+silverEarned+' • XP +'+accountEarned);speak('انتهت المعركة. أحسنت الإنجاز',.88,.62)}
-function exitRound(){if(!running)return note('لا توجد جولة نشطة');stop();st.points=Math.max(0,st.points-50);$('battleScreen').classList.remove('show');$('status').textContent='انسحبت من الجولة • خصم 50 نقطة';save();note('تم الانسحاب وخصم 50 نقطة');speak('تم الانسحاب من المعركة',.9,.6)}
+function finishRound(){if(!running)return note('لا توجد جولة نشطة');elapsed=total();stop();let mins=Math.max(elapsed/60,1/60),avg=Math.max(1,+st.avgPageSec||10);let earned=Math.max(0,Math.floor((roundPages*20*avg)/mins));let oldPoints=st.points;st.points+=earned;let bpEarned=roundPages*10;st.bp+=bpEarned;let silverSteps=Math.floor(st.points/100)-Math.floor(oldPoints/100);let silverEarned=Math.max(0,silverSteps)*10;st.silver+=silverEarned;st.rounds++;let accountEarned=accountXpForRound(roundPages,elapsed);grantAccountXp(accountEarned);$('battleScreen').classList.remove('show');$('status').textContent='انتهت الجولة • +'+earned+' نقطة موسم';save();note('النقاط +'+earned+' • BP +'+bpEarned+' • Silver +'+silverEarned+' • XP +'+accountEarned);speak('انتهت المعركة. أحسنت الإنجاز',.88,.62)}
+function exitRound(){if(!running)return note('لا توجد جولة نشطة');stop();st.points=Math.max(0,st.points-50);$('battleScreen').classList.remove('show');$('status').textContent='انسحبت من الجولة • خصم 50 نقطة';save();note('تم الانسحاب وخصم 50 نقطة')}
 function addPage(){if(!running)return note('ابدأ الجولة أولاً');roundPages++;st.kills++;save();note('تم تسجيل صفحة منجزة • '+roundPages+' في هذه الجولة')}
-function saveAveragePageTime(){let v=Math.max(1,Math.min(3600,+$('avgPageInput').value||10));st.avgPageSec=v;save();openPanel('settings');note('تم حفظ متوسط زمن الصفحة: '+v+' ثانية')}
-function addReward(){let v=$('newReward').value.trim();if(!v)return note('اكتب اسم المكافأة');st.rewardPool.push(v);save();openPanel('settings');note('تمت إضافة المكافأة')}
-function removeReward(i){if(st.rewardPool.length<=1)return note('يجب الاحتفاظ بمكافأة واحدة على الأقل');st.rewardPool.splice(i,1);save();openPanel('settings')}
-document.querySelectorAll('.map').forEach(b=>b.addEventListener('click',()=>{if(running)return note('لا يمكن تغيير الخريطة أثناء الجولة');st.map=+b.dataset.map;$('clock').textContent='00:00';$('status').textContent='تم اختيار '+maps[st.map].name;save()}));
 
 function rewardTitle(r){return typeof r==='string'?r:(r.title||'مكافأة')}
-function pickReward(){let pool=st.rewardPool||[],total=pool.reduce((a,r)=>a+Math.max(1,+r.weight||1),0),roll=Math.random()*total;for(const r of pool){roll-=Math.max(1,+r.weight||1);if(roll<=0)return rewardTitle(r)}return rewardTitle(pool[pool.length-1]||'مكافأة')}
-function achievements(){let a=[];if(st.kills>=1)a.push(['قارئ مبتدئ','🎓','أنجزت أول صفحة']);if(st.kills>=25)a.push(['قارئ نشيط','📚','25 صفحة منجزة']);if(st.kills>=100)a.push(['جامع المعرفة','🏅','100 صفحة منجزة']);if(st.rounds>=1)a.push(['أول هبوط','🪂','أكملت أول جولة']);if(st.rounds>=10)a.push(['محارب المذاكرة','⚡','10 جولات مكتملة']);if(st.points>=500)a.push(['صاعد الرتب','🥉','وصلت إلى 500 نقطة']);if(st.points>=1500)a.push(['خبير الساحة','💠','وصلت إلى 1500 نقطة']);if(st.points>=4500)a.push(['الغازي','👑','بلغت قمة الموسم']);return a}
+function pickReward(){let pool=st.rewardPool||[],t=pool.reduce((a,r)=>a+Math.max(1,+r.weight||1),0),roll=Math.random()*t;for(const r of pool){roll-=Math.max(1,+r.weight||1);if(roll<=0)return rewardTitle(r)}return rewardTitle(pool[pool.length-1]||'مكافأة')}
 function passLevel(){return Math.min(45,Math.floor(st.points/100))}
 function claimPass(){let level=passLevel(),claimed=st.claimedPass||[],eligible=[];for(let n=1;n<=level;n++){if(n%5===0&&!claimed.includes(n))eligible.push(n)}if(!eligible.length)return note('لا توجد مكافآت جديدة متاحة حالياً');let bp=0,silver=0;eligible.forEach(n=>{bp+=100;if(st.passPremium)silver+=100;claimed.push(n)});st.claimedPass=claimed;st.bp+=bp;st.silver+=silver;save();openPanel('pass');note('مكافآت الرويال باس: +'+bp+' BP و +'+silver+' Silver')}
 function unlockPass(){if(st.passPremium)return note('الرويال باس المميز مفعل بالفعل');if(st.bp<3000)return note('تحتاج 3000 BP لتفعيل المسار المميز');st.bp-=3000;st.passPremium=true;save();openPanel('pass');note('تم تفعيل مسار الرويال باس المميز')}
-function addReward(){let v=$('newReward').value.trim(),w=Math.max(1,Math.min(100,+$('newRewardWeight').value||1));if(!v)return note('اكتب اسم المكافأة');st.rewardPool.push({title:v,weight:w});save();openPanel('settings');note('تمت إضافة المكافأة واحتمالها النسبي')}
-function removeReward(i){if(st.rewardPool.length<=1)return note('يجب الاحتفاظ بمكافأة واحدة على الأقل');st.rewardPool.splice(i,1);save();openPanel('settings')}
-function openPanel(type){let body=$('modalBody');$('modal').classList.add('open');
-const commandFeatures=[("واجهة", "مؤشر اتجاهات", "يعرض شريط اتجاهات تجميلي في واجهة اللعب."), ("واجهة", "إضاءة الساحة", "تبديل تأثير الإضاءة الخلفية."), ("واجهة", "ضباب الساحة", "تبديل طبقة ضباب زخرفية."), ("واجهة", "تأثير الجسيمات", "تبديل الجسيمات المتحركة."), ("واجهة", "إطار اللاعب", "إطار إضافي حول بطاقة اللاعب."), ("واجهة", "شارة الموسم", "إظهار شارة الموسم."), ("واجهة", "عداد الجلسة", "عرض تفاصيل زمن الجولة."), ("واجهة", "مؤشر التقدم", "إظهار تقدم الهدف."), ("واجهة", "رسائل المعركة", "تفعيل رسائل الحالة."), ("واجهة", "وضع التركيز", "تقليل العناصر غير الضرورية."), ("التقدم", "سجل الجولات", "حفظ سجل الجولات المكتملة."), ("التقدم", "سلسلة الأيام", "متابعة أيام النشاط."), ("التقدم", "أفضل جلسة", "تسجيل أفضل جلسة دراسة."), ("التقدم", "إحصاء الصفحات", "تتبع الصفحات المنجزة."), ("التقدم", "إحصاء الوقت", "تجميع وقت الدراسة."), ("التقدم", "تحدي 3 جولات", "هدف ثلاث جولات."), ("التقدم", "تحدي 10 جولات", "هدف عشر جولات."), ("التقدم", "تحدي 50 صفحة", "هدف خمسين صفحة."), ("التقدم", "تحدي 100 صفحة", "هدف مئة صفحة."), ("التقدم", "ميدالية المثابرة", "شارة للمثابرة."), ("المكافآت", "مكافأة الدخول", "مكافأة يومية محلية مرة كل يوم."), ("المكافآت", "مكافأة أول صفحة", "مكافأة مرة واحدة لأول صفحة."), ("المكافآت", "مكافأة أول جولة", "مكافأة مرة واحدة لأول جولة."), ("المكافآت", "صندوق الحظ", "عرض احتمالات الصناديق."), ("المكافآت", "سجل المكافآت", "عرض آخر المكافآت."), ("المكافآت", "عداد القسائم", "متابعة القسائم."), ("المكافآت", "مكافأة 7 أيام", "هدف نشاط أسبوعي."), ("المكافآت", "مكافأة 30 يومًا", "هدف نشاط شهري."), ("المكافآت", "تذكرة الموسم", "تتبع تقدم الموسم."), ("المكافآت", "معرض الجوائز", "عرض الجوائز المكتسبة."), ("المهام", "مهام القراءة", "تحديات قراءة متدرجة."), ("المهام", "مهام الوقت", "تحديات وقت الدراسة."), ("المهام", "مهام الجولات", "تحديات إكمال الجولات."), ("المهام", "مهام الموسم", "تحديات نقاط الموسم."), ("المهام", "إنجازات مبتدئ", "أهداف بداية الحساب."), ("المهام", "إنجازات متقدم", "أهداف متقدمة."), ("المهام", "إنجازات محترف", "أهداف احترافية."), ("المهام", "إنجازات النخبة", "أهداف النخبة."), ("المهام", "لوحة الألقاب", "ألقاب حسب الإنجازات."), ("المهام", "ميداليات خاصة", "ميداليات تجميلية."), ("الجودة", "تأكيد إنهاء الجولة", "تأكيد قبل إنهاء الجولة."), ("الجودة", "تأكيد الانسحاب", "تأكيد قبل خصم النقاط."), ("الجودة", "حفظ تلقائي", "حفظ محلي بعد التغييرات."), ("الجودة", "استعادة الجلسة", "استعادة حالة العرض بعد التحديث."), ("الجودة", "تلميحات اللعب", "عرض إرشادات قصيرة."), ("الجودة", "مساعدة سريعة", "عرض قواعد احتساب النقاط."), ("الجودة", "وضع توفير الحركة", "تقليل الحركة البصرية."), ("الجودة", "تأثيرات الصوت", "التحكم في المؤثرات."), ("الجودة", "تذكير الاستراحة", "تذكير بأخذ استراحة."), ("الجودة", "لوحة حالة النظام", "عرض حالة الحفظ المحلي.")];
-if(type==='command'){
-$('modalTitle').textContent='🛰️ مركز القيادة • 50 إضافة';
-if(!st.featureFlags||typeof st.featureFlags!=='object')st.featureFlags={};
-const renderCommand=()=>{let groups=[...new Set(commandFeatures.map(x=>x[0]))];body.innerHTML=`<div class="command-summary"><span>50 إضافة</span><span>حفظ محلي</span><span>الحساب: ${safe(st.playerName||'لاعب')}</span><span>المستوى ${+st.accountLevel||0}</span></div><p class="round-mini">مركز توسعة Study Gaming: فعّل أو عطّل التحسينات، وبعضها يضيف مكافآت وأهدافًا محلية. هذه أنظمة أصلية مستوحاة من ألعاب الباتل رويال وليست محتوى رسميًا من PUBG.</p>${groups.map(g=>`<section class="command-section"><h3>${g}</h3><div class="command-grid">${commandFeatures.map((f,i)=>({f,i})).filter(x=>x.f[0]===g).map(({f,i})=>`<div class="command-card"><b>${i+1}. ${f[1]}</b><small>${f[2]}</small><button class="command-toggle ${st.featureFlags[i]?'on':''}" onclick="toggleSGFeature(${i})">${st.featureFlags[i]?'✓ مفعّل':'تفعيل'}</button></div>`).join('')}</div></section>`).join('')}<button class="btn gold full" onclick="claimDailySG()">🎁 استلام مكافأة الدخول اليومية</button><button class="btn full" onclick="openPanel('profile')">عرض الملف والإحصاءات</button>`};renderCommand();window.toggleSGFeature=i=>{st.featureFlags[i]=!st.featureFlags[i];save();renderCommand()};window.claimDailySG=()=>{let day=new Date().toISOString().slice(0,10);if(st.dailyRewardDate===day)return note('استلمت مكافأة اليوم بالفعل');st.dailyRewardDate=day;st.bp=(+st.bp||0)+100;st.silver=(+st.silver||0)+20;save();renderCommand();note('مكافأة الدخول: 100 BP و20 Silver')};
-}
-if(type==='maps'){$('modalTitle').textContent='🗺 الخرائط حسب مدة الدراسة';let groups=[{name:'كبرى',desc:'أكثر من 60 دقيقة',size:'كبرى',icon:'🏔'},{name:'متوسطة',desc:'من 31 إلى 60 دقيقة',size:'متوسطة',icon:'🏙'},{name:'صغرى',desc:'حتى 30 دقيقة',size:'صغرى',icon:'🌿'}];body.innerHTML=`<div class="map-size-groups"><div class="map-category-summary">تم تصنيف الخرائط تلقائيًا حسب <b>مدة الدراسة</b>. ${maps.length} خرائط إجمالًا.</div>${groups.map(g=>{let items=maps.map((m,i)=>({m,i})).filter(x=>mapSize(x.m)===g.size);return `<section class="map-size-group map-tier-${g.size}"><h3><span>${g.icon}</span> خرائط ${g.name}<em>${items.length}</em></h3><small>${g.desc}</small><div class="map-size-list">${items.length?items.map(({m,i})=>`<button class="map-size-choice ${i===st.map?'active':''}" onclick="chooseMap(${i})"><img src="${mapImage(m,i)}" alt="${safe(m.name)}" loading="lazy" onerror="this.onerror=null;this.src='${mapFallback(m,i)}'"><b>${safe(m.name)}</b><small>${m.mins} دقيقة دراسة + ${m.bonus} دقيقة مكافأة</small><span>${i===st.map?'✓ الخريطة الحالية':'اختيار الخريطة'}</span></button>`).join(''):'<div class="round-mini">لا توجد خرائط في هذه الفئة حاليًا. غيّر مدة إحدى الخرائط من الإعدادات لتنتقل إلى هذه الفئة.</div>'}</div></section>`}).join('')}</div>`}
-if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم والتقدم';body.innerHTML=`<div class="season-detail"><div class="season-ring large" style="--progress:${pct}%"><b>${pct}/100</b></div><h2>${rank()}</h2><p>إجمالي نقاط الموسم: <b>${st.points}</b></p><div class="wide-progress"><i style="width:${pct}%"></i></div><p>${100-pct} نقطة للمستوى التالي</p></div>`}
-if(type==='pass'){let lv=passLevel(),claimed=st.claimedPass||[];$('modalTitle').textContent='🏅 الرويال باس • الموسم 01';body.innerHTML=`<div class="pass-hero"><div class="pass-emblem">SG</div><div><small>STUDY ROYALE PASS</small><h2>المستوى ${lv} / 45</h2><p>كل 100 نقطة موسم ترفع مستوى الرويال باس.</p></div></div><div class="wide-progress"><i style="width:${(lv/45)*100}%"></i></div><p class="muted">التقدم للمستوى التالي: ${st.points%100} / 100 نقطة</p><div class="pass-tracks"><div class="pass-track"><b>المسار المجاني</b><span>100 BP كل 5 مستويات</span></div><div class="pass-track"><b>المسار المميز ${st.passPremium?'✓ مفعل':'🔒'}</b><span>100 Silver إضافية كل 5 مستويات</span></div></div>${!st.passPremium?'<button class="btn gold full" onclick="unlockPass()">تفعيل المسار المميز • 3000 BP</button>':''}<button class="btn gold full" onclick="claimPass()">استلام المكافآت المتاحة</button><div class="pass-levels">${Array.from({length:9},(_,i)=>{let n=(i+1)*5,done=lv>=n,got=claimed.includes(n);return `<div class="pass-level ${done?'unlocked':''}"><b>${n}</b><span>${done?(got?'تم الاستلام':'متاح للاستلام'):'مغلق'}</span><small>+100 BP ${st.passPremium?'+ 100 Silver':''}</small></div>`}).join('')}</div>`}
-if(type==='tasks'){$('modalTitle').textContent='📋 المهام اليومية والأسبوعية';let tasks=[['إنجاز 5 صفحات','📖',st.kills%5,5,'القراءة'],['أنهِ جولة واحدة','🪂',st.rounds%1,1,'المعارك'],['اجمع 100 نقطة موسم','🏅',st.points%100,100,'التقدم'],['أنجز 25 صفحة إجمالًا','📚',Math.min(st.kills,25),25,'القراءة'],['أكمل 5 جولات','⚔️',Math.min(st.rounds,5),5,'المعارك'],['اجمع 500 نقطة موسم','💠',Math.min(st.points,500),500,'التقدم']];body.innerHTML=`<div class="task-tabs"><b>المهام اليومية</b><span>تتجدد عند تحديث الموسم مستقبلاً</span></div><div class="task-grid">${tasks.map(t=>{let v=Math.min(t[3],t[2]),done=v>=t[3];return `<div class="task-card"><div class="task-icon">${t[1]}</div><div class="task-copy"><b>${t[0]}</b><small>${t[4]} • ${v} / ${t[3]}</small><div class="task-progress"><i style="width:${v/t[3]*100}%"></i></div></div><span class="task-state">${done?'✓ مكتملة':'قيد التقدم'}</span></div>`}).join('')}</div><p class="round-mini">المهام هنا مرتبطة بإحصاءاتك الفعلية، ولا تمنح مكافآت تلقائية غير مستحقة.</p>`}
-if(type==='achievements'){$('modalTitle').textContent='🏆 الإنجازات والألقاب';let groups=[{name:'إنجازات القراءة',items:[['قارئ مبتدئ','🎓',st.kills>=1,'أول صفحة'],['قارئ نشيط','📚',st.kills>=25,'25 صفحة'],['جامع المعرفة','🏅',st.kills>=100,'100 صفحة'],['موسوعة متحركة','📘',st.kills>=500,'500 صفحة'],['أسطورة القراءة','🌟',st.kills>=1000,'1000 صفحة']]},{name:'إنجازات الجولات',items:[['أول هبوط','🪂',st.rounds>=1,'أول جولة مكتملة'],['محارب المذاكرة','⚡',st.rounds>=10,'10 جولات'],['خبير الساحات','🗺',st.rounds>=25,'25 جولة'],['قائد الفريق','🛡️',st.rounds>=50,'50 جولة']]},{name:'إنجازات الموسم والرتب',items:[['صاعد الرتب','🥉',st.points>=500,'500 نقطة'],['خبير الساحة','💠',st.points>=1500,'1500 نقطة'],['النخبة','🏆',st.points>=3000,'3000 نقطة'],['الغازي','👑',st.points>=4500,'4500 نقطة']]}];body.innerHTML=groups.map(g=>`<section class="achievement-section"><h3>${g.name}</h3><div class="achievement-grid">${g.items.map(a=>`<div class="achievement ${a[2]?'earned':''}"><div>${a[1]}</div><b>${a[0]}</b><small>${a[3]}</small><span>${a[2]?'✓ تم الفتح':'🔒 غير مفتوح'}</span></div>`).join('')}</div></section>`).join('')}
-if(type==='settings'){$('modalTitle').textContent='⚙ إعدادات اللعبة';body.innerHTML=`<div class="card"><h3>☁️ مزامنة سحابية للاعبين</h3><p class="muted">حالة السحابة: غير مفعّلة — يلزم ربط مشروع Firebase خاص باللعبة قبل تخزين أسماء اللاعبين ومستوياتهم على الإنترنت.</p><p class="muted">سيُحفظ الاسم المستعار ومستوى الحساب ونقاط الموسم والرتبة فقط، مع معرّف لاعب عشوائي. لا تضع كلمات مرور أو بيانات شخصية.</p><div class="btn full" style="text-align:center;opacity:.7">المزامنة السحابية غير مهيأة — الحفظ محلي على هذا الجهاز</div></div>`+`<div class="card"><h3>إضافة خريطة</h3><input id="mapTitle" placeholder="اسم الخريطة"><div class="settings-row"><input id="mapMins" type="number" value="60" min="1" placeholder="دقائق الدراسة"><input id="mapBonus" type="number" value="15" min="0" placeholder="دقائق المكافأة"></div><button class="btn gold full" onclick="addMap()">＋ إضافة خريطة</button></div><div class="card"><h3>الخرائط الحالية</h3>${maps.map((m,i)=>`<div class="map-admin-row"><span>${safe(m.name)}<small>${m.mins}+${m.bonus} دقيقة</small></span><button class="btn" onclick="editMap(${i})">تعديل</button><button class="btn red" onclick="deleteMap(${i})">حذف</button></div>`).join('')}</div><div class="card"><h3>معادلة النقاط</h3><label>متوسط زمن الصفحة الطبيعي (بالثواني)</label><input id="avgPageInput" type="number" min="1" max="3600" value="${st.avgPageSec||10}"><button class="btn gold full" onclick="saveAveragePageTime()">حفظ زمن الصفحة</button><p class="round-mini">نقاط الجولة = الصفحات × 20 × متوسط زمن الصفحة ÷ زمن الجلسة بالدقائق.</p></div><div class="card"><h3>مكافآت الصناديق العشوائية</h3><div id="rewardPoolAdmin">${(st.rewardPool||[]).map((r,i)=>`<div class="reward-pool-row"><span>${safe(rewardTitle(r))}<small>وزن الاحتمال: ${Math.max(1,+r.weight||1)}</small></span><button class="btn red" onclick="removeReward(${i})">حذف</button></div>`).join('')}</div><input id="newReward" placeholder="اكتب مكافأة جديدة"><label>وزن الاحتمال النسبي (كلما زاد زادت فرصة الظهور)</label><input id="newRewardWeight" type="number" min="1" max="100" value="10"><button class="btn gold full" onclick="addReward()">إضافة مكافأة</button></div><div class="card"><h3>مستوى الحساب • 1 إلى 100</h3><p class="round-mini">المستوى الحالي: ${Math.min(100,+st.accountLevel||0)} / 100 • الخبرة الكلية: ${+st.accountXpTotal||0} XP</p><button class="btn red full" onclick="resetAccountProgress()">إعادة مستوى الحساب إلى الصفر</button><small>يعاد ضبط المستوى والخبرة فقط. العملات والمخزون ونقاط الموسم والصفحات لا تتأثر.</small></div><div class="card"><h3>الصوت</h3><button class="btn" onclick="toggleSound()">تشغيل / كتم الصوت</button></div>`}
-if(type==='crates'){$('modalTitle').textContent='🎁 صناديق الإمدادات';body.innerHTML=`<div class="crate-stage"><div class="crate-photo sg-local-crate" aria-hidden="true">🎁</div><h3>صندوق الإمداد • Airdrop</h3><p class="muted">صندوق الإمدادات الخاص — افتحه لتحصل على مكافأة عشوائية</p></div><div class="grid"><div class="item"><div class="ico"><div class="crate-ticket"><span>SG</span> NORMAL CRATE</div></div><p>الصندوق العادي</p><small>${st.normal}/10 قسائم</small><button class="btn gold full" onclick="openCrate('normal',1)">فتح صندوق واحد</button><button class="bulk-open full" onclick="openCrate('normal',10)">فتح 10 صناديق</button></div><div class="item"><div class="ico"><div class="crate-ticket premium-ticket"><span>★</span> PREMIUM</div></div><p>الصندوق المميز</p><small>${st.premium}/10 قسائم</small><button class="btn gold full" onclick="openCrate('premium',1)">فتح صندوق واحد</button><button class="bulk-open full" onclick="openCrate('premium',10)">فتح 10 صناديق</button></div><div class="item supply-crate-card"><div class="ico"><div class="crate-ticket supply-ticket"><span>✦</span> SUPPLY DROP</div></div><p>صندوق الإمداد</p><small>${st.supply||0} قسيمة إمداد</small><button class="btn gold full" onclick="openCrate('supply',1)">فتح صندوق الإمداد</button></div></div><div class="card" id="reward">اجمع 10 قسائم من النوع نفسه للصناديق العادية والمميزة، أو قسيمة إمداد واحدة للصندوق الخاص.</div>`}
-if(type==='profile'){$('modalTitle').textContent='♟ الملف الشخصي';body.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🎮</div><h3>${safe(st.playerName||'لاعب Study Gaming')}</h3><div style="font-size:22px;color:var(--gold)">${rank()}</div><p class="muted">SEASON 01</p></div><div class="card"><h3>مستوى الحساب</h3><div class="account-level-head"><b>المستوى ${Math.min(100,+st.accountLevel||0)} / 100</b><strong>${Math.max(0,+st.accountXp||0)} / ${accountXpNeeded(Math.min(99,+st.accountLevel||0))} XP</strong></div><div class="account-level-track"><i style="width:${Math.min(100,Math.max(0,+st.accountXp||0)/accountXpNeeded(Math.min(99,+st.accountLevel||0))*100)}%"></i></div><small>إجمالي الخبرة المكتسبة: ${+st.accountXpTotal||0} XP</small></div><div class="stats"><div class="stat"><small>نقاط الموسم</small><b>${st.points}</b></div><div class="stat"><small>إجمالي الصفحات</small><b>${st.kills}</b></div><div class="stat"><small>الجولات المكتملة</small><b>${st.rounds}</b></div><div class="stat"><small>الرتبة</small><b>${rank()}</b></div><div class="stat"><small>BP</small><b>${st.bp}</b></div><div class="stat"><small>Silver</small><b>${st.silver}</b></div></div><div class="card"><h3>الرويال باس</h3>المستوى ${passLevel()} / 50 • ${st.passPremium?'المسار المميز مفعل':'المسار المجاني'}<button class="btn gold full" onclick="openPanel('pass')">عرض الرويال باس</button></div><div class="card"><h3>الإنجازات</h3>${achievements().slice(-3).map(a=>`<p>${a[1]} ${a[0]}</p>`).join('')||'ابدأ أول جولة لفتح إنجازاتك.'}<button class="btn full" onclick="openPanel('achievements')">كل الإنجازات</button></div><div class="card"><h3>سلم الرتب</h3>9 رتب، كل رتبة خمس درجات من V إلى I. كل درجة تحتاج 100 نقطة. عند 4500 نقطة تصل إلى رتبة الغازي.</div>`}
-if(type==='shop'){$('modalTitle').textContent='▣ المتجر';body.innerHTML=`<div class="card"><h3>رصيدك</h3>BP: ${st.bp}　 |　 Silver: ${st.silver}</div><div class="grid">${st.items.map(x=>`<div class="item"><div class="ico">${x.icon||'🎁'}</div><p>${safe(x.title)}</p><small>${x.price} ${x.cur==='bp'?'BP':'Silver'}</small><button class="btn gold full" onclick="buy('${x.id}')">شراء</button></div>`).join('')}</div><div class="card" style="margin-top:10px"><h3>إضافة عنصر للمتجر</h3><input id="newTitle" placeholder="اسم العنصر"><select id="newCur"><option value="silver">Silver</option><option value="bp">BP</option></select><input id="newPrice" type="number" min="1" value="100"><button class="btn gold full" onclick="addItem()">إضافة</button></div>`}
-if(type==='inventory'){renderSGInventory(body);return}
-}
 
 let sgInvTab='outfits';
-function sgInitWardrobe(){
- if(!Array.isArray(st.sgWardrobe))st.sgWardrobe=[
-  {id:'labcoat',name:'معطف الصيدلي',icon:'🥼',kind:'outfits',owned:true,rarity:'نادر'},
-  {id:'campus',name:'زي الجامعة',icon:'🎓',kind:'outfits',owned:true,rarity:'عادي'},
-  {id:'hoodie',name:'سترة رياضية',icon:'🧥',kind:'outfits',owned:false,price:650,rarity:'ملحمي'},
-  {id:'formal',name:'الزي الرسمي',icon:'🕴️',kind:'outfits',owned:false,price:900,rarity:'نادر'},
-  {id:'cap',name:'قبعة الأكاديمية',icon:'🧢',kind:'head',owned:true,rarity:'عادي'},
-  {id:'glasses',name:'نظارة المختبر',icon:'🥽',kind:'accessories',owned:false,price:350,rarity:'نادر'}
- ];
- if(!st.sgEquipped)st.sgEquipped={outfits:'labcoat',head:'cap',accessories:''};
-}
 function renderSGInventory(body){
- sgInitWardrobe();$('modalTitle').textContent='🎒 المخزون • تجهيز اللاعب';
- const tabs=[['outfits','الملابس'],['head','الرأس'],['accessories','الإكسسوارات'],['vouchers','القسائم'],['crates','الصناديق']];
- const tabbar=tabs.map(([id,label])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${label}</button>`).join('');
- let content='';
- if(['outfits','head','accessories'].includes(sgInvTab)){
-  let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
-  content=`<div class="sg-wardrobe-preview"><div class="sg-avatar">${(st.sgWardrobe.find(x=>x.id===st.sgEquipped.outfits)||{}).icon||'🧑‍🎓'}</div><div><b>مظهر اللاعب الحالي</b><small>${(st.sgWardrobe.find(x=>x.id===st.sgEquipped.outfits)||{}).name||'الزي الافتراضي'}</small><small>اضغط على قطعة لارتدائها أو شرائها.</small></div></div><div class="sg-inv-grid">${list.map(x=>`<article class="sg-inv-item ${x.owned?'owned':'locked'}"><div class="sg-inv-art">${x.icon}</div><b>${safe(x.name)}</b><small>${safe(x.rarity||'عادي')}</small>${x.owned?`<button class="sg-equip ${st.sgEquipped[sgInvTab]===x.id?'equipped':''}" onclick="equipSGCosmetic('${x.id}')">${st.sgEquipped[sgInvTab]===x.id?'مجهز ✓':'ارتداء'}</button>`:`<button class="sg-equip buy" onclick="buySGCosmetic('${x.id}')">${x.price} BP • شراء</button>`}</article>`).join('')||'<p>لا توجد عناصر في هذا القسم بعد.</p>'}</div>`;
- }else if(sgInvTab==='vouchers'){
-  content=`<div class="sg-voucher-grid"><div class="sg-voucher"><span>🎟</span><b>قسائم الصناديق العادية</b><strong>${+st.normal||0}</strong><small>كل 10 قسائم تفتح صندوقًا عاديًا.</small></div><div class="sg-voucher premium"><span>💠</span><b>قسائم الصناديق المميزة</b><strong>${+st.premium||0}</strong><small>كل 10 قسائم تفتح صندوقًا مميزًا.</small></div><div class="sg-voucher"><span>🪂</span><b>قسائم الإمداد</b><strong>${+st.supply||0}</strong><small>قسيمة واحدة تفتح صندوق الإمداد.</small></div></div>`;
- }else{
-  content=`<div class="sg-crate-list"><div class="sg-crate-row"><span>🎁</span><div><b>الصندوق العادي</b><small>${+st.normal||0} قسيمة متاحة</small></div><button onclick="openCrate('normal',1)">فتح</button></div><div class="sg-crate-row"><span>💎</span><div><b>الصندوق المميز</b><small>${+st.premium||0} قسيمة متاحة</small></div><button onclick="openCrate('premium',1)">فتح</button></div><div class="sg-crate-row"><span>🪂</span><div><b>صندوق الإمداد</b><small>${+st.supply||0} قسيمة متاحة</small></div><button onclick="openCrate('supply',1)">فتح</button></div><p class="sg-inv-note">تحتاج 10 قسائم للصندوق العادي أو المميز، وقسيمة واحدة لصندوق الإمداد.</p></div>`;
- }
- body.innerHTML=`<div class="sg-inventory"><div class="sg-inv-head"><div><small>PLAYER LOADOUT</small><h2>مخزون اللاعب</h2></div><span>BP ${+st.bp||0}</span></div><div class="sg-inv-tabs">${tabbar}</div>${content}</div>`;
-}
-function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory(document.getElementById('modalBody'));note('تم تجهيز '+x.name)}
-function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory(document.getElementById('modalBody'));render();note('تم شراء وتجهيز '+x.name)}
+  sgInitWardrobe();
+  $('modalTitle').textContent='🎒 المخزون وتخصيص الشخصية 3D';
+  const tabs=[
+    ['outfits','👕 الملابس'],
+    ['head','🧢 الطواقي'],
+    ['accessories','🥽 الإكسسوارات'],
+    ['appearance','🎨 الملامح'],
+    ['vouchers','🎟 القسائم']
+  ];
+  const tabbar=tabs.map(([id,label])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${label}</button>`).join('');
 
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function closePanel(){$('modal').classList.remove('open')}function buy(id){let x=st.items.find(i=>i.id===id);if(!x)return;if(x.cur==='bp'){if(st.bp<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price}else{if(st.silver<x.price)return note('رصيد Silver غير كافٍ');st.silver-=x.price}if(x.type==='normal')st.normal++;if(x.type==='premium')st.premium++;if(x.type==='supply')st.supply=(+st.supply||0)+1;save();openPanel('shop');note('تم الشراء')}function addItem(){let title=$('newTitle').value.trim(),cur=$('newCur').value,price=Math.max(1,+$('newPrice').value||1);if(!title)return note('اكتب اسم العنصر');st.items.push({id:'x'+Date.now(),title,cur,price,icon:'🎁'});save();openPanel('shop');note('تمت إضافة العنصر')}function openCrate(type,count=1){let supply=type==='supply',k=type==='premium'?'premium':'normal',n=supply?1:(count===10?10:1),cost=supply?1:10*n;if(supply){if((+st.supply||0)<1)return note('تحتاج قسيمة إمداد واحدة لفتح الصندوق الخاص');st.supply--}else{if(st[k]<cost)return note('تحتاج '+cost+' قسيمة لفتح '+n+' صندوق');st[k]-=cost}let won=[];for(let i=0;i<n;i++){let r=pickReward();won.push(r);let m=String(r).match(/(\d+)\s*Silver/i),b=String(r).match(/(\d+)\s*BP/i);if(m)st.silver+=(+m[1]);else if(b)st.bp+=(+b[1]);else if(String(r).includes('قسيمة صندوق عادي'))st.normal++;else if(String(r).includes('قسيمة صندوق مميز'))st.premium++;else if(String(r).includes('قسيمة إمداد'))st.supply=(+st.supply||0)+1;}save();let panel=$('modalBody');$('modalTitle').textContent=supply?'🪂 إنزال صندوق الإمداد':'🎁 فتح الصندوق';$('modal').classList.add('open');panel.innerHTML=`<div class="airdrop-scene"><div class="airdrop-sky"><div class="cloud c1"></div><div class="cloud c2"></div><div class="parachute"><i></i><b></b><em></em><span></span></div><div class="airdrop-box"><i></i><b></b><em></em><strong>SG</strong></div></div><div class="airdrop-caption">${supply?'SUPPLY DROP INCOMING':'CRATE OPENING'} • ${supply?'صندوق الإمداد':'صندوق المكافآت'}</div></div><h2 style="color:var(--gold);text-align:center">${supply?'وصل صندوق الإمداد!':n===10?'تم فتح 10 صناديق':'تم فتح الصندوق!'}</h2><div class="card reward-results" style="text-align:center"><b>المكافآت التي حصلت عليها</b>${won.map((r,i)=>`<div class="reward-win"><span>${i+1}</span><b>${safe(r)}</b><small>تمت الإضافة إلى رصيدك إن كانت عملة أو قسيمة</small></div>`).join('')}<div class="reward-wallet">BP: ${st.bp}　 •　 Silver: ${st.silver}</div></div>`;note('تم فتح '+n+' صندوق بنجاح');speak('تم فتح الصندوق. مبروك المكافأة',.9,.7)}
-function toggleCalibration(){$('cal').classList.toggle('show');note($('cal').classList.contains('show')?'وضع المعايرة مفعل':'تم إيقاف المعايرة')}
-function chooseMap(i){if(running)return note('أنه الجولة الحالية أولاً');if(!maps[i])return;st.map=i;$('clock').textContent='00:00';$('status').textContent='تم اختيار '+maps[i].name;save();closePanel();note('تم اختيار الخريطة')}
-function saveMaps(){localStorage.setItem('studyGamingMaps',JSON.stringify(maps));if(st.map>=maps.length)st.map=0;save()}
+  let rightContent='';
+  if(['outfits','head','accessories'].includes(sgInvTab)){
+    let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
+    rightContent=`<div class="sg-inv-grid">${list.map(x=>`
+      <article class="sg-inv-item ${x.owned?'owned':'locked'}">
+        <div class="sg-inv-art">${x.icon}</div>
+        <b>${safe(x.name)}</b>
+        <small>${safe(x.rarity||'عادي')}</small>
+        ${x.owned
+          ?`<button class="sg-equip ${st.sgEquipped[sgInvTab]===x.id?'equipped':''}" onclick="equipSGCosmetic('${x.id}')">${st.sgEquipped[sgInvTab]===x.id?'مجهز ✓':'ارتداء'}</button>`
+          :`<button class="sg-equip buy" onclick="buySGCosmetic('${x.id}')">${x.price} BP • شراء</button>`}
+      </article>`).join('')}</div>`;
+  }else if(sgInvTab==='appearance'){
+    const skins=[['#f8d3b4','فاتح'],['#f1c29b','قمحي'],['#d49b6a','أسمر'],['#8d5524','داكن']];
+    const hairs=[['#1e1b18','أسود'],['#5c3a21','بني'],['#d97706','ذهبي'],['#2563eb','أزرق نيون'],['#dc2626','أحمر']];
+    rightContent=`<div class="card"><h3>لون البشرة</h3><div class="grid">${skins.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('skin','${c}')">${n} ${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
+    <div class="card"><h3>لون الشعر</h3><div class="grid">${hairs.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('hair','${c}')">${n} ${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
+  }else{
+    rightContent=`<div class="sg-voucher-grid">
+      <div class="sg-voucher"><span>🎟</span><b>قسائم الصناديق العادية</b><strong>${+st.normal||0}</strong><small>كل 10 قسائم تفتح صندوقًا عاديًا.</small></div>
+      <div class="sg-voucher premium"><span>💠</span><b>قسائم الصناديق المميزة</b><strong>${+st.premium||0}</strong><small>كل 10 قسائم تفتح صندوقًا مميزًا.</small></div>
+      <div class="sg-voucher"><span>🪂</span><b>قسائم الإمداد</b><strong>${+st.supply||0}</strong><small>قسيمة واحدة تفتح صندوق الإمداد.</small></div>
+    </div>`;
+  }
+
+  body.innerHTML=`
+    <div class="sg-inv-head">
+      <div><small>3D CHARACTER CUSTOMIZATION</small><h2>خزانة اللاعب ثلاثية الأبعاد</h2></div>
+      <span>BP ${+st.bp||0}</span>
+    </div>
+    <div class="sg-inv-tabs">${tabbar}</div>
+    <div class="sg-wardrobe-layout">
+      <div class="sg-wardrobe-3d-box">
+        <canvas id="sgModalCharCanvas"></canvas>
+        <small class="muted">اسحب لتدوير الشخصية 360°</small>
+      </div>
+      <div>${rightContent}</div>
+    </div>`;
+  bindDragRotate($('sgModalCharCanvas'));
+}
+
+function setSGAppearance(key,val){
+  if(!st.sgAppearance)st.sgAppearance={skin:'#f1c29b',hair:'#1e1b18'};
+  st.sgAppearance[key]=val;
+  save();
+  renderSGInventory($('modalBody'));
+  note('تم تحديث مظهر الشخصية');
+}
+function equipSGCosmetic(id){
+  sgInitWardrobe();
+  const x=st.sgWardrobe.find(v=>v.id===id);
+  if(!x||!x.owned)return;
+  st.sgEquipped[x.kind]=id;
+  save();
+  renderSGInventory($('modalBody'));
+  note('تم ارتداء '+x.name);
+}
+function buySGCosmetic(id){
+  sgInitWardrobe();
+  const x=st.sgWardrobe.find(v=>v.id===id);
+  if(!x||x.owned)return;
+  if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');
+  st.bp-=x.price;
+  x.owned=true;
+  st.sgEquipped[x.kind]=id;
+  save();
+  renderSGInventory($('modalBody'));
+  note('تم شراء وارتداء '+x.name);
+}
+
+function openPanel(type){
+  let body=$('modalBody');$('modal').classList.add('open');
+  if(type==='inventory'){renderSGInventory(body);return}
+  if(type==='maps'){
+    $('modalTitle').textContent='🗺 الخرائط حسب مدة الدراسة';
+    let groups=[{name:'كبرى',desc:'أكثر من 60 دقيقة',size:'كبرى',icon:'🏔'},{name:'متوسطة',desc:'من 31 إلى 60 دقيقة',size:'متوسطة',icon:'🏙'},{name:'صغرى',desc:'حتى 30 دقيقة',size:'صغرى',icon:'🌿'}];
+    body.innerHTML=`<div class="map-size-groups">${groups.map(g=>{let items=maps.map((m,i)=>({m,i})).filter(x=>mapSize(x.m)===g.size);return `<section class="map-size-group"><h3>${g.icon} خرائط ${g.name}</h3><div class="map-size-list">${items.map(({m,i})=>`<button class="map-size-choice ${i===st.map?'active':''}" onclick="chooseMap(${i})"><img src="${mapImage(m,i)}" alt="${safe(m.name)}"><b>${safe(m.name)}</b><small>${m.mins} دقيقة + ${m.bonus} مكافأة</small></button>`).join('')||'<small class="muted">لا توجد خرائط</small>'}</div></section>`}).join('')}</div>`;
+  }
+  if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم والتقدم';body.innerHTML=`<div style="text-align:center;padding:15px"><div class="season-ring large" style="--progress:${pct}%"><b>${pct}/100</b></div><h2 style="color:var(--gold)">${rank()}</h2><p>إجمالي نقاط الموسم: <b>${st.points}</b></p><div class="wide-progress"><i style="width:${pct}%"></i></div></div>`}
+  if(type==='pass'){let lv=passLevel(),claimed=st.claimedPass||[];$('modalTitle').textContent='🏅 الرويال باس';body.innerHTML=`<div class="pass-hero"><div class="pass-emblem">SG</div><div><h2>المستوى ${lv} / 45</h2><p>كل 100 نقطة موسم ترفع مستوى الرويال باس.</p></div></div><div class="pass-tracks"><div class="pass-track"><b>المسار المجاني</b><span>100 BP كل 5 مستويات</span></div><div class="pass-track"><b>المسار المميز ${st.passPremium?'✓ مفعل':'🔒'}</b><span>100 Silver إضافية كل 5 مستويات</span></div></div>${!st.passPremium?'<button class="btn gold full" onclick="unlockPass()">تفعيل المسار المميز • 3000 BP</button>':''}<button class="btn gold full" onclick="claimPass()">استلام المكافآت المتاحة</button><div class="pass-levels">${Array.from({length:9},(_,i)=>{let n=(i+1)*5,done=lv>=n,got=claimed.includes(n);return `<div class="pass-level ${done?'unlocked':''}"><b>${n}</b><span>${done?(got?'تم الاستلام':'متاح'):'مغلق'}</span></div>`}).join('')}</div>`}
+  if(type==='tasks'){$('modalTitle').textContent='📋 المهام';let tasks=[['إنجاز 5 صفحات','📖',st.kills%5,5],['أنهِ جولة واحدة','🪂',st.rounds%1,1],['اجمع 100 نقطة موسم','🏅',st.points%100,100],['أنجز 25 صفحة إجمالًا','📚',Math.min(st.kills,25),25]];body.innerHTML=`<div class="task-grid">${tasks.map(t=>{let v=Math.min(t[3],t[2]);return `<div class="task-card"><div>${t[1]}</div><div class="task-copy"><b>${t[0]} (${v}/${t[3]})</b><div class="task-progress"><i style="width:${v/t[3]*100}%"></i></div></div></div>`}).join('')}</div>`}
+  if(type==='crates'){$('modalTitle').textContent='🎁 صناديق الإمدادات';body.innerHTML=`<div class="grid"><div class="item"><div class="ico">🎁</div><p>الصندوق العادي</p><small>${st.normal}/10 قسائم</small><button class="btn gold full" onclick="openCrate('normal',1)">فتح صندوق</button></div><div class="item"><div class="ico">💎</div><p>الصندوق المميز</p><small>${st.premium}/10 قسائم</small><button class="btn gold full" onclick="openCrate('premium',1)">فتح صندوق</button></div></div>`}
+  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';body.innerHTML=`<div class="card">BP: ${st.bp} | Silver: ${st.silver}</div><div class="grid">${st.items.map(x=>`<div class="item"><div class="ico">${x.icon||'🎁'}</div><p>${safe(x.title)}</p><small>${x.price} ${x.cur==='bp'?'BP':'Silver'}</small><button class="btn gold full" onclick="buy('${x.id}')">شراء</button></div>`).join('')}</div>`}
+  if(type==='profile'){$('modalTitle').textContent='👤 الملف الشخصي';body.innerHTML=`<div class="card" style="text-align:center"><h3>${safe(st.playerName||'لاعب Study Gaming')}</h3><div style="font-size:22px;color:var(--gold)">${rank()}</div></div><div class="stats"><div class="stat"><small>نقاط الموسم</small><b>${st.points}</b></div><div class="stat"><small>إجمالي الصفحات</small><b>${st.kills}</b></div><div class="stat"><small>الجولات المكتملة</small><b>${st.rounds}</b></div><div class="stat"><small>مستوى الحساب</small><b>${st.accountLevel}</b></div></div>`}
+  if(type==='settings'){$('modalTitle').textContent='⚙ الإعدادات';body.innerHTML=`<div class="card"><h3>إضافة خريطة</h3><input id="mapTitle" placeholder="اسم الخريطة"><input id="mapMins" type="number" value="60" min="1"><input id="mapBonus" type="number" value="15" min="0"><button class="btn gold full" onclick="addMap()">＋ إضافة خريطة</button></div><div class="card"><h3>الصوت</h3><button class="btn" onclick="toggleSound()">تشغيل / كتم الصوت</button></div>`}
+}
+
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function closePanel(){$('modal').classList.remove('open')}
+function buy(id){let x=st.items.find(i=>i.id===id);if(!x)return;if(x.cur==='bp'){if(st.bp<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price}else{if(st.silver<x.price)return note('رصيد Silver غير كافٍ');st.silver-=x.price}if(x.type==='normal')st.normal++;if(x.type==='premium')st.premium++;if(x.type==='supply')st.supply=(+st.supply||0)+1;save();openPanel('shop');note('تم الشراء')}
+function openCrate(type,count=1){let k=type==='premium'?'premium':'normal',cost=10;if(st[k]<cost)return note('تحتاج 10 قسائم');st[k]-=cost;let r=pickReward();let m=String(r).match(/(\d+)\s*Silver/i),b=String(r).match(/(\d+)\s*BP/i);if(m)st.silver+=(+m[1]);else if(b)st.bp+=(+b[1]);save();note('حصلت على: '+r)}
+function chooseMap(i){if(running)return note('أنه الجولة الحالية أولاً');st.map=i;$('clock').textContent='00:00';save();closePanel();note('تم اختيار الخريطة')}
+function saveMaps(){localStorage.setItem('studyGamingMaps',JSON.stringify(maps));save()}
 function addMap(){let name=$('mapTitle').value.trim();if(!name)return note('اكتب اسم الخريطة');maps.push({name,mins:Math.max(1,+$('mapMins').value||60),bonus:Math.max(0,+$('mapBonus').value||0)});saveMaps();openPanel('settings');note('تمت إضافة الخريطة')}
-function editMap(i){let m=maps[i],n=prompt('اسم الخريطة',m.name);if(n===null)return;let d=prompt('دقائق الدراسة',m.mins);if(d===null)return;let b=prompt('دقائق المكافأة',m.bonus);if(b===null)return;m.name=n.trim()||m.name;m.mins=Math.max(1,+d||m.mins);m.bonus=Math.max(0,+b||0);saveMaps();openPanel('settings')}
-function deleteMap(i){if(maps.length<2)return note('احتفظ بخريطة واحدة على الأقل');if(!confirm('حذف هذه الخريطة؟'))return;maps.splice(i,1);if(st.map>=maps.length)st.map=0;saveMaps();openPanel('settings')}
-let soundOn=localStorage.getItem('studyGamingSound')!=='off',audioCtx=null;function playSound(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.connect(g);g.connect(audioCtx.destination);o.frequency.value=560;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.start(t);o.stop(t+.12)}catch(e){}}
+
+let soundOn=localStorage.getItem('studyGamingSound')!=='off',audioCtx=null;
+function playSound(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;o.connect(g);g.connect(audioCtx.destination);o.frequency.value=560;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.11);o.start(t);o.stop(t+.12)}catch(e){}}
 function toggleSound(){soundOn=!soundOn;localStorage.setItem('studyGamingSound',soundOn?'on':'off');$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت');if(soundOn)playSound()}
 document.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button').id!=='soundToggle')playSound()},true);
 
-/* Lightweight visual wrappers: avoid GPU-heavy preserve-3d layers in Android WebView. */
-const _sgOriginalStartRound = startRound;
-const _sgOriginalOpenCrate = openCrate;
-let _sgLaunchBusy = false;
-function _sgEnsureMatchIntro(){
-  let el=document.getElementById('sgMatchIntro');
-  if(el)return el;
-  el=document.createElement('div');el.id='sgMatchIntro';
-  el.innerHTML='<div class="sg-match-card"><div class="sg-emblem"><span>SG</span></div><div class="sg-kicker">STUDY GAMING • DEPLOYMENT</div><h2>استعد للانطلاق</h2><div class="sg-mapname" id="sgIntroMap">تحميل الخريطة...</div><div class="sg-load-track"><i></i></div><button class="sg-skip" type="button" id="sgIntroSkip">ابدأ الآن</button></div>';
-  document.body.appendChild(el);return el;
-}
-function _sgLaunchNow(){
-  if(!_sgLaunchBusy)return;
-  _sgLaunchBusy=false;
-  const el=document.getElementById('sgMatchIntro');if(el)el.classList.remove('show');
-  try{_sgOriginalStartRound();}catch(err){console.error('Start round fallback:',err);_sgLaunchBusy=false;try{note('تعذر بدء الجولة. حاول مرة أخرى.')}catch(_){}}
-}
-startRound=function(){
-  if(running)return note('الجولة جارية بالفعل');
-  if(!maps[st.map])return note('اختر خريطة أولاً');
-  if(_sgLaunchBusy)return;
-  _sgLaunchBusy=true;
-  try{
-    const el=_sgEnsureMatchIntro();const label=document.getElementById('sgIntroMap');
-    if(label)label.textContent=maps[st.map].name+' • '+maps[st.map].mins+' دقيقة';
-    el.classList.add('show');
-    const skip=document.getElementById('sgIntroSkip');if(skip)skip.onclick=_sgLaunchNow;
-    window.clearTimeout(window._sgLaunchTimer);
-    window._sgLaunchTimer=window.setTimeout(_sgLaunchNow,900);
-  }catch(err){console.error('Intro fallback:',err);_sgLaunchNow();}
-};
-openCrate=function(type,count=1){
-  try{_sgOriginalOpenCrate(type,count);}catch(err){console.error('Crate open:',err);return;}
-  try{
-    const body=document.getElementById('modalBody');
-    if(!body||!document.getElementById('modal')?.classList.contains('open')||!body.querySelector('.reward-results'))return;
-    const old=body.querySelector('.sg3d-crate-stage');if(old)old.remove();
-    const stage=document.createElement('div');stage.className='sg3d-crate-stage';
-    stage.innerHTML='<div class="sg3d-crate"><div class="sg3d-crate-front">SG</div></div><div class="sg3d-crate-label">SUPPLY • REWARD • UNLOCK</div>';
-    const results=body.querySelector('.reward-results');body.insertBefore(stage,results);
-    window.setTimeout(()=>stage.classList.add('opening'),120);
-  }catch(err){console.warn('Crate visual skipped:',err);}
-};
+window.claimPass=claimPass;window.unlockPass=unlockPass;window.resetAccountProgress=resetAccountProgress;window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.addMap=addMap;window.toggleSound=toggleSound;
+window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.openCrate=openCrate;
 
-window.getStudyGamingCloudProfile=()=>({nickname:String(st.playerName||'لاعب Study Gaming').slice(0,24),accountLevel:Math.min(100,+st.accountLevel||0),seasonPoints:Math.max(0,+st.points||0),seasonRank:rank(),updatedAt:new Date().toISOString()});
-window.claimPass=claimPass;window.unlockPass=unlockPass;window.resetAccountProgress=resetAccountProgress;window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.saveAveragePageTime=saveAveragePageTime;window.addReward=addReward;window.removeReward=removeReward;window.chooseMap=chooseMap;window.addMap=addMap;window.editMap=editMap;window.deleteMap=deleteMap;window.toggleSound=toggleSound;
-window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.buy=buy;window.addItem=addItem;window.openCrate=openCrate;window.toggleCalibration=toggleCalibration;
-window.addEventListener('error',e=>{try{const box=document.getElementById('sgRuntimeError');if(box){box.style.display='block';box.textContent='حدث خطأ أثناء التشغيل: '+(e.message||'خطأ غير معروف')+' — أعد تحميل الصفحة.'}}catch(_){}});window.addEventListener('unhandledrejection',e=>{try{const box=document.getElementById('sgRuntimeError');if(box){box.style.display='block';box.textContent='تعذر إكمال عملية داخل اللعبة: '+String(e.reason||'خطأ غير معروف')}}catch(_){}});try{render()}catch(e){console.error('Study Gaming startup render failed',e);const hint=document.getElementById('loginHint');if(hint)hint.textContent='تم تشغيل وضع الاستعادة. أعد تحميل اللعبة إذا لم تظهر الواجهة.';const login=document.getElementById('loginScreen');if(login)login.classList.add('show')}setTimeout(()=>{const intro=document.getElementById('intro');if(intro)intro.classList.add('hide');setTimeout(()=>{try{showLogin()}catch(e){console.error(e)}},450)},650);
-})();
-</script>
-<script id="study-gaming-cloud-adapter">
-/* Cloud sync stays disabled until Firebase is configured. No remote SDK is loaded, so offline startup is unaffected. */
-window.STUDY_GAMING_FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
-window.studyGamingCloudReady=false;
-window.studyGamingCloudStatus='غير متصل — المزامنة السحابية غير مهيأة';
-</script>
-<script id="sg-offline-focus-center">
-(()=>{
-'use strict';
-const STORE='sgOfflineProgressV1';
-const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const yesterdayKey=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const defaults=()=>({day:todayKey(),lastStudyDay:'',streak:0,todayMinutes:0,todayPages:0,todaySessions:0,totalMinutes:0,totalPages:0,totalSessions:0,goalPages:10,goalMinutes:60,focusRuns:0,history:[]});
-let data=defaults();
-try{const old=JSON.parse(localStorage.getItem(STORE)||'null');if(old&&typeof old==='object')data={...data,...old}}catch(e){}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(data))}catch(e){}}
-function rollDay(){const k=todayKey();if(data.day!==k){data.day=k;data.todayMinutes=0;data.todayPages=0;data.todaySessions=0;save()}}
-function markStudyDay(){const k=todayKey();if(data.lastStudyDay!==k){data.streak=data.lastStudyDay===yesterdayKey()?Math.max(1,+data.streak||0)+1:1;data.lastStudyDay=k}}
-function addMinutes(min,source){rollDay();min=Math.max(0,Math.round(+min||0));if(!min)return;data.todayMinutes+=min;data.totalMinutes+=min;data.todaySessions++;data.totalSessions++;data.focusRuns++;markStudyDay();data.history.unshift({date:todayKey(),minutes:min,source:source||'تركيز'});data.history=data.history.slice(0,30);save();render()}
-function addPage(){rollDay();data.todayPages++;data.totalPages++;save();render()}
-let gameStarted=0;
-const originalStart=window.startRound;
-if(typeof originalStart==='function')window.startRound=function(){gameStarted=Date.now();return originalStart.apply(this,arguments)};
-const recordGame=()=>{if(!gameStarted)return;const mins=Math.max(0,Math.round((Date.now()-gameStarted)/60000));gameStarted=0;if(mins>=1)addMinutes(mins,'جولة دراسة');else{rollDay();data.todaySessions++;data.totalSessions++;markStudyDay();save();render()}};
-const originalFinish=window.finishRound;
-if(typeof originalFinish==='function')window.finishRound=function(){const r=originalFinish.apply(this,arguments);recordGame();return r};
-const originalExit=window.exitRound;
-if(typeof originalExit==='function')window.exitRound=function(){const r=originalExit.apply(this,arguments);recordGame();return r};
-const originalAddPage=window.addPage;
-if(typeof originalAddPage==='function')window.addPage=function(){const r=originalAddPage.apply(this,arguments);addPage();return r};
-const overlay=document.createElement('div');overlay.id='sgFocusOverlay';
-overlay.innerHTML=`<div class="sg-focus-card" role="dialog" aria-modal="true" aria-label="مركز التركيز"><div class="sg-focus-head"><div><h2>🎯 مركز القيادة الدراسية</h2><small class="sg-focus-note">حوّل وقت المذاكرة إلى تقدم واضح — ويُحفظ على جهازك.</small></div><button class="sg-focus-close" id="sgFocusClose">إغلاق ✕</button></div><div class="sg-focus-stats"><div class="sg-focus-stat"><small>🔥 سلسلة الأيام</small><b id="sgStreak">0</b></div><div class="sg-focus-stat"><small>⏱ دقائق اليوم</small><b id="sgMinutes">0</b></div><div class="sg-focus-stat"><small>📄 صفحات اليوم</small><b id="sgPages">0</b></div><div class="sg-focus-stat"><small>🎮 جلسات اليوم</small><b id="sgSessions">0</b></div></div><div class="sg-focus-section"><div class="sg-focus-row"><h3>🏁 أهداف اليوم</h3><span id="sgOnline" class="sg-focus-pill">فحص الاتصال...</span></div><div class="sg-focus-row"><span>الصفحات</span><b id="sgPageGoalText">0 / 10</b></div><div class="sg-focus-progress"><i id="sgPageGoalBar"></i></div><div class="sg-focus-row"><span>وقت التركيز</span><b id="sgTimeGoalText">0 / 60 دقيقة</b></div><div class="sg-focus-progress"><i id="sgTimeGoalBar"></i></div><div class="sg-focus-row"><label class="sg-focus-note">هدف الصفحات <input id="sgGoalPages" class="sg-focus-input" type="number" min="1" max="300" value="10"></label><label class="sg-focus-note">هدف الدقائق <input id="sgGoalMinutes" class="sg-focus-input" type="number" min="5" max="600" value="60"></label><button id="sgSaveGoals" class="sg-focus-btn">حفظ الهدف</button></div></div><div class="sg-focus-section"><div class="sg-focus-row"><h3>🍅 مؤقت التركيز</h3><span id="sgTimerState" class="sg-focus-pill">جاهز</span></div><div id="sgTimer" class="sg-focus-timer">25:00</div><div class="sg-focus-actions"><button class="sg-focus-btn" data-min="25">25 دقيقة</button><button class="sg-focus-btn" data-min="50">50 دقيقة</button><button class="sg-focus-btn" data-min="90">90 دقيقة</button></div><div class="sg-focus-actions" style="margin-top:9px"><button id="sgTimerStart" class="sg-focus-btn gold">ابدأ التركيز</button><button id="sgTimerPause" class="sg-focus-btn">إيقاف مؤقت</button><button id="sgTimerReset" class="sg-focus-btn">إعادة</button></div><p class="sg-focus-note">بعد جلسة التركيز خذ استراحة قصيرة، ويمكنك تعديل المدة حسب طاقتك وجدولك.</p></div><div class="sg-focus-section"><h3>🎖 مهامك اليومية</h3><div id="sgMissions"></div></div><div class="sg-focus-section"><div class="sg-focus-row"><h3>📦 حماية تقدمك</h3><div class="sg-focus-actions"><button id="sgBackup" class="sg-focus-btn gold">تصدير نسخة احتياطية</button><button id="sgImport" class="sg-focus-btn">استيراد نسخة</button><input id="sgBackupFile" type="file" accept="application/json,.json" hidden></div></div><p class="sg-focus-note">النسخة تشمل الحساب والعملات والخرائط والإعدادات وتقدم مركز التركيز. احتفظ بها في مكان آمن.</p></div><div class="sg-focus-section"><h3>📚 سجل آخر جلسات التركيز</h3><div id="sgHistory" class="sg-focus-note">لا توجد جلسات مسجلة بعد.</div></div></div>`;
-document.body.appendChild(overlay);
-const $=id=>document.getElementById(id);
-const fab=document.createElement('button');fab.className='tool sg-focus-tool';fab.type='button';fab.innerHTML='<span class="tool-icon">🎯</span><span class="tool-label">مركز التركيز</span>';fab.addEventListener('click',open);const rail=document.querySelector('.right-tools');if(rail)rail.appendChild(fab);
-function open(){rollDay();overlay.classList.add('open');render()}
-function close(){overlay.classList.remove('open')}
-$('sgFocusClose').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
-let timerMinutes=25,remaining=1500,timerHandle=null,running=false;
-function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function timerRender(){$('sgTimer').textContent=fmt(remaining);$('sgTimerState').textContent=running?'جارٍ التركيز':remaining===timerMinutes*60?'جاهز':'متوقف مؤقتًا';$('sgTimerStart').textContent=running?'يعمل الآن':'استئناف / ابدأ'}
-function stopTick(){if(timerHandle){clearInterval(timerHandle);timerHandle=null}running=false;timerRender()}
-function chooseTimer(min){stopTick();timerMinutes=min;remaining=min*60;timerRender()}
-function startTick(){if(running)return;running=true;timerRender();timerHandle=setInterval(()=>{remaining=Math.max(0,remaining-1);timerRender();if(remaining===0){stopTick();addMinutes(timerMinutes,'مؤقت التركيز');try{if('vibrate'in navigator)navigator.vibrate([120,70,120])}catch(e){};alert('أحسنت! انتهت جلسة التركيز. خذ استراحة قصيرة ثم واصل عندما تكون مستعدًا.')}},1000)}
-$('sgTimerStart').addEventListener('click',startTick);$('sgTimerPause').addEventListener('click',stopTick);$('sgTimerReset').addEventListener('click',()=>chooseTimer(timerMinutes));overlay.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>chooseTimer(+b.dataset.min)));
-$('sgSaveGoals').addEventListener('click',()=>{data.goalPages=Math.min(300,Math.max(1,+$('sgGoalPages').value||10));data.goalMinutes=Math.min(600,Math.max(5,+$('sgGoalMinutes').value||60));save();render()});
-function render(){rollDay();$('sgStreak').textContent=data.streak;$('sgMinutes').textContent=data.todayMinutes;$('sgPages').textContent=data.todayPages;$('sgSessions').textContent=data.todaySessions;$('sgGoalPages').value=data.goalPages;$('sgGoalMinutes').value=data.goalMinutes;$('sgPageGoalText').textContent=data.todayPages+' / '+data.goalPages;$('sgTimeGoalText').textContent=data.todayMinutes+' / '+data.goalMinutes+' دقيقة';$('sgPageGoalBar').style.width=Math.min(100,data.todayPages/Math.max(1,data.goalPages)*100)+'%';$('sgTimeGoalBar').style.width=Math.min(100,data.todayMinutes/Math.max(1,data.goalMinutes)*100)+'%';const missions=[['قراءة 10 صفحات',data.todayPages>=10,data.todayPages+'/10'],['60 دقيقة تركيز',data.todayMinutes>=60,data.todayMinutes+'/60'],['إنجاز جلستين',data.todaySessions>=2,data.todaySessions+'/2']];$('sgMissions').innerHTML=missions.map(x=>`<div class="sg-focus-mission"><span>${x[1]?'✅':'⬜'}</span><span>${x[0]}</span><b>${x[2]}</b></div>`).join('');$('sgHistory').innerHTML=data.history.length?data.history.slice(0,6).map(x=>`<div class="sg-focus-mission"><span>📘</span><span>${x.source}</span><b>${x.minutes} دقيقة • ${x.date}</b></div>`).join(''):'لا توجد جلسات مسجلة بعد.';const online=navigator.onLine;$('sgOnline').textContent=online?'متصل — يمكن تحديث التطبيق':'غير متصل — وضع العمل المحلي';$('sgOnline').className='sg-focus-pill '+(online?'sg-focus-online':'sg-focus-offline');}
-window.addEventListener('online',render);window.addEventListener('offline',render);
-$('sgBackup').addEventListener('click',()=>{const payload={app:'StudyGamingBackup',version:1,createdAt:new Date().toISOString(),data:{studyGamingFull:localStorage.getItem('studyGamingFull'),studyGamingMaps:localStorage.getItem('studyGamingMaps'),studyGamingSound:localStorage.getItem('studyGamingSound'),sgOfflineProgressV1:localStorage.getItem(STORE)}};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='StudyGaming-Backup-'+todayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)});
-$('sgImport').addEventListener('click',()=>$('sgBackupFile').click());$('sgBackupFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(payload.app!=='StudyGamingBackup'||!payload.data)throw new Error('invalid');if(!confirm('سيتم استبدال التقدم الحالي بالنسخة المختارة. هل تريد المتابعة؟'))return;for(const key of ['studyGamingFull','studyGamingMaps','studyGamingSound',STORE]){const val=payload.data[key];if(typeof val==='string')localStorage.setItem(key,val)}alert('تم استيراد النسخة الاحتياطية. ستتم إعادة تحميل اللعبة.');location.reload()}catch(err){alert('الملف غير صالح أو ليس نسخة Study Gaming احتياطية.')}finally{e.target.value=''}});
 render();
-if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const register=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>console.info('Study Gaming offline cache ready')).catch(e=>console.warn('Offline cache registration failed:',e));if(document.readyState==='complete')register();else window.addEventListener('load',register,{once:true})}
+setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(()=>{try{showLogin()}catch(e){}},450)},650);
 })();
 </script>
 </body></html>
