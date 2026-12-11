@@ -5,7 +5,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "screenOrientation"="landscape",
+  "screenOrientation=landscape",
   "background_color": "#090d14",
   "theme_color": "#090d14",
   "dir": "rtl",
