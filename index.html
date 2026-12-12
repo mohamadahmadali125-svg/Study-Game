@@ -36,9 +36,12 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 #app{
   position:relative;width:100%;height:100%;overflow:hidden;
   background:
-    radial-gradient(circle at 50% 48%, rgba(28,74,104,0.35) 0%, rgba(5,11,20,0.82) 72%),
-    linear-gradient(180deg, rgba(4,10,18,0.75) 0%, transparent 25%, transparent 70%, rgba(4,10,18,0.92) 100%),
+    linear-gradient(180deg, rgba(4,10,18,0.28) 0%, rgba(4,10,18,0.08) 40%, rgba(4,10,18,0.45) 100%),
+    url('./1000110135.webp'),
     url('./lobby.webp') center center / cover no-repeat;
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
 
 .hud{position:absolute;inset:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
@@ -127,9 +130,9 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 
 /* شريط التنقل السفلي */
 .sg-bottom-dock{
-  position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
-  display:flex;align-items:center;gap:4px;padding:3px 6px;
-  background:rgba(5,13,23,.95);border:1px solid #d7ad5966;border-radius:5px;z-index:12;
+  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:4px;padding:3px 6px;max-width:96%;overflow-x:auto;
+  background:rgba(5,13,23,.96);border:1px solid #d7ad5988;border-radius:5px;z-index:20;
 }
 .sg-bottom-dock button{
   display:flex;align-items:center;gap:5px;padding:6px 11px;border:0;border-radius:3px;
@@ -636,7 +639,7 @@ function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearT
 function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
 function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}
 function clock(){let t=total(),limit=(maps[st.map]?.mins||60)*60,remain=Math.max(0,limit-t);$('clock').textContent=fmt(t);if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);if($('battleProgress'))$('battleProgress').style.width=Math.min(100,t/limit*100)+'%';if(running&&t>=limit)finishRound()}
-function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');forceLandscape();note('أهلاً بك يا '+n)}
+function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');forceLandscape();speakWelcome('أهلاً بك يا '+n);note('أهلاً بك يا '+n)}
 function showLogin(){$('loginScreen').classList.add('show');$('playerNameInput').value=st.playerName||''}
 function startRound(){if(running)return note('الجولة جارية');roundPages=0;elapsed=0;startAt=Date.now();running=true;$('battleMap').textContent=maps[st.map]?.name||'خريطة الدراسة';$('battleScreen').classList.add('show');timer=setInterval(clock,500);clock()}
 function stop(){if(timer)clearInterval(timer);timer=null;running=false}
@@ -719,7 +722,7 @@ function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id==
 function openPanel(type){
   let body=$('modalBody');$('modal').classList.add('open');
   if(type==='inventory'){renderSGInventory(body);return}
-  if(type==='maps'){$('modalTitle').textContent='🗺 اختيار الخريطة';body.innerHTML=`<div class="grid">${maps.map((m,i)=>`<div class="item"><b>${safe(m.name)}</b><p style="font-size:11px;color:var(--muted)">${m.mins} دقيقة</p><button class="btn gold full" onclick="chooseMap(${i})">اختيار</button></div>`).join('')}</div>`}
+  if(type==='maps'){$('modalTitle').textContent='🗺 الخرائط • صغرى / وسطى / كبرى';body.innerHTML=`<div class="grid">${maps.map((m,i)=>`<div class="item"><b>${safe(m.name)}</b><div style="display:flex;gap:4px;margin-top:8px"><button class="btn" style="flex:1;padding:6px 4px" onclick="selectMapWithSize(${i},'small')">صغرى<br><small>30د</small></button><button class="btn gold" style="flex:1;padding:6px 4px" onclick="selectMapWithSize(${i},'medium')">وسطى<br><small>60د</small></button><button class="btn" style="flex:1;padding:6px 4px" onclick="selectMapWithSize(${i},'large')">كبرى<br><small>90د</small></button></div></div>`).join('')}</div>`}
   if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم';body.innerHTML=`<div class="card" style="text-align:center"><h2>${rank()}</h2><p>نقاط الموسم: ${st.points} (${pct}/100)</p></div>`}
   if(type==='pass'){$('modalTitle').textContent='🎖 الرويال باس';body.innerHTML=`<div class="card"><h3>المستوى ${Math.min(45,Math.floor(st.points/100))} / 45</h3><p>كل 100 نقطة موسم ترفع مستواك.</p></div>`}
   if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p></div>`}
@@ -824,7 +827,74 @@ function addCustomShopItem(){
   note('تمت إضافة "'+title+'" إلى المتجر');
 }
 
-window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.toggleSound=toggleSound;
+window.enterGame=enterGame;window.returnToStudy=returnToStudy;
+const sgAudioCtx=(()=>{
+  let ctx=null;
+  return ()=>{
+    try{
+      if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+      return ctx;
+    }catch(e){return null}
+  };
+})();
+
+function playClickSound(){
+  if(!soundOn)return;
+  const ctx=sgAudioCtx();
+  if(!ctx)return;
+  try{
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type='triangle';
+    osc.frequency.setValueAtTime(620,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(280,ctx.currentTime+0.06);
+    gain.gain.setValueAtTime(0.08,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.06);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+0.065);
+  }catch(e){}
+}
+
+function speakWelcome(text){
+  if(!soundOn)return;
+  try{
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const utter=new SpeechSynthesisUtterance(text||'أهلاً بك');
+      utter.lang='ar-SA';
+      utter.rate=1.0;
+      window.speechSynthesis.speak(utter);
+    }
+  }catch(e){}
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('button'))playClickSound();
+},true);
+
+const mapSizes=[
+  {key:'small',label:'صغرى',mins:30,bonus:10},
+  {key:'medium',label:'وسطى',mins:60,bonus:20},
+  {key:'large',label:'كبرى',mins:90,bonus:35}
+];
+let selectedMapSize=mapSizes[1];
+
+function selectMapWithSize(idx,sizeKey){
+  const sz=mapSizes.find(s=>s.key===sizeKey)||mapSizes[1];
+  selectedMapSize=sz;
+  st.map=idx;
+  if(maps[idx]){
+    maps[idx]={...maps[idx],mins:sz.mins,bonus:sz.bonus,sizeLabel:sz.label};
+  }
+  save();
+  closePanel();
+  note('تم اختيار الخريطة ('+sz.label+')');
+}
+
+window.chooseMap=chooseMap;window.selectMapWithSize=selectMapWithSize;window.toggleSound=toggleSound;
 window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.toggleSGCosmetic=toggleSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.addCustomShopItem=addCustomShopItem;window.openCrate=openCrate;
 
 render();
@@ -848,153 +918,25 @@ const glbState = {
 };
 
 function ensureModestCoverage(root) {
-  if (!root || glbState.modestBaseMesh) return;
-  const box = new THREE.Box3().setFromObject(root);
-  const size = new THREE.Vector3();
-  const center = new THREE.Vector3();
-  box.getSize(size);
-  box.getCenter(center);
-
-  const coverH = Math.max(0.18, size.y * 0.26);
-  const coverW = Math.max(0.22, size.x * 0.62);
-  const coverD = Math.max(0.18, size.z * 0.62);
-  const geo = new THREE.BoxGeometry(coverW, coverH, coverD);
-  const mat = new THREE.MeshStandardMaterial({
-    color: 0x16202c,
-    roughness: 0.75,
-    metalness: 0.1
-  });
-  const modestMesh = new THREE.Mesh(geo, mat);
-  modestMesh.name = 'SG_Modest_Base_Cover';
-  modestMesh.position.set(center.x, box.min.y + size.y * 0.36, center.z);
-  root.add(modestMesh);
-  glbState.modestBaseMesh = modestMesh;
+  // Keep loaded character.glb clean without floating geometric blocks
+  return root;
 }
 
 function syncModularLayers(equipped, wardrobe) {
   if (!glbState.avatarRoot) return;
   const findItem = id => Array.isArray(wardrobe) ? wardrobe.find(x => x.id === id) : null;
   const activeKinds = ['outfits', 'head', 'pants', 'shoes', 'accessories'];
-
   for (const kind of activeKinds) {
-    const eqId = equipped ? equipped[kind] : '';
-    const item = eqId ? findItem(eqId) : null;
-
     if (glbState.layers[kind]) {
       glbState.avatarRoot.remove(glbState.layers[kind]);
       delete glbState.layers[kind];
     }
-
+    const eqId = equipped ? equipped[kind] : '';
+    const item = eqId ? findItem(eqId) : null;
     if (!item || !eqId || eqId.startsWith('none_') || eqId === 'pants_default' || eqId === 'shoes_default') {
       continue;
     }
-
-    const box = new THREE.Box3().setFromObject(glbState.avatarRoot);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
-    if (size.y <= 0.01) continue;
-
-    const hexColor = item.color || (
-      kind === 'outfits' ? '#2563eb' :
-      kind === 'head' ? '#f4c34f' :
-      kind === 'pants' ? '#1e293b' :
-      kind === 'shoes' ? '#eab308' : '#b45309'
-    );
-    const mat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(hexColor),
-      roughness: 0.55,
-      metalness: 0.15
-    });
-
-    let layerMesh = null;
-    if (kind === 'outfits') {
-      layerMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(size.x * 0.68, size.y * 0.28, size.z * 0.66),
-        mat
-      );
-      layerMesh.position.set(center.x, box.min.y + size.y * 0.62, center.z);
-    } else if (kind === 'head') {
-      layerMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(size.x * 0.46, size.y * 0.14, size.z * 0.46),
-        mat
-      );
-      layerMesh.position.set(center.x, box.max.y + size.y * 0.03, center.z);
-    } else if (kind === 'pants') {
-      layerMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(size.x * 0.64, size.y * 0.30, size.z * 0.64),
-        mat
-      );
-      layerMesh.position.set(center.x, box.min.y + size.y * 0.34, center.z);
-    } else if (kind === 'shoes') {
-      layerMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(size.x * 0.62, size.y * 0.10, size.z * 0.72),
-        mat
-      );
-      layerMesh.position.set(center.x, box.min.y + size.y * 0.05, center.z + size.z * 0.05);
-    } else if (kind === 'accessories') {
-      layerMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(size.x * 0.44, size.y * 0.24, size.z * 0.34),
-        mat
-      );
-      layerMesh.position.set(center.x, box.min.y + size.y * 0.60, center.z - size.z * 0.34);
-    }
-
-    if (layerMesh) {
-      layerMesh.name = 'SG_Layer_' + kind;
-      glbState.avatarRoot.add(layerMesh);
-      glbState.layers[kind] = layerMesh;
-    }
   }
-}
-
-function initGLBEngine() {
-  const loader = new GLTFLoader();
-  loader.load(
-    './character.glb',
-    (gltf) => {
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
-      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-      const ambient = new THREE.AmbientLight(0xffffff, 1.35);
-      const keyLight = new THREE.DirectionalLight(0xfff3d1, 1.8);
-      keyLight.position.set(2, 4, 3);
-      const rimLight = new THREE.DirectionalLight(0x61d9e8, 0.9);
-      rimLight.position.set(-2, 2, -2);
-      scene.add(ambient, keyLight, rimLight);
-
-      const avatarRoot = gltf.scene || gltf.scenes[0];
-      const box = new THREE.Box3().setFromObject(avatarRoot);
-      const size = new THREE.Vector3();
-      const center = new THREE.Vector3();
-      box.getSize(size);
-      box.getCenter(center);
-
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const normScale = 1.9 / maxDim;
-      avatarRoot.scale.setScalar(normScale);
-      avatarRoot.position.set(-center.x * normScale, -center.y * normScale, -center.z * normScale);
-
-      ensureModestCoverage(avatarRoot);
-      scene.add(avatarRoot);
-
-      camera.position.set(0, 0.05, 3.3);
-      camera.lookAt(0, 0, 0);
-
-      glbState.scene = scene;
-      glbState.camera = camera;
-      glbState.renderer = renderer;
-      glbState.avatarRoot = avatarRoot;
-      glbState.ready = true;
-    },
-    undefined,
-    () => {
-      glbState.failed = true;
-    }
-  );
 }
 
 window.SG_GLB_Bridge = {
@@ -1037,4 +979,5 @@ initGLBEngine();
 </script>
 
 </body>
+
 </html>
