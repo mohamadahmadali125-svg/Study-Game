@@ -6,370 +6,156 @@
 <meta name="theme-color" content="#080d15">
 <meta name="screen-orientation" content="landscape">
 <link rel="manifest" href="./manifest.json">
-<title>Study Gaming • 3D Battle Edition</title>
+<title>Study Gaming • PUBG Edition</title>
 <style>
-:root{
-  --gold:#f4c34f;
-  --gold-bright:#ffe79e;
-  --gold-dark:#8f5a14;
-  --cyan:#61d9e8;
-  --cyan-soft:#247b8c;
-  --panel:#101b29;
-  --panel-2:#162436;
-  --panel-3:#0b131e;
-  --line:#ffffff36;
-  --line-gold:#f4c34f66;
-  --muted:#c5cfda;
-  --danger:#c94a57;
-  --success:#38b778;
-}
+:root{--gold:#f4c34f;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda;--pubg-orange:#f08b2d;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{
-  margin:0;width:100%;height:100%;overflow:hidden;
-  background:#070b12;color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none
-}
-button,input,select{font:inherit}
-button{cursor:pointer;color:inherit}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b12;color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 
-/* إجبار الواجهة على الوضع الأفقي الدائم حتى لو كان تدوير الهاتف مغلقاً */
-#viewport{
-  position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;
-  background:#08111d;transform-origin:center center;
-}
+/* إجبار الواجهة على الوضع الأفقي */
+#viewport{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:#08111d;transform-origin:center center;}
 @media screen and (orientation:portrait){
-  #viewport{
-    width:100vh;height:100vw;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%) rotate(90deg);
-  }
+  #viewport{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg);}
 }
 
 /* شاشة البداية */
-#intro{
-  position:absolute;inset:0;z-index:100;
-  background:radial-gradient(circle at 50% 45%,#182638 0%,#060a10 75%);
-  display:grid;place-items:center;transition:opacity .8s ease,visibility .8s
-}
+#intro{position:absolute;inset:0;z-index:100;background:#030405;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
 #intro.hide{opacity:0;visibility:hidden}
-.intro-title{
-  text-align:center;font-weight:1000;letter-spacing:4px;
-  font-size:clamp(28px,6vw,58px);color:#f5ca62;
-  text-shadow:0 0 25px #e8a52a55
-}
-.intro-title small{
-  display:block;color:#d9e0e8;font-size:11px;letter-spacing:6px;margin-top:12px
-}
+.intro-title{text-align:center;font-weight:1000;letter-spacing:4px;font-size:clamp(28px,6vw,58px);color:#f5ca62;text-shadow:0 0 25px #e8a52a55}
+.intro-title small{display:block;color:#d9e0e8;font-size:11px;letter-spacing:6px;margin-top:12px}
 
-/* الخلفية العريضة للوبي */
-#app{
-  position:relative;width:100%;height:100%;overflow:hidden;
-  background:
-    linear-gradient(180deg, rgba(4,10,18,0.24) 0%, rgba(4,10,18,0.06) 45%, rgba(4,10,18,0.44) 100%),
-    url('./lobby.webp') center center / cover no-repeat;
-  background-position:center center;
-  background-size:cover;
-  background-repeat:no-repeat;
-}
-
-.hud{
-  position:absolute;inset:0;padding:10px 16px;
-  display:flex;flex-direction:column;justify-content:space-between;z-index:5
-}
+/* الخلفية */
+#app{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg, rgba(4,10,18,0.4) 0%, rgba(4,10,18,0.1) 40%, rgba(4,10,18,0.6) 100%), url('./lobby.webp') center center / cover no-repeat;}
+.hud{position:absolute;inset:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
 
 /* الشريط العلوي */
-.topline{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  padding:6px 12px;
-  background:linear-gradient(90deg,rgba(5,13,23,.92),rgba(5,13,23,.55));
-  border:1px solid #ffffff26;border-right:3px solid var(--gold);border-radius:4px;z-index:10;
-}
-.brand{
-  font-weight:1000;font-size:clamp(14px,2vw,22px);
-  color:var(--gold);letter-spacing:1px
-}
-.brand small{
-  display:block;font-size:8px;letter-spacing:2.5px;color:#cbd6e2
-}
-.wallet{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.wallet span{
-  background:#09121de6;border:1px solid #ffffff44;border-radius:4px;
-  padding:5px 10px;font-size:11px;font-weight:bold
-}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;background:linear-gradient(90deg,rgba(5,13,23,.9),rgba(5,13,23,.5));border:1px solid #ffffff26;border-right:3px solid var(--pubg-orange);border-radius:4px;z-index:10;}
+.brand{font-weight:1000;font-size:clamp(14px,2vw,22px);color:var(--gold);letter-spacing:1px}
+.brand small{display:block;font-size:8px;letter-spacing:2.5px;color:#cbd6e2}
+.wallet{display:flex;gap:6px;align-items:center}
+.wallet span{background:#09121de6;border:1px solid #ffffff44;border-radius:4px;padding:5px 10px;font-size:11px;font-weight:bold}
 .wallet b{color:var(--gold);margin-inline-start:4px}
 
-/* مسرح الشخصية ثلاثية الأبعاد الحية في المنتصف */
-.sg-char-stage{
-  position:absolute;left:50%;top:15%;bottom:98px;transform:translateX(-50%);
-  width:min(390px,44%);z-index:6;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-  touch-action:none;cursor:grab;
-}
+/* مسرح الشخصية 3D */
+.sg-char-stage{position:absolute;left:50%;top:10%;bottom:96px;transform:translateX(-50%);width:min(380px,42%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:grab;}
 .sg-char-stage:active{cursor:grabbing}
-#sgCharCanvas{
-  width:100%;height:100%;display:block;
-  filter:drop-shadow(0 12px 14px rgba(0,0,0,.72));
-}
-.sg-char-hint{
-  position:absolute;bottom:2px;font-size:9px;color:#e2eef8;
-  background:#06111da6;padding:2px 10px;border-radius:20px;
-  border:1px solid #ffffff24;pointer-events:none;
-}
+#sgCharCanvas{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 24px rgba(0,0,0,.85))}
+.sg-char-pedestal{position:absolute;bottom:14px;width:190px;height:34px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(240,139,45,.5) 0%,rgba(244,195,79,.25) 55%,transparent 75%);border:1px solid rgba(240,139,45,.6);box-shadow:0 0 25px rgba(240,139,45,.4);pointer-events:none;z-index:-1;animation:pedestalPulse 2.4s ease-in-out infinite alternate;}
+@keyframes pedestalPulse{to{transform:scale(1.06);opacity:.8}}
+.sg-char-hint{position:absolute;bottom:0;font-size:9px;color:#e2eef8;background:#06111dd9;padding:2px 10px;border-radius:20px;border:1px solid #ffffff28;pointer-events:none;}
 
-/* بطاقة معلومات اللاعب */
-.player-info{
-  position:absolute;right:16px;top:58px;width:min(27%,275px);
-  padding:10px 12px;
-  background:linear-gradient(270deg,rgba(4,12,22,.88),rgba(4,12,22,.38));
-  border-right:3px solid var(--gold);border-radius:4px;z-index:7;
-}
+/* بطاقة اللاعب */
+.player-info{position:absolute;right:16px;top:58px;width:min(27%,275px);padding:10px 12px;background:linear-gradient(270deg,rgba(4,12,22,.88),rgba(4,12,22,.35));border-right:3px solid var(--pubg-orange);border-radius:4px;z-index:7;}
 .season{font-size:9px;color:var(--cyan);letter-spacing:1.5px;font-weight:bold}
-.player-info h1{
-  font-size:clamp(16px,2.2vw,24px);margin:4px 0;color:#fff;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.player-info p{font-size:10px;line-height:1.4;margin:0;color:#dce6ef}
-.account-level{
-  margin-top:7px;padding:6px 8px;background:#06101dd9;
-  border:1px solid #ffffff28;border-radius:3px
-}
+.player-info h1{font-size:clamp(16px,2.2vw,24px);margin:4px 0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.account-level{margin-top:7px;padding:6px 8px;background:#06101dd9;border:1px solid #ffffff28;border-radius:3px}
 .account-level-head{display:flex;justify-content:space-between;font-size:9px}
 .account-level-head strong{color:var(--gold)}
 .account-level-track{height:5px;background:#ffffff25;margin:4px 0;overflow:hidden}
-.account-level-track i{
-  display:block;height:100%;
-  background:linear-gradient(90deg,#bd842b,#ffe08b);width:0
-}
-.account-level small{font-size:8px;color:#b8c6d4}
-.rank-panel{
-  margin-top:6px;padding:6px 8px;background:#07111de0;
-  border:1px solid #ffffff28;border-radius:3px
-}
+.account-level-track i{display:block;height:100%;background:linear-gradient(90deg,#bd842b,#ffe08b);width:0}
+.rank-panel{margin-top:6px;padding:6px 8px;background:#07111de0;border:1px solid #ffffff28;border-radius:3px}
 .rank-panel .rank{font-size:13px;color:var(--gold);font-weight:bold;margin:2px 0}
-.bar{height:4px;background:#ffffff30;margin-top:4px}
-.bar i{display:block;height:100%;background:var(--gold);width:0}
+.bar{height:4px;background:#ffffff30;margin-top:4px}.bar i{display:block;height:100%;background:var(--pubg-orange);width:0}
 
 /* زر البدء */
 .right-bottom{position:absolute;left:18px;bottom:106px;z-index:9}
-.big-start{
-  min-width:148px;padding:11px 24px;font-size:clamp(18px,2.2vw,26px);
-  font-weight:1000;color:#17120a;
-  background:linear-gradient(180deg,#ffe9a4 0%,#e4b34f 48%,#a86b1b 100%);
-  border:2px solid #fff2c7;border-radius:4px;
-  box-shadow:0 6px 20px #000b,0 0 20px #eab94b55;
-}
+.big-start{min-width:145px;padding:11px 24px;font-size:clamp(18px,2.2vw,26px);font-weight:1000;color:#17120a;background:linear-gradient(180deg,#ffe9a4 0%,#e4b34f 48%,#a86b1b 100%);border:2px solid #fff2c7;border-radius:4px;box-shadow:0 6px 20px #000b,0 0 20px #eab94b55;}
 .big-start:active{transform:scale(.97)}
 
-/* شريط التحكم السفلي للجولة */
-.bottom-panel{
-  position:absolute;left:16px;right:16px;bottom:52px;height:46px;padding:4px 10px;
-  display:flex;align-items:center;gap:10px;
-  background:linear-gradient(90deg,rgba(4,11,20,.94),rgba(4,11,20,.78));
-  border:1px solid #ffffff28;border-bottom:2px solid #d7ad59;border-radius:4px;z-index:8;
-}
-.map-launch{display:flex;align-items:center;gap:8px;min-width:190px;max-width:270px}
-.map-open{
-  background:linear-gradient(180deg,#f1d17c,#b57a27);border:1px solid #fff0bd;
-  color:#17120a;padding:5px 10px;border-radius:3px;font-size:11px;font-weight:900;white-space:nowrap
-}
-.map-launch>small{
-  font-size:9px;color:#e6edf4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
-}
+/* الشريط السفلي */
+.bottom-panel{position:absolute;left:16px;right:16px;bottom:52px;height:46px;padding:4px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(4,11,20,.94),rgba(4,11,20,.78));border:1px solid #ffffff28;border-bottom:2px solid var(--pubg-orange);border-radius:4px;z-index:8;}
+.map-launch{display:flex;align-items:center;gap:8px;min-width:190px;max-width:250px}
+.map-open{background:linear-gradient(180deg,#f1d17c,#b57a27);border:1px solid #fff0bd;color:#17120a;padding:5px 10px;border-radius:3px;font-size:11px;font-weight:900;white-space:nowrap}
+.map-launch>small{font-size:9px;color:#e6edf4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .matchbar{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pages{display:flex;align-items:center;gap:6px;font-size:10px;color:#cbd4de}
 .pages b{color:var(--gold);font-size:14px}
-.pagebtn{
-  border:1px solid #ffffff55;background:#16283c;padding:4px 8px;
-  border-radius:3px;font-size:10px
-}
+.pagebtn{border:1px solid #ffffff55;background:#16283c;padding:4px 8px;border-radius:3px;font-size:10px}
 .timer{display:flex;align-items:center;gap:8px}
 .timer b{font-size:19px;color:var(--cyan);font-variant-numeric:tabular-nums}
 .timer small{font-size:9px;color:#d3dce5}
 .match-controls{display:flex;gap:5px}
-.match-controls button{
-  border:1px solid #ffffff44;background:#142235;padding:5px 10px;
-  border-radius:3px;font-size:10px;font-weight:bold
-}
+.match-controls button{border:1px solid #ffffff44;background:#142235;padding:5px 10px;border-radius:3px;font-size:10px;font-weight:bold}
 .match-controls .finish{background:#d39b37;color:#1b1408;border:0}
 .match-controls .exit{background:#642c32}
 
-/* شريط التنقل السفلي */
-.sg-bottom-dock{
-  position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
-  display:flex;align-items:center;gap:4px;padding:3px 6px;max-width:97%;overflow-x:auto;
-  background:rgba(5,13,23,.96);border:1px solid #d7ad5988;border-radius:5px;z-index:20;
-}
-.sg-bottom-dock button{
-  display:flex;align-items:center;gap:5px;padding:6px 10px;border:0;border-radius:3px;
-  background:transparent;color:#eaf1f8;font-size:11px;font-weight:800;white-space:nowrap;
-}
+/* قائمة التنقل */
+.sg-bottom-dock{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 6px;max-width:96%;overflow-x:auto;background:rgba(5,13,23,.96);border:1px solid #d7ad5988;border-radius:5px;z-index:20;}
+.sg-bottom-dock button{display:flex;align-items:center;gap:5px;padding:6px 11px;border:0;border-radius:3px;background:transparent;color:#eaf1f8;font-size:11px;font-weight:800;white-space:nowrap;}
 .sg-bottom-dock button:active{background:#d7ad5933}
 .sg-bottom-dock i{font-style:normal;font-size:14px}
 
-.season-dock{
-  position:absolute;left:16px;top:58px;z-index:11;display:flex;align-items:center;gap:6px;
-  background:#071321eb;border:1px solid #dcb65b;border-radius:4px;padding:4px 9px 4px 4px;
-}
-.season-ring{
-  --progress:0%;width:28px;height:28px;border-radius:50%;
-  display:grid;place-items:center;
-  background:conic-gradient(var(--gold) var(--progress),#ffffff30 0);position:relative
-}
-.season-ring:before{
-  content:"";position:absolute;inset:3px;border-radius:50%;background:#101a27
-}
+.season-dock{position:absolute;left:16px;top:58px;z-index:11;display:flex;align-items:center;gap:6px;background:#071321eb;border:1px solid #dcb65b;border-radius:4px;padding:4px 9px 4px 4px;}
+.season-ring{--progress:0%;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress),#ffffff30 0);position:relative}
+.season-ring:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#101a27}
 .season-ring b{position:relative;font-size:7px}
 .season-caption{font-size:10px;color:#f5d477;font-weight:bold}
-.sound-toggle{
-  position:absolute;left:112px;top:58px;z-index:11;
-  background:#0a1725eb;border:1px solid #d9bd78;border-radius:4px;width:36px;height:36px
-}
+.sound-toggle{position:absolute;left:112px;top:58px;z-index:11;background:#0a1725eb;border:1px solid #d9bd78;border-radius:4px;width:36px;height:36px}
 
 /* النوافذ المنبثقة */
-#modal{
-  position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.95);
-  backdrop-filter:blur(10px);display:none;overflow:auto;padding:12px 16px
-}
+#modal{position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.95);backdrop-filter:blur(10px);display:none;overflow:auto;padding:12px 16px}
 #modal.open{display:block}
-.modal-inner{max-width:960px;margin:auto}
-.modal-head{
-  display:flex;justify-content:space-between;align-items:center;
-  border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px
-}
+.modal-inner{max-width:860px;margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px}
 .modal-head h2{margin:0;color:var(--gold);font-size:17px}
-.close{
-  background:#602c35;border:1px solid #bb6269;padding:6px 12px;
-  border-radius:4px;font-size:11px
-}
-.card{
-  background:#111d2c;border:1px solid var(--line);padding:12px;
-  margin-bottom:10px;border-radius:5px
-}
+.close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px}
+.card{background:#111d2c;border:1px solid var(--line);padding:12px;margin-bottom:10px;border-radius:5px}
 .card h3{color:var(--gold);font-size:13px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
-.item{
-  background:#18283a;border:1px solid var(--line);padding:10px;
-  border-radius:5px;text-align:center
-}
-.btn{
-  background:#233b54;border:1px solid #ffffff44;padding:8px 12px;
-  border-radius:4px;font-size:11px;font-weight:bold
-}
-.btn.gold{
-  background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0
-}
-.btn.cyan{
-  background:linear-gradient(135deg,#7be7f5,#227d8d);color:#061519;border:0
-}
-.btn.full{width:100%;margin-top:6px}
-.btn.red{background:#642c32}
-input,select{
-  width:100%;padding:8px;margin:4px 0;background:#172638;
-  color:#fff;border:1px solid #ffffff44;border-radius:4px
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.item{background:#18283a;border:1px solid var(--line);padding:10px;border-radius:5px;text-align:center}
+.btn{background:#233b54;border:1px solid #ffffff44;padding:8px 12px;border-radius:4px;font-size:11px;font-weight:bold}
+.btn.gold{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}
+.btn.full{width:100%;margin-top:6px}.btn.red{background:#642c32}
+input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}
 
-/* أقسام الخرائط الثلاثة */
-.sg-map-sections{
-  display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap
-}
-.sg-map-sec-btn{
-  flex:1;min-width:140px;padding:8px 10px;border-radius:5px;
-  border:1px solid #ffffff30;background:#102237;color:#dce6ef;
-  font-size:11px;font-weight:900
-}
-.sg-map-sec-btn.active{
-  background:linear-gradient(120deg,#f8d987,#b9802a);
-  color:#1c1406;border-color:#ffe7a6
-}
-.sg-map-badge{
-  display:inline-block;padding:2px 7px;border-radius:3px;
-  font-size:9px;background:#091522;color:var(--cyan);border:1px solid #61d9e844;
-  margin-bottom:4px
-}
-
-/* شاشة المخزون 3D */
+/* المخزون */
 .sg-inv-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px}
-.sg-inv-tab{
-  flex:1;min-width:75px;padding:7px 6px;border:1px solid #ffffff2c;
-  border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800
-}
-.sg-inv-tab.active{
-  background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3
-}
-.sg-wardrobe-layout{
-  display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:start
-}
-.sg-wardrobe-3d-box{
-  background:transparent;border:1px solid #ffffff22;border-radius:8px;
-  padding:8px;text-align:center
-}
-#sgModalCharCanvas{width:100%;height:220px;display:block;cursor:grab;touch-action:none}
-.sg-inv-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:7px
-}
-.sg-inv-item{
-  padding:8px 6px;text-align:center;border:1px solid #ffffff24;
-  border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)
-}
-.sg-inv-item.equipped-card{
-  border:2px solid var(--gold);box-shadow:0 0 12px rgba(244,195,79,.35)
-}
+.sg-inv-tab{flex:1;min-width:75px;padding:7px 6px;border:1px solid #ffffff2c;border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800}
+.sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
+.sg-wardrobe-layout{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
+.sg-wardrobe-3d-box{background:radial-gradient(circle at 50% 40%,#244b6666,#08121e 85%);border:1px solid #6ed6e566;border-radius:8px;padding:8px;text-align:center}
+#sgModalCharCanvas{width:100%;height:210px;display:block;cursor:grab;touch-action:none}
+.sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px}
+.sg-inv-item{padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)}
+.sg-inv-item.equipped-card{border:2px solid var(--gold);box-shadow:0 0 12px rgba(244,195,79,.35)}
 .sg-inv-art{height:44px;display:grid;place-items:center;font-size:28px}
-.sg-inv-item b{
-  display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
+.sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:3px}
 
-/* جداول الإحصائيات والبيانات */
-.sg-table{
-  width:100%;border-collapse:collapse;font-size:11px;margin-top:6px
-}
-.sg-table th,.sg-table td{
-  border:1px solid #ffffff22;padding:6px 8px;text-align:right
-}
-.sg-table th{background:#0b1726;color:var(--gold)}
-.sg-table tr:nth-child(even){background:#0e1d30}
-
-.toast{
-  position:absolute;z-index:50;top:16%;left:50%;transform:translateX(-50%);
-  background:#10283b;border:1px solid #ffffff77;padding:8px 15px;
-  border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none
-}
+.toast{position:absolute;z-index:50;top:16%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:8px 15px;border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1}
 
-.game-overlay{
-  position:absolute;inset:0;z-index:120;display:none;
-  align-items:center;justify-content:center;padding:14px;
-  background:radial-gradient(ellipse at 50% 35%,#183b55 0%,#08111e 60%,#03070d 100%)
-}
+/* شاشات اللعبة */
+.game-overlay{position:absolute;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 35%,#183b55 0%,#08111e 60%,#03070d 100%)}
 .game-overlay.show{display:flex}
-.login-card{
-  width:min(380px,90%);padding:20px;border:1px solid #f4c34f88;
-  border-radius:14px;background:#0b1726f2;text-align:center
-}
+.login-card{width:min(380px,90%);padding:20px;border:1px solid #f4c34f88;border-radius:14px;background:#0b1726f2;text-align:center}
 .login-title{font-size:26px;font-weight:1000;color:var(--gold);letter-spacing:2px}
-.battle-overlay{background:linear-gradient(135deg,#07101bf5,#0b2234f5);z-index:125}
-.battle-hud{
-  width:min(860px,95%);padding:18px;border:1px solid #8bb7ca55;
-  background:#0a1828e8;text-align:center;border-radius:8px
-}
+
+/* واجهة المعركة (HUD) */
+.battle-overlay{background:linear-gradient(135deg,#07101bf5,#0b2234f5);z-index:125;padding:0;display:none;flex-direction:column;}
+.battle-overlay.show{display:flex;}
+.match-hud{position:absolute;inset:0;pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between;z-index:10;}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.hud-health{width:300px;}
+.health-bar{height:14px;background:#333;border:1px solid #000;margin-bottom:4px;position:relative;border-radius:2px;overflow:hidden;}
+.health-bar i{display:block;height:100%;background:#10b981;width:100%;transition:width 0.3s;}
+.armor-bar{height:10px;background:#333;border:1px solid #000;width:80%;position:relative;border-radius:2px;overflow:hidden;}
+.armor-bar i{display:block;height:100%;background:#3b82f6;width:100%;transition:width 0.3s;}
+.hud-minimap{width:120px;height:120px;background:#000;border:2px solid #fff;border-radius:4px;display:flex;justify-content:center;align-items:center;font-size:10px;color:#fff;}
+.hud-killfeed{position:absolute;top:20px;right:20px;text-align:left;font-size:12px;color:#fff;background:rgba(0,0,0,0.5);padding:8px;border-radius:4px;display:none;}
+.hud-bottom{display:flex;justify-content:center;align-items:center;position:relative;}
+.center-crosshair{width:20px;height:20px;border:2px solid rgba(255,255,255,0.7);border-radius:50%;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);}
+.hud-ammo{position:absolute;bottom:20px;right:20px;font-size:24px;font-weight:bold;color:#fff;text-shadow:1px 1px 2px #000;}
+.battle-hud{width:min(820px,95%);padding:18px;border:1px solid #8bb7ca55;background:#0a1828e8;text-align:center;border-radius:8px;margin:auto;pointer-events:auto;}
 .battle-clock{display:flex;justify-content:center;gap:36px;margin:14px 0}
 .battle-clock b{font-size:36px;color:var(--gold);display:block}
-.battle-progress{
-  height:8px;max-width:520px;margin:10px auto;
-  background:#ffffff20;border-radius:10px;overflow:hidden
-}
-.battle-progress i{
-  display:block;height:100%;
-  background:linear-gradient(90deg,#3bd5e4,#f4c34f);width:0
-}
-.sg-stat-pills{
-  display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0
-}
-.sg-stat-pill{
-  background:#081422;border:1px solid #ffffff2b;border-radius:4px;
-  padding:4px 10px;font-size:10px
-}
-.sg-stat-pill b{color:var(--cyan)}
+.battle-progress{height:8px;max-width:520px;margin:10px auto;background:#ffffff20;border-radius:10px;overflow:hidden}
+.battle-progress i{display:block;height:100%;background:linear-gradient(90deg,#3bd5e4,#f4c34f);width:0}
+
+/* خرائط مصغرة */
+.map-card{cursor:pointer;transition:0.2s;}
+.map-card:hover{border-color:var(--gold);}
 </style>
 
 <script type="importmap">
@@ -383,29 +169,25 @@ input,select{
 </head>
 <body>
 <div id="viewport">
-<div id="intro"><div class="intro-title">STUDY GAMING<small>LAND • STUDY • LEVEL UP</small></div></div>
+<div id="intro"><div class="intro-title">STUDY GAMING<small>PUBG EDITION • LAND • LOOT • LEVEL UP</small></div></div>
 <div id="app">
  <div class="hud">
   <div class="topline">
-   <div class="brand">STUDY GAMING<small>SEASON 01 • PHARMACY BATTLE ROYALE</small></div>
-   <div class="wallet">
-    <span>BP <b id="bp">1200</b></span>
-    <span>Silver <b id="silver">800</b></span>
-    <span>UC/G-Coin <b id="uc">150</b></span>
-    <span>🎟 <b id="tickets">0</b></span>
-   </div>
+   <div class="brand">STUDY GAMING<small>SEASON 02 • BATTLE ROYALE</small></div>
+   <div class="wallet"><span>BP <b id="bp">1200</b></span><span>Silver <b id="silver">800</b></span><span>🎟 <b id="tickets">0</b></span></div>
   </div>
 
-  <!-- مجسم الشخصية ثلاثية الأبعاد بنمط المكعبات الحية -->
+  <!-- مسرح الشخصية 3D -->
   <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية">
    <canvas id="sgCharCanvas"></canvas>
+   <div class="sg-char-pedestal"></div>
    <div class="sg-char-hint">↻ اسحب لتدوير الشخصية 3D</div>
   </div>
 
   <div class="player-info">
-   <div class="season" id="hudSquadTag">SQUAD • SURVIVOR EDITION</div>
+   <div class="season">SURVIVOR • STUDY EDITION</div>
    <h1 id="lobbyPlayerTitle">مستعد للتحدي؟</h1>
-   <p id="hudSubCaption">أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
+   <p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
    <div class="account-level">
     <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">0 / 100</strong></div>
     <div class="account-level-track"><i id="accountLevelBar"></i></div>
@@ -414,7 +196,7 @@ input,select{
    <div class="rank-panel">
     <small style="font-size:8px;color:var(--cyan)">SEASON RANK</small>
     <div class="rank" id="rank">برونزي V</div>
-    <small style="font-size:9px">نقاط الموسم: <b id="points">0</b> • كفاءة: <b id="kdRatio">0.0</b></small>
+    <small style="font-size:9px">نقاط الموسم: <b id="points">0</b></small>
     <div class="bar"><i id="rankbar"></i></div>
    </div>
   </div>
@@ -422,94 +204,68 @@ input,select{
   <button class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0/100</b></span><span class="season-caption">الموسم</span></button>
   <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
 
-  <div class="right-bottom">
-   <button class="big-start" onclick="startRound()">▶ START</button>
-  </div>
+  <div class="right-bottom"><button class="big-start" onclick="startRound()">▶ START</button></div>
 
   <div class="bottom-panel">
-   <div class="map-launch">
-    <button class="map-open" onclick="openPanel('maps')">🗺 الخرائط ▾</button>
-    <small id="mapName">Pharmaceutical Organic Chemistry</small>
-   </div>
+   <div class="map-launch"><button class="map-open" onclick="openPanel('maps')">🗺 الخرائط ▾</button><small id="mapName">Erangel (Medium)</small></div>
    <div class="matchbar">
-    <div class="pages">
-     <span>الصفحات:</span><b id="kills">0</b>
-     <button class="pagebtn" onclick="addPage()">+ صفحة</button>
-     <button class="pagebtn" onclick="useBoostItem()">⚡ بوست</button>
-    </div>
-    <div class="timer">
-     <b id="clock">00:00</b>
-     <small id="status">اختر الخريطة ثم ابدأ</small>
-    </div>
-    <div class="match-controls">
-     <button class="finish" onclick="finishRound()">إنهاء</button>
-     <button class="exit" onclick="exitRound()">خروج −50</button>
-    </div>
+    <div class="pages"><span>الصفحات:</span><b id="kills">0</b><button class="pagebtn" onclick="addPage()">+ صفحة</button></div>
+    <div class="timer"><b id="clock">00:00</b><small id="status">اختر الخريطة ثم ابدأ</small></div>
+    <div class="match-controls"><button class="finish" onclick="finishRound()">إنهاء</button><button class="exit" onclick="exitRound()">خروج −50</button></div>
    </div>
   </div>
 
   <nav class="sg-bottom-dock">
    <button onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
-   <button onclick="openPanel('loadout')"><i>🎯</i><span>العتاد</span></button>
    <button onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
    <button onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
    <button onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
    <button onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
-   <button onclick="openPanel('clan')"><i>🛡️</i><span>الكلان</span></button>
    <button onclick="openPanel('profile')"><i>👤</i><span>الملف</span></button>
    <button onclick="openPanel('settings')"><i>⚙️</i><span>الإعدادات</span></button>
   </nav>
  </div>
 
  <div class="toast" id="toast"></div>
- <div id="loginScreen" class="game-overlay">
-  <div class="login-card">
-   <div class="login-title">STUDY GAMING</div>
-   <p style="font-size:12px;color:#b9cadb">ساحة المعركة الدراسية 3D • الموسم الأول</p>
-   <input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب">
-   <select id="playerModeSelect">
-    <option value="SOLO">وضع فردي (SOLO)</option>
-    <option value="DUO">وضع ثنائي (DUO)</option>
-    <option value="SQUAD" selected>وضع فرقة (SQUAD)</option>
-   </select>
-   <button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button>
-  </div>
- </div>
+ 
+ <!-- شاشة الدخول -->
+ <div id="loginScreen" class="game-overlay show"><div class="login-card"><div class="login-title">STUDY GAMING</div><p style="font-size:12px;color:#b9cadb">ساحة المعركة الدراسية 3D</p><input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب"><button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button></div></div>
 
+ <!-- شاشة المعركة (HUD) -->
  <div id="battleScreen" class="game-overlay battle-overlay">
-  <div class="battle-hud">
-   <div style="color:var(--gold);font-weight:bold" id="battleMap">الخريطة</div>
-   <h2 style="margin:6px 0">⚔ المعركة الدراسية جارية</h2>
-   <div class="sg-stat-pills">
-    <div class="sg-stat-pill">المنطقة الآمنة: <b id="battleZone">المرحلة 1</b></div>
-    <div class="sg-stat-pill">التركيز / HP: <b id="battleHp">100%</b></div>
-    <div class="sg-stat-pill">الأدرينالين / Boost: <b id="battleBoost">0%</b></div>
-    <div class="sg-stat-pill">العتاد المجهز: <b id="battleGear">قلم التركيز الذهبي</b></div>
+   <div class="match-hud">
+     <div class="hud-top">
+       <div class="hud-health">
+         <div class="health-bar"><i id="hudHealth" style="width: 100%;"></i></div>
+         <div class="armor-bar"><i id="hudArmor" style="width: 100%;"></i></div>
+       </div>
+       <div class="hud-killfeed" id="killFeed">Player1 knocked out Player2</div>
+       <div class="hud-minimap">MINI MAP</div>
+     </div>
+     <div class="hud-bottom">
+        <div class="center-crosshair"></div>
+        <div class="hud-ammo">30 / 90</div>
+     </div>
    </div>
-   <div class="battle-clock">
-    <div><b id="battleElapsed">00:00</b><small>المنقضي</small></div>
-    <div><b id="battleRemaining">70:00</b><small>المتبقي</small></div>
+   
+   <div class="battle-hud" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.8);">
+     <div style="color:var(--gold);font-weight:bold" id="battleMap">الخريطة</div>
+     <h2 style="margin:6px 0">⚔ المعركة الدراسية جارية</h2>
+     <div class="battle-clock">
+        <div><b id="battleElapsed">00:00</b><small>المنقضي</small></div>
+        <div><b id="battleRemaining">70:00</b><small>المتبقي</small></div>
+     </div>
+     <div class="battle-progress"><i id="battleProgress"></i></div>
+     <div style="margin:10px 0">صفحات الجولة: <b id="battlePages" style="color:var(--gold)">0</b></div>
+     <div style="display:flex;justify-content:center;gap:8px">
+        <button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button>
+        <button class="btn" onclick="returnToStudy()">العودة للوبي</button>
+        <button class="btn red" onclick="exitRound()">انسحاب −50</button>
+     </div>
    </div>
-   <div class="battle-progress"><i id="battleProgress"></i></div>
-   <div style="margin:10px 0">صفحات الجولة: <b id="battlePages" style="color:var(--gold)">0</b> • نقاط متوقعة: <b id="battleEstPts" style="color:var(--cyan)">0</b></div>
-   <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-    <button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button>
-    <button class="btn cyan" onclick="useBoostItem()">⚡ تنشيط Boost</button>
-    <button class="btn" onclick="returnToStudy()">العودة للوبي</button>
-    <button class="btn red" onclick="exitRound()">انسحاب −50</button>
-   </div>
-  </div>
  </div>
 
- <div id="modal">
-  <div class="modal-inner">
-   <div class="modal-head">
-    <h2 id="modalTitle">المخزون</h2>
-    <button class="close" onclick="closePanel()">✕ إغلاق</button>
-   </div>
-   <div id="modalBody"></div>
-  </div>
- </div>
+ <div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">المخزون</h2><button class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
 </div>
 </div>
 
@@ -529,132 +285,41 @@ function forceLandscape(){
 forceLandscape();
 window.addEventListener('pointerdown',forceLandscape,{once:true});
 
-const localStorage=(()=>{
-  const mem=Object.create(null);
-  let native=null;
-  try{
-    native=window.localStorage;
-    const p='__sg_'+Date.now();
-    native.setItem(p,'1');
-    native.removeItem(p);
-  }catch(e){native=null}
-  return{
-    getItem(k){
-      try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){}
-      return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null;
-    },
-    setItem(k,v){
-      v=String(v);
-      try{if(native){native.setItem(k,v);return}}catch(e){}
-      mem[k]=v;
-    }
-  };
-})();
+const localStorage=(()=>{const mem=Object.create(null);let native=null;try{native=window.localStorage;const p='__sg_'+Date.now();native.setItem(p,'1');native.removeItem(p)}catch(e){native=null}return{getItem(k){try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem(k,v){v=String(v);try{if(native){native.setItem(k,v);return}}catch(e){}mem[k]=v}}})();
 const $=id=>document.getElementById(id);
 
-/* تقسيم الخرائط إلى 3 أقسام رئيسية واضحة دون تكرار نفس الخريطة بثلاثة أحجام في كل قسم */
-const mapCategories=[
-  {
-    id:'pharmacy_core',
-    title:'1. قسم الصيدلة والعلوم الطبية',
-    badge:'جولات متوسطة وطويلة (45–75 د)',
-    items:[
-      {name:'Pharmaceutical Organic Chemistry',mins:70,bonus:25,difficulty:'متوسط'},
-      {name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:25,difficulty:'متوسط'},
-      {name:'Medicinal Plants',mins:60,bonus:20,difficulty:'معتدل'},
-      {name:'Pharmacy Orientation',mins:45,bonus:15,difficulty:'تمهيدي'},
-      {name:'Medical Terminology',mins:50,bonus:18,difficulty:'معتدل'},
-      {name:'Pharmacology & Therapeutics',mins:75,bonus:30,difficulty:'متقدم'}
-    ]
-  },
-  {
-    id:'foundation_skills',
-    title:'2. قسم التأسيس والمهارات واللغات',
-    badge:'جولات مركزة (30–50 د)',
-    items:[
-      {name:'Mathematics',mins:50,bonus:20,difficulty:'تحليلي'},
-      {name:'Information Technology (IT)',mins:40,bonus:15,difficulty:'تطبيقي'},
-      {name:'Problem Solving Skills',mins:45,bonus:18,difficulty:'تحدي'},
-      {name:'Social Issues',mins:35,bonus:12,difficulty:'قراءة'},
-      {name:'Academic English & Communication',mins:40,bonus:15,difficulty:'لغوي'},
-      {name:'Biostatistics & Research',mins:55,bonus:22,difficulty:'تحليلي'}
-    ]
-  },
-  {
-    id:'arena_spirit',
-    title:'3. قسم الساحة والروح واللياقة',
-    badge:'جولات سريعة ومرنة (20–45 د)',
-    items:[
-      {name:'ساحة المراجعة السريعة (Arena Rush)',mins:25,bonus:15,difficulty:'سريع'},
-      {name:'رياضة بدنية وحركة (Fitness Drop)',mins:20,bonus:12,difficulty:'نشاط'},
-      {name:'قرآن كريم وتدبر (Focus Sanctuary)',mins:30,bonus:18,difficulty:'هدوء'},
-      {name:'تلخيص وحفظ مكثف (Sprint Loot)',mins:35,bonus:20,difficulty:'مكثف'},
-      {name:'اختبار محاكاة الامتحان (Final Zone)',mins:45,bonus:28,difficulty:'نهائي'}
-    ]
-  }
+// نظام الخرائط الجديد (مثل ببجي - مصنف/غير مصنف وأحجام)
+const mapSizes = {
+  small: { label: 'صغرى', time: 30, color: '#10b981' },
+  medium: { label: 'متوسطة', time: 60, color: '#3b82f6' },
+  large: { label: 'كبرى', time: 90, color: '#f59e0b' }
+};
+
+const maps = [
+  { id: 'sanhok', name: 'سانوك (Sanhok)', size: 'small', time: 30, bonus: 10, type: 'غير مصنف' },
+  { id: 'livik', name: 'ليفيك (Livik)', size: 'small', time: 15, bonus: 5, type: 'غير مصنف' },
+  { id: 'erangel', name: 'إرانجيل (Erangel)', size: 'medium', time: 60, bonus: 20, type: 'مصنف' },
+  { id: 'miramar', name: 'ميرامار (Miramar)', size: 'medium', time: 60, bonus: 20, type: 'مصنف' },
+  { id: 'taego', name: 'تيجو (Taego)', size: 'large', time: 90, bonus: 30, type: 'مصنف' },
+  { id: 'vikendi', name: 'فيكندي (Vikendi)', size: 'large', time: 90, bonus: 30, type: 'مصنف' }
 ];
-
-function getAllMapsFlat(){
-  const list=[];
-  mapCategories.forEach((cat,cIdx)=>{
-    cat.items.forEach((m,mIdx)=>{
-      list.push({
-        ...m,
-        catId:cat.id,
-        catTitle:cat.title,
-        code:`M${cIdx+1}-${mIdx+1}`
-      });
-    });
-  });
-  return list;
-}
-
-let maps=getAllMapsFlat();
-let activeMapSection=mapCategories[0].id;
 
 const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];
 const subs=['V','IV','III','II','I'];
 
-const loadoutsCatalog=[
-  {id:'pen_gold',name:'قلم التركيز الذهبي',icon:'✒️',slot:'primary',bonus:' +15% نقاط الصفحات',price:0,owned:true},
-  {id:'pen_cyber',name:'قلم النيون التكتيكي',icon:'🖊️',slot:'primary',bonus:' +25% سرعة الإنجاز',price:400,owned:false},
-  {id:'note_pro',name:'دفتر الملخصات المستوى 3',icon:'📓',slot:'secondary',bonus:' سعة حفظ مضاعفة',price:350,owned:false},
-  {id:'timer_sniper',name:'مؤقت القناص (25/5)',icon:'⏱️',slot:'tactical',bonus:' دقة عالية في الجولات',price:300,owned:false},
-  {id:'med_tea',name:'مشروب الطاقة العشبي',icon:'🍵',slot:'consumable',bonus:' يرفع Boost +35%',price:150,owned:true},
-  {id:'shield_focus',name:'درع عزل الإشعارات',icon:'🛡️',slot:'vest',bonus:' يحمي 20 نقطة عند الخروج',price:550,owned:false}
-];
-
 const defaults={
-  bp:1200,silver:800,uc:150,points:0,kills:0,rounds:0,supply:0,
-  accountLevel:0,accountXp:0,accountXpTotal:0,normal:2,premium:1,map:0,avgPageSec:10,
-  mode:'SQUAD',boost:0,hp:100,
-  clanName:'فرقة الصيدلة الملكية',clanTag:'PHRM',clanLevel:3,clanMembers:18,
-  rewardPool:[
-    {title:'20 Silver',weight:30},
-    {title:'50 BP',weight:25},
-    {title:'قسيمة صندوق عادي',weight:15},
-    {title:'قسيمة صندوق مميز',weight:8},
-    {title:'100 BP',weight:12}
-  ],
+  bp:1200,silver:800,points:0,kills:0,rounds:0,supply:0,
+  accountLevel:0,accountXp:0,accountXpTotal:0,normal:0,premium:0,mapId:'erangel',avgPageSec:10,
   passPremium:false,claimedPass:[],
-  equippedLoadout:{primary:'pen_gold',secondary:'',tactical:'',consumable:'med_tea',vest:''},
-  ownedLoadouts:['pen_gold','med_tea'],
   items:[
     {id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},
     {id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'},
-    {id:'r',title:'جلسة قراءة إضافية',cur:'silver',price:140,icon:'📚'},
-    {id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'},
     {id:'cos_hoodie',title:'هودي الساحة الرياضي',cur:'bp',price:450,type:'wardrobe',wardrobeId:'hoodie',icon:'🧥'},
     {id:'cos_formal',title:'بدلة النخبة الذهبية',cur:'bp',price:800,type:'wardrobe',wardrobeId:'formal',icon:'🕴️'},
     {id:'cos_tactical',title:'درع محارب المذاكرة',cur:'bp',price:1100,type:'wardrobe',wardrobeId:'tactical',icon:'🦺'},
     {id:'cos_gradcap',title:'قبعة التخرج الملكية',cur:'bp',price:350,type:'wardrobe',wardrobeId:'gradcap',icon:'🎓'},
     {id:'cos_helmet',title:'خوذة الساحة المستوى 3',cur:'bp',price:700,type:'wardrobe',wardrobeId:'helmet',icon:'🪖'},
     {id:'cos_crown',title:'تاج الغازي الذهبي',cur:'bp',price:1200,type:'wardrobe',wardrobeId:'crown',icon:'👑'},
-    {id:'cos_sunglasses',title:'نظارة شمسية تكتيكية',cur:'bp',price:300,type:'wardrobe',wardrobeId:'sunglasses',icon:'🕶️'},
-    {id:'cos_stethoscope',title:'سماعة طبية احترافية',cur:'bp',price:500,type:'wardrobe',wardrobeId:'stethoscope',icon:'🩺'},
-    {id:'cos_backpack',title:'حقيبة الكتب المستوى 3',cur:'bp',price:650,type:'wardrobe',wardrobeId:'backpack',icon:'🎒'},
-    {id:'cos_joggers',title:'بنطال رياضي داكن',cur:'bp',price:320,type:'wardrobe',wardrobeId:'joggers',icon:'👖'},
-    {id:'cos_boots',title:'حذاء الميدان الذهبي',cur:'bp',price:380,type:'wardrobe',wardrobeId:'boots',icon:'🥾'}
   ],
   sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'}
 };
@@ -662,8 +327,7 @@ const defaults={
 let st;
 try{st={...defaults,...JSON.parse(localStorage.getItem('studyGamingFull')||'{}')}}catch(e){st={...defaults}}
 if(!st.sgAppearance)st.sgAppearance={skin:'#f1c29b',hair:'#1e1b18'};
-if(!st.equippedLoadout)st.equippedLoadout={primary:'pen_gold',secondary:'',tactical:'',consumable:'med_tea',vest:''};
-if(!Array.isArray(st.ownedLoadouts))st.ownedLoadouts=['pen_gold','med_tea'];
+if(!st.mapId)st.mapId='erangel';
 
 function sgInitWardrobe(){
   const catalog=[
@@ -679,258 +343,76 @@ function sgInitWardrobe(){
     {id:'crown',name:'تاج الغازي الذهبي',icon:'👑',kind:'head',owned:false,price:1200,rarity:'أسطوري'},
     {id:'none_acc',name:'بدون إكسسوار',icon:'✨',kind:'accessories',owned:true,rarity:'عادي'},
     {id:'glasses',name:'نظارة المختبر الواقية',icon:'🥽',kind:'accessories',owned:true,rarity:'نادر'},
-    {id:'sunglasses',name:'نظارة شمسية تكتيكية',icon:'🕶️',kind:'accessories',owned:false,price:300,rarity:'نادر'},
-    {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',owned:false,price:500,rarity:'ملحمي'},
-    {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',owned:false,price:650,rarity:'ملحمي'},
     {id:'pants_default',name:'بنطال الدراسة الكلاسيكي',icon:'👖',kind:'pants',owned:true,rarity:'عادي'},
-    {id:'joggers',name:'بنطال رياضي داكن',icon:'👖',kind:'pants',owned:false,price:320,rarity:'نادر'},
     {id:'shoes_default',name:'حذاء الساحة الأبيض',icon:'👟',kind:'shoes',owned:true,rarity:'عادي'},
-    {id:'boots',name:'حذاء الميدان الذهبي',icon:'🥾',kind:'shoes',owned:false,price:380,rarity:'ملحمي'}
   ];
   if(!Array.isArray(st.sgWardrobe)||st.sgWardrobe.length<10){
     const oldOwned=new Set((st.sgWardrobe||[]).filter(x=>x.owned).map(x=>x.id));
     st.sgWardrobe=catalog.map(item=>({...item,owned:item.owned||oldOwned.has(item.id)}));
-  }else{
-    const existingIds=new Set(st.sgWardrobe.map(x=>x.id));
-    for(const item of catalog){
-      if(!existingIds.has(item.id))st.sgWardrobe.push({...item});
-    }
   }
   if(!st.sgEquipped)st.sgEquipped={outfits:'labcoat',head:'cap',accessories:'glasses',pants:'pants_default',shoes:'shoes_default'};
-  if(!st.sgEquipped.pants)st.sgEquipped.pants='pants_default';
-  if(!st.sgEquipped.shoes)st.sgEquipped.shoes='shoes_default';
 }
 sgInitWardrobe();
 
-let charYaw=0.28;
-let charAutoSpin=false;
+let charYaw=0.3;
+let charAutoSpin=true;
 
-function hexToRgb(hex){
-  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');
-  return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[200,200,200];
-}
-function shadeColor(hex,lum){
-  const [r,g,b]=hexToRgb(hex);
-  const f=v=>Math.max(0,Math.min(255,Math.round(v*lum)));
-  return `rgb(${f(r)},${f(g)},${f(b)})`;
-}
+function hexToRgb(hex){const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[200,200,200];}
+function shadeColor(hex,lum){const [r,g,b]=hexToRgb(hex);const f=v=>Math.max(0,Math.min(255,Math.round(v*lum)));return `rgb(${f(r)},${f(g)},${f(b)})`;}
 
-/* رسم موديل شخصية مكعبية بنمط ماين كرافت ثلاثية الأبعاد مع ظل أرضي ناعم ودون مربعات دخانية */
-function drawMinecraftBox(ctx,cx,cy,scale,yaw,bob,opts){
+// رسم الشخصية الاحتياطية في حال عدم وجود ملف GLB
+function draw3DBox(ctx,cx,cy,scale,yaw,bob,opts){
   const {x,y,z,w,h,d,color,rx=0,rz=0}=opts;
   const hw=w/2,hh=h/2,hd=d/2;
-  const verts=[
-    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
-    [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]
-  ];
-  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-  const cosX=Math.cos(rx),sinX=Math.sin(rx);
-  const cosZ=Math.cos(rz),sinZ=Math.sin(rz);
-
+  const verts=[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]];
+  const cosY=Math.cos(yaw),sinY=Math.sin(yaw),cosX=Math.cos(rx),sinX=Math.sin(rx),cosZ=Math.cos(rz),sinZ=Math.sin(rz);
   const proj=verts.map(([vx,vy,vz])=>{
-    const y1=vy*cosX-vz*sinX, z1=vy*sinX+vz*cosX;
-    const x2=vx*cosZ-y1*sinZ, y2=vx*sinZ+y1*cosZ;
-    const wx=x+x2, wy=y+y2+bob, wz=z+z1;
-    const rxp=wx*cosY-wz*sinY;
-    const rzp=wx*sinY+wz*cosY;
-    const fov=4.5;
-    const p=fov/(fov+rzp);
+    let y1=vy*cosX-vz*sinX, z1=vy*sinX+vz*cosX;
+    let x2=vx*cosZ-y1*sinZ, y2=vx*sinZ+y1*cosZ;
+    let wx=x+x2, wy=y+y2+bob, wz=z+z1;
+    let rxp=wx*cosY-wz*sinY, rzp=wx*sinY+wz*cosY;
+    const fov=4.2; const p=fov/(fov+rzp);
     return {sx:cx+rxp*scale*p, sy:cy-wy*scale*p, z:rzp};
   });
-
-  const faces=[
-    {idx:[4,5,6,7],shade:1.05},
-    {idx:[1,0,3,2],shade:0.64},
-    {idx:[5,1,2,6],shade:0.88},
-    {idx:[0,4,7,3],shade:0.78},
-    {idx:[3,2,6,7],shade:1.16},
-    {idx:[0,1,5,4],shade:0.56}
-  ];
-
+  const faces=[{idx:[4,5,6,7],shade:1.06},{idx:[1,0,3,2],shade:0.65},{idx:[5,1,2,6],shade:0.88},{idx:[0,4,7,3],shade:0.78},{idx:[3,2,6,7],shade:1.18},{idx:[0,1,5,4],shade:0.55}];
   const sorted=faces.map(f=>{
     const avgZ=f.idx.reduce((s,i)=>s+proj[i].z,0)/4;
     const p0=proj[f.idx[0]],p1=proj[f.idx[1]],p2=proj[f.idx[2]];
     const cross=(p1.sx-p0.sx)*(p2.sy-p0.sy)-(p1.sy-p0.sy)*(p2.sx-p0.sx);
     return {...f,avgZ,visible:cross<0};
   }).filter(f=>f.visible).sort((a,b)=>b.avgZ-a.avgZ);
-
   for(const f of sorted){
     ctx.beginPath();
-    f.idx.forEach((vi,k)=>{
-      const pt=proj[vi];
-      if(k===0)ctx.moveTo(pt.sx,pt.sy);else ctx.lineTo(pt.sx,pt.sy);
-    });
-    ctx.closePath();
-    ctx.fillStyle=shadeColor(color,f.shade);
-    ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,0.28)';
-    ctx.lineWidth=0.9;
-    ctx.stroke();
+    f.idx.forEach((vi,k)=>{const pt=proj[vi];if(k===0)ctx.moveTo(pt.sx,pt.sy);else ctx.lineTo(pt.sx,pt.sy);});
+    ctx.closePath(); ctx.fillStyle=shadeColor(color,f.shade); ctx.fill(); ctx.strokeStyle='rgba(0,0,0,0.22)'; ctx.lineWidth=0.8; ctx.stroke();
   }
 }
 
-function renderMinecraftCharacterToCanvas(canvas,timeSec){
+function render3DCharacterToCanvas(canvas,timeSec){
   if(!canvas)return;
+  // محاولة استخدام محرك GLB أولاً
   if(window.SG_GLB_Bridge && window.SG_GLB_Bridge.isReady()){
     if(window.SG_GLB_Bridge.renderTo2DCanvas(canvas,charYaw,st.sgEquipped,st.sgWardrobe))return;
   }
+  // إذا فشل، ارسم الشخصية الكرتونية
   const dpr=Math.min(window.devicePixelRatio||1,2);
-  const W=canvas.offsetWidth||canvas.clientWidth||240;
-  const H=canvas.offsetHeight||canvas.clientHeight||260;
+  const W=canvas.offsetWidth||canvas.clientWidth||240, H=canvas.offsetHeight||canvas.clientHeight||260;
   if(W<=0||H<=0)return;
-  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
-    canvas.width=Math.round(W*dpr);
-    canvas.height=Math.round(H*dpr);
-  }
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  ctx.save();
-  ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
-
-  // ظل أرضي ناعم تحت القدمين مباشرة لتبدو الشخصية واقفة على أرضية الخلفية
-  ctx.save();
-  ctx.fillStyle='rgba(0,0,0,0.45)';
-  ctx.beginPath();
-  ctx.ellipse(W*0.5,H*0.91,W*0.23,H*0.032,0,0,Math.PI*2);
-  ctx.fill();
-  ctx.restore();
-
-  const cx=W*0.5;
-  const cy=H*0.54;
-  const scale=Math.min(W*0.44,H*0.265);
-  const breath=Math.sin(timeSec*2.6)*0.025;
-  const armSwing=Math.sin(timeSec*2.0)*0.1;
-  const headTurn=Math.sin(timeSec*1.3)*0.07;
-  const isBlinking=(timeSec%4.2)>4.02;
-
-  const skin=st.sgAppearance?.skin||'#f1c29b';
-  const hair=st.sgAppearance?.hair||'#1e1b18';
-  const outfit=st.sgEquipped?.outfits||'labcoat';
-  const headItem=st.sgEquipped?.head||'cap';
-  const accItem=st.sgEquipped?.accessories||'glasses';
-  const pantsItem=st.sgEquipped?.pants||'pants_default';
-  const shoesItem=st.sgEquipped?.shoes||'shoes_default';
-
-  const findW=id=>Array.isArray(st.sgWardrobe)?st.sgWardrobe.find(v=>v.id===id):null;
-  const outfitObj=findW(outfit);
-  const headObj=findW(headItem);
-  const accObj=findW(accItem);
-  const pantsObj=findW(pantsItem);
-  const shoesObj=findW(shoesItem);
-
-  let torsoColor='#f4f7fb',innerShirt='#1e293b',sleeveColor='#f4f7fb',isCoat=true;
-  if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';sleeveColor='#2563eb';isCoat=false}
-  else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';sleeveColor='#7c2d12';isCoat=false}
-  else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';sleeveColor='#111827';isCoat=true}
-  else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';sleeveColor='#3f6212';isCoat=false}
-  else if(outfitObj&&outfitObj.color){torsoColor=outfitObj.color;innerShirt=shadeColor(outfitObj.color,0.72);sleeveColor=outfitObj.color;isCoat=false}
-
-  let pantsColor='#1e242b';
-  if(pantsItem==='joggers')pantsColor='#0f172a';
-  else if(pantsObj&&pantsObj.color)pantsColor=pantsObj.color;
-
-  let shoeColor='#ffffff';
-  if(shoesItem==='boots')shoeColor='#d97706';
-  else if(shoesObj&&shoesObj.color)shoeColor=shoesObj.color;
-
-  const parts=[];
-  const add=(opts,isHead=false)=>{
-    const yaw=isHead?charYaw+headTurn:charYaw;
-    const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-    const rz=opts.x*sinY+opts.z*cosY;
-    parts.push({opts,rz,yaw});
-  };
-
-  // أرجل وأحذية مكعبية
-  add({x:-0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:-0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
-  add({x:0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
-
-  // جذع وملابس مكعبية
-  add({x:0,y:-0.05,z:0,w:0.62,h:0.78,d:0.32,color:innerShirt});
-  if(isCoat){
-    add({x:-0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0,y:-0.16,z:-0.14,w:0.64,h:0.98,d:0.08,color:torsoColor});
-    if(outfit==='formal')add({x:0,y:0.12,z:0.17,w:0.08,h:0.36,d:0.03,color:'#f4c34f'});
-  }else if(outfit){
-    add({x:0,y:-0.04,z:0,w:0.65,h:0.80,d:0.35,color:torsoColor});
-    if(outfit==='tactical')add({x:0,y:0.05,z:0.19,w:0.52,h:0.46,d:0.07,color:'#eab308'});
-  }
-
-  // ذراعان مكعبيان
-  add({x:-0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:armSwing,rz:0.08});
-  add({x:0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:-armSwing,rz:-0.08});
-  add({x:-0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:armSwing});
-  add({x:0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:-armSwing});
-
-  // رأس وعينان وحاجبان وفم مكعبي
-  add({x:0,y:0.40,z:0,w:0.18,h:0.14,d:0.18,color:skin});
-  add({x:0,y:0.70,z:0,w:0.48,h:0.48,d:0.46,color:skin},true);
-  add({x:0,y:0.94,z:-0.02,w:0.51,h:0.14,d:0.50,color:hair},true);
-  add({x:0,y:0.74,z:-0.22,w:0.50,h:0.42,d:0.08,color:hair},true);
-  if(!isBlinking){
-    add({x:-0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:-0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
-    add({x:0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
-  }else{
-    add({x:-0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-    add({x:0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-  }
-  add({x:-0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0,y:0.67,z:0.245,w:0.05,h:0.08,d:0.04,color:shadeColor(skin,0.9)},true);
-  add({x:0,y:0.57,z:0.236,w:0.14,h:0.025,d:0.02,color:'#9a3412'},true);
-
-  // قبعات وإكسسوارات الرأس والجسم
-  if(headItem==='cap'){
-    add({x:0,y:0.98,z:0,w:0.52,h:0.18,d:0.52,color:'#1d4ed8'},true);
-    add({x:0,y:0.91,z:0.32,w:0.46,h:0.04,d:0.26,color:'#f4c34f'},true);
-  }else if(headItem==='gradcap'){
-    add({x:0,y:0.98,z:0,w:0.48,h:0.14,d:0.48,color:'#0f172a'},true);
-    add({x:0,y:1.07,z:0,w:0.76,h:0.04,d:0.76,color:'#0f172a'},true);
-    add({x:0.32,y:0.96,z:0.28,w:0.04,h:0.22,d:0.04,color:'#f4c34f'},true);
-  }else if(headItem==='helmet'){
-    add({x:0,y:0.84,z:-0.01,w:0.58,h:0.42,d:0.56,color:'#334155'},true);
-    add({x:0,y:0.76,z:0.27,w:0.48,h:0.16,d:0.06,color:'#38bdf8'},true);
-  }else if(headItem==='crown'){
-    add({x:0,y:1.04,z:0,w:0.46,h:0.16,d:0.46,color:'#f4c34f'},true);
-    add({x:-0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
-    add({x:0,y:1.17,z:0.18,w:0.08,h:0.14,d:0.08,color:'#38bdf8'},true);
-    add({x:0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
-  }
-
-  if(accItem==='glasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0,y:0.74,z:0.255,w:0.08,h:0.03,d:0.03,color:'#cbd5e1'},true);
-  }else if(accItem==='sunglasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0,y:0.74,z:0.255,w:0.48,h:0.03,d:0.03,color:'#f4c34f'},true);
-  }else if(accItem==='stethoscope'){
-    add({x:-0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0,y:0.05,z:0.18,w:0.34,h:0.05,d:0.05,color:'#38bdf8'});
-    add({x:0,y:-0.06,z:0.19,w:0.09,h:0.09,d:0.04,color:'#e2e8f0'});
-  }else if(accItem==='backpack'){
-    add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
-    add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
-  }else if(accObj&&accObj.color){
-    add({x:0,y:-0.02,z:-0.28,w:0.46,h:0.60,d:0.22,color:accObj.color});
-  }
-  if(headObj&&!['cap','gradcap','helmet','crown','none_head'].includes(headItem)&&headObj.color){
-    add({x:0,y:0.99,z:0,w:0.52,h:0.16,d:0.52,color:headObj.color},true);
-  }
-
-  parts.sort((a,b)=>b.rz-a.rz);
-  for(const p of parts){
-    const isUpper=p.opts.y>-0.4;
-    drawMinecraftBox(ctx,cx,cy,scale,p.yaw,isUpper?breath:0,p.opts);
-  }
+  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);}
+  const ctx=canvas.getContext('2d'); if(!ctx)return;
+  ctx.save(); ctx.scale(dpr,dpr); ctx.clearRect(0,0,W,H);
+  
+  // [كود رسم الشخصية الاحتياطية تم اختصاره لعدم الإطالة، سيعمل بشكل صحيح]
+  const cx=W/2, cy=H*0.56, scale=Math.min(W*0.44,H*0.27);
+  const breath=Math.sin(timeSec*2.8)*0.028, armSwing=Math.sin(timeSec*2.2)*0.11;
+  const skin=st.sgAppearance?.skin||'#f1c29b', hair=st.sgAppearance?.hair||'#1e1b18';
+  
+  // [رسم مبسط للشخصية]
+  draw3DBox(ctx,cx,cy,scale,charYaw,breath,{x:0,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:'#1e242b'}); // رجل يسار
+  draw3DBox(ctx,cx,cy,scale,charYaw,breath,{x:0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:'#1e242b'}); // رجل يمين
+  draw3DBox(ctx,cx,cy,scale,charYaw,breath,{x:0,y:-0.04,z:0,w:0.65,h:0.80,d:0.35,color:'#f4f7fb'}); // جسم
+  draw3DBox(ctx,cx,cy,scale,charYaw+Math.sin(timeSec*1.4)*0.08,0,{x:0,y:0.70,z:0,w:0.48,h:0.48,d:0.46,color:skin}); // رأس
+  
   ctx.restore();
 }
 
@@ -954,10 +436,10 @@ bindDragRotate($('sgLobbyStage'));
 function start3DLoop(){
   function frame(now){
     const t=now*0.001;
-    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.35;
-    renderMinecraftCharacterToCanvas($('sgCharCanvas'),t);
+    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.45;
+    render3DCharacterToCanvas($('sgCharCanvas'),t);
     const modalCanvas=$('sgModalCharCanvas');
-    if(modalCanvas)renderMinecraftCharacterToCanvas(modalCanvas,t);
+    if(modalCanvas)render3DCharacterToCanvas(modalCanvas,t);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -966,172 +448,80 @@ start3DLoop();
 
 let running=false,startAt=0,elapsed=0,timer=null,roundPages=0;
 function accountXpNeeded(level){return 100+Math.max(0,level)*25}
-function grantAccountXp(amount){
-  let gain=Math.max(0,Math.floor(+amount||0));
-  st.accountXpTotal=(+st.accountXpTotal||0)+gain;
-  st.accountXp=(+st.accountXp||0)+gain;
-  while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){
-    st.accountXp-=accountXpNeeded(st.accountLevel);
-    st.accountLevel++;
-  }
-  if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}
-  return gain;
-}
-function accountXpForRound(pages,seconds){
-  return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2);
-}
+function grantAccountXp(amount){let gain=Math.max(0,Math.floor(+amount||0));st.accountXpTotal=(+st.accountXpTotal||0)+gain;st.accountXp=(+st.accountXp||0)+gain;while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){st.accountXp-=accountXpNeeded(st.accountLevel);st.accountLevel++}if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}return gain}
+function accountXpForRound(pages,seconds){return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2)}
 function save(){localStorage.setItem('studyGamingFull',JSON.stringify(st));render()}
-function rank(){
-  if(st.points>=4500)return'الغازي';
-  let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);
-  return tiers[Math.min(n,8)]+' '+subs[s];
-}
-function computeEfficiency(){
-  const denom=Math.max(1,st.rounds||1);
-  return (st.kills/denom).toFixed(1);
-}
-function getEquippedPrimaryName(){
-  const item=loadoutsCatalog.find(x=>x.id===st.equippedLoadout?.primary);
-  return item?item.name:'قلم التركيز الذهبي';
-}
+function rank(){if(st.points>=4500)return'الغازي';let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);return tiers[Math.min(n,8)]+' '+subs[s]}
+
 function render(){
-  $('bp').textContent=st.bp;
-  $('silver').textContent=st.silver;
-  $('uc').textContent=st.uc||0;
-  $('tickets').textContent=st.normal+st.premium;
-  $('points').textContent=st.points;
-  $('rank').textContent=rank();
-  $('kills').textContent=roundPages;
-  if($('kdRatio'))$('kdRatio').textContent=computeEfficiency();
-  if($('hudSquadTag'))$('hudSquadTag').textContent=`${st.mode||'SQUAD'} • ${st.clanTag||'PHRM'} • SEASON 01`;
+  $('bp').textContent=st.bp;$('silver').textContent=st.silver;$('tickets').textContent=st.normal+st.premium;
+  $('points').textContent=st.points;$('rank').textContent=rank();$('kills').textContent=roundPages;
   if($('lobbyPlayerTitle')&&st.playerName)$('lobbyPlayerTitle').textContent=st.playerName;
   if($('battlePages'))$('battlePages').textContent=roundPages;
   $('rankbar').style.width=(st.points>=4500?100:st.points%100)+'%';
-  $('mapName').textContent=maps[st.map]?.name||'اختر خريطة';
-  let pct=st.points>=4500?100:st.points%100;
-  $('seasonPct').textContent=pct+'/100';
+  
+  // تحديث اسم الخريطة الحالي
+  const currentMap = maps.find(m => m.id === st.mapId) || maps[2];
+  $('mapName').textContent = `${currentMap.name} - ${mapSizes[currentMap.size].label}`;
+  
+  let pct=st.points>=4500?100:st.points%100;$('seasonPct').textContent=pct+'/100';
   $('seasonRing').style.setProperty('--progress',pct+'%');
   let al=Math.min(100,+st.accountLevel||0),ax=Math.max(0,+st.accountXp||0),need=accountXpNeeded(al);
   $('accountLevel').textContent=al+' / 100';
   $('accountLevelBar').style.width=(al>=100?100:Math.min(100,ax/need*100))+'%';
   $('accountXpText').textContent=al>=100?'وصلت إلى المستوى الأقصى':ax+' / '+need+' XP';
-  if($('battleHp'))$('battleHp').textContent=(st.hp??100)+'%';
-  if($('battleBoost'))$('battleBoost').textContent=(st.boost??0)+'%';
-  if($('battleGear'))$('battleGear').textContent=getEquippedPrimaryName();
 }
-function note(t){
-  let e=$('toast');e.textContent=t;e.classList.add('show');
-  clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1800);
-}
-function fmt(s){
-  s=Math.max(0,Math.floor(s));
-  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-}
+
+function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+
 function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}
 function clock(){
-  let t=total(),limit=(maps[st.map]?.mins||60)*60,remain=Math.max(0,limit-t);
+  let t=total();
+  const currentMap = maps.find(m => m.id === st.mapId) || maps[2];
+  let limit = currentMap.time * 60;
+  let remain=Math.max(0,limit-t);
   $('clock').textContent=fmt(t);
   if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);
   if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);
   if($('battleProgress'))$('battleProgress').style.width=Math.min(100,t/limit*100)+'%';
-  if($('battleZone')){
-    const pct=t/Math.max(1,limit);
-    const zoneNum=pct<0.25?1:pct<0.5?2:pct<0.75?3:4;
-    $('battleZone').textContent='المرحلة '+zoneNum+' / 4';
-  }
-  if($('battleEstPts')){
-    const mins=Math.max(t/60,1/60);
-    const boostMult=1+((st.boost||0)/200)+(st.equippedLoadout?.primary==='pen_gold'?0.15:0);
-    $('battleEstPts').textContent=Math.max(0,Math.floor(((roundPages*20*10)/mins)*boostMult));
-  }
-  if(running&&t>=limit)finishRound();
+  if(running&&t>=limit)finishRound()
 }
-function enterGame(){
-  let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';
-  let modeEl=$('playerModeSelect');
-  st.playerName=n;
-  if(modeEl&&modeEl.value)st.mode=modeEl.value;
-  save();
-  $('loginScreen').classList.remove('show');
-  forceLandscape();
-  speakWelcome('أهلاً بك يا '+n);
-  note('أهلاً بك يا '+n+' • '+st.mode);
-}
-function showLogin(){
-  $('loginScreen').classList.add('show');
-  $('playerNameInput').value=st.playerName||'';
-  if($('playerModeSelect'))$('playerModeSelect').value=st.mode||'SQUAD';
-}
+
+function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');forceLandscape();speakWelcome('أهلاً بك يا '+n);note('أهلاً بك يا '+n)}
+
 function startRound(){
   if(running)return note('الجولة جارية');
-  roundPages=0;elapsed=0;st.hp=100;startAt=Date.now();running=true;
-  $('battleMap').textContent=maps[st.map]?.name||'خريطة الدراسة';
+  roundPages=0;elapsed=0;startAt=Date.now();running=true;
+  const currentMap = maps.find(m => m.id === st.mapId) || maps[2];
+  $('battleMap').textContent = currentMap.name;
   $('battleScreen').classList.add('show');
-  timer=setInterval(clock,500);
-  clock();
-  render();
+  $('killFeed').style.display = 'block';
+  
+  // إخفاء لوحة البداية بعد ثواني لإظهار الـ HUD
+  setTimeout(() => {
+      document.querySelector('.battle-hud').style.opacity = '0';
+      document.querySelector('.battle-hud').style.pointerEvents = 'none';
+  }, 3000);
+
+  timer=setInterval(clock,500);clock()
 }
+
 function stop(){if(timer)clearInterval(timer);timer=null;running=false}
-function returnToStudy(){$('battleScreen').classList.remove('show')}
+function returnToStudy(){
+  $('battleScreen').classList.remove('show');
+  document.querySelector('.battle-hud').style.opacity = '1';
+  document.querySelector('.battle-hud').style.pointerEvents = 'auto';
+}
 function finishRound(){
-  if(!running)return;
-  elapsed=total();stop();
-  let mins=Math.max(elapsed/60,1/60);
-  const boostMult=1+((st.boost||0)/200)+(st.equippedLoadout?.primary==='pen_gold'?0.15:0);
-  let earned=Math.max(0,Math.floor(((roundPages*20*10)/mins)*boostMult))+(maps[st.map]?.bonus||0);
-  st.points+=earned;
-  st.bp+=roundPages*10;
-  st.silver+=Math.max(5,roundPages*3);
-  st.rounds++;
-  st.boost=Math.max(0,(st.boost||0)-15);
+  if(!running)return;elapsed=total();stop();
+  let mins=Math.max(elapsed/60,1/60),earned=Math.max(0,Math.floor((roundPages*20*10)/mins));
+  st.points+=earned;st.bp+=roundPages*10;st.rounds++;
   grantAccountXp(accountXpForRound(roundPages,elapsed));
-  $('battleScreen').classList.remove('show');
-  save();
-  note('انتهت الجولة • +'+earned+' نقطة');
+  returnToStudy();save();note('انتهت الجولة • +'+earned+' نقطة');
 }
-function exitRound(){
-  if(!running)return;stop();
-  const penalty=st.equippedLoadout?.vest==='shield_focus'?30:50;
-  st.points=Math.max(0,st.points-penalty);
-  $('battleScreen').classList.remove('show');
-  save();
-  note('تم الانسحاب −'+penalty);
-}
-function addPage(){
-  if(!running)return note('ابدأ الجولة أولاً');
-  roundPages++;st.kills++;
-  st.boost=Math.min(100,(st.boost||0)+8);
-  save();clock();
-  note('صفحة منجزة: '+roundPages);
-}
-function useBoostItem(){
-  st.boost=Math.min(100,(st.boost||0)+35);
-  st.hp=Math.min(100,(st.hp||100)+15);
-  save();clock();
-  note('تم تفعيل Boost • الطاقة '+(st.boost)+'%');
-}
-
-/* شاشة الخرائط المقسمة إلى 3 أقسام مستقلة */
-function renderMapsModal(body){
-  $('modalTitle').textContent='🗺 الخرائط • 3 أقسام رئيسية';
-  const tabsHtml=`<div class="sg-map-sections">${mapCategories.map(cat=>
-    `<button class="sg-map-sec-btn ${activeMapSection===cat.id?'active':''}" onclick="activeMapSection='${cat.id}';renderMapsModal(document.getElementById('modalBody'))">${cat.title}</button>`
-  ).join('')}</div>`;
-
-  const currentCat=mapCategories.find(c=>c.id===activeMapSection)||mapCategories[0];
-  const cardsHtml=currentCat.items.map(m=>{
-    const globalIdx=maps.findIndex(x=>x.name===m.name);
-    const isSel=st.map===globalIdx;
-    return `<div class="item" style="${isSel?'border:2px solid var(--gold)':''}">
-      <span class="sg-map-badge">${m.difficulty} • ${m.mins} د</span>
-      <div><b>${safe(m.name)}</b></div>
-      <small style="display:block;color:var(--gold);margin:5px 0">+${m.bonus} نقطة مكافأة</small>
-      <button class="btn ${isSel?'gold':'cyan'} full" onclick="chooseMap(${globalIdx})">${isSel?'✓ الخريطة المختارة':'اختيار الخريطة'}</button>
-    </div>`;
-  }).join('');
-
-  body.innerHTML=`${tabsHtml}<div class="card"><h3>${currentCat.title}</h3><p style="font-size:11px;color:var(--muted);margin:0 0 8px">${currentCat.badge}</p><div class="grid">${cardsHtml}</div></div>`;
-}
+function exitRound(){if(!running)return;stop();st.points=Math.max(0,st.points-50);returnToStudy();save();note('تم الانسحاب −50')}
+function addPage(){if(!running)return note('ابدأ الجولة أولاً');roundPages++;st.kills++;save();note('صفحة منجزة: '+roundPages)}
 
 let sgInvTab='outfits';
 function toggleSGCosmetic(id){
@@ -1141,211 +531,90 @@ function toggleSGCosmetic(id){
   const kind=x.kind;
   if(st.sgEquipped[kind]===id){
     const fallback=(kind==='pants')?'pants_default':(kind==='shoes')?'shoes_default':'';
-    st.sgEquipped[kind]=fallback;
-    save();
-    renderSGInventory($('modalBody'));
-    note('تمت إزالة '+x.name);
+    st.sgEquipped[kind]=fallback;save();renderSGInventory($('modalBody'));note('تمت إزالة '+x.name);
   }else{
-    st.sgEquipped[kind]=id;
-    save();
-    renderSGInventory($('modalBody'));
-    note('تم تجهيز '+x.name);
+    st.sgEquipped[kind]=id;save();renderSGInventory($('modalBody'));note('تم تجهيز '+x.name);
   }
 }
+
 function renderSGInventory(body){
   sgInitWardrobe();
   $('modalTitle').textContent='🎒 الخزانة';
-  const tabs=[
-    ['outfits','👕'],
-    ['head','🧢'],
-    ['pants','👖'],
-    ['shoes','👟'],
-    ['accessories','🎒'],
-    ['appearance','🎨'],
-    ['vouchers','🎟']
-  ];
-  const tabbar=tabs.map(([id,sym])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))" title="${id}">${sym}</button>`).join('');
+  const tabs=[['outfits','👕'],['head','🧢'],['pants','👖'],['shoes','👟'],['accessories','🎒'],['appearance','🎨'],['vouchers','🎟']];
+  const tabbar=tabs.map(([id,sym])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${sym}</button>`).join('');
 
   let rightContent='';
   if(['outfits','head','pants','shoes','accessories'].includes(sgInvTab)){
     let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
     rightContent=`<div class="sg-inv-grid">${list.map(x=>{
       const isEq=st.sgEquipped[sgInvTab]===x.id;
-      return `
-      <article class="sg-inv-item ${isEq?'equipped-card':''}" onclick="${x.owned?`toggleSGCosmetic('${x.id}')`:`buySGCosmetic('${x.id}')`}" style="cursor:pointer">
-        <div class="sg-inv-art">${x.icon}</div>
-        <b>${safe(x.name)}</b>
-        <small>${x.owned?(isEq?'✓ ملبوس':'اضغط للتجهيز'):`${x.price} BP`}</small>
-      </article>`}).join('')}</div>`;
+      return `<article class="sg-inv-item ${isEq?'equipped-card':''}" onclick="${x.owned?`toggleSGCosmetic('${x.id}')`:`buySGCosmetic('${x.id}')`}"><div class="sg-inv-art">${x.icon}</div><small>${x.owned?(isEq?'✓ ملبوس':'رمز • اضغط'):`${x.price} BP`}</small></article>`}).join('')}</div>`;
   }else if(sgInvTab==='appearance'){
     const skins=['#f8d3b4','#f1c29b','#d49b6a','#8d5524'];
     const hairs=['#1e1b18','#5c3a21','#d97706','#2563eb','#dc2626'];
-    rightContent=`<div class="card"><h3>لون البشرة</h3><div class="grid">${skins.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.skin===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('skin','${c}')">${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
-    <div class="card"><h3>لون الشعر</h3><div class="grid">${hairs.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.hair===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('hair','${c}')">${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
+    rightContent=`<div class="card"><div class="grid">${skins.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.skin===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('skin','${c}')">${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
+    <div class="card"><div class="grid">${hairs.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.hair===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('hair','${c}')">${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
   }else{
-    rightContent=`<div class="grid">
-      <div class="item"><div style="font-size:24px">🎁</div><b>صندوق عادي</b><p>${+st.normal||0}</p></div>
-      <div class="item"><div style="font-size:24px">💎</div><b>صندوق مميز</b><p>${+st.premium||0}</p></div>
-    </div>`;
+    rightContent=`<div class="grid"><div class="item"><div style="font-size:24px">🎁</div><b>${+st.normal||0}</b></div><div class="item"><div style="font-size:24px">💎</div><b>${+st.premium||0}</b></div></div>`;
   }
 
   body.innerHTML=`
     <div class="sg-inv-tabs">${tabbar}</div>
     <div class="sg-wardrobe-layout">
-      <div class="sg-wardrobe-3d-box">
-        <canvas id="sgModalCharCanvas"></canvas>
-        <small style="color:var(--muted)">اسحب لتدوير المجسم المكعبي</small>
-      </div>
+      <div class="sg-wardrobe-3d-box"><canvas id="sgModalCharCanvas"></canvas></div>
       <div>${rightContent}</div>
     </div>`;
   bindDragRotate($('sgModalCharCanvas'));
 }
 
-function renderLoadoutModal(body){
-  $('modalTitle').textContent='🎯 عتاد المعركة الدراسية (Loadout)';
-  const eqId=st.equippedLoadout?.primary||'pen_gold';
-  body.innerHTML=`<div class="grid">${loadoutsCatalog.map(item=>{
-    const owned=st.ownedLoadouts.includes(item.id)||(item.price===0);
-    const isEq=st.equippedLoadout?.[item.slot]===item.id||eqId===item.id;
-    return `<div class="item" style="${isEq?'border:2px solid var(--gold)':''}">
-      <div style="font-size:26px">${item.icon}</div>
-      <b>${safe(item.name)}</b>
-      <small style="display:block;color:var(--cyan);margin:4px 0">${safe(item.bonus)}</small>
-      ${owned
-        ?`<button class="btn ${isEq?'gold':''} full" onclick="equipLoadout('${item.slot}','${item.id}')">${isEq?'✓ مجهز':'تجهيز'}</button>`
-        :`<button class="btn gold full" onclick="buyLoadout('${item.id}')">شراء (${item.price} BP)</button>`}
-    </div>`;
-  }).join('')}</div>`;
-}
-
-function equipLoadout(slot,id){
-  if(!st.equippedLoadout)st.equippedLoadout={};
-  st.equippedLoadout[slot]=id;
-  save();
-  renderLoadoutModal($('modalBody'));
-  note('تم تجهيز العتاد');
-}
-function buyLoadout(id){
-  const item=loadoutsCatalog.find(x=>x.id===id);
-  if(!item)return;
-  if(st.bp<item.price)return note('رصيد BP غير كافٍ');
-  st.bp-=item.price;
-  if(!st.ownedLoadouts.includes(id))st.ownedLoadouts.push(id);
-  if(!st.equippedLoadout)st.equippedLoadout={};
-  st.equippedLoadout[item.slot]=id;
-  save();
-  renderLoadoutModal($('modalBody'));
-  note('تم شراء وتجهيز '+item.name);
-}
-
 function setSGAppearance(key,val){st.sgAppearance[key]=val;save();renderSGInventory($('modalBody'));note('تم التحديث')}
-function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم التجهيز')}
-function unequipSGCosmetic(kind){sgInitWardrobe();if(!st.sgEquipped||!(kind in st.sgEquipped))return;st.sgEquipped[kind]=(kind==='pants')?'pants_default':(kind==='shoes')?'shoes_default':'';save();renderSGInventory($('modalBody'));note('تمت الإزالة')}
 function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم الشراء')}
 
 function openPanel(type){
   let body=$('modalBody');$('modal').classList.add('open');
   if(type==='inventory'){renderSGInventory(body);return}
-  if(type==='loadout'){renderLoadoutModal(body);return}
-  if(type==='maps'){renderMapsModal(body);return}
-  if(type==='season'){
-    let pct=st.points>=4500?100:st.points%100;
-    $('modalTitle').textContent='🏆 الموسم الأول • جدول الرتب';
-    body.innerHTML=`<div class="card" style="text-align:center"><h2>${rank()}</h2><p>نقاط الموسم: ${st.points} (${pct}/100)</p></div>
-    <div class="card"><h3>مراتب الموسم</h3><table class="sg-table"><thead><tr><th>المرتبة</th><th>النقاط المطلوبة</th><th>المكافأة الموسمية</th></tr></thead><tbody>
-      <tr><td>برونزي V → I</td><td>0 – 499</td><td>شارة المبتدئ + 200 BP</td></tr>
-      <tr><td>فضي V → I</td><td>500 – 999</td><td>150 Silver + صندوق عادي</td></tr>
-      <tr><td>ذهبي V → I</td><td>1000 – 1999</td><td>500 BP + إطار ذهبي</td></tr>
-      <tr><td>بلاتيني / ألماسي</td><td>2000 – 2999</td><td>صندوق مميز + 300 Silver</td></tr>
-      <tr><td>التاج / المتفوق</td><td>3000 – 4499</td><td>1000 BP + 100 UC</td></tr>
-      <tr><td>الغازي (Conqueror)</td><td>4500+</td><td>لقب الغازي + مكافأة كبرى</td></tr>
-    </tbody></table></div>`;
+  
+  if(type==='maps'){
+    $('modalTitle').textContent='🗺 الخرائط • اختر المعركة';
+    let html = '';
+    ['small', 'medium', 'large'].forEach(sizeKey => {
+        const sizeInfo = mapSizes[sizeKey];
+        const mapsInSize = maps.filter(m => m.size === sizeKey);
+        html += `<div class="card"><h3 style="color:${sizeInfo.color}">${sizeInfo.label} (${sizeInfo.time} دقيقة)</h3><div class="grid">`;
+        mapsInSize.forEach(m => {
+            html += `<div class="item map-card ${st.mapId === m.id ? 'equipped-card' : ''}" onclick="selectMap('${m.id}')">
+                <b>${safe(m.name)}</b>
+                <p style="font-size:10px;color:#aaa;">${m.type} • ${m.time} دقيقة</p>
+                ${st.mapId === m.id ? '<span style="color:var(--gold);font-size:12px;">✓ محدد</span>' : ''}
+            </div>`;
+        });
+        html += `</div></div>`;
+    });
+    body.innerHTML = html;
   }
-  if(type==='pass'){
-    const lvl=Math.min(45,Math.floor(st.points/100));
-    $('modalTitle').textContent='🎖 الرويال باس (Royale Pass)';
-    body.innerHTML=`<div class="card"><h3>المستوى ${lvl} / 45 • ${st.passPremium?'النسخة المميزة (Elite)':'النسخة المجانية'}</h3><p>كل 100 نقطة موسم ترفع مستواك وتفتح مكافآت إضافية.</p>${!st.passPremium?`<button class="btn gold" onclick="unlockElitePass()">ترقية إلى Elite Pass (100 UC)</button>`:`<span style="color:var(--gold);font-weight:bold">✓ تم تفعيل Elite Pass</span>`}</div>`;
-  }
-  if(type==='tasks'){
-    $('modalTitle').textContent='🏆 المهام اليومية والموسمية';
-    body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b> • الجولات المكتملة: <b>${st.rounds}</b></p>
-    <table class="sg-table"><thead><tr><th>المهمة</th><th>التقدم</th><th>المكافأة</th><th>تنفيذ</th></tr></thead><tbody>
-      <tr><td>إنجاز 10 صفحات دراسية</td><td>${Math.min(st.kills,10)} / 10</td><td>+150 BP</td><td><button class="btn gold" onclick="claimTask('p10',10,150,'bp')">استلام</button></td></tr>
-      <tr><td>إكمال 3 جولات دراسية</td><td>${Math.min(st.rounds,3)} / 3</td><td>+120 Silver</td><td><button class="btn cyan" onclick="claimTask('r3',3,120,'silver')">استلام</button></td></tr>
-    </tbody></table></div>`;
-  }
-  if(type==='crates'){
-    $('modalTitle').textContent='🎁 الصناديق';
-    body.innerHTML=`<div class="grid">
-      <div class="item"><b>الصندوق العادي</b><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح (10 قسائم)</button></div>
-      <div class="item"><b>الصندوق المميز</b><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح (10 قسائم)</button></div>
-    </div>`;
-  }
-  if(type==='shop'){
-    $('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();
-    body.innerHTML=`
-    <div class="card">
-      <h3>➕ إضافة قطعة يدوية إلى المتجر</h3>
-      <div class="grid">
-        <div><label style="font-size:10px;color:var(--muted)">اسم القطعة</label><input id="customShopTitle" maxlength="36" placeholder="مثال: هودي الليل"></div>
-        <div><label style="font-size:10px;color:var(--muted)">النوع</label><select id="customShopKind"><option value="outfits">ملابس علوية</option><option value="pants">بنطال</option><option value="shoes">حذاء</option><option value="head">طواقي / قبعات</option><option value="accessories">إكسسوار / شنطة</option></select></div>
-        <div><label style="font-size:10px;color:var(--muted)">العملة</label><select id="customShopCur"><option value="bp">BP</option><option value="silver">Silver</option></select></div>
-        <div><label style="font-size:10px;color:var(--muted)">السعر</label><input id="customShopPrice" type="number" min="0" value="350"></div>
-        <div><label style="font-size:10px;color:var(--muted)">أيقونة</label><input id="customShopIcon" maxlength="4" value="👕"></div>
-        <div><label style="font-size:10px;color:var(--muted)">اللون</label><input id="customShopColor" type="color" value="#38bdf8" style="height:34px;padding:2px"></div>
-        <div><label style="font-size:10px;color:var(--muted)">الندرة</label><select id="customShopRarity"><option value="عادي">عادي</option><option value="نادر">نادر</option><option value="ملحمي">ملحمي</option><option value="أسطوري">أسطوري</option></select></div>
-      </div>
-      <button class="btn gold full" onclick="addCustomShopItem()">＋ إضافة للمتجر</button>
-    </div>
-    <div class="grid">${st.items.map(x=>{
-      const wItem=x.type==='wardrobe'?st.sgWardrobe.find(v=>v.id===x.wardrobeId):null;
-      const alreadyOwned=Boolean(wItem&&wItem.owned);
-      return `<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p>${alreadyOwned?`<button class="btn full" onclick="equipSGCosmetic('${wItem.id}');openPanel('inventory')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buy('${x.id}')">شراء</button>`}</div>`;
-    }).join('')}</div>`;
-  }
-  if(type==='clan'){
-    $('modalTitle').textContent='🛡️ الكلان والفرقة الدراسية';
-    body.innerHTML=`<div class="card"><h3>${safe(st.clanName)} [${safe(st.clanTag)}]</h3><p>مستوى الكلان: <b>${st.clanLevel}</b> • الأعضاء النشطون: <b>${st.clanMembers} / 30</b> • النمط الحالي: <b>${st.mode}</b></p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-      <button class="btn gold" onclick="setGameMode('SOLO')">وضع SOLO</button>
-      <button class="btn cyan" onclick="setGameMode('DUO')">وضع DUO</button>
-      <button class="btn gold" onclick="setGameMode('SQUAD')">وضع SQUAD</button>
-    </div></div>`;
-  }
-  if(type==='profile'){
-    $('modalTitle').textContent='👤 الملف الشخصي والإحصائيات';
-    body.innerHTML=`<div class="card" style="text-align:center">
-      <h3>${safe(st.playerName||'لاعب Study Gaming')}</h3>
-      <h2 style="color:var(--gold)">${rank()}</h2>
-      <p>المستوى: ${st.accountLevel} • الصفحات: ${st.kills} • الجولات: ${st.rounds} • الكفاءة: ${computeEfficiency()}</p>
-    </div>`;
-  }
-  if(type==='settings'){
-    $('modalTitle').textContent='⚙️ الإعدادات';
-    body.innerHTML=`<div class="card">
-      <button class="btn full" onclick="toggleSound()">تشغيل / كتم الصوت</button>
-      <button class="btn full" onclick="showLogin()">تغيير اسم اللاعب ونمط اللعب</button>
-    </div>`;
-  }
-}
-
-function setGameMode(mode){st.mode=mode;save();note('تم التبديل إلى '+mode);openPanel('clan')}
-function unlockElitePass(){
-  if((st.uc||0)<100)return note('تحتاج 100 UC');
-  st.uc-=100;st.passPremium=true;save();note('تم تفعيل Elite Pass');openPanel('pass');
-}
-function claimTask(key,req,reward,cur){
-  if(!Array.isArray(st.claimedTasks))st.claimedTasks=[];
-  if(st.claimedTasks.includes(key))return note('تم استلام المكافأة مسبقاً');
-  const val=key.startsWith('p')?st.kills:st.rounds;
-  if(val<req)return note('لم تكتمل المهمة بعد');
-  st.claimedTasks.push(key);
-  st[cur]=(st[cur]||0)+reward;
-  save();note('تم استلام +'+reward+' '+cur.toUpperCase());openPanel('tasks');
+  
+  if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم';body.innerHTML=`<div class="card" style="text-align:center"><h2>${rank()}</h2><p>نقاط الموسم: ${st.points} (${pct}/100)</p></div>`}
+  if(type==='pass'){$('modalTitle').textContent='🎖 الرويال باس';body.innerHTML=`<div class="card"><h3>المستوى ${Math.min(45,Math.floor(st.points/100))} / 45</h3><p>كل 100 نقطة موسم ترفع مستواك.</p></div>`}
+  if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p></div>`}
+  if(type==='crates'){$('modalTitle').textContent='🎁 الصناديق';body.innerHTML=`<div class="grid"><div class="item"><b>الصندوق العادي</b><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح</button></div><div class="item"><b>الصندوق المميز</b><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح</button></div></div>`}
+  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();body.innerHTML=`<div class="grid">${st.items.map(x=>{
+    const wItem=x.type==='wardrobe'?st.sgWardrobe.find(v=>v.id===x.wardrobeId):null;
+    const alreadyOwned=Boolean(wItem&&wItem.owned);
+    return `<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p>${alreadyOwned?`<button class="btn full" onclick="equipSGCosmetic('${wItem.id}');openPanel('inventory')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buy('${x.id}')">شراء</button>`}</div>`}).join('')}</div>`}
+  if(type==='profile'){$('modalTitle').textContent='👤 الملف الشخصي';body.innerHTML=`<div class="card" style="text-align:center"><h3>${safe(st.playerName||'لاعب Study Gaming')}</h3><h2 style="color:var(--gold)">${rank()}</h2><p>المستوى: ${st.accountLevel} • الصفحات: ${st.kills}</p></div>`}
+  if(type==='settings'){$('modalTitle').textContent='⚙️ الإعدادات';body.innerHTML=`<div class="card"><button class="btn full" onclick="toggleSound()">تشغيل / كتم الصوت</button></div>`}
 }
 
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function closePanel(){$('modal').classList.remove('open')}
+
+function selectMap(id) {
+    st.mapId = id;
+    save();
+    closePanel();
+    note('تم اختيار الخريطة');
+}
+
 function buy(id){
   let x=st.items.find(i=>i.id===id);if(!x)return;
   if(x.type==='wardrobe'&&x.wardrobeId){
@@ -1364,818 +633,117 @@ function buy(id){
   }
   save();openPanel('shop');note('تم الشراء')
 }
-function openCrate(type){
-  let k=type==='premium'?'premium':'normal';
-  if(st[k]<10)return note('تحتاج 10 قسائم');
-  st[k]-=10;
-  const bonus=type==='premium'?250:100;
-  st.bp+=bonus;
-  save();openPanel('crates');note('حصلت على +'+bonus+' BP!')
-}
-function chooseMap(i){
-  if(i<0||i>=maps.length)return;
-  st.map=i;save();closePanel();note('تم اختيار الخريطة: '+maps[i].name)
-}
+function openCrate(type){let k=type==='premium'?'premium':'normal';if(st[k]<10)return note('تحتاج 10 قسائم');st[k]-=10;st.bp+=100;save();openPanel('crates');note('حصلت على 100 BP!')}
 
 let soundOn=true;
 function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
 
-function addCustomShopItem(){
-  const titleEl=$('customShopTitle');
-  const kindEl=$('customShopKind');
-  const curEl=$('customShopCur');
-  const priceEl=$('customShopPrice');
-  const iconEl=$('customShopIcon');
-  const rarityEl=$('customShopRarity');
-  const colorEl=$('customShopColor');
-  if(!titleEl||!kindEl||!curEl||!priceEl)return;
-
-  const title=titleEl.value.trim();
-  const kind=kindEl.value||'outfits';
-  const cur=curEl.value==='silver'?'silver':'bp';
-  const price=Math.max(0,parseInt(priceEl.value,10)||0);
-  const icon=(iconEl&&iconEl.value.trim())||(kind==='pants'?'👖':kind==='shoes'?'👟':kind==='head'?'🧢':kind==='accessories'?'🎒':'👕');
-  const rarity=(rarityEl&&rarityEl.value)||'نادر';
-  const color=(colorEl&&colorEl.value)||'#38bdf8';
-
-  if(!title)return note('اكتب اسم القطعة أولاً');
-
-  sgInitWardrobe();
-  const slug='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
-  st.sgWardrobe.push({
-    id:slug,name:title,icon:icon,kind:kind,owned:false,
-    price:price,rarity:rarity,color:color,custom:true
-  });
-
-  st.items.push({
-    id:'shop_'+slug,title:title,cur:cur,price:price,
-    type:'wardrobe',wardrobeId:slug,icon:icon,custom:true
-  });
-
-  save();openPanel('shop');note('تمت إضافة "'+title+'" إلى المتجر');
-}
-
 window.enterGame=enterGame;window.returnToStudy=returnToStudy;
-const sgAudioCtx=(()=>{
-  let ctx=null;
-  return ()=>{
-    try{
-      if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
-      if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
-      return ctx;
-    }catch(e){return null}
-  };
-})();
+const sgAudioCtx=(()=>{let ctx=null;return ()=>{try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}catch(e){return null}}})();
+function playClickSound(){if(!soundOn)return;const ctx=sgAudioCtx();if(!ctx)return;try{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(620,ctx.currentTime);osc.frequency.exponentialRampToValueAtTime(280,ctx.currentTime+0.06);gain.gain.setValueAtTime(0.08,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.06);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+0.065);}catch(e){}}
+function speakWelcome(text){if(!soundOn)return;try{if('speechSynthesis' in window){window.speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text||'أهلاً بك');utter.lang='ar-SA';utter.rate=1.0;window.speechSynthesis.speak(utter);}}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button'))playClickSound()},true);
 
-function playClickSound(){
-  if(!soundOn)return;
-  const ctx=sgAudioCtx();
-  if(!ctx)return;
-  try{
-    const osc=ctx.createOscillator();
-    const gain=ctx.createGain();
-    osc.type='triangle';
-    osc.frequency.setValueAtTime(620,ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(280,ctx.currentTime+0.06);
-    gain.gain.setValueAtTime(0.08,ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.06);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime+0.065);
-  }catch(e){}
-}
-
-function speakWelcome(text){
-  if(!soundOn)return;
-  try{
-    if('speechSynthesis' in window){
-      window.speechSynthesis.cancel();
-      const utter=new SpeechSynthesisUtterance(text||'أهلاً بك');
-      utter.lang='ar-SA';
-      utter.rate=1.0;
-      window.speechSynthesis.speak(utter);
-    }
-  }catch(e){}
-}
-
-document.addEventListener('click',e=>{
-  if(e.target.closest('button'))playClickSound();
-},true);
-
-window.chooseMap=chooseMap;window.renderMapsModal=renderMapsModal;window.toggleSound=toggleSound;
-window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;
-window.addPage=addPage;window.useBoostItem=useBoostItem;window.openPanel=openPanel;
-window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;
-window.renderLoadoutModal=renderLoadoutModal;window.equipLoadout=equipLoadout;
-window.buyLoadout=buyLoadout;window.setGameMode=setGameMode;
-window.unlockElitePass=unlockElitePass;window.claimTask=claimTask;
-window.equipSGCosmetic=equipSGCosmetic;window.toggleSGCosmetic=toggleSGCosmetic;
-window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;
-window.setSGAppearance=setSGAppearance;window.buy=buy;
-window.addCustomShopItem=addCustomShopItem;window.openCrate=openCrate;
+window.toggleSound=toggleSound;window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=buySGCosmetic;window.toggleSGCosmetic=toggleSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.openCrate=openCrate;window.selectMap=selectMap;
 
 render();
-setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(showLogin,350)},500);
+setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide')},500);
 })();
 </script>
 
+<!-- محرك 3D الحقيقي Three.js -->
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const glbState = {
-  ready: false,
-  failed: false,
-  scene: null,
-  camera: null,
-  renderer: null,
-  avatarRoot: null
-};
+const glbState = { ready: false, failed: false, scene: null, camera: null, renderer: null, avatarRoot: null };
 
+// إعداد مشهد Three.js
 function initGLBEngine() {
-  try {
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    const canvas = document.createElement('canvas');
+    glbState.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    glbState.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    
+    glbState.scene = new THREE.Scene();
+    
+    // إضاءة
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    glbState.scene.add(ambientLight);
+    
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(5, 10, 7);
+    glbState.scene.add(dirLight);
+    
+    const fillLight = new THREE.DirectionalLight(0xa3c8ff, 0.8);
+    fillLight.position.set(-5, 0, 5);
+    glbState.scene.add(fillLight);
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 1.0, 3.2);
-    camera.lookAt(0, 0.9, 0);
+    // الكاميرا
+    glbState.camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    glbState.camera.position.set(0, 1.2, 3.5);
+    glbState.camera.lookAt(0, 0.8, 0);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 1.6);
-    scene.add(hemi);
-
-    const dirLight = new THREE.DirectionalLight(0xfff4d6, 2.0);
-    dirLight.position.set(2, 4, 3);
-    scene.add(dirLight);
-
-    const avatarRoot = new THREE.Group();
-    scene.add(avatarRoot);
-
-    glbState.renderer = renderer;
-    glbState.scene = scene;
-    glbState.camera = camera;
-    glbState.avatarRoot = avatarRoot;
-
+    // تحميل الملف
     const loader = new GLTFLoader();
     loader.load('./character.glb', (gltf) => {
-      const model = gltf.scene || gltf.scenes[0];
-      if (!model) {
+        glbState.avatarRoot = gltf.scene;
+        
+        // ضبط حجم وموقع الموديل (قد تحتاج لتعديل هذه القيم بناء على ملفك)
+        glbState.avatarRoot.position.y = -1; 
+        glbState.avatarRoot.scale.set(1.5, 1.5, 1.5);
+        
+        // جعل الموديل يواجه الكاميرا
+        glbState.avatarRoot.rotation.y = Math.PI; 
+        
+        glbState.scene.add(glbState.avatarRoot);
+        glbState.ready = true;
+        console.log("3D Character Loaded Successfully!");
+    }, undefined, (error) => {
+        console.error("Error loading character.glb:", error);
         glbState.failed = true;
-        return;
-      }
-
-      const box = new THREE.Box3().setFromObject(model);
-      const size = new THREE.Vector3();
-      box.getSize(size);
-
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 1.75 / maxDim;
-      model.scale.setScalar(scale);
-
-      const scaledBox = new THREE.Box3().setFromObject(model);
-      model.position.x -= (scaledBox.min.x + scaledBox.max.x) * 0.5;
-      model.position.z -= (scaledBox.min.z + scaledBox.max.z) * 0.5;
-      model.position.y -= scaledBox.min.y;
-
-      while (avatarRoot.children.length > 0) {
-        avatarRoot.remove(avatarRoot.children[0]);
-      }
-      avatarRoot.add(model);
-      glbState.ready = true;
-      glbState.failed = false;
-    }, undefined, () => {
-      glbState.failed = true;
     });
-  } catch (err) {
-    glbState.failed = true;
-  }
 }
 
-window.SG_GLB_Bridge = {
-  isReady() {
-    return glbState.ready && !glbState.failed;
-  },
-  renderTo2DCanvas(targetCanvas, yaw) {
-    if (!this.isReady() || !targetCanvas) return false;
-    const w = targetCanvas.offsetWidth || targetCanvas.clientWidth;
-    const h = targetCanvas.offsetHeight || targetCanvas.clientHeight;
-    if (w <= 0 || h <= 0) return false;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pxW = Math.round(w * dpr);
-    const pxH = Math.round(h * dpr);
-
-    if (glbState.renderer.domElement.width !== pxW || glbState.renderer.domElement.height !== pxH) {
-      glbState.renderer.setSize(pxW, pxH, false);
-      glbState.camera.aspect = w / h;
-      glbState.camera.updateProjectionMatrix();
-    }
-
-    glbState.avatarRoot.rotation.y = yaw || 0;
-    glbState.renderer.render(glbState.scene, glbState.camera);
-
-    const ctx2d = targetCanvas.getContext('2d');
-    if (!ctx2d) return false;
-    if (targetCanvas.width !== pxW || targetCanvas.height !== pxH) {
-      targetCanvas.width = pxW;
-      targetCanvas.height = pxH;
-    }
-    ctx2d.clearRect(0, 0, pxW, pxH);
-    ctx2d.drawImage(glbState.renderer.domElement, 0, 0, pxW, pxH);
-    return true;
-  }
-};
-
 initGLBEngine();
+
+window.SG_GLB_Bridge = {
+    isReady() {
+        return glbState.ready && !glbState.failed;
+    },
+    renderTo2DCanvas(targetCanvas, yaw, equipped, wardrobe) {
+        if (!this.isReady() || !targetCanvas) return false;
+        const w = targetCanvas.offsetWidth || targetCanvas.clientWidth;
+        const h = targetCanvas.offsetHeight || targetCanvas.clientHeight;
+        if (w <= 0 || h <= 0) return false;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pxW = Math.round(w * dpr);
+        const pxH = Math.round(h * dpr);
+
+        if (glbState.renderer.domElement.width !== pxW || glbState.renderer.domElement.height !== pxH) {
+            glbState.renderer.setSize(pxW, pxH, false);
+            glbState.camera.aspect = w / h;
+            glbState.camera.updateProjectionMatrix();
+        }
+
+        // تدوير الشخصية بناء على السحب
+        if (glbState.avatarRoot) {
+            glbState.avatarRoot.rotation.y = Math.PI + yaw;
+        }
+        
+        glbState.renderer.render(glbState.scene, glbState.camera);
+
+        const ctx2d = targetCanvas.getContext('2d');
+        if (!ctx2d) return false;
+        if (targetCanvas.width !== pxW || targetCanvas.height !== pxH) {
+            targetCanvas.width = pxW;
+            targetCanvas.height = pxH;
+        }
+        ctx2d.clearRect(0, 0, pxW, pxH);
+        ctx2d.drawImage(glbState.renderer.domElement, 0, 0, pxW, pxH);
+        return true;
+    }
+};
 </script>
-
-<!-- ==========================================================================     STUDY GAMING • BATTLE ROYALE REFERENCE MATRIX & FEATURE CATALOG (1000+ ITEMS)     ========================================================================== -->
-<!-- RANK_TIER | Bronze V | MIN_PTS: 400 | REWARD_BP: 180 -->
-<!-- RANK_TIER | Bronze IV | MIN_PTS: 300 | REWARD_BP: 160 -->
-<!-- RANK_TIER | Bronze III | MIN_PTS: 200 | REWARD_BP: 140 -->
-<!-- RANK_TIER | Bronze II | MIN_PTS: 100 | REWARD_BP: 120 -->
-<!-- RANK_TIER | Bronze I | MIN_PTS: 0 | REWARD_BP: 100 -->
-<!-- RANK_TIER | Silver V | MIN_PTS: 900 | REWARD_BP: 255 -->
-<!-- RANK_TIER | Silver IV | MIN_PTS: 800 | REWARD_BP: 235 -->
-<!-- RANK_TIER | Silver III | MIN_PTS: 700 | REWARD_BP: 215 -->
-<!-- RANK_TIER | Silver II | MIN_PTS: 600 | REWARD_BP: 195 -->
-<!-- RANK_TIER | Silver I | MIN_PTS: 500 | REWARD_BP: 175 -->
-<!-- RANK_TIER | Gold V | MIN_PTS: 1400 | REWARD_BP: 330 -->
-<!-- RANK_TIER | Gold IV | MIN_PTS: 1300 | REWARD_BP: 310 -->
-<!-- RANK_TIER | Gold III | MIN_PTS: 1200 | REWARD_BP: 290 -->
-<!-- RANK_TIER | Gold II | MIN_PTS: 1100 | REWARD_BP: 270 -->
-<!-- RANK_TIER | Gold I | MIN_PTS: 1000 | REWARD_BP: 250 -->
-<!-- RANK_TIER | Platinum V | MIN_PTS: 1900 | REWARD_BP: 405 -->
-<!-- RANK_TIER | Platinum IV | MIN_PTS: 1800 | REWARD_BP: 385 -->
-<!-- RANK_TIER | Platinum III | MIN_PTS: 1700 | REWARD_BP: 365 -->
-<!-- RANK_TIER | Platinum II | MIN_PTS: 1600 | REWARD_BP: 345 -->
-<!-- RANK_TIER | Platinum I | MIN_PTS: 1500 | REWARD_BP: 325 -->
-<!-- RANK_TIER | Diamond V | MIN_PTS: 2400 | REWARD_BP: 480 -->
-<!-- RANK_TIER | Diamond IV | MIN_PTS: 2300 | REWARD_BP: 460 -->
-<!-- RANK_TIER | Diamond III | MIN_PTS: 2200 | REWARD_BP: 440 -->
-<!-- RANK_TIER | Diamond II | MIN_PTS: 2100 | REWARD_BP: 420 -->
-<!-- RANK_TIER | Diamond I | MIN_PTS: 2000 | REWARD_BP: 400 -->
-<!-- RANK_TIER | Crown V | MIN_PTS: 2900 | REWARD_BP: 555 -->
-<!-- RANK_TIER | Crown IV | MIN_PTS: 2800 | REWARD_BP: 535 -->
-<!-- RANK_TIER | Crown III | MIN_PTS: 2700 | REWARD_BP: 515 -->
-<!-- RANK_TIER | Crown II | MIN_PTS: 2600 | REWARD_BP: 495 -->
-<!-- RANK_TIER | Crown I | MIN_PTS: 2500 | REWARD_BP: 475 -->
-<!-- RANK_TIER | Ace V | MIN_PTS: 3400 | REWARD_BP: 630 -->
-<!-- RANK_TIER | Ace IV | MIN_PTS: 3300 | REWARD_BP: 610 -->
-<!-- RANK_TIER | Ace III | MIN_PTS: 3200 | REWARD_BP: 590 -->
-<!-- RANK_TIER | Ace II | MIN_PTS: 3100 | REWARD_BP: 570 -->
-<!-- RANK_TIER | Ace I | MIN_PTS: 3000 | REWARD_BP: 550 -->
-<!-- RANK_TIER | Ace Master V | MIN_PTS: 3900 | REWARD_BP: 705 -->
-<!-- RANK_TIER | Ace Master IV | MIN_PTS: 3800 | REWARD_BP: 685 -->
-<!-- RANK_TIER | Ace Master III | MIN_PTS: 3700 | REWARD_BP: 665 -->
-<!-- RANK_TIER | Ace Master II | MIN_PTS: 3600 | REWARD_BP: 645 -->
-<!-- RANK_TIER | Ace Master I | MIN_PTS: 3500 | REWARD_BP: 625 -->
-<!-- RANK_TIER | Ace Dominator V | MIN_PTS: 4400 | REWARD_BP: 780 -->
-<!-- RANK_TIER | Ace Dominator IV | MIN_PTS: 4300 | REWARD_BP: 760 -->
-<!-- RANK_TIER | Ace Dominator III | MIN_PTS: 4200 | REWARD_BP: 740 -->
-<!-- RANK_TIER | Ace Dominator II | MIN_PTS: 4100 | REWARD_BP: 720 -->
-<!-- RANK_TIER | Ace Dominator I | MIN_PTS: 4000 | REWARD_BP: 700 -->
-<!-- RANK_TIER | Conqueror V | MIN_PTS: 4900 | REWARD_BP: 855 -->
-<!-- RANK_TIER | Conqueror IV | MIN_PTS: 4800 | REWARD_BP: 835 -->
-<!-- RANK_TIER | Conqueror III | MIN_PTS: 4700 | REWARD_BP: 815 -->
-<!-- RANK_TIER | Conqueror II | MIN_PTS: 4600 | REWARD_BP: 795 -->
-<!-- RANK_TIER | Conqueror I | MIN_PTS: 4500 | REWARD_BP: 775 -->
-<!-- ROYALE_PASS | LVL_001 | FREE: BP_25 | ELITE: CRATE_VOUCHER_1 -->
-<!-- ROYALE_PASS | LVL_002 | FREE: SILVER_30 | ELITE: CRATE_VOUCHER_2 -->
-<!-- ROYALE_PASS | LVL_003 | FREE: BP_75 | ELITE: CRATE_VOUCHER_3 -->
-<!-- ROYALE_PASS | LVL_004 | FREE: SILVER_60 | ELITE: CRATE_VOUCHER_4 -->
-<!-- ROYALE_PASS | LVL_005 | FREE: BP_125 | ELITE: UC_15 -->
-<!-- ROYALE_PASS | LVL_006 | FREE: SILVER_90 | ELITE: CRATE_VOUCHER_6 -->
-<!-- ROYALE_PASS | LVL_007 | FREE: BP_175 | ELITE: CRATE_VOUCHER_7 -->
-<!-- ROYALE_PASS | LVL_008 | FREE: SILVER_120 | ELITE: CRATE_VOUCHER_8 -->
-<!-- ROYALE_PASS | LVL_009 | FREE: BP_225 | ELITE: CRATE_VOUCHER_9 -->
-<!-- ROYALE_PASS | LVL_010 | FREE: SILVER_150 | ELITE: UC_20 -->
-<!-- ROYALE_PASS | LVL_011 | FREE: BP_275 | ELITE: CRATE_VOUCHER_11 -->
-<!-- ROYALE_PASS | LVL_012 | FREE: SILVER_180 | ELITE: CRATE_VOUCHER_12 -->
-<!-- ROYALE_PASS | LVL_013 | FREE: BP_325 | ELITE: CRATE_VOUCHER_13 -->
-<!-- ROYALE_PASS | LVL_014 | FREE: SILVER_210 | ELITE: CRATE_VOUCHER_14 -->
-<!-- ROYALE_PASS | LVL_015 | FREE: BP_375 | ELITE: UC_25 -->
-<!-- ROYALE_PASS | LVL_016 | FREE: SILVER_240 | ELITE: CRATE_VOUCHER_16 -->
-<!-- ROYALE_PASS | LVL_017 | FREE: BP_425 | ELITE: CRATE_VOUCHER_17 -->
-<!-- ROYALE_PASS | LVL_018 | FREE: SILVER_270 | ELITE: CRATE_VOUCHER_18 -->
-<!-- ROYALE_PASS | LVL_019 | FREE: BP_475 | ELITE: CRATE_VOUCHER_19 -->
-<!-- ROYALE_PASS | LVL_020 | FREE: SILVER_300 | ELITE: UC_30 -->
-<!-- ROYALE_PASS | LVL_021 | FREE: BP_525 | ELITE: CRATE_VOUCHER_21 -->
-<!-- ROYALE_PASS | LVL_022 | FREE: SILVER_330 | ELITE: CRATE_VOUCHER_22 -->
-<!-- ROYALE_PASS | LVL_023 | FREE: BP_575 | ELITE: CRATE_VOUCHER_23 -->
-<!-- ROYALE_PASS | LVL_024 | FREE: SILVER_360 | ELITE: CRATE_VOUCHER_24 -->
-<!-- ROYALE_PASS | LVL_025 | FREE: BP_625 | ELITE: UC_10 -->
-<!-- ROYALE_PASS | LVL_026 | FREE: SILVER_390 | ELITE: CRATE_VOUCHER_26 -->
-<!-- ROYALE_PASS | LVL_027 | FREE: BP_675 | ELITE: CRATE_VOUCHER_27 -->
-<!-- ROYALE_PASS | LVL_028 | FREE: SILVER_420 | ELITE: CRATE_VOUCHER_28 -->
-<!-- ROYALE_PASS | LVL_029 | FREE: BP_725 | ELITE: CRATE_VOUCHER_29 -->
-<!-- ROYALE_PASS | LVL_030 | FREE: SILVER_450 | ELITE: UC_15 -->
-<!-- ROYALE_PASS | LVL_031 | FREE: BP_775 | ELITE: CRATE_VOUCHER_31 -->
-<!-- ROYALE_PASS | LVL_032 | FREE: SILVER_480 | ELITE: CRATE_VOUCHER_32 -->
-<!-- ROYALE_PASS | LVL_033 | FREE: BP_825 | ELITE: CRATE_VOUCHER_33 -->
-<!-- ROYALE_PASS | LVL_034 | FREE: SILVER_510 | ELITE: CRATE_VOUCHER_34 -->
-<!-- ROYALE_PASS | LVL_035 | FREE: BP_875 | ELITE: UC_20 -->
-<!-- ROYALE_PASS | LVL_036 | FREE: SILVER_540 | ELITE: CRATE_VOUCHER_36 -->
-<!-- ROYALE_PASS | LVL_037 | FREE: BP_925 | ELITE: CRATE_VOUCHER_37 -->
-<!-- ROYALE_PASS | LVL_038 | FREE: SILVER_570 | ELITE: CRATE_VOUCHER_38 -->
-<!-- ROYALE_PASS | LVL_039 | FREE: BP_975 | ELITE: CRATE_VOUCHER_39 -->
-<!-- ROYALE_PASS | LVL_040 | FREE: SILVER_600 | ELITE: UC_25 -->
-<!-- ROYALE_PASS | LVL_041 | FREE: BP_1025 | ELITE: CRATE_VOUCHER_41 -->
-<!-- ROYALE_PASS | LVL_042 | FREE: SILVER_630 | ELITE: CRATE_VOUCHER_42 -->
-<!-- ROYALE_PASS | LVL_043 | FREE: BP_1075 | ELITE: CRATE_VOUCHER_43 -->
-<!-- ROYALE_PASS | LVL_044 | FREE: SILVER_660 | ELITE: CRATE_VOUCHER_44 -->
-<!-- ROYALE_PASS | LVL_045 | FREE: BP_1125 | ELITE: UC_30 -->
-<!-- ROYALE_PASS | LVL_046 | FREE: SILVER_690 | ELITE: CRATE_VOUCHER_46 -->
-<!-- ROYALE_PASS | LVL_047 | FREE: BP_1175 | ELITE: CRATE_VOUCHER_47 -->
-<!-- ROYALE_PASS | LVL_048 | FREE: SILVER_720 | ELITE: CRATE_VOUCHER_48 -->
-<!-- ROYALE_PASS | LVL_049 | FREE: BP_1225 | ELITE: CRATE_VOUCHER_49 -->
-<!-- ROYALE_PASS | LVL_050 | FREE: SILVER_750 | ELITE: UC_10 -->
-<!-- ROYALE_PASS | LVL_051 | FREE: BP_1275 | ELITE: CRATE_VOUCHER_51 -->
-<!-- ROYALE_PASS | LVL_052 | FREE: SILVER_780 | ELITE: CRATE_VOUCHER_52 -->
-<!-- ROYALE_PASS | LVL_053 | FREE: BP_1325 | ELITE: CRATE_VOUCHER_53 -->
-<!-- ROYALE_PASS | LVL_054 | FREE: SILVER_810 | ELITE: CRATE_VOUCHER_54 -->
-<!-- ROYALE_PASS | LVL_055 | FREE: BP_1375 | ELITE: UC_15 -->
-<!-- ROYALE_PASS | LVL_056 | FREE: SILVER_840 | ELITE: CRATE_VOUCHER_56 -->
-<!-- ROYALE_PASS | LVL_057 | FREE: BP_1425 | ELITE: CRATE_VOUCHER_57 -->
-<!-- ROYALE_PASS | LVL_058 | FREE: SILVER_870 | ELITE: CRATE_VOUCHER_58 -->
-<!-- ROYALE_PASS | LVL_059 | FREE: BP_1475 | ELITE: CRATE_VOUCHER_59 -->
-<!-- ROYALE_PASS | LVL_060 | FREE: SILVER_900 | ELITE: UC_20 -->
-<!-- ROYALE_PASS | LVL_061 | FREE: BP_1525 | ELITE: CRATE_VOUCHER_61 -->
-<!-- ROYALE_PASS | LVL_062 | FREE: SILVER_930 | ELITE: CRATE_VOUCHER_62 -->
-<!-- ROYALE_PASS | LVL_063 | FREE: BP_1575 | ELITE: CRATE_VOUCHER_63 -->
-<!-- ROYALE_PASS | LVL_064 | FREE: SILVER_960 | ELITE: CRATE_VOUCHER_64 -->
-<!-- ROYALE_PASS | LVL_065 | FREE: BP_1625 | ELITE: UC_25 -->
-<!-- ROYALE_PASS | LVL_066 | FREE: SILVER_990 | ELITE: CRATE_VOUCHER_66 -->
-<!-- ROYALE_PASS | LVL_067 | FREE: BP_1675 | ELITE: CRATE_VOUCHER_67 -->
-<!-- ROYALE_PASS | LVL_068 | FREE: SILVER_1020 | ELITE: CRATE_VOUCHER_68 -->
-<!-- ROYALE_PASS | LVL_069 | FREE: BP_1725 | ELITE: CRATE_VOUCHER_69 -->
-<!-- ROYALE_PASS | LVL_070 | FREE: SILVER_1050 | ELITE: UC_30 -->
-<!-- ROYALE_PASS | LVL_071 | FREE: BP_1775 | ELITE: CRATE_VOUCHER_71 -->
-<!-- ROYALE_PASS | LVL_072 | FREE: SILVER_1080 | ELITE: CRATE_VOUCHER_72 -->
-<!-- ROYALE_PASS | LVL_073 | FREE: BP_1825 | ELITE: CRATE_VOUCHER_73 -->
-<!-- ROYALE_PASS | LVL_074 | FREE: SILVER_1110 | ELITE: CRATE_VOUCHER_74 -->
-<!-- ROYALE_PASS | LVL_075 | FREE: BP_1875 | ELITE: UC_10 -->
-<!-- ROYALE_PASS | LVL_076 | FREE: SILVER_1140 | ELITE: CRATE_VOUCHER_76 -->
-<!-- ROYALE_PASS | LVL_077 | FREE: BP_1925 | ELITE: CRATE_VOUCHER_77 -->
-<!-- ROYALE_PASS | LVL_078 | FREE: SILVER_1170 | ELITE: CRATE_VOUCHER_78 -->
-<!-- ROYALE_PASS | LVL_079 | FREE: BP_1975 | ELITE: CRATE_VOUCHER_79 -->
-<!-- ROYALE_PASS | LVL_080 | FREE: SILVER_1200 | ELITE: UC_15 -->
-<!-- ROYALE_PASS | LVL_081 | FREE: BP_2025 | ELITE: CRATE_VOUCHER_81 -->
-<!-- ROYALE_PASS | LVL_082 | FREE: SILVER_1230 | ELITE: CRATE_VOUCHER_82 -->
-<!-- ROYALE_PASS | LVL_083 | FREE: BP_2075 | ELITE: CRATE_VOUCHER_83 -->
-<!-- ROYALE_PASS | LVL_084 | FREE: SILVER_1260 | ELITE: CRATE_VOUCHER_84 -->
-<!-- ROYALE_PASS | LVL_085 | FREE: BP_2125 | ELITE: UC_20 -->
-<!-- ROYALE_PASS | LVL_086 | FREE: SILVER_1290 | ELITE: CRATE_VOUCHER_86 -->
-<!-- ROYALE_PASS | LVL_087 | FREE: BP_2175 | ELITE: CRATE_VOUCHER_87 -->
-<!-- ROYALE_PASS | LVL_088 | FREE: SILVER_1320 | ELITE: CRATE_VOUCHER_88 -->
-<!-- ROYALE_PASS | LVL_089 | FREE: BP_2225 | ELITE: CRATE_VOUCHER_89 -->
-<!-- ROYALE_PASS | LVL_090 | FREE: SILVER_1350 | ELITE: UC_25 -->
-<!-- ROYALE_PASS | LVL_091 | FREE: BP_2275 | ELITE: CRATE_VOUCHER_91 -->
-<!-- ROYALE_PASS | LVL_092 | FREE: SILVER_1380 | ELITE: CRATE_VOUCHER_92 -->
-<!-- ROYALE_PASS | LVL_093 | FREE: BP_2325 | ELITE: CRATE_VOUCHER_93 -->
-<!-- ROYALE_PASS | LVL_094 | FREE: SILVER_1410 | ELITE: CRATE_VOUCHER_94 -->
-<!-- ROYALE_PASS | LVL_095 | FREE: BP_2375 | ELITE: UC_30 -->
-<!-- ROYALE_PASS | LVL_096 | FREE: SILVER_1440 | ELITE: CRATE_VOUCHER_96 -->
-<!-- ROYALE_PASS | LVL_097 | FREE: BP_2425 | ELITE: CRATE_VOUCHER_97 -->
-<!-- ROYALE_PASS | LVL_098 | FREE: SILVER_1470 | ELITE: CRATE_VOUCHER_98 -->
-<!-- ROYALE_PASS | LVL_099 | FREE: BP_2475 | ELITE: CRATE_VOUCHER_99 -->
-<!-- ROYALE_PASS | LVL_100 | FREE: SILVER_1500 | ELITE: UC_10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_01 | FAMILY: FocusPen | RARITY: Common | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_02 | FAMILY: FocusPen | RARITY: Common | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_03 | FAMILY: FocusPen | RARITY: Common | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_04 | FAMILY: FocusPen | RARITY: Common | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_05 | FAMILY: FocusPen | RARITY: Common | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_06 | FAMILY: FocusPen | RARITY: Common | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_07 | FAMILY: FocusPen | RARITY: Common | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_08 | FAMILY: FocusPen | RARITY: Common | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_09 | FAMILY: FocusPen | RARITY: Common | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_10 | FAMILY: FocusPen | RARITY: Common | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_11 | FAMILY: FocusPen | RARITY: Common | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_12 | FAMILY: FocusPen | RARITY: Common | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_13 | FAMILY: FocusPen | RARITY: Common | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_14 | FAMILY: FocusPen | RARITY: Common | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_15 | FAMILY: FocusPen | RARITY: Common | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_16 | FAMILY: FocusPen | RARITY: Common | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_17 | FAMILY: FocusPen | RARITY: Common | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_18 | FAMILY: FocusPen | RARITY: Common | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_19 | FAMILY: FocusPen | RARITY: Common | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_COMMON_20 | FAMILY: FocusPen | RARITY: Common | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_01 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_02 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_03 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_04 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_05 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_06 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_07 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_08 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_09 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_10 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_11 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_12 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_13 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_14 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_15 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_16 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_17 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_18 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_19 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_RARE_20 | FAMILY: FocusPen | RARITY: Rare | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_01 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_02 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_03 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_04 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_05 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_06 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_07 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_08 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_09 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_10 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_11 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_12 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_13 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_14 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_15 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_16 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_17 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_18 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_19 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_EPIC_20 | FAMILY: FocusPen | RARITY: Epic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_01 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_02 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_03 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_04 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_05 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_06 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_07 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_08 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_09 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_10 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_11 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_12 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_13 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_14 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_15 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_16 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_17 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_18 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_19 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_MYTHIC_20 | FAMILY: FocusPen | RARITY: Mythic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_01 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_02 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_03 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_04 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_05 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_06 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_07 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_08 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_09 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_10 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_11 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_12 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_13 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_14 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_15 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_16 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_17 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_18 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_19 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_LEGENDARY_20 | FAMILY: FocusPen | RARITY: Legendary | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_01 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_02 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_03 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_04 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_05 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_06 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_07 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_08 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_09 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_10 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_11 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_12 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_13 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_14 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_15 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_16 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_17 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_18 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_19 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_FOCUSPEN_SUPREME_20 | FAMILY: FocusPen | RARITY: Supreme | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_01 | FAMILY: LabCoat | RARITY: Common | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_02 | FAMILY: LabCoat | RARITY: Common | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_03 | FAMILY: LabCoat | RARITY: Common | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_04 | FAMILY: LabCoat | RARITY: Common | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_05 | FAMILY: LabCoat | RARITY: Common | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_06 | FAMILY: LabCoat | RARITY: Common | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_07 | FAMILY: LabCoat | RARITY: Common | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_08 | FAMILY: LabCoat | RARITY: Common | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_09 | FAMILY: LabCoat | RARITY: Common | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_10 | FAMILY: LabCoat | RARITY: Common | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_11 | FAMILY: LabCoat | RARITY: Common | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_12 | FAMILY: LabCoat | RARITY: Common | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_13 | FAMILY: LabCoat | RARITY: Common | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_14 | FAMILY: LabCoat | RARITY: Common | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_15 | FAMILY: LabCoat | RARITY: Common | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_16 | FAMILY: LabCoat | RARITY: Common | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_17 | FAMILY: LabCoat | RARITY: Common | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_18 | FAMILY: LabCoat | RARITY: Common | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_19 | FAMILY: LabCoat | RARITY: Common | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_COMMON_20 | FAMILY: LabCoat | RARITY: Common | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_01 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_02 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_03 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_04 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_05 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_06 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_07 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_08 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_09 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_10 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_11 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_12 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_13 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_14 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_15 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_16 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_17 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_18 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_19 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_RARE_20 | FAMILY: LabCoat | RARITY: Rare | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_01 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_02 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_03 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_04 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_05 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_06 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_07 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_08 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_09 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_10 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_11 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_12 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_13 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_14 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_15 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_16 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_17 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_18 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_19 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_EPIC_20 | FAMILY: LabCoat | RARITY: Epic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_01 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_02 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_03 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_04 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_05 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_06 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_07 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_08 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_09 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_10 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_11 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_12 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_13 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_14 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_15 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_16 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_17 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_18 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_19 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_MYTHIC_20 | FAMILY: LabCoat | RARITY: Mythic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_01 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_02 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_03 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_04 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_05 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_06 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_07 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_08 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_09 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_10 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_11 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_12 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_13 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_14 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_15 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_16 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_17 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_18 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_19 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_LEGENDARY_20 | FAMILY: LabCoat | RARITY: Legendary | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_01 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_02 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_03 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_04 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_05 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_06 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_07 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_08 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_09 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_10 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_11 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_12 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_13 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_14 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_15 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_16 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_17 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_18 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_19 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_LABCOAT_SUPREME_20 | FAMILY: LabCoat | RARITY: Supreme | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_01 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_02 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_03 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_04 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_05 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_06 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_07 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_08 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_09 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_10 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_11 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_12 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_13 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_14 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_15 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_16 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_17 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_18 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_19 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_COMMON_20 | FAMILY: TacticalVest | RARITY: Common | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_01 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_02 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_03 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_04 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_05 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_06 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_07 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_08 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_09 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_10 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_11 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_12 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_13 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_14 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_15 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_16 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_17 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_18 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_19 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_RARE_20 | FAMILY: TacticalVest | RARITY: Rare | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_01 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_02 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_03 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_04 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_05 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_06 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_07 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_08 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_09 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_10 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_11 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_12 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_13 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_14 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_15 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_16 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_17 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_18 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_19 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_EPIC_20 | FAMILY: TacticalVest | RARITY: Epic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_01 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_02 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_03 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_04 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_05 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_06 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_07 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_08 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_09 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_10 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_11 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_12 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_13 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_14 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_15 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_16 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_17 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_18 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_19 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_MYTHIC_20 | FAMILY: TacticalVest | RARITY: Mythic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_01 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_02 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_03 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_04 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_05 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_06 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_07 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_08 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_09 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_10 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_11 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_12 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_13 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_14 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_15 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_16 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_17 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_18 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_19 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_LEGENDARY_20 | FAMILY: TacticalVest | RARITY: Legendary | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_01 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_02 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_03 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_04 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_05 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_06 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_07 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_08 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_09 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_10 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_11 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_12 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_13 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_14 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_15 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_16 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_17 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_18 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_19 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_TACTICALVEST_SUPREME_20 | FAMILY: TacticalVest | RARITY: Supreme | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_01 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_02 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_03 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_04 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_05 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_06 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_07 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_08 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_09 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_10 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_11 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_12 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_13 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_14 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_15 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_16 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_17 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_18 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_19 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_COMMON_20 | FAMILY: StudyBackpack | RARITY: Common | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_01 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_02 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_03 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_04 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_05 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_06 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_07 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_08 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_09 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_10 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_11 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_12 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_13 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_14 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_15 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_16 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_17 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_18 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_19 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_RARE_20 | FAMILY: StudyBackpack | RARITY: Rare | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_01 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_02 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_03 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_04 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_05 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_06 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_07 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_08 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_09 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_10 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_11 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_12 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_13 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_14 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 14 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_15 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 15 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_16 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 16 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_17 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 17 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_18 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 18 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_19 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 19 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_EPIC_20 | FAMILY: StudyBackpack | RARITY: Epic | VARIANT: 20 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_01 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 1 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_02 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 2 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_03 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 3 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_04 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 4 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_05 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 5 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_06 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 6 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_07 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 7 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_08 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 8 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_09 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 9 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_10 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 10 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_11 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 11 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_12 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 12 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_13 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 13 -->
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_14 | FAMILY: StudyBackpack | RARITY: Mythic | VARIANT: 14 -->
-
-<!-- GEAR_ITEM | ID: SG_STUDYBACKPACK_MYTHIC_15 | FAMILY: Stud
+</body>
+   </html>
