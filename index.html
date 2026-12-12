@@ -36,8 +36,7 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 #app{
   position:relative;width:100%;height:100%;overflow:hidden;
   background:
-    linear-gradient(180deg, rgba(4,10,18,0.28) 0%, rgba(4,10,18,0.08) 40%, rgba(4,10,18,0.45) 100%),
-    url('./1000110135.webp'),
+    linear-gradient(180deg, rgba(4,10,18,0.22) 0%, rgba(4,10,18,0.05) 45%, rgba(4,10,18,0.42) 100%),
     url('./lobby.webp') center center / cover no-repeat;
   background-position:center center;
   background-size:cover;
@@ -58,24 +57,20 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .wallet span{background:#09121de6;border:1px solid #ffffff44;border-radius:4px;padding:5px 10px;font-size:11px;font-weight:bold}
 .wallet b{color:var(--gold);margin-inline-start:4px}
 
-/* مسرح الشخصية ثلاثية الأبعاد الحية في المنتصف */
+/* مسرح الشخصية ثلاثية الأبعاد الحية في المنتصف ومحاذاة القدمين لأرضية الخلفية */
 .sg-char-stage{
-  position:absolute;left:50%;top:10%;bottom:96px;transform:translateX(-50%);
-  width:min(380px,42%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:absolute;left:50%;top:16%;bottom:98px;transform:translateX(-50%);
+  width:min(380px,42%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
   touch-action:none;cursor:grab;
 }
 .sg-char-stage:active{cursor:grabbing}
-#sgCharCanvas{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 24px rgba(0,0,0,.85))}
-.sg-char-pedestal{
-  position:absolute;bottom:14px;width:190px;height:34px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(97,217,232,.5) 0%,rgba(244,195,79,.25) 55%,transparent 75%);
-  border:1px solid rgba(97,217,232,.6);box-shadow:0 0 25px rgba(97,217,232,.4);
-  pointer-events:none;z-index:-1;animation:pedestalPulse 2.4s ease-in-out infinite alternate;
+#sgCharCanvas{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 14px 16px rgba(0,0,0,.75));
 }
-@keyframes pedestalPulse{to{transform:scale(1.06);opacity:.8}}
 .sg-char-hint{
-  position:absolute;bottom:0;font-size:9px;color:#e2eef8;background:#06111dd9;
-  padding:2px 10px;border-radius:20px;border:1px solid #ffffff28;pointer-events:none;
+  position:absolute;bottom:2px;font-size:9px;color:#e2eef8;background:#06111da6;
+  padding:2px 10px;border-radius:20px;border:1px solid #ffffff24;pointer-events:none;
 }
 
 /* بطاقة معلومات اللاعب */
@@ -172,7 +167,7 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 .sg-inv-tab{flex:1;min-width:75px;padding:7px 6px;border:1px solid #ffffff2c;border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800}
 .sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
 .sg-wardrobe-layout{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
-.sg-wardrobe-3d-box{background:radial-gradient(circle at 50% 40%,#244b6666,#08121e 85%);border:1px solid #6ed6e566;border-radius:8px;padding:8px;text-align:center}
+.sg-wardrobe-3d-box{background:transparent;border:1px solid #ffffff22;border-radius:8px;padding:8px;text-align:center}
 #sgModalCharCanvas{width:100%;height:210px;display:block;cursor:grab;touch-action:none}
 .sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px}
 .sg-inv-item{padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)}
@@ -180,10 +175,6 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 .sg-inv-art{height:44px;display:grid;place-items:center;font-size:28px}
 .sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:3px}
-.sg-equip{width:100%;padding:6px 3px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:10px;font-weight:900}
-.sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}
-.sg-equip.unequip{background:#3a242c;color:#ffd6dc;border-color:#d47788;margin-top:4px}
-.sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}
 
 .toast{position:absolute;z-index:50;top:16%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:8px 15px;border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1}
@@ -208,7 +199,6 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
   }
 }
 </script>
-
 </head>
 <body>
 <div id="viewport">
@@ -223,7 +213,6 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
   <!-- مجسم الشخصية ثلاثية الأبعاد الحي -->
   <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية">
    <canvas id="sgCharCanvas"></canvas>
-   <div class="sg-char-pedestal"></div>
    <div class="sg-char-hint">↻ اسحب لتدوير الشخصية 3D</div>
   </div>
 
@@ -366,73 +355,10 @@ function sgInitWardrobe(){
 }
 sgInitWardrobe();
 
-let charYaw=0.3;
-let charAutoSpin=true;
+let charYaw=0.15;
+let charAutoSpin=false;
 
-function hexToRgb(hex){
-  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');
-  return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[200,200,200];
-}
-function shadeColor(hex,lum){
-  const [r,g,b]=hexToRgb(hex);
-  const f=v=>Math.max(0,Math.min(255,Math.round(v*lum)));
-  return `rgb(${f(r)},${f(g)},${f(b)})`;
-}
-
-function draw3DBox(ctx,cx,cy,scale,yaw,bob,opts){
-  const {x,y,z,w,h,d,color,rx=0,rz=0}=opts;
-  const hw=w/2,hh=h/2,hd=d/2;
-  const verts=[
-    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
-    [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]
-  ];
-  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-  const cosX=Math.cos(rx),sinX=Math.sin(rx);
-  const cosZ=Math.cos(rz),sinZ=Math.sin(rz);
-
-  const proj=verts.map(([vx,vy,vz])=>{
-    let y1=vy*cosX-vz*sinX, z1=vy*sinX+vz*cosX;
-    let x2=vx*cosZ-y1*sinZ, y2=vx*sinZ+y1*cosZ;
-    let wx=x+x2, wy=y+y2+bob, wz=z+z1;
-    let rxp=wx*cosY-wz*sinY;
-    let rzp=wx*sinY+wz*cosY;
-    const fov=4.2;
-    const p=fov/(fov+rzp);
-    return {sx:cx+rxp*scale*p, sy:cy-wy*scale*p, z:rzp};
-  });
-
-  const faces=[
-    {idx:[4,5,6,7],shade:1.06},
-    {idx:[1,0,3,2],shade:0.65},
-    {idx:[5,1,2,6],shade:0.88},
-    {idx:[0,4,7,3],shade:0.78},
-    {idx:[3,2,6,7],shade:1.18},
-    {idx:[0,1,5,4],shade:0.55}
-  ];
-
-  const sorted=faces.map(f=>{
-    const avgZ=f.idx.reduce((s,i)=>s+proj[i].z,0)/4;
-    const p0=proj[f.idx[0]],p1=proj[f.idx[1]],p2=proj[f.idx[2]];
-    const cross=(p1.sx-p0.sx)*(p2.sy-p0.sy)-(p1.sy-p0.sy)*(p2.sx-p0.sx);
-    return {...f,avgZ,visible:cross<0};
-  }).filter(f=>f.visible).sort((a,b)=>b.avgZ-a.avgZ);
-
-  for(const f of sorted){
-    ctx.beginPath();
-    f.idx.forEach((vi,k)=>{
-      const pt=proj[vi];
-      if(k===0)ctx.moveTo(pt.sx,pt.sy);else ctx.lineTo(pt.sx,pt.sy);
-    });
-    ctx.closePath();
-    ctx.fillStyle=shadeColor(color,f.shade);
-    ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,0.22)';
-    ctx.lineWidth=0.8;
-    ctx.stroke();
-  }
-}
-
-function render3DCharacterToCanvas(canvas,timeSec){
+function renderCharacterToCanvas(canvas,timeSec){
   if(!canvas)return;
   if(window.SG_GLB_Bridge && window.SG_GLB_Bridge.isReady()){
     if(window.SG_GLB_Bridge.renderTo2DCanvas(canvas,charYaw,st.sgEquipped,st.sgWardrobe))return;
@@ -451,137 +377,90 @@ function render3DCharacterToCanvas(canvas,timeSec){
   ctx.scale(dpr,dpr);
   ctx.clearRect(0,0,W,H);
 
-  const cx=W/2;
-  const cy=H*0.56;
-  const scale=Math.min(W*0.44,H*0.27);
-  const breath=Math.sin(timeSec*2.8)*0.028;
-  const armSwing=Math.sin(timeSec*2.2)*0.11;
-  const headTurn=Math.sin(timeSec*1.4)*0.08;
-  const isBlinking=(timeSec%4.2)>4.02;
+  // رسم ظل أرضي ناعم تحت القدمين مباشرة دون أي مربعات أو حلقات
+  const breath=Math.sin(timeSec*2.4)*2;
+  ctx.save();
+  ctx.fillStyle='rgba(0,0,0,0.42)';
+  ctx.beginPath();
+  ctx.ellipse(W*0.5,H*0.95,W*0.22,H*0.032,0,0,Math.PI*2);
+  ctx.fill();
+  ctx.restore();
 
   const skin=st.sgAppearance?.skin||'#f1c29b';
   const hair=st.sgAppearance?.hair||'#1e1b18';
-  const outfit=st.sgEquipped?.outfits||'';
-  const headItem=st.sgEquipped?.head||'';
-  const accItem=st.sgEquipped?.accessories||'';
-  const pantsItem=st.sgEquipped?.pants||'pants_default';
-  const shoesItem=st.sgEquipped?.shoes||'shoes_default';
+  const outfit=st.sgEquipped?.outfits||'labcoat';
+  const headItem=st.sgEquipped?.head||'cap';
+  const accItem=st.sgEquipped?.accessories||'glasses';
 
-  const findW=id=>Array.isArray(st.sgWardrobe)?st.sgWardrobe.find(v=>v.id===id):null;
-  const outfitObj=findW(outfit);
-  const headObj=findW(headItem);
-  const accObj=findW(accItem);
-  const pantsObj=findW(pantsItem);
-  const shoesObj=findW(shoesItem);
+  let coatColor='#f4f7fb';
+  if(outfit==='campus')coatColor='#2563eb';
+  else if(outfit==='hoodie')coatColor='#7c2d12';
+  else if(outfit==='formal')coatColor='#111827';
+  else if(outfit==='tactical')coatColor='#3f6212';
 
-  let torsoColor='#64748b',innerShirt='#94a3b8',sleeveColor='#64748b',isCoat=false;
-  if(outfit==='labcoat'){torsoColor='#f4f7fb';innerShirt='#1e293b';sleeveColor='#f4f7fb';isCoat=true}
-  else if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';sleeveColor='#2563eb';isCoat=false}
-  else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';sleeveColor='#7c2d12';isCoat=false}
-  else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';sleeveColor='#111827';isCoat=true}
-  else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';sleeveColor='#3f6212';isCoat=false}
-  else if(outfitObj&&outfitObj.color){torsoColor=outfitObj.color;innerShirt=shadeColor(outfitObj.color,0.7);sleeveColor=outfitObj.color;isCoat=false}
+  const shiftX=Math.sin(charYaw)*14;
+  const cx=W*0.5+shiftX;
+  const baseY=H*0.945;
 
-  let pantsColor='#1e242b';
-  if(pantsItem==='joggers')pantsColor='#0f172a';
-  else if(pantsObj&&pantsObj.color)pantsColor=pantsObj.color;
+  // القدمان والبنطال
+  ctx.fillStyle='#1e242b';
+  ctx.fillRect(cx-24,baseY-72,18,58);
+  ctx.fillRect(cx+6,baseY-72,18,58);
+  ctx.fillStyle='#f8fafc';
+  ctx.fillRect(cx-26,baseY-16,22,16);
+  ctx.fillRect(cx+4,baseY-16,22,16);
 
-  let shoeColor='#ffffff';
-  if(shoesItem==='boots')shoeColor='#d97706';
-  else if(shoesObj&&shoesObj.color)shoeColor=shoesObj.color;
+  // الجذع والمعطف
+  ctx.fillStyle=coatColor;
+  ctx.beginPath();
+  ctx.roundRect(cx-34,baseY-148+breath,68,80,10);
+  ctx.fill();
 
-  const parts=[];
-  const add=(opts,isHead=false)=>{
-    const yaw=isHead?charYaw+headTurn:charYaw;
-    const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-    const rz=opts.x*sinY+opts.z*cosY;
-    parts.push({opts,rz,yaw});
-  };
+  // الذراعان
+  ctx.fillStyle=coatColor;
+  ctx.fillRect(cx-48,baseY-142+breath,14,62);
+  ctx.fillRect(cx+34,baseY-142+breath,14,62);
+  ctx.fillStyle=skin;
+  ctx.beginPath();
+  ctx.arc(cx-41,baseY-76+breath,7,0,Math.PI*2);
+  ctx.arc(cx+41,baseY-76+breath,7,0,Math.PI*2);
+  ctx.fill();
 
-  add({x:-0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:-0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
-  add({x:0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
+  // الرأس والشعر
+  ctx.fillStyle=skin;
+  ctx.beginPath();
+  ctx.roundRect(cx-22,baseY-196+breath,44,46,12);
+  ctx.fill();
 
-  add({x:0,y:-0.05,z:0,w:0.62,h:0.78,d:0.32,color:innerShirt});
-  if(isCoat){
-    add({x:-0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0,y:-0.16,z:-0.14,w:0.64,h:0.98,d:0.08,color:torsoColor});
-    if(outfit==='formal')add({x:0,y:0.12,z:0.17,w:0.08,h:0.36,d:0.03,color:'#f4c34f'});
-  }else if(outfit){
-    add({x:0,y:-0.04,z:0,w:0.65,h:0.80,d:0.35,color:torsoColor});
-    if(outfit==='tactical')add({x:0,y:0.05,z:0.19,w:0.52,h:0.46,d:0.07,color:'#eab308'});
-  }
+  ctx.fillStyle=hair;
+  ctx.beginPath();
+  ctx.roundRect(cx-24,baseY-204+breath,48,18,10);
+  ctx.fill();
 
-  add({x:-0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:armSwing,rz:0.08});
-  add({x:0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:-armSwing,rz:-0.08});
-  add({x:-0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:armSwing});
-  add({x:0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:-armSwing});
-
-  add({x:0,y:0.40,z:0,w:0.18,h:0.14,d:0.18,color:skin});
-  add({x:0,y:0.70,z:0,w:0.48,h:0.48,d:0.46,color:skin},true);
-  add({x:0,y:0.94,z:-0.02,w:0.51,h:0.14,d:0.50,color:hair},true);
-  add({x:0,y:0.74,z:-0.22,w:0.50,h:0.42,d:0.08,color:hair},true);
-  if(!isBlinking){
-    add({x:-0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:-0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
-    add({x:0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
-  }else{
-    add({x:-0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-    add({x:0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-  }
-  add({x:-0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0,y:0.67,z:0.245,w:0.05,h:0.08,d:0.04,color:shadeColor(skin,0.9)},true);
-  add({x:0,y:0.57,z:0.236,w:0.14,h:0.025,d:0.02,color:'#9a3412'},true);
+  // العينان
+  ctx.fillStyle='#0f172a';
+  ctx.beginPath();
+  ctx.arc(cx-8,baseY-174+breath,3,0,Math.PI*2);
+  ctx.arc(cx+8,baseY-174+breath,3,0,Math.PI*2);
+  ctx.fill();
 
   if(headItem==='cap'){
-    add({x:0,y:0.98,z:0,w:0.52,h:0.18,d:0.52,color:'#1d4ed8'},true);
-    add({x:0,y:0.91,z:0.32,w:0.46,h:0.04,d:0.26,color:'#f4c34f'},true);
-  }else if(headItem==='gradcap'){
-    add({x:0,y:0.98,z:0,w:0.48,h:0.14,d:0.48,color:'#0f172a'},true);
-    add({x:0,y:1.07,z:0,w:0.76,h:0.04,d:0.76,color:'#0f172a'},true);
-    add({x:0.32,y:0.96,z:0.28,w:0.04,h:0.22,d:0.04,color:'#f4c34f'},true);
-  }else if(headItem==='helmet'){
-    add({x:0,y:0.84,z:-0.01,w:0.58,h:0.42,d:0.56,color:'#334155'},true);
-    add({x:0,y:0.76,z:0.27,w:0.48,h:0.16,d:0.06,color:'#38bdf8'},true);
+    ctx.fillStyle='#1d4ed8';
+    ctx.beginPath();
+    ctx.roundRect(cx-25,baseY-206+breath,50,14,7);
+    ctx.fill();
   }else if(headItem==='crown'){
-    add({x:0,y:1.04,z:0,w:0.46,h:0.16,d:0.46,color:'#f4c34f'},true);
-    add({x:-0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
-    add({x:0,y:1.17,z:0.18,w:0.08,h:0.14,d:0.08,color:'#38bdf8'},true);
-    add({x:0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
+    ctx.fillStyle='#f4c34f';
+    ctx.fillRect(cx-20,baseY-214+breath,40,10);
   }
 
-  if(accItem==='glasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0,y:0.74,z:0.255,w:0.08,h:0.03,d:0.03,color:'#cbd5e1'},true);
-  }else if(accItem==='sunglasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0,y:0.74,z:0.255,w:0.48,h:0.03,d:0.03,color:'#f4c34f'},true);
-  }else if(accItem==='stethoscope'){
-    add({x:-0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0,y:0.05,z:0.18,w:0.34,h:0.05,d:0.05,color:'#38bdf8'});
-    add({x:0,y:-0.06,z:0.19,w:0.09,h:0.09,d:0.04,color:'#e2e8f0'});
-  }else if(accItem==='backpack'){
-    add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
-    add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
-  }else if(accObj&&accObj.color){
-    add({x:0,y:-0.02,z:-0.28,w:0.46,h:0.60,d:0.22,color:accObj.color});
-  }
-  if(headObj&&!['cap','gradcap','helmet','crown','none_head'].includes(headItem)&&headObj.color){
-    add({x:0,y:0.99,z:0,w:0.52,h:0.16,d:0.52,color:headObj.color},true);
+  if(accItem==='glasses'||accItem==='sunglasses'){
+    ctx.strokeStyle=accItem==='sunglasses'?'#f4c34f':'#67e8f9';
+    ctx.lineWidth=2;
+    ctx.strokeRect(cx-17,baseY-180+breath,13,9);
+    ctx.strokeRect(cx+4,baseY-180+breath,13,9);
   }
 
-  parts.sort((a,b)=>b.rz-a.rz);
-  for(const p of parts){
-    const isUpper=p.opts.y>-0.4;
-    draw3DBox(ctx,cx,cy,scale,p.yaw,isUpper?breath:0,p.opts);
-  }
   ctx.restore();
 }
 
@@ -605,10 +484,10 @@ bindDragRotate($('sgLobbyStage'));
 function start3DLoop(){
   function frame(now){
     const t=now*0.001;
-    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.45;
-    render3DCharacterToCanvas($('sgCharCanvas'),t);
+    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.35;
+    renderCharacterToCanvas($('sgCharCanvas'),t);
     const modalCanvas=$('sgModalCharCanvas');
-    if(modalCanvas)render3DCharacterToCanvas(modalCanvas,t);
+    if(modalCanvas)renderCharacterToCanvas(modalCanvas,t);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -776,7 +655,6 @@ function chooseMap(i){st.map=i;save();closePanel();note('تم اختيار ال�
 let soundOn=true;
 function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
 
-
 function addCustomShopItem(){
   const titleEl=$('customShopTitle');
   const kindEl=$('customShopKind');
@@ -913,29 +791,70 @@ const glbState = {
   camera: null,
   renderer: null,
   avatarRoot: null,
-  modestBaseMesh: null,
   layers: {}
 };
 
-function ensureModestCoverage(root) {
-  // Keep loaded character.glb clean without floating geometric blocks
-  return root;
-}
+function initGLBEngine() {
+  try {
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-function syncModularLayers(equipped, wardrobe) {
-  if (!glbState.avatarRoot) return;
-  const findItem = id => Array.isArray(wardrobe) ? wardrobe.find(x => x.id === id) : null;
-  const activeKinds = ['outfits', 'head', 'pants', 'shoes', 'accessories'];
-  for (const kind of activeKinds) {
-    if (glbState.layers[kind]) {
-      glbState.avatarRoot.remove(glbState.layers[kind]);
-      delete glbState.layers[kind];
-    }
-    const eqId = equipped ? equipped[kind] : '';
-    const item = eqId ? findItem(eqId) : null;
-    if (!item || !eqId || eqId.startsWith('none_') || eqId === 'pants_default' || eqId === 'shoes_default') {
-      continue;
-    }
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 1.0, 3.2);
+    camera.lookAt(0, 0.9, 0);
+
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 1.6);
+    scene.add(hemi);
+
+    const dirLight = new THREE.DirectionalLight(0xfff4d6, 2.0);
+    dirLight.position.set(2, 4, 3);
+    scene.add(dirLight);
+
+    const avatarRoot = new THREE.Group();
+    scene.add(avatarRoot);
+
+    glbState.renderer = renderer;
+    glbState.scene = scene;
+    glbState.camera = camera;
+    glbState.avatarRoot = avatarRoot;
+
+    const loader = new GLTFLoader();
+    loader.load('./character.glb', (gltf) => {
+      const model = gltf.scene || gltf.scenes[0];
+      if (!model) {
+        glbState.failed = true;
+        return;
+      }
+
+      // قياس أبعاد الشخصية وضبطها لتقف قدمُها على المستوى y = 0 مباشرة
+      const box = new THREE.Box3().setFromObject(model);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const scale = 1.75 / maxDim;
+      model.scale.setScalar(scale);
+
+      const scaledBox = new THREE.Box3().setFromObject(model);
+      model.position.x -= (scaledBox.min.x + scaledBox.max.x) * 0.5;
+      model.position.z -= (scaledBox.min.z + scaledBox.max.z) * 0.5;
+      model.position.y -= scaledBox.min.y;
+
+      while (avatarRoot.children.length > 0) {
+        avatarRoot.remove(avatarRoot.children[0]);
+      }
+      avatarRoot.add(model);
+      glbState.ready = true;
+      glbState.failed = false;
+    }, undefined, () => {
+      glbState.failed = true;
+    });
+  } catch (err) {
+    glbState.failed = true;
   }
 }
 
@@ -943,7 +862,7 @@ window.SG_GLB_Bridge = {
   isReady() {
     return glbState.ready && !glbState.failed;
   },
-  renderTo2DCanvas(targetCanvas, yaw, equipped, wardrobe) {
+  renderTo2DCanvas(targetCanvas, yaw) {
     if (!this.isReady() || !targetCanvas) return false;
     const w = targetCanvas.offsetWidth || targetCanvas.clientWidth;
     const h = targetCanvas.offsetHeight || targetCanvas.clientHeight;
@@ -960,7 +879,6 @@ window.SG_GLB_Bridge = {
     }
 
     glbState.avatarRoot.rotation.y = yaw || 0;
-    syncModularLayers(equipped, wardrobe);
     glbState.renderer.render(glbState.scene, glbState.camera);
 
     const ctx2d = targetCanvas.getContext('2d');
@@ -977,6 +895,5 @@ window.SG_GLB_Bridge = {
 
 initGLBEngine();
 </script>
-
 </body>
 </html>
