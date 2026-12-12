@@ -173,6 +173,7 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 #sgModalCharCanvas{width:100%;height:210px;display:block;cursor:grab;touch-action:none}
 .sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px}
 .sg-inv-item{padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)}
+.sg-inv-item.equipped-card{border:2px solid var(--gold);box-shadow:0 0 12px rgba(244,195,79,.35)}
 .sg-inv-art{height:44px;display:grid;place-items:center;font-size:28px}
 .sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:3px}
@@ -195,6 +196,16 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 .battle-progress{height:8px;max-width:520px;margin:10px auto;background:#ffffff20;border-radius:10px;overflow:hidden}
 .battle-progress i{display:block;height:100%;background:linear-gradient(90deg,#3bd5e4,#f4c34f);width:0}
 </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+
 </head>
 <body>
 <div id="viewport">
@@ -420,6 +431,9 @@ function draw3DBox(ctx,cx,cy,scale,yaw,bob,opts){
 
 function render3DCharacterToCanvas(canvas,timeSec){
   if(!canvas)return;
+  if(window.SG_GLB_Bridge && window.SG_GLB_Bridge.isReady()){
+    if(window.SG_GLB_Bridge.renderTo2DCanvas(canvas,charYaw,st.sgEquipped,st.sgWardrobe))return;
+  }
   const dpr=Math.min(window.devicePixelRatio||1,2);
   const W=canvas.offsetWidth||canvas.clientWidth||240;
   const H=canvas.offsetHeight||canvas.clientHeight||260;
@@ -450,18 +464,28 @@ function render3DCharacterToCanvas(canvas,timeSec){
   const pantsItem=st.sgEquipped?.pants||'pants_default';
   const shoesItem=st.sgEquipped?.shoes||'shoes_default';
 
+  const findW=id=>Array.isArray(st.sgWardrobe)?st.sgWardrobe.find(v=>v.id===id):null;
+  const outfitObj=findW(outfit);
+  const headObj=findW(headItem);
+  const accObj=findW(accItem);
+  const pantsObj=findW(pantsItem);
+  const shoesObj=findW(shoesItem);
+
   let torsoColor='#64748b',innerShirt='#94a3b8',sleeveColor='#64748b',isCoat=false;
   if(outfit==='labcoat'){torsoColor='#f4f7fb';innerShirt='#1e293b';sleeveColor='#f4f7fb';isCoat=true}
   else if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';sleeveColor='#2563eb';isCoat=false}
   else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';sleeveColor='#7c2d12';isCoat=false}
   else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';sleeveColor='#111827';isCoat=true}
   else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';sleeveColor='#3f6212';isCoat=false}
+  else if(outfitObj&&outfitObj.color){torsoColor=outfitObj.color;innerShirt=shadeColor(outfitObj.color,0.7);sleeveColor=outfitObj.color;isCoat=false}
 
   let pantsColor='#1e242b';
   if(pantsItem==='joggers')pantsColor='#0f172a';
+  else if(pantsObj&&pantsObj.color)pantsColor=pantsObj.color;
 
   let shoeColor='#ffffff';
   if(shoesItem==='boots')shoeColor='#d97706';
+  else if(shoesObj&&shoesObj.color)shoeColor=shoesObj.color;
 
   const parts=[];
   const add=(opts,isHead=false)=>{
@@ -543,6 +567,11 @@ function render3DCharacterToCanvas(canvas,timeSec){
   }else if(accItem==='backpack'){
     add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
     add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
+  }else if(accObj&&accObj.color){
+    add({x:0,y:-0.02,z:-0.28,w:0.46,h:0.60,d:0.22,color:accObj.color});
+  }
+  if(headObj&&!['cap','gradcap','helmet','crown','none_head'].includes(headItem)&&headObj.color){
+    add({x:0,y:0.99,z:0,w:0.52,h:0.16,d:0.52,color:headObj.color},true);
   }
 
   parts.sort((a,b)=>b.rz-a.rz);
@@ -617,44 +646,57 @@ function exitRound(){if(!running)return;stop();st.points=Math.max(0,st.points-50
 function addPage(){if(!running)return note('ابدأ الجولة أولاً');roundPages++;st.kills++;save();note('صفحة منجزة: '+roundPages)}
 
 let sgInvTab='outfits';
+function toggleSGCosmetic(id){
+  sgInitWardrobe();
+  const x=st.sgWardrobe.find(v=>v.id===id);
+  if(!x||!x.owned)return;
+  const kind=x.kind;
+  if(st.sgEquipped[kind]===id){
+    const fallback=(kind==='pants')?'pants_default':(kind==='shoes')?'shoes_default':'';
+    st.sgEquipped[kind]=fallback;
+    save();
+    renderSGInventory($('modalBody'));
+    note('تمت إزالة '+x.name);
+  }else{
+    st.sgEquipped[kind]=id;
+    save();
+    renderSGInventory($('modalBody'));
+    note('تم تجهيز '+x.name);
+  }
+}
 function renderSGInventory(body){
   sgInitWardrobe();
-  $('modalTitle').textContent='🎒 المخزون وتخصيص الشخصية 3D';
+  $('modalTitle').textContent='🎒 الخزانة';
   const tabs=[
-    ['outfits','👕 الملابس'],
-    ['head','🧢 الطواقي'],
-    ['pants','👖 البنطال'],
-    ['shoes','👟 الأحذية'],
-    ['accessories','🥽 الإكسسوارات'],
-    ['appearance','🎨 الملامح'],
-    ['vouchers','🎟 القسائم']
+    ['outfits','👕'],
+    ['head','🧢'],
+    ['pants','👖'],
+    ['shoes','👟'],
+    ['accessories','🎒'],
+    ['appearance','🎨'],
+    ['vouchers','🎟']
   ];
-  const tabbar=tabs.map(([id,label])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${label}</button>`).join('');
+  const tabbar=tabs.map(([id,sym])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))" title="${id}">${sym}</button>`).join('');
 
   let rightContent='';
   if(['outfits','head','pants','shoes','accessories'].includes(sgInvTab)){
     let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
     rightContent=`<div class="sg-inv-grid">${list.map(x=>{
       const isEq=st.sgEquipped[sgInvTab]===x.id;
-      const canUnequip=isEq&&!x.id.startsWith('none_')&&x.id!=='pants_default'&&x.id!=='shoes_default';
       return `
-      <article class="sg-inv-item">
+      <article class="sg-inv-item ${isEq?'equipped-card':''}" onclick="${x.owned?`toggleSGCosmetic('${x.id}')`:`buySGCosmetic('${x.id}')`}" style="cursor:pointer">
         <div class="sg-inv-art">${x.icon}</div>
-        <b>${safe(x.name)}</b>
-        <small>${safe(x.rarity||'عادي')}</small>
-        ${x.owned
-          ?`<button class="sg-equip ${isEq?'equipped':''}" onclick="equipSGCosmetic('${x.id}')">${isEq?'مجهز ✓':'ارتداء'}</button>${canUnequip?`<button class="sg-equip unequip" onclick="unequipSGCosmetic('${sgInvTab}')">إزالة التجهيز</button>`:''}`
-          :`<button class="sg-equip buy" onclick="buySGCosmetic('${x.id}')">${x.price} BP • شراء</button>`}
+        <small>${x.owned?(isEq?'✓ ملبوس':'رمز • اضغط'):`${x.price} BP`}</small>
       </article>`}).join('')}</div>`;
   }else if(sgInvTab==='appearance'){
-    const skins=[['#f8d3b4','فاتح'],['#f1c29b','قمحي'],['#d49b6a','أسمر'],['#8d5524','داكن']];
-    const hairs=[['#1e1b18','أسود'],['#5c3a21','بني'],['#d97706','ذهبي'],['#2563eb','أزرق نيون'],['#dc2626','أحمر']];
-    rightContent=`<div class="card"><h3>لون البشرة</h3><div class="grid">${skins.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('skin','${c}')">${n} ${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
-    <div class="card"><h3>لون الشعر</h3><div class="grid">${hairs.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('hair','${c}')">${n} ${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
+    const skins=['#f8d3b4','#f1c29b','#d49b6a','#8d5524'];
+    const hairs=['#1e1b18','#5c3a21','#d97706','#2563eb','#dc2626'];
+    rightContent=`<div class="card"><div class="grid">${skins.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.skin===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('skin','${c}')">${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
+    <div class="card"><div class="grid">${hairs.map(c=>`<button class="btn" style="background:${c};height:36px;border:${st.sgAppearance.hair===c?'3px solid #f4c34f':'1px solid #fff3'}" onclick="setSGAppearance('hair','${c}')">${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
   }else{
     rightContent=`<div class="grid">
-      <div class="item"><b>قسائم عادية</b><h2 style="color:var(--gold)">${+st.normal||0}</h2></div>
-      <div class="item"><b>قسائم مميزة</b><h2 style="color:var(--gold)">${+st.premium||0}</h2></div>
+      <div class="item"><div style="font-size:24px">🎁</div><b>${+st.normal||0}</b></div>
+      <div class="item"><div style="font-size:24px">💎</div><b>${+st.premium||0}</b></div>
     </div>`;
   }
 
@@ -663,17 +705,16 @@ function renderSGInventory(body){
     <div class="sg-wardrobe-layout">
       <div class="sg-wardrobe-3d-box">
         <canvas id="sgModalCharCanvas"></canvas>
-        <small style="color:var(--muted);font-size:10px">اسحب لتدوير الشخصية 360°</small>
       </div>
       <div>${rightContent}</div>
     </div>`;
   bindDragRotate($('sgModalCharCanvas'));
 }
 
-function setSGAppearance(key,val){st.sgAppearance[key]=val;save();renderSGInventory($('modalBody'));note('تم تحديث المظهر')}
-function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم ارتداء '+x.name)}
-function unequipSGCosmetic(kind){sgInitWardrobe();if(!st.sgEquipped||!(kind in st.sgEquipped))return;st.sgEquipped[kind]='';save();renderSGInventory($('modalBody'));note('تمت إزالة التجهيز')}
-function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم شراء وارتداء '+x.name)}
+function setSGAppearance(key,val){st.sgAppearance[key]=val;save();renderSGInventory($('modalBody'));note('تم التحديث')}
+function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم التجهيز')}
+function unequipSGCosmetic(kind){sgInitWardrobe();if(!st.sgEquipped||!(kind in st.sgEquipped))return;st.sgEquipped[kind]=(kind==='pants')?'pants_default':(kind==='shoes')?'shoes_default':'';save();renderSGInventory($('modalBody'));note('تمت الإزالة')}
+function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم الشراء')}
 
 function openPanel(type){
   let body=$('modalBody');$('modal').classList.add('open');
@@ -683,7 +724,21 @@ function openPanel(type){
   if(type==='pass'){$('modalTitle').textContent='🎖 الرويال باس';body.innerHTML=`<div class="card"><h3>المستوى ${Math.min(45,Math.floor(st.points/100))} / 45</h3><p>كل 100 نقطة موسم ترفع مستواك.</p></div>`}
   if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p></div>`}
   if(type==='crates'){$('modalTitle').textContent='🎁 الصناديق';body.innerHTML=`<div class="grid"><div class="item"><b>الصندوق العادي</b><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح</button></div><div class="item"><b>الصندوق المميز</b><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح</button></div></div>`}
-  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();body.innerHTML=`<div class="grid">${st.items.map(x=>{
+  if(type==='shop'){$('modalTitle').textContent='🛒 المتجر';sgInitWardrobe();body.innerHTML=`
+    <div class="card">
+      <h3>➕ إضافة قطعة يدوية إلى المتجر</h3>
+      <div class="grid">
+        <div><label style="font-size:10px;color:var(--muted)">اسم القطعة</label><input id="customShopTitle" maxlength="36" placeholder="مثال: هودي الليل"></div>
+        <div><label style="font-size:10px;color:var(--muted)">النوع</label><select id="customShopKind"><option value="outfits">ملابس علوية (Shirt/Outfit)</option><option value="pants">بنطال (Pants)</option><option value="shoes">حذاء (Shoes)</option><option value="head">طواقي / قبعات (Head)</option><option value="accessories">إكسسوار / شنطة (Accessories)</option></select></div>
+        <div><label style="font-size:10px;color:var(--muted)">العملة</label><select id="customShopCur"><option value="bp">BP</option><option value="silver">Silver</option></select></div>
+        <div><label style="font-size:10px;color:var(--muted)">السعر</label><input id="customShopPrice" type="number" min="0" value="350"></div>
+        <div><label style="font-size:10px;color:var(--muted)">أيقونة</label><input id="customShopIcon" maxlength="4" value="👕"></div>
+        <div><label style="font-size:10px;color:var(--muted)">اللون</label><input id="customShopColor" type="color" value="#38bdf8" style="height:34px;padding:2px"></div>
+        <div><label style="font-size:10px;color:var(--muted)">الندرة</label><select id="customShopRarity"><option value="عادي">عادي</option><option value="نادر">نادر</option><option value="ملحمي">ملحمي</option><option value="أسطوري">أسطوري</option></select></div>
+      </div>
+      <button class="btn gold full" onclick="addCustomShopItem()">＋ إضافة للمتجر</button>
+    </div>
+    <div class="grid">${st.items.map(x=>{
     const wItem=x.type==='wardrobe'?st.sgWardrobe.find(v=>v.id===x.wardrobeId):null;
     const alreadyOwned=Boolean(wItem&&wItem.owned);
     return `<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p>${alreadyOwned?`<button class="btn full" onclick="equipSGCosmetic('${wItem.id}');openPanel('inventory')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buy('${x.id}')">شراء</button>`}</div>`;
@@ -718,13 +773,268 @@ function chooseMap(i){st.map=i;save();closePanel();note('تم اختيار ال�
 let soundOn=true;
 function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
 
+
+function addCustomShopItem(){
+  const titleEl=$('customShopTitle');
+  const kindEl=$('customShopKind');
+  const curEl=$('customShopCur');
+  const priceEl=$('customShopPrice');
+  const iconEl=$('customShopIcon');
+  const rarityEl=$('customShopRarity');
+  const colorEl=$('customShopColor');
+  if(!titleEl||!kindEl||!curEl||!priceEl)return;
+
+  const title=titleEl.value.trim();
+  const kind=kindEl.value||'outfits';
+  const cur=curEl.value==='silver'?'silver':'bp';
+  const price=Math.max(0,parseInt(priceEl.value,10)||0);
+  const icon=(iconEl&&iconEl.value.trim())||(kind==='pants'?'👖':kind==='shoes'?'👟':kind==='head'?'🧢':kind==='accessories'?'🎒':'👕');
+  const rarity=(rarityEl&&rarityEl.value)||'نادر';
+  const color=(colorEl&&colorEl.value)||'#38bdf8';
+
+  if(!title)return note('اكتب اسم القطعة أولاً');
+
+  sgInitWardrobe();
+  const slug='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
+  st.sgWardrobe.push({
+    id:slug,
+    name:title,
+    icon:icon,
+    kind:kind,
+    owned:false,
+    price:price,
+    rarity:rarity,
+    color:color,
+    custom:true
+  });
+
+  st.items.push({
+    id:'shop_'+slug,
+    title:title,
+    cur:cur,
+    price:price,
+    type:'wardrobe',
+    wardrobeId:slug,
+    icon:icon,
+    custom:true
+  });
+
+  save();
+  openPanel('shop');
+  note('تمت إضافة "'+title+'" إلى المتجر');
+}
+
 window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.toggleSound=toggleSound;
-window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.openCrate=openCrate;
+window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.toggleSGCosmetic=toggleSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.addCustomShopItem=addCustomShopItem;window.openCrate=openCrate;
 
 render();
 setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(showLogin,350)},500);
 })();
 </script>
-</body>
 
-  </html>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const glbState = {
+  ready: false,
+  failed: false,
+  scene: null,
+  camera: null,
+  renderer: null,
+  avatarRoot: null,
+  modestBaseMesh: null,
+  layers: {}
+};
+
+function ensureModestCoverage(root) {
+  if (!root || glbState.modestBaseMesh) return;
+  const box = new THREE.Box3().setFromObject(root);
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+  box.getSize(size);
+  box.getCenter(center);
+
+  const coverH = Math.max(0.18, size.y * 0.26);
+  const coverW = Math.max(0.22, size.x * 0.62);
+  const coverD = Math.max(0.18, size.z * 0.62);
+  const geo = new THREE.BoxGeometry(coverW, coverH, coverD);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x16202c,
+    roughness: 0.75,
+    metalness: 0.1
+  });
+  const modestMesh = new THREE.Mesh(geo, mat);
+  modestMesh.name = 'SG_Modest_Base_Cover';
+  modestMesh.position.set(center.x, box.min.y + size.y * 0.36, center.z);
+  root.add(modestMesh);
+  glbState.modestBaseMesh = modestMesh;
+}
+
+function syncModularLayers(equipped, wardrobe) {
+  if (!glbState.avatarRoot) return;
+  const findItem = id => Array.isArray(wardrobe) ? wardrobe.find(x => x.id === id) : null;
+  const activeKinds = ['outfits', 'head', 'pants', 'shoes', 'accessories'];
+
+  for (const kind of activeKinds) {
+    const eqId = equipped ? equipped[kind] : '';
+    const item = eqId ? findItem(eqId) : null;
+
+    if (glbState.layers[kind]) {
+      glbState.avatarRoot.remove(glbState.layers[kind]);
+      delete glbState.layers[kind];
+    }
+
+    if (!item || !eqId || eqId.startsWith('none_') || eqId === 'pants_default' || eqId === 'shoes_default') {
+      continue;
+    }
+
+    const box = new THREE.Box3().setFromObject(glbState.avatarRoot);
+    const size = new THREE.Vector3();
+    const center = new THREE.Vector3();
+    box.getSize(size);
+    box.getCenter(center);
+    if (size.y <= 0.01) continue;
+
+    const hexColor = item.color || (
+      kind === 'outfits' ? '#2563eb' :
+      kind === 'head' ? '#f4c34f' :
+      kind === 'pants' ? '#1e293b' :
+      kind === 'shoes' ? '#eab308' : '#b45309'
+    );
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(hexColor),
+      roughness: 0.55,
+      metalness: 0.15
+    });
+
+    let layerMesh = null;
+    if (kind === 'outfits') {
+      layerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(size.x * 0.68, size.y * 0.28, size.z * 0.66),
+        mat
+      );
+      layerMesh.position.set(center.x, box.min.y + size.y * 0.62, center.z);
+    } else if (kind === 'head') {
+      layerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(size.x * 0.46, size.y * 0.14, size.z * 0.46),
+        mat
+      );
+      layerMesh.position.set(center.x, box.max.y + size.y * 0.03, center.z);
+    } else if (kind === 'pants') {
+      layerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(size.x * 0.64, size.y * 0.30, size.z * 0.64),
+        mat
+      );
+      layerMesh.position.set(center.x, box.min.y + size.y * 0.34, center.z);
+    } else if (kind === 'shoes') {
+      layerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(size.x * 0.62, size.y * 0.10, size.z * 0.72),
+        mat
+      );
+      layerMesh.position.set(center.x, box.min.y + size.y * 0.05, center.z + size.z * 0.05);
+    } else if (kind === 'accessories') {
+      layerMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(size.x * 0.44, size.y * 0.24, size.z * 0.34),
+        mat
+      );
+      layerMesh.position.set(center.x, box.min.y + size.y * 0.60, center.z - size.z * 0.34);
+    }
+
+    if (layerMesh) {
+      layerMesh.name = 'SG_Layer_' + kind;
+      glbState.avatarRoot.add(layerMesh);
+      glbState.layers[kind] = layerMesh;
+    }
+  }
+}
+
+function initGLBEngine() {
+  const loader = new GLTFLoader();
+  loader.load(
+    './character.glb',
+    (gltf) => {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 100);
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const ambient = new THREE.AmbientLight(0xffffff, 1.35);
+      const keyLight = new THREE.DirectionalLight(0xfff3d1, 1.8);
+      keyLight.position.set(2, 4, 3);
+      const rimLight = new THREE.DirectionalLight(0x61d9e8, 0.9);
+      rimLight.position.set(-2, 2, -2);
+      scene.add(ambient, keyLight, rimLight);
+
+      const avatarRoot = gltf.scene || gltf.scenes[0];
+      const box = new THREE.Box3().setFromObject(avatarRoot);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const normScale = 1.9 / maxDim;
+      avatarRoot.scale.setScalar(normScale);
+      avatarRoot.position.set(-center.x * normScale, -center.y * normScale, -center.z * normScale);
+
+      ensureModestCoverage(avatarRoot);
+      scene.add(avatarRoot);
+
+      camera.position.set(0, 0.05, 3.3);
+      camera.lookAt(0, 0, 0);
+
+      glbState.scene = scene;
+      glbState.camera = camera;
+      glbState.renderer = renderer;
+      glbState.avatarRoot = avatarRoot;
+      glbState.ready = true;
+    },
+    undefined,
+    () => {
+      glbState.failed = true;
+    }
+  );
+}
+
+window.SG_GLB_Bridge = {
+  isReady() {
+    return glbState.ready && !glbState.failed;
+  },
+  renderTo2DCanvas(targetCanvas, yaw, equipped, wardrobe) {
+    if (!this.isReady() || !targetCanvas) return false;
+    const w = targetCanvas.offsetWidth || targetCanvas.clientWidth;
+    const h = targetCanvas.offsetHeight || targetCanvas.clientHeight;
+    if (w <= 0 || h <= 0) return false;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pxW = Math.round(w * dpr);
+    const pxH = Math.round(h * dpr);
+
+    if (glbState.renderer.domElement.width !== pxW || glbState.renderer.domElement.height !== pxH) {
+      glbState.renderer.setSize(pxW, pxH, false);
+      glbState.camera.aspect = w / h;
+      glbState.camera.updateProjectionMatrix();
+    }
+
+    glbState.avatarRoot.rotation.y = yaw || 0;
+    syncModularLayers(equipped, wardrobe);
+    glbState.renderer.render(glbState.scene, glbState.camera);
+
+    const ctx2d = targetCanvas.getContext('2d');
+    if (!ctx2d) return false;
+    if (targetCanvas.width !== pxW || targetCanvas.height !== pxH) {
+      targetCanvas.width = pxW;
+      targetCanvas.height = pxH;
+    }
+    ctx2d.clearRect(0, 0, pxW, pxH);
+    ctx2d.drawImage(glbState.renderer.domElement, 0, 0, pxW, pxH);
+    return true;
+  }
+};
+
+initGLBEngine();
+</script>
+
+</body>
+</html>
