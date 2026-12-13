@@ -5,133 +5,292 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Study Game</title>
     <style>
-        /* إعدادات عامة */
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; }
-        body, html { width: 100%; height: 100%; overflow: hidden; background-color: #000; }
+        /* 1. إعدادات أساسية وإخفاء أشرطة التمرير */
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            user-select: none; 
+        }
+        body, html { 
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden; 
+            background-color: #000; 
+        }
 
-        /* شاشة اللوبي (بتاعتك) */
+        /* 2. شاشة اللوبي الأساسية (بتقرأ صورة lobby.webp من جيت هاب) */
         .lobby-screen {
-            width: 100vw; height: 100vh;
+            width: 100vw; 
+            height: 100vh;
             background: url('lobby.webp') no-repeat center center;
             background-size: cover;
             position: relative;
         }
 
-        /* شريط المعلومات فوق */
+        /* 3. الشريط العلوي (بيانات اللاعب) */
         .top-bar {
-            position: absolute; top: 15px; width: 100%; display: flex; justify-content: space-between; padding: 0 20px;
-            color: white; font-weight: bold; z-index: 10;
+            position: absolute; 
+            top: 15px; 
+            width: 100%; 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 0 20px;
+            color: white; 
+            font-weight: bold; 
+            z-index: 10;
         }
-        .user-info { background: rgba(0,0,0,0.6); padding: 5px 15px; border-radius: 5px; border: 1px solid #c59e52; }
+        .user-info { 
+            background: rgba(0,0,0,0.6); 
+            padding: 8px 20px; 
+            border-radius: 5px; 
+            border: 1px solid #c59e52; 
+        }
 
-        /* زر المخزون السفلي */
+        /* 4. الشريط السفلي (الأزرار) */
         .bottom-nav {
-            position: absolute; bottom: 0; width: 100%; height: 70px; background: rgba(10, 15, 25, 0.9);
-            display: flex; justify-content: center; align-items: center; color: #fff; z-index: 10;
+            position: absolute; 
+            bottom: 0; 
+            width: 100%; 
+            height: 70px; 
+            background: rgba(10, 15, 25, 0.85);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 40px;
+            color: #fff; 
+            z-index: 10;
             border-top: 1px solid rgba(197, 158, 82, 0.3);
         }
         .nav-btn { 
-            background: #c59e52; color: #000; padding: 10px 30px; border-radius: 5px; 
-            font-weight: bold; cursor: pointer; font-size: 16px;
+            background: #c59e52; 
+            color: #000; 
+            padding: 10px 30px; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            font-size: 16px;
+            border: none;
+        }
+        .nav-btn:hover { background: #e0b865; }
+
+        /* 5. زر Start في المنتصف */
+        .start-btn {
+            position: absolute; 
+            bottom: 100px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background: linear-gradient(to bottom, #c59e52, #8e5a11); 
+            color: white; 
+            border: 2px solid #fff;
+            padding: 15px 80px; 
+            font-size: 24px; 
+            font-weight: bold; 
+            border-radius: 5px; 
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
 
-        /* ========================================= */
-        /* 1. شاشة الخزانة (شفافة ومش واخدة الشاشة كاملة) */
-        /* ========================================= */
+        /* ==================================================== */
+        /* 6. الخزانة (المشكلة اللي كانت بتوظبك) - شفافة ومربعة */
+        /* ==================================================== */
         .inventory-overlay {
             position: absolute;
-            top: 5%; left: 5%; /* مسافة من فوق وشمال */
-            width: 90%; height: 80%; /* مش واخدة الشاشة كلها */
-            background: rgba(13, 18, 28, 0.75); /* لون أسود شفاف بنسبة 75% */
-            backdrop-filter: blur(10px); /* تأثير الضبابية الزجاجية */
+            top: 10%; 
+            left: 10%; 
+            width: 80%; 
+            height: 80%; 
+            background: rgba(13, 18, 28, 0.75); /* لون كحلي شفاف */
+            backdrop-filter: blur(10px); /* تأثير التمويه الزجاجي */
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(197, 158, 82, 0.5); /* إطار ذهبي */
-            border-radius: 15px; /* حواف دائرية */
+            border: 1px solid rgba(197, 158, 82, 0.6); /* إطار ذهبي */
+            border-radius: 15px;
             display: none; /* مخفية في البداية */
             flex-direction: column;
-            z-index: 1000; /* فوق كل حاجة */
+            z-index: 1000;
             box-shadow: 0 10px 30px rgba(0,0,0,0.8);
         }
 
-        /* لما نضغط على زر المخزون بتظهر */
+        /* كلاس عشان نفتح الخزانة بالجافاسكريبت */
         .inventory-overlay.active { display: flex; }
 
-        /* ترويسة الخزانة */
+        /* ترويسة الخزانة (الاسم وزر الإغلاق) */
         .inv-header {
-            display: flex; justify-content: space-between; align-items: center; padding: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.1); color: #c59e52; font-weight: bold; font-size: 18px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+            color: #c59e52; 
+            font-weight: bold; 
+            font-size: 20px;
         }
-        .close-btn { color: white; font-size: 24px; cursor: pointer; }
+        .close-btn { 
+            color: white; 
+            font-size: 28px; 
+            cursor: pointer; 
+            padding: 0 10px;
+        }
 
-        /* محتوى الخزانة */
-        .inv-content { display: flex; flex: 1; overflow: hidden; }
+        /* محتوى الخزانة (نقسمها يمين وشمال) */
+        .inv-content { 
+            display: flex; 
+            flex: 1; 
+            overflow: hidden; 
+        }
         
-        /* الجزء بتاع عرض الشخصية */
+        /* الجزء اليمين: عرض الشخصية */
         .inv-character-view {
-            flex: 1; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 20px;
+            flex: 1; 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-end; 
+            padding-bottom: 20px;
             border-left: 1px solid rgba(255,255,255,0.1);
+            background: linear-gradient(to top, rgba(180, 150, 100, 0.2), transparent);
+        }
+
+        /* الجزء الشمال: شبكة العناصر */
+        .inv-grid-view { 
+            flex: 2; 
+            padding: 20px; 
+            overflow-y: auto; 
+        }
+        
+        /* تبويبات الخزانة */
+        .inv-tabs { 
+            display: flex; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+        }
+        .tab { 
+            background: rgba(255,255,255,0.1); 
+            color: white; 
+            padding: 10px 30px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px; 
+        }
+        .tab.active { 
+            background: #8e5a11; 
+            color: #fff; 
+            font-weight: bold; 
+            border: 1px solid #c59e52;
         }
 
         /* شبكة العناصر */
-        .inv-grid-view { flex: 2; padding: 15px; overflow-y: auto; }
-        .items-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .items-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+        }
         .item-card {
-            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
-            height: 100px; display: flex; justify-content: center; align-items: center; color: white; font-size: 12px;
+            background: rgba(0,0,0,0.6); 
+            border: 1px solid rgba(255,255,255,0.1); 
+            border-radius: 8px;
+            height: 120px; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .item-card:hover { 
+            border-color: #c59e52; 
+            background: rgba(197, 158, 82, 0.2); 
+        }
+        .item-card.active-item {
+            border-color: #c59e52;
+            box-shadow: 0 0 10px rgba(197, 158, 82, 0.5);
         }
     </style>
 </head>
 <body>
 
-    <!-- واجهة اللعبة -->
+    <!-- واجهة اللعبة (اللوبي) -->
     <div class="lobby-screen">
+        
+        <!-- بيانات اللاعب فوق -->
         <div class="top-bar">
             <div class="user-info">Mohamad Ahmed | Lv. 9</div>
-            <div class="user-info">UC 150 💎</div>
+            <div class="user-info">UC 150 💎 | BP 200 🟡</div>
         </div>
         
+        <!-- زر البدء -->
+        <button class="start-btn">START</button>
+
+        <!-- شريط التنقل السفلي -->
         <div class="bottom-nav">
-            <!-- زرار يفتح الخزانة -->
-            <div class="nav-btn" onclick="toggleInventory()">🎒 المخزون</div>
+            <!-- الزرار ده بيفتح الخزانة -->
+            <button class="nav-btn" onclick="toggleInventory()">🎒 المخزون</button>
+            <button class="nav-btn">🛒 المتجر</button>
         </div>
     </div>
 
-    <!-- الخزانة (تظهر كطبقة فوق اللعبة) -->
+    <!-- ========================================== -->
+    <!-- الخزانة (شاشة عائمة شفافة في النص) -->
+    <!-- ========================================== -->
     <div class="inventory-overlay" id="inventoryScreen">
+        
+        <!-- عنوان الخزانة وزر الإغلاق -->
         <div class="inv-header">
-            <span>المخزون (الخزانة)</span>
+            <span>🎒 المخزون (الخزانة)</span>
             <span class="close-btn" onclick="toggleInventory()">✖</span>
         </div>
         
         <div class="inv-content">
-            <!-- مكان الشخصية (تقدر تحط فيها الـ glb بعدين) -->
+            <!-- الجزء بتاع الشخصية -->
             <div class="inv-character-view">
-                <div style="color:white;">3D Character Here</div>
+                <div style="color:white; opacity: 0.5;">(مساحة الشخصية 3D)</div>
             </div>
             
-            <!-- شبكة الملابس -->
+            <!-- الجزء بتاع العناصر -->
             <div class="inv-grid-view">
+                
+                <!-- التبويبات -->
+                <div class="inv-tabs">
+                    <div class="tab active">ملابس 👕</div>
+                    <div class="tab">خوذ 🪖</div>
+                    <div class="tab">شنط 🎒</div>
+                </div>
+                
+                <!-- شبكة العناصر -->
                 <div class="items-grid">
-                    <div class="item-card">بدلة النخبة</div>
-                    <div class="item-card" style="border-color: #c59e52;">بدلة الشحن</div>
+                    <div class="item-card">بدلة النخبة الذهبية</div>
+                    <div class="item-card active-item" style="border-color: #c59e52;">بدلة الشحن (الإفريقي)</div>
                     <div class="item-card">معطف الطبيب</div>
+                    <div class="item-card">خوذة المستوى 1</div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- السكريبت (للفتح والقفل وإخفاء الأزرار) -->
+    <!-- ========================================== -->
     <script>
-        // دالة فتح وقفل الخزانة
+        // 1. دالة فتح وقفل الخزانة
         function toggleInventory() {
-            document.getElementById('inventoryScreen').classList.toggle('active');
+            var inv = document.getElementById('inventoryScreen');
+            if (inv.classList.contains('active')) {
+                inv.classList.remove('active');
+            } else {
+                inv.classList.add('active');
+            }
         }
 
-        // كود إخفاء شريط الحالة وأزرار التنقل (يشتغل في المتصفح والتطبيق)
+        // 2. كود إخفاء شريط الحالة وأزرار التنقل (يشتغل أول ما تدوس على الشاشة)
         document.body.addEventListener('click', function() {
             if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen();
+                document.documentElement.requestFullscreen().catch(err => {
+                    console.log("Fullscreen error: ", err);
+                });
             }
-        }, { once: true }); // يشتغل أول ما تدوس على الشاشة أول مرة
+        }, { once: true });
     </script>
 </body>
 </html>
