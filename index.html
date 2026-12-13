@@ -3,294 +3,962 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Study Game</title>
+    <title>Study Battlegrounds - PUBG UI</title>
     <style>
-        /* 1. إعدادات أساسية وإخفاء أشرطة التمرير */
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            user-select: none; 
-        }
-        body, html { 
-            width: 100%; 
-            height: 100%; 
-            overflow: hidden; 
-            background-color: #000; 
+        :root {
+            --pubg-yellow: #f2a900;
+            --pubg-yellow-dark: #c98600;
+            --pubg-dark: rgba(14, 18, 26, 0.85);
+            --pubg-panel: rgba(20, 26, 38, 0.78);
+            --pubg-border: rgba(255, 255, 255, 0.15);
+            --pubg-gold-border: rgba(242, 169, 0, 0.6);
+            --mythic-red: #d92b4b;
+            --legendary-pink: #d4389c;
+            --epic-purple: #8e44ad;
         }
 
-        /* 2. شاشة اللوبي الأساسية (بتقرأ صورة lobby.webp من جيت هاب) */
-        .lobby-screen {
-            width: 100vw; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100vw;
             height: 100vh;
+            overflow: hidden;
+            background-color: #090c10;
+            color: #fff;
+        }
+
+        /* =========================================
+           1. شاشة اللوبي الرئيسية (مطابقة للصورة 2)
+           ========================================= */
+        .lobby-container {
+            width: 100%;
+            height: 100%;
             background: url('lobby.webp') no-repeat center center;
             background-size: cover;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
-        /* 3. الشريط العلوي (بيانات اللاعب) */
-        .top-bar {
-            position: absolute; 
-            top: 15px; 
-            width: 100%; 
-            display: flex; 
-            justify-content: space-between; 
-            padding: 0 20px;
-            color: white; 
-            font-weight: bold; 
-            z-index: 10;
-        }
-        .user-info { 
-            background: rgba(0,0,0,0.6); 
-            padding: 8px 20px; 
-            border-radius: 5px; 
-            border: 1px solid #c59e52; 
-        }
-
-        /* 4. الشريط السفلي (الأزرار) */
-        .bottom-nav {
-            position: absolute; 
-            bottom: 0; 
-            width: 100%; 
-            height: 70px; 
-            background: rgba(10, 15, 25, 0.85);
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 40px;
-            color: #fff; 
-            z-index: 10;
-            border-top: 1px solid rgba(197, 158, 82, 0.3);
-        }
-        .nav-btn { 
-            background: #c59e52; 
-            color: #000; 
-            padding: 10px 30px; 
-            border-radius: 5px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            font-size: 16px;
-            border: none;
-        }
-        .nav-btn:hover { background: #e0b865; }
-
-        /* 5. زر Start في المنتصف */
-        .start-btn {
-            position: absolute; 
-            bottom: 100px; 
-            left: 50%; 
-            transform: translateX(-50%);
-            background: linear-gradient(to bottom, #c59e52, #8e5a11); 
-            color: white; 
-            border: 2px solid #fff;
-            padding: 15px 80px; 
-            font-size: 24px; 
-            font-weight: bold; 
-            border-radius: 5px; 
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        /* ==================================================== */
-        /* 6. الخزانة (المشكلة اللي كانت بتوظبك) - شفافة ومربعة */
-        /* ==================================================== */
-        .inventory-overlay {
+        /* تظليل خفيف للأطراف لإبراز الأيقونات مثل ببجي */
+        .lobby-vignette {
             position: absolute;
-            top: 10%; 
-            left: 10%; 
-            width: 80%; 
-            height: 80%; 
-            background: rgba(13, 18, 28, 0.75); /* لون كحلي شفاف */
-            backdrop-filter: blur(10px); /* تأثير التمويه الزجاجي */
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(197, 158, 82, 0.6); /* إطار ذهبي */
-            border-radius: 15px;
-            display: none; /* مخفية في البداية */
-            flex-direction: column;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+            pointer-events: none;
+            z-index: 1;
         }
 
-        /* كلاس عشان نفتح الخزانة بالجافاسكريبت */
-        .inventory-overlay.active { display: flex; }
+        /* --- الشريط العلوي --- */
+        .top-hud {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 18px;
+            direction: ltr; /* لترتيب العناصر تماماً مثل ببجي: البروفايل يسار والعملات يمين */
+        }
 
-        /* ترويسة الخزانة (الاسم وزر الإغلاق) */
-        .inv-header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 15px 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1); 
-            color: #c59e52; 
-            font-weight: bold; 
+        /* القسم العلوي الأيسر: البروفايل + الفعاليات */
+        .top-left-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .profile-widget {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(15, 20, 30, 0.9) 0%, rgba(15, 20, 30, 0.4) 100%);
+            border-left: 3px solid var(--pubg-yellow);
+            padding: 4px 14px 4px 6px;
+            border-radius: 3px;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .avatar-frame {
+            width: 42px;
+            height: 42px;
+            border: 2px solid var(--pubg-yellow);
+            background: #1e2736;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 20px;
-        }
-        .close-btn { 
-            color: white; 
-            font-size: 28px; 
-            cursor: pointer; 
-            padding: 0 10px;
+            position: relative;
         }
 
-        /* محتوى الخزانة (نقسمها يمين وشمال) */
-        .inv-content { 
-            display: flex; 
-            flex: 1; 
-            overflow: hidden; 
-        }
-        
-        /* الجزء اليمين: عرض الشخصية */
-        .inv-character-view {
-            flex: 1; 
-            display: flex; 
-            justify-content: center; 
-            align-items: flex-end; 
-            padding-bottom: 20px;
-            border-left: 1px solid rgba(255,255,255,0.1);
-            background: linear-gradient(to top, rgba(180, 150, 100, 0.2), transparent);
+        .lv-tag {
+            position: absolute;
+            bottom: -4px;
+            right: -4px;
+            background: var(--pubg-yellow);
+            color: #000;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 0 4px;
+            border-radius: 2px;
         }
 
-        /* الجزء الشمال: شبكة العناصر */
-        .inv-grid-view { 
-            flex: 2; 
-            padding: 20px; 
-            overflow-y: auto; 
-        }
-        
-        /* تبويبات الخزانة */
-        .inv-tabs { 
-            display: flex; 
-            gap: 15px; 
-            margin-bottom: 20px; 
-        }
-        .tab { 
-            background: rgba(255,255,255,0.1); 
-            color: white; 
-            padding: 10px 30px; 
-            border-radius: 5px; 
-            cursor: pointer; 
-            font-size: 16px; 
-        }
-        .tab.active { 
-            background: #8e5a11; 
-            color: #fff; 
-            font-weight: bold; 
-            border: 1px solid #c59e52;
-        }
-
-        /* شبكة العناصر */
-        .items-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 15px; 
-        }
-        .item-card {
-            background: rgba(0,0,0,0.6); 
-            border: 1px solid rgba(255,255,255,0.1); 
-            border-radius: 8px;
-            height: 120px; 
-            display: flex; 
+        .player-meta {
+            display: flex;
             flex-direction: column;
-            justify-content: center; 
-            align-items: center; 
-            color: white; 
+        }
+
+        .player-name {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .xp-bar-wrap {
+            width: 110px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            margin-top: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .xp-fill {
+            width: 45%;
+            height: 100%;
+            background: var(--pubg-yellow);
+        }
+
+        /* أزرار الدعوة والفعاليات تحت البروفايل */
+        .left-mini-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-badge-btn {
+            background: var(--pubg-dark);
+            border: 1px solid var(--pubg-border);
+            padding: 4px 10px;
+            font-size: 11px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        /* القسم العلوي الأيمن: العملات + زر الرويال باس + المتجر */
+        .top-right-cluster {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .currencies-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10, 14, 22, 0.75);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--pubg-border);
+        }
+
+        .currency-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .plus-btn {
+            background: var(--pubg-yellow);
+            color: #000;
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        /* صف أزرار RP والصناديق والمتجر أسفل العملات */
+        .top-right-menus {
+            display: flex;
+            gap: 6px;
+        }
+
+        .rp-banner-btn {
+            background: linear-gradient(135deg, #f2a900 0%, #b86b00 100%);
+            color: #000;
+            font-weight: 900;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            border: 1px solid #fff3c4;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 10px rgba(242, 169, 0, 0.4);
+        }
+
+        .square-icon-btn {
+            background: var(--pubg-dark);
+            border: 1px solid var(--pubg-border);
+            width: 38px;
+            height: 36px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+            color: #eee;
+        }
+        .square-icon-btn:hover { border-color: var(--pubg-yellow); }
+
+        /* --- المنطقة الوسطى (تدوير الشخصية) --- */
+        .character-touch-area {
+            position: absolute;
+            top: 15%;
+            left: 30%;
+            width: 40%;
+            height: 70%;
+            z-index: 2;
+            cursor: grab;
+        }
+
+        /* --- الشريط السفلي (مطابق لببجي: START يسار، القوائم يمين) --- */
+        .bottom-hud {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 12px 18px;
+            direction: ltr;
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+        }
+
+        /* مجموعة البدء والخريطة (أسفل اليسار) */
+        .start-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 210px;
+        }
+
+        .map-selector-box {
+            background: rgba(16, 22, 34, 0.88);
+            border: 1px solid var(--pubg-border);
+            border-left: 3px solid #3498db;
+            padding: 6px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .map-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .map-sub {
+            font-size: 10px;
+            color: #aaa;
+        }
+
+        .pubg-start-btn {
+            background: linear-gradient(180deg, #ffbe1a 0%, #d98a00 100%);
+            border: 1px solid #ffe082;
+            color: #111;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 12px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(242, 169, 0, 0.45);
+            transition: transform 0.1s;
+        }
+        .pubg-start-btn:active { transform: scale(0.97); }
+
+        /* شريط القوائم السفلية (أسفل اليمين: الموسم - الورشة - المهام - المخزون) */
+        .bottom-right-nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(12, 16, 24, 0.85);
+            border: 1px solid var(--pubg-border);
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+
+        .nav-tab-item {
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #d0d7de;
+            cursor: pointer;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .nav-tab-item:last-child { border-right: none; }
+        .nav-tab-item:hover { color: var(--pubg-yellow); background: rgba(255,255,255,0.05); }
+
+        /* =========================================
+           2. شاشة المخزون (مطابقة للصورة 3 تماماً)
+           ========================================= */
+        .fullscreen-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            direction: ltr;
+        }
+        .fullscreen-modal.active { display: flex; }
+
+        /* خلفية شفافة تظهر الشخصية في اليسار */
+        .inv-layout {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            background: linear-gradient(90deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.4) 45%, rgba(12, 16, 24, 0.92) 50%);
+        }
+
+        /* النصف الأيسر: مساحة عرض الشخصية + أزرار اليمين الصغيرة */
+        .inv-left-stage {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+        }
+
+        .inv-back-btn {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--pubg-border);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* أزرار التبديل السريع بجانب الشخصية (مثل الصورة 3) */
+        .character-side-presets {
+            position: absolute;
+            right: 15px;
+            top: 20%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .preset-slot {
+            width: 38px;
+            height: 38px;
+            background: rgba(15, 20, 30, 0.8);
+            border: 1px solid var(--pubg-border);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 14px;
             cursor: pointer;
-            transition: 0.3s;
         }
-        .item-card:hover { 
-            border-color: #c59e52; 
-            background: rgba(197, 158, 82, 0.2); 
+        .preset-slot.active { border-color: var(--pubg-yellow); box-shadow: 0 0 8px rgba(242,169,0,0.4); }
+
+        /* النصف الأيمن: شبكة الملابس والأيقونات الجانبية (مطابق للصورة 3) */
+        .inv-right-panel {
+            width: 50%;
+            height: 100%;
+            background: rgba(14, 19, 28, 0.88);
+            backdrop-filter: blur(8px);
+            border-left: 1px solid var(--pubg-border);
+            display: flex;
+            flex-direction: column;
         }
-        .item-card.active-item {
-            border-color: #c59e52;
-            box-shadow: 0 0 10px rgba(197, 158, 82, 0.5);
+
+        /* شريط العملات العلوي داخل المخزون */
+        .inv-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--pubg-border);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .inv-main-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        .inv-main-tab {
+            padding: 5px 18px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .inv-main-tab.active {
+            background: var(--pubg-yellow);
+            color: #000;
+        }
+
+        /* محتوى المخزون: الشبكة + شريط الفئات الرأسي أقصى اليمين */
+        .inv-body-split {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* شبكة العناصر (3 أعمدة مثل ببجي) */
+        .inv-grid-container {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            align-content: start;
+        }
+
+        .pubg-item-box {
+            aspect-ratio: 1 / 1.15;
+            background: linear-gradient(180deg, rgba(40,45,55,0.7) 0%, rgba(20,24,32,0.9) 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 4px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 6px;
+            text-align: center;
+            transition: 0.15s;
+        }
+
+        /* ألوان الندرة في ببجي (أحمر مثك، وردي، بنفسجي) */
+        .rarity-mythic {
+            background: linear-gradient(180deg, rgba(217, 43, 75, 0.45) 0%, rgba(60, 12, 22, 0.9) 100%);
+            border-bottom: 3px solid var(--mythic-red);
+        }
+        .rarity-legendary {
+            background: linear-gradient(180deg, rgba(212, 56, 156, 0.4) 0%, rgba(55, 15, 42, 0.9) 100%);
+            border-bottom: 3px solid var(--legendary-pink);
+        }
+        .rarity-epic {
+            background: linear-gradient(180deg, rgba(142, 68, 173, 0.4) 0%, rgba(38, 18, 48, 0.9) 100%);
+            border-bottom: 3px solid var(--epic-purple);
+        }
+
+        .pubg-item-box.equipped {
+            border: 2px solid var(--pubg-yellow);
+            box-shadow: inset 0 0 12px rgba(242, 169, 0, 0.35);
+        }
+
+        .equipped-check {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--pubg-yellow);
+            color: #000;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 1px 4px;
+            border-radius: 2px;
+            display: none;
+        }
+        .pubg-item-box.equipped .equipped-check { display: block; }
+
+        .item-emoji { font-size: 32px; margin-bottom: 6px; }
+        .item-label { font-size: 11px; font-weight: 600; color: #eee; line-height: 1.2; }
+
+        /* شريط الفئات العمودي أقصى اليمين (ملابس، خوذة، حقيبة، أسلحة، مركبات) */
+        .inv-category-sidebar {
+            width: 52px;
+            background: rgba(8, 11, 16, 0.95);
+            border-left: 1px solid var(--pubg-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+            gap: 12px;
+        }
+
+        .cat-icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #888;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cat-icon-btn.active {
+            background: rgba(242, 169, 0, 0.2);
+            color: var(--pubg-yellow);
+            border-right: 3px solid var(--pubg-yellow);
+        }
+
+        /* =========================================
+           3. نافذة الرويال باس والموسم والمهام (Overlay)
+           ========================================= */
+        .subpage-window {
+            position: fixed;
+            inset: 5%;
+            background: rgba(13, 18, 28, 0.95);
+            border: 1px solid var(--pubg-gold-border);
+            border-radius: 6px;
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            direction: rtl;
+            box-shadow: 0 0 40px rgba(0,0,0,0.9);
+        }
+        .subpage-window.active { display: flex; }
+
+        .window-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: linear-gradient(90deg, rgba(242,169,0,0.2) 0%, transparent 100%);
+            border-bottom: 1px solid var(--pubg-border);
+        }
+
+        .window-title { font-size: 18px; font-weight: 800; color: var(--pubg-yellow); }
+        .close-x { font-size: 22px; cursor: pointer; color: #ccc; padding: 0 8px; }
+
+        /* مسار الرويال باس الأفقي */
+        .rp-track {
+            display: flex;
+            gap: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            flex: 1;
+            align-items: center;
+        }
+
+        .rp-tier-card {
+            min-width: 130px;
+            height: 220px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--pubg-border);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            text-align: center;
+        }
+        .rp-level-badge {
+            background: var(--pubg-yellow);
+            color: #000;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+
+        /* قائمة المهام الدراسية */
+        .missions-list {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+        .mission-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.06);
+            padding: 12px 16px;
+            border-radius: 4px;
+            border-right: 4px solid var(--pubg-yellow);
+        }
+        .claim-btn {
+            background: var(--pubg-yellow);
+            color: #000;
+            border: none;
+            padding: 6px 16px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <!-- واجهة اللعبة (اللوبي) -->
-    <div class="lobby-screen">
-        
-        <!-- بيانات اللاعب فوق -->
-        <div class="top-bar">
-            <div class="user-info">Mohamad Ahmed | Lv. 9</div>
-            <div class="user-info">UC 150 💎 | BP 200 🟡</div>
-        </div>
-        
-        <!-- زر البدء -->
-        <button class="start-btn">START</button>
+    <!-- ==========================================
+         1. واجهة اللوبي الرئيسية (مطابقة لببجي)
+         ========================================== -->
+    <div class="lobby-container" id="lobbyScreen">
+        <div class="lobby-vignette"></div>
 
-        <!-- شريط التنقل السفلي -->
-        <div class="bottom-nav">
-            <!-- الزرار ده بيفتح الخزانة -->
-            <button class="nav-btn" onclick="toggleInventory()">🎒 المخزون</button>
-            <button class="nav-btn">🛒 المتجر</button>
+        <!-- الشريط العلوي -->
+        <div class="top-hud">
+            <!-- اليسار: البروفايل والفعاليات -->
+            <div class="top-left-cluster">
+                <div class="profile-widget" onclick="openModal('seasonModal')">
+                    <div class="avatar-frame">
+                        👤
+                        <span class="lv-tag">Lv.9</span>
+                    </div>
+                    <div class="player-meta">
+                        <span class="player-name">Mohamad Ahmed</span>
+                        <span style="font-size: 10px; color: #aaa;">Tier: Ace Dominator ★</span>
+                        <div class="xp-bar-wrap"><div class="xp-fill"></div></div>
+                    </div>
+                </div>
+
+                <div class="left-mini-actions">
+                    <div class="mini-badge-btn" onclick="openModal('missionsModal')">📋 المهام اليومية</div>
+                    <div class="mini-badge-btn" onclick="openModal('seasonModal')">🏆 الموسم C7S19</div>
+                </div>
+            </div>
+
+            <!-- اليمين: العملات + RP + الصناديق + المتجر -->
+            <div class="top-right-cluster">
+                <div class="currencies-bar">
+                    <div class="currency-item">🟡 <span id="bpCount">200</span></div>
+                    <div class="currency-item">🥈 <span>240</span></div>
+                    <div class="currency-item">💎 <span id="ucCount">150</span> <span class="plus-btn">+</span></div>
+                </div>
+
+                <div class="top-right-menus">
+                    <div class="rp-banner-btn" onclick="openModal('rpModal')">
+                        <span>👑</span>
+                        <span>RP</span>
+                    </div>
+                    <div class="square-icon-btn" onclick="openModal('shopModal')">
+                        <span>🎁</span>
+                        <span>Crates</span>
+                    </div>
+                    <div class="square-icon-btn" onclick="openModal('shopModal')">
+                        <span>🛒</span>
+                        <span>Shop</span>
+                    </div>
+                    <div class="square-icon-btn">
+                        <span>✉️</span>
+                        <span>Mail</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة تدوير الشخصية -->
+        <div class="character-touch-area" title="اسحب لتدوير الشخصية"></div>
+
+        <!-- الشريط السفلي -->
+        <div class="bottom-hud">
+            <!-- أسفل اليسار: اختيار المادة + زر START -->
+            <div class="start-cluster">
+                <div class="map-selector-box" onclick="cycleSubject()">
+                    <div>
+                        <div class="map-title" id="currentSubjectTitle">Pharmacy Orientation</div>
+                        <div class="map-sub" id="currentSubjectTime">TPP • 45 دقيقة • Ranked</div>
+                    </div>
+                    <span style="color: var(--pubg-yellow);">▲</span>
+                </div>
+                <button class="pubg-start-btn" onclick="startStudyMatch()">START</button>
+            </div>
+
+            <!-- أسفل اليمين: شريط التنقل الرئيسي لببجي -->
+            <div class="bottom-right-nav">
+                <div class="nav-tab-item" onclick="openModal('seasonModal')">🏆 SEASON</div>
+                <div class="nav-tab-item" onclick="openModal('missionsModal')">📜 MISSIONS</div>
+                <div class="nav-tab-item" onclick="openInventory()" style="color: var(--pubg-yellow);">🎒 INVENTORY</div>
+                <div class="nav-tab-item">⚙️</div>
+            </div>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- الخزانة (شاشة عائمة شفافة في النص) -->
-    <!-- ========================================== -->
-    <div class="inventory-overlay" id="inventoryScreen">
-        
-        <!-- عنوان الخزانة وزر الإغلاق -->
-        <div class="inv-header">
-            <span>🎒 المخزون (الخزانة)</span>
-            <span class="close-btn" onclick="toggleInventory()">✖</span>
-        </div>
-        
-        <div class="inv-content">
-            <!-- الجزء بتاع الشخصية -->
-            <div class="inv-character-view">
-                <div style="color:white; opacity: 0.5;">(مساحة الشخصية 3D)</div>
-            </div>
-            
-            <!-- الجزء بتاع العناصر -->
-            <div class="inv-grid-view">
-                
-                <!-- التبويبات -->
-                <div class="inv-tabs">
-                    <div class="tab active">ملابس 👕</div>
-                    <div class="tab">خوذ 🪖</div>
-                    <div class="tab">شنط 🎒</div>
+    <!-- ==========================================
+         2. شاشة المخزون (مطابقة للصورة 3)
+         ========================================== -->
+    <div class="fullscreen-modal" id="inventoryModal">
+        <div class="inv-layout">
+            <!-- اليسار: عرض الشخصية الشفاف -->
+            <div class="inv-left-stage">
+                <button class="inv-back-btn" onclick="closeInventory()">❮ Back | المخزون</button>
+
+                <!-- أزرار التبديل السريع بجانب الشخصية -->
+                <div class="character-side-presets">
+                    <div class="preset-slot active">👕</div>
+                    <div class="preset-slot">🪖</div>
+                    <div class="preset-slot">🎒</div>
+                    <div class="preset-slot">🔫</div>
                 </div>
-                
-                <!-- شبكة العناصر -->
-                <div class="items-grid">
-                    <div class="item-card">بدلة النخبة الذهبية</div>
-                    <div class="item-card active-item" style="border-color: #c59e52;">بدلة الشحن (الإفريقي)</div>
-                    <div class="item-card">معطف الطبيب</div>
-                    <div class="item-card">خوذة المستوى 1</div>
+
+                <div style="background: rgba(0,0,0,0.6); padding: 6px 12px; border-radius: 4px; width: fit-content; font-size: 12px;">
+                    المجهز حالياً: <span id="equippedName" style="color: var(--pubg-yellow); font-weight: bold;">بدلة الفرعون الذهبي</span>
+                </div>
+            </div>
+
+            <!-- اليمين: شبكة الملابس والأيقونات العمودية -->
+            <div class="inv-right-panel">
+                <div class="inv-top-bar">
+                    <div class="inv-main-tabs">
+                        <div class="inv-main-tab active">أزياء (Outfits)</div>
+                        <div class="inv-main-tab">مظاهر (Skins)</div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--pubg-yellow);">💎 150 | 🟡 200</div>
+                </div>
+
+                <div class="inv-body-split">
+                    <!-- شبكة العناصر -->
+                    <div class="inv-grid-container" id="inventoryGrid">
+                        <!-- يتم تعبئتها بالجافاسكريبت حسب الفئة -->
+                    </div>
+
+                    <!-- الشريط الجانبي العمودي للأيقونات -->
+                    <div class="inv-category-sidebar">
+                        <div class="cat-icon-btn active" onclick="filterInv('outfits', this)" title="ملابس">👕</div>
+                        <div class="cat-icon-btn" onclick="filterInv('helmets', this)" title="خوذ">🪖</div>
+                        <div class="cat-icon-btn" onclick="filterInv('bags', this)" title="حقائب">🎒</div>
+                        <div class="cat-icon-btn" onclick="filterInv('weapons', this)" title="أسلحة">🔫</div>
+                        <div class="cat-icon-btn" onclick="filterInv('vehicles', this)" title="مركبات">🏎️</div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- السكريبت (للفتح والقفل وإخفاء الأزرار) -->
-    <!-- ========================================== -->
+    <!-- ==========================================
+         3. نافذة الرويال باس (Royale Pass)
+         ========================================== -->
+    <div class="subpage-window" id="rpModal">
+        <div class="window-header">
+            <span class="window-title">👑 الرويال باس (Royale Pass - موسم التفوق)</span>
+            <span class="close-x" onclick="closeModal('rpModal')">✖</span>
+        </div>
+        <div class="rp-track">
+            <div class="rp-tier-card rarity-epic">
+                <span class="rp-level-badge">RP 1</span>
+                <div style="font-size: 36px;">🥼</div>
+                <div style="font-size: 12px;">معطف الصيدلي الأسطوري</div>
+                <button class="claim-btn" onclick="this.innerText='تم الاستلام ✓'">استلام</button>
+            </div>
+            <div class="rp-tier-card rarity-legendary">
+                <span class="rp-level-badge">RP 10</span>
+                <div style="font-size: 36px;">🎒</div>
+                <div style="font-size: 12px;">حقيبة الكيمياء النادرة</div>
+                <button class="claim-btn" onclick="this.innerText='تم الاستلام ✓'">استلام</button>
+            </div>
+            <div class="rp-tier-card rarity-mythic">
+                <span class="rp-level-badge">RP 50</span>
+                <div style="font-size: 36px;">🏺</div>
+                <div style="font-size: 12px;">بدلة الفرعون المثك</div>
+                <button class="claim-btn" style="background:#555; color:#fff;">مغلق (Lv.15)</button>
+            </div>
+            <div class="rp-tier-card rarity-mythic">
+                <span class="rp-level-badge">RP 100</span>
+                <div style="font-size: 36px;">👑</div>
+                <div style="font-size: 12px;">تاج الأول على الدفعة</div>
+                <button class="claim-btn" style="background:#555; color:#fff;">مغلق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. نافذة المهام الدراسية (Missions)
+         ========================================== -->
+    <div class="subpage-window" id="missionsModal">
+        <div class="window-header">
+            <span class="window-title">📜 المهام اليومية (Daily Study Missions)</span>
+            <span class="close-x" onclick="closeModal('missionsModal')">✖</span>
+        </div>
+        <div class="missions-list">
+            <div class="mission-row">
+                <div>
+                    <div style="font-weight:bold;">إتمام جلسة مذاكرة لمدة 45 دقيقة</div>
+                    <div style="font-size:12px; color:#aaa;">المكافأة: +50 RP | +100 BP</div>
+                </div>
+                <button class="claim-btn" onclick="claimReward(this, 100)">استلام</button>
+            </div>
+            <div class="mission-row">
+                <div>
+                    <div style="font-weight:bold;">مراجعة 20 صفحة إضافية</div>
+                    <div style="font-size:12px; color:#aaa;">المكافأة: +100 RP | +20 💎</div>
+                </div>
+                <button class="claim-btn" onclick="claimReward(this, 150)">استلام</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         5. نافذة الموسم (Season Tier)
+         ========================================== -->
+    <div class="subpage-window" id="seasonModal">
+        <div class="window-header">
+            <span class="window-title">🏆 تصنيف الموسم (Season Rank)</span>
+            <span class="close-x" onclick="closeModal('seasonModal')">✖</span>
+        </div>
+        <div style="padding: 30px; text-align: center;">
+            <div style="font-size: 60px;">🦅</div>
+            <h2 style="color: var(--pubg-yellow); margin: 10px 0;">الورقة الرابحة (Ace Dominator)</h2>
+            <p style="color: #ccc;">نقاط التقييم الحالية: 4,850 نقطة | ساعات المذاكرة هذا الموسم: 64 ساعة</p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         6. نافذة المتجر والصناديق (Shop & Crates)
+         ========================================== -->
+    <div class="subpage-window" id="shopModal">
+        <div class="window-header">
+            <span class="window-title">🎁 الصناديق والمتجر (Crates & Shop)</span>
+            <span class="close-x" onclick="closeModal('shopModal')">✖</span>
+        </div>
+        <div style="padding: 30px; display: flex; gap: 20px; justify-content: center;">
+            <div class="rp-tier-card rarity-mythic" style="width: 200px;">
+                <span class="rp-level-badge">صندوق مميز</span>
+                <div style="font-size: 45px;">📦</div>
+                <div>صندوق النخبة الذهبي</div>
+                <button class="claim-btn" onclick="alert('تم فتح الصندوق! حصلت على 50 BP')">فتح (60 💎)</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // 1. دالة فتح وقفل الخزانة
-        function toggleInventory() {
-            var inv = document.getElementById('inventoryScreen');
-            if (inv.classList.contains('active')) {
-                inv.classList.remove('active');
-            } else {
-                inv.classList.add('active');
-            }
+        // بيانات عناصر المخزون حسب الفئة
+        const inventoryData = {
+            outfits: [
+                { name: "بدلة الفرعون الذهبي", icon: "🏺", rarity: "rarity-mythic", equipped: true },
+                { name: "بدلة النخبة الملكية", icon: "👑", rarity: "rarity-mythic", equipped: false },
+                { name: "معطف الطبيب الصيدلي", icon: "🥼", rarity: "rarity-legendary", equipped: false },
+                { name: "بدلة القاتل الصامت", icon: "🥷", rarity: "rarity-epic", equipped: false },
+                { name: "سترة القائد الميداني", icon: "🧥", rarity: "rarity-epic", equipped: false },
+                { name: "الزي الكلاسيكي", icon: "👕", rarity: "", equipped: false }
+            ],
+            helmets: [
+                { name: "خوذة الجحيم (Lv.3)", icon: "🪖", rarity: "rarity-mythic", equipped: true },
+                { name: "خوذة الفارس الذهبي", icon: "⛑️", rarity: "rarity-legendary", equipped: false }
+            ],
+            bags: [
+                { name: "حقيبة الفرعون (Lv.3)", icon: "🎒", rarity: "rarity-mythic", equipped: true },
+                { name: "حقيبة المختبر", icon: "💼", rarity: "rarity-epic", equipped: false }
+            ],
+            weapons: [
+                { name: "M416 الجوكر", icon: "🔫", rarity: "rarity-mythic", equipped: true },
+                { name: "AKM التنين", icon: "🧨", rarity: "rarity-legendary", equipped: false }
+            ],
+            vehicles: [
+                { name: "سيارة لامبورغيني ذهبية", icon: "🏎️", rarity: "rarity-mythic", equipped: true }
+            ]
+        };
+
+        // تحميل عناصر المخزون
+        function renderInventory(category) {
+            const grid = document.getElementById('inventoryGrid');
+            grid.innerHTML = '';
+            const items = inventoryData[category] || [];
+
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = `pubg-item-box ${item.rarity} ${item.equipped ? 'equipped' : ''}`;
+                card.innerHTML = `
+                    <span class="equipped-check">✓</span>
+                    <div class="item-emoji">${item.icon}</div>
+                    <div class="item-label">${item.name}</div>
+                `;
+                card.onclick = () => equipItem(category, index);
+                grid.appendChild(card);
+            });
         }
 
-        // 2. كود إخفاء شريط الحالة وأزرار التنقل (يشتغل أول ما تدوس على الشاشة)
-        document.body.addEventListener('click', function() {
-            if (document.documentElement.requestFullscreen) {
-                document.documentElement.requestFullscreen().catch(err => {
-                    console.log("Fullscreen error: ", err);
-                });
+        function equipItem(category, index) {
+            inventoryData[category].forEach((item, i) => item.equipped = (i === index));
+            document.getElementById('equippedName').innerText = inventoryData[category][index].name;
+            renderInventory(category);
+        }
+
+        function filterInv(category, btn) {
+            document.querySelectorAll('.cat-icon-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderInventory(category);
+        }
+
+        // فتح وإغلاق المخزون
+        function openInventory() {
+            document.getElementById('inventoryModal').classList.add('active');
+            renderInventory('outfits');
+        }
+        function closeInventory() {
+            document.getElementById('inventoryModal').classList.remove('active');
+        }
+
+        // فتح وإغلاق النوافذ الفرعية
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // تغيير المادة الدراسية (مثل تغيير الخريطة في ببجي)
+        const subjects = [
+            { title: "Pharmacy Orientation", time: "TPP • 45 دقيقة • Ranked" },
+            { title: "Organic Chemistry", time: "TPP • 60 دقيقة • Ranked" },
+            { title: "Anatomy & Physiology", time: "FPP • 30 دقيقة • Arena" }
+        ];
+        let subIdx = 0;
+        function cycleSubject() {
+            subIdx = (subIdx + 1) % subjects.length;
+            document.getElementById('currentSubjectTitle').innerText = subjects[subIdx].title;
+            document.getElementById('currentSubjectTime').innerText = subjects[subIdx].time;
+        }
+
+        function startStudyMatch() {
+            const sub = subjects[subIdx].title;
+            alert(`جاري الدخول إلى جولة المذاكرة: ${sub}\nبالتوفيق يا بطل!`);
+        }
+
+        function claimReward(btn, bpAdd) {
+            if (btn.disabled) return;
+            btn.innerText = "تم الاستلام ✓";
+            btn.style.background = "#444";
+            btn.style.color = "#aaa";
+            btn.disabled = true;
+            const bpEl = document.getElementById('bpCount');
+            bpEl.innerText = parseInt(bpEl.innerText) + bpAdd;
+        }
+
+        // تفعيل وضع ملء الشاشة عند أول لمسة
+        document.body.addEventListener('click', () => {
+            if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
             }
         }, { once: true });
     </script>
 </body>
-</html>
+                    </html>
