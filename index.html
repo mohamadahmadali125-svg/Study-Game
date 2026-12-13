@@ -5,206 +5,196 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#080d15">
 <meta name="screen-orientation" content="landscape">
-<title>Study Gaming - PUBG Clone</title>
+<title>Study Gaming - PUBG Mobile Exact Clone</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-/* ================= ألوان ببجي الرسمية ================= */
+/* ================= PUBG COLOR PALETTE ================= */
 :root {
-  --gold: #FDDC1B;       
-  --gold-dark: #b88424;
-  --bg-dark: #080d15;
-  --panel-bg: rgba(15, 25, 40, 0.8);
-  --border: rgba(255, 255, 255, 0.2);
-  --cyan: #61d9e8;
-  --red: #e74c3c;
-  --green: #2ecc71;
-  --blue: #3498db;
-  --font: 'Cairo', sans-serif;
+  --pubg-gold: #FDDC1B;       
+  --pubg-gold-hover: #ffe663;
+  --pubg-dark: #0b1017;
+  --pubg-panel: rgba(16, 24, 35, 0.85);
+  --pubg-border: rgba(255, 255, 255, 0.15);
+  --pubg-cyan: #61d9e8;
+  --pubg-red: #e74c3c;
+  --pubg-green: #2ecc71;
+  --pubg-blue: #3498db;
+  --font-main: 'Cairo', sans-serif;
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: var(--font); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: var(--font-main); }
 
 /* شاشة توجيه الوضع الأفقي */
-#viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; overflow: hidden; background: #08111d; transform-origin: center center; }
+#viewport { position: fixed; inset: 0; width: 100vw; height: 100vh; overflow: hidden; background: var(--pubg-dark); transform-origin: center center; }
 @media screen and (orientation: portrait) {
   #viewport { width: 100vh; height: 100vw; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
 }
 
-/* الخلفية العامة */
+/* ================= MAIN LOBBY ================= */
 #app {
   position: relative; width: 100%; height: 100%;
   background: url('./lobby.webp') center center / cover no-repeat;
 }
 #app::before {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.9) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 60%, rgba(0,0,0,0.95) 100%);
   z-index: 1;
 }
 
-/* ================= 1. الشمال (اليسار) ================= */
-.left-panel {
-  position: absolute; top: 20px; left: 20px; z-index: 10;
-  display: flex; flex-direction: column; gap: 15px;
+/* الدائرة المضيئة أسفل الشخصية (بدل القرص البيضاوي) */
+.char-glow {
+  position: absolute; bottom: 5%; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 100px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(253, 220, 27, 0.15) 0%, transparent 70%);
+  z-index: 2; pointer-events: none;
 }
-.player-profile {
-  background: rgba(0,0,0,0.6); border-radius: 8px;
-  padding: 5px 15px 5px 5px; display: flex; align-items: center; gap: 10px;
-  border: 1px solid var(--border);
-}
-.player-avatar {
-  width: 40px; height: 40px; background: #333; border-radius: 4px;
-  display: flex; justify-content: center; align-items: center; font-size: 20px;
-  border: 1px solid var(--gold);
-}
-.player-details { display: flex; flex-direction: column; }
-.player-name { font-size: 16px; font-weight: 900; margin: 0; }
-.player-level { font-size: 12px; color: var(--gold); font-weight: bold; margin: 0; }
 
-.start-btn-container {
-  position: absolute; bottom: 80px; left: 20px; z-index: 10;
-  display: flex; flex-direction: column; gap: 8px;
+/* --- Left Side (Player Info & START) --- */
+.left-side { position: absolute; top: 20px; left: 20px; z-index: 10; display: flex; flex-direction: column; gap: 15px; }
+.player-info-box {
+  background: var(--pubg-panel); border: 1px solid var(--pubg-border);
+  border-right: 4px solid var(--pubg-gold); padding: 10px 20px; border-radius: 4px;
+  display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
 }
-.map-preview-left {
-  background: rgba(0,0,0,0.7); padding: 8px 15px; border-radius: 4px;
-  border: 1px solid var(--border); display: flex; align-items: center; gap: 10px;
-  cursor: pointer;
-}
-.map-preview-left span { font-size: 14px; font-weight: bold; color: #fff; }
-.map-preview-left:hover { border-color: var(--gold); }
+.player-info-box .avatar { width: 50px; height: 50px; background: #333; border-radius: 4px; border: 1px solid var(--pubg-gold); display: flex; justify-content: center; align-items: center; font-size: 24px; }
+.player-info-box .details h2 { font-size: 20px; margin-bottom: 2px; font-weight: 900; }
+.player-info-box .details p { font-size: 13px; color: var(--pubg-gold); font-weight: bold; }
 
+.start-container { position: absolute; bottom: 90px; left: 20px; z-index: 10; }
+.map-preview-btn {
+  background: var(--pubg-panel); border: 1px solid var(--pubg-border); color: #fff;
+  padding: 10px 20px; border-radius: 4px; display: flex; align-items: center; gap: 10px;
+  cursor: pointer; font-weight: bold; margin-bottom: 5px; backdrop-filter: blur(5px);
+}
+.map-preview-btn:hover { background: rgba(255,255,255,0.1); }
 .big-start-btn {
-  width: 300px; height: 80px;
-  background: linear-gradient(180deg, #ffdc5e 0%, #d4a024 100%);
-  border: 2px solid #fff; border-radius: 8px;
-  color: #000; font-size: 36px; font-weight: 900; font-family: var(--font);
-  cursor: pointer;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.5);
-  display: flex; justify-content: center; align-items: center; gap: 15px;
+  width: 350px; height: 85px;
+  background: linear-gradient(180deg, var(--pubg-gold) 0%, #c29615 100%);
+  border: 2px solid #fff; border-radius: 6px; color: #000;
+  font-size: 40px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; gap: 15px;
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
   transition: transform 0.1s;
-  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
 }
-.big-start-btn:active { transform: scale(0.97); }
+.big-start-btn:active { transform: scale(0.96); }
 
-/* ================= 2. اليمين ================= */
-.right-panel {
-  position: absolute; top: 20px; right: 20px; z-index: 10;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 15px;
+/* --- Right Side (Currencies & Icons) --- */
+.right-side { position: absolute; top: 20px; right: 20px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 15px; }
+.currency-bar {
+  display: flex; gap: 15px; background: var(--pubg-panel);
+  border: 1px solid var(--pubg-border); padding: 8px 20px; border-radius: 30px;
+  font-weight: 900; font-size: 16px; backdrop-filter: blur(5px);
 }
-.currencies {
-  display: flex; gap: 10px; background: rgba(0,0,0,0.6);
-  padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border);
+.currency-item { display: flex; align-items: center; gap: 6px; }
+.top-icon-bar { display: flex; gap: 8px; }
+.top-icon-btn {
+  width: 50px; height: 50px; background: var(--pubg-panel); border: 1px solid var(--pubg-border);
+  border-radius: 6px; display: flex; justify-content: center; align-items: center; font-size: 24px;
+  cursor: pointer; position: relative; backdrop-filter: blur(5px); transition: 0.2s;
 }
-.currency-item { display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 14px; }
+.top-icon-btn:hover { border-color: var(--pubg-gold); background: rgba(253,220,27,0.1); }
+.badge { position: absolute; top: -5px; right: -5px; background: var(--pubg-red); color: #fff; font-size: 12px; font-weight: bold; padding: 2px 6px; border-radius: 10px; }
 
-.top-icons { display: flex; gap: 8px; }
-.icon-btn {
-  width: 45px; height: 45px; background: rgba(0,0,0,0.7);
-  border: 1px solid var(--border); border-radius: 4px;
-  display: flex; justify-content: center; align-items: center; font-size: 20px;
-  cursor: pointer; position: relative;
+/* --- Right Bottom (Mode & Map) --- */
+.right-bottom { position: absolute; bottom: 90px; right: 20px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.mode-selector { display: flex; background: var(--pubg-panel); border: 1px solid var(--pubg-border); border-radius: 6px; overflow: hidden; }
+.mode-selector div { padding: 8px 25px; font-weight: 900; font-size: 16px; cursor: pointer; color: #aaa; }
+.mode-selector div.active { background: var(--pubg-gold); color: #000; }
+.big-map-btn {
+  background: var(--pubg-panel); border: 1px solid var(--pubg-border);
+  padding: 15px 20px; border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; gap: 20px; min-width: 300px;
+  backdrop-filter: blur(5px); transition: 0.2s;
 }
-.icon-btn:hover { border-color: var(--gold); }
-.icon-badge {
-  position: absolute; top: -5px; right: -5px; background: red; color: white;
-  font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 10px;
-}
+.big-map-btn:hover { border-color: var(--pubg-gold); }
+.big-map-btn .icon { font-size: 40px; }
+.big-map-btn .info { flex: 1; text-align: right; }
+.big-map-btn .info h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+.big-map-btn .info p { font-size: 14px; color: var(--pubg-gold); }
 
-.bottom-right-controls {
-  position: absolute; bottom: 80px; right: 20px; z-index: 10;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
-}
-.mode-selector {
-  display: flex; background: rgba(0,0,0,0.7); border-radius: 4px; overflow: hidden; border: 1px solid var(--border);
-}
-.mode-selector div { padding: 5px 20px; font-size: 14px; font-weight: bold; cursor: pointer; }
-.mode-selector .active { background: var(--gold); color: #000; }
-.map-selector-btn {
-  background: rgba(0,0,0,0.7); border: 1px solid var(--border);
-  padding: 10px 15px; border-radius: 4px; cursor: pointer;
-  display: flex; align-items: center; gap: 15px; min-width: 250px;
-}
-.map-selector-btn .map-icon { font-size: 30px; }
-.map-selector-btn .map-info { display: flex; flex-direction: column; text-align: right; flex: 1; }
-.map-selector-btn .map-name { font-size: 16px; font-weight: bold; }
-.map-selector-btn .map-type { font-size: 12px; color: var(--gold); }
-
-/* ================= 3. الوسط (الشخصية) ================= */
-.char-stage {
-  position: absolute; inset: 0; z-index: 5;
-  display: flex; justify-content: center; align-items: center; pointer-events: none;
-}
-#threeCanvas { width: 100%; height: 100%; pointer-events: auto; touch-action: none; }
-.char-hint {
-  position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
-  background: rgba(0,0,0,0.7); color: #fff; padding: 5px 15px;
-  border-radius: 20px; font-size: 12px; pointer-events: none;
-}
-
-/* ================= 4. الشريط السفلي ================= */
+/* --- Bottom Nav --- */
 .bottom-nav {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  height: 70px; background: rgba(10, 15, 25, 0.95);
-  border-top: 1px solid var(--border);
-  display: flex; justify-content: center; align-items: center; gap: 10px;
-  z-index: 10;
+  position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+  background: rgba(8, 13, 21, 0.95); border-top: 1px solid var(--pubg-border);
+  display: flex; justify-content: center; align-items: center; gap: 10px; z-index: 10;
 }
-.nav-item {
+.nav-btn {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  color: #aaa; cursor: pointer; transition: 0.2s; padding: 5px 20px; height: 100%;
-  border-top: 3px solid transparent; font-size: 12px; font-weight: bold;
+  color: #888; font-size: 14px; font-weight: 900; cursor: pointer; width: 90px; height: 100%;
+  border-top: 3px solid transparent; transition: 0.2s;
 }
-.nav-item:hover, .nav-item.active { color: #fff; border-top-color: var(--gold); background: rgba(255,255,255,0.05); }
-.nav-item span { font-size: 20px; }
+.nav-btn:hover, .nav-btn.active { color: #fff; border-top-color: var(--pubg-gold); background: rgba(255,255,255,0.05); }
+.nav-btn span { font-size: 24px; }
 
-/* ================= واجهة اللعب (Battle HUD) ================= */
-#battle-hud {
-  position: absolute; inset: 0; z-index: 50;
-  background: rgba(0,0,0,0.4); display: none; flex-direction: column; justify-content: space-between;
-  pointer-events: none;
+/* --- 3D Character Stage --- */
+.char-stage { position: absolute; inset: 0; z-index: 5; display: flex; justify-content: center; align-items: center; pointer-events: none; }
+#threeCanvas { width: 100%; height: 100%; pointer-events: auto; touch-action: none; }
+.char-hint { position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 6px 20px; border-radius: 20px; font-size: 13px; pointer-events: none; border: 1px solid var(--pubg-border); }
+
+/* ================= INVENTORY (PUBG STYLE) ================= */
+#inventoryModal {
+  position: absolute; inset: 0; z-index: 100; background: #0b1219;
+  display: none; flex-direction: row; 
 }
-#battle-hud.active { display: flex; }
+#inventoryModal.active { display: flex; }
+.inv-left { flex: 1; position: relative; background: radial-gradient(circle at center, #1b2a3a, #0b1219); border-right: 1px solid var(--pubg-border); }
+#invCanvas { width: 100%; height: 100%; }
+.inv-right { width: 60%; display: flex; flex-direction: column; background: #0f1722; }
+.inv-header { padding: 15px 20px; border-bottom: 1px solid var(--pubg-border); display: flex; justify-content: space-between; align-items: center; }
+.inv-header h2 { color: var(--pubg-gold); font-size: 22px; }
+.inv-tabs { display: flex; gap: 5px; padding: 10px 20px; background: #0b1219; border-bottom: 1px solid var(--pubg-border); }
+.inv-tab { padding: 8px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 14px; color: #aaa; }
+.inv-tab.active { background: var(--pubg-gold); color: #000; }
+.inv-grid { flex: 1; padding: 20px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; align-content: start; }
+.inv-item {
+  background: #1a2738; border: 1px solid var(--pubg-border); border-radius: 6px;
+  padding: 10px; text-align: center; cursor: pointer; position: relative; transition: 0.2s;
+}
+.inv-item:hover { border-color: var(--pubg-gold); transform: translateY(-3px); }
+.inv-item.equipped { border: 2px solid var(--pubg-gold); box-shadow: 0 0 10px rgba(253,220,27,0.3); }
+.inv-item-icon { font-size: 40px; margin-bottom: 10px; }
+.inv-item-name { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.inv-item-rarity { font-size: 11px; color: var(--pubg-gold); margin-top: 5px; }
+
+/* ================= MODALS (Maps, Shop) ================= */
+.overlay { position: absolute; inset: 0; z-index: 200; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+.overlay.active { display: flex; }
+.modal-box { background: #111b29; border: 1px solid var(--pubg-border); border-radius: 8px; width: 90%; max-width: 900px; height: 80%; display: flex; flex-direction: column; }
+.modal-header { padding: 15px 20px; border-bottom: 1px solid var(--pubg-border); display: flex; justify-content: space-between; align-items: center; background: #0b1219; }
+.modal-header h2 { color: var(--pubg-gold); }
+.close-modal { background: none; border: none; color: #fff; font-size: 30px; cursor: pointer; }
+.modal-body { flex: 1; padding: 20px; overflow-y: auto; }
+.maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+.map-card { background: #1a2738; border: 1px solid var(--pubg-border); border-radius: 8px; padding: 20px; cursor: pointer; text-align: center; transition: 0.2s; }
+.map-card:hover { border-color: var(--pubg-gold); }
+.map-card.selected { border: 2px solid var(--pubg-gold); }
+.map-card h3 { font-size: 18px; margin: 10px 0; }
+.map-card p { font-size: 14px; color: #aaa; }
+.map-badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-top: 10px; }
+.bg-large { background: var(--pubg-red); }
+.bg-medium { background: var(--pubg-blue); }
+.bg-small { background: var(--pubg-green); }
+
+/* ================= BATTLE HUD (FIXED GLITCH) ================= */
+#battleHud {
+  position: absolute; inset: 0; z-index: 50; background: rgba(0,0,0,0.85);
+  display: none; flex-direction: column; justify-content: space-between; pointer-events: none;
+}
+#battleHud.active { display: flex; }
 .hud-top { display: flex; justify-content: space-between; padding: 20px; }
-.health-bar { width: 250px; height: 12px; background: #222; border: 1px solid #000; }
-.health-bar div { height: 100%; background: var(--green); width: 100%; }
-.hud-minimap { width: 150px; height: 150px; background: rgba(0,0,0,0.8); border: 2px solid #fff; }
-.hud-center-info {
+.hp-bar { width: 300px; height: 15px; background: #222; border: 1px solid #000; border-radius: 2px; overflow: hidden; }
+.hp-fill { height: 100%; background: var(--pubg-green); width: 100%; transition: width 0.3s; }
+.mini-map { width: 150px; height: 150px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23222"/><circle cx="50" cy="50" r="10" fill="%23fff"/></svg>') center/cover; border: 2px solid #fff; }
+.hud-center {
   position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-  background: rgba(0,0,0,0.85); padding: 30px; border-radius: 8px;
-  border: 1px solid var(--gold); text-align: center; pointer-events: auto;
+  background: rgba(10, 18, 28, 0.95); padding: 30px; border-radius: 10px; border: 1px solid var(--pubg-gold);
+  text-align: center; pointer-events: auto; box-shadow: 0 0 30px rgba(0,0,0,0.8);
 }
-.hud-timer { font-size: 50px; font-weight: 900; color: var(--gold); margin: 15px 0; }
-
-/* ================= النوافذ المنبثقة (Modals) ================= */
-.modal-overlay {
-  position: absolute; inset: 0; background: rgba(0,0,0,0.9); z-index: 100;
-  display: none; justify-content: center; align-items: center; padding: 20px;
-}
-.modal-overlay.active { display: flex; }
-.modal-content {
-  background: #111b29; width: 90%; max-width: 800px; height: 80%;
-  border: 1px solid var(--border); border-radius: 8px;
-  display: flex; flex-direction: column;
-}
-.modal-header {
-  padding: 15px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;
-}
-.modal-header h2 { margin: 0; color: var(--gold); }
-.close-btn { background: transparent; border: none; color: #fff; font-size: 30px; cursor: pointer; }
-.modal-body { padding: 20px; overflow-y: auto; flex: 1; }
-
-/* شبكة الخرائط */
-.maps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
-.map-card { background: #1a2738; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; cursor: pointer; text-align: center; transition: 0.2s;}
-.map-card:hover { border-color: var(--gold); transform: translateY(-5px); }
-.map-card.selected { border: 2px solid var(--gold); box-shadow: 0 0 20px rgba(253,220,27,0.3); }
-.map-card-icon { font-size: 45px; margin-bottom: 15px; }
-.map-card-name { font-size: 18px; font-weight: bold; margin-bottom: 10px; }
-.map-card-time { font-size: 14px; color: #aaa; }
-.map-badge { font-size: 12px; padding: 4px 10px; border-radius: 15px; display: inline-block; margin-top: 10px; font-weight: bold; }
-.badge-large { background: var(--red); }
-.badge-medium { background: var(--blue); }
-.badge-small { background: var(--green); }
+.hud-timer { font-size: 50px; font-weight: 900; color: var(--pubg-gold); margin: 15px 0; }
+.hud-btn { padding: 12px 25px; border-radius: 6px; font-weight: 900; font-size: 16px; cursor: pointer; border: none; margin: 0 5px; }
+.btn-add { background: var(--pubg-gold); color: #000; }
+.btn-exit { background: var(--pubg-red); color: #fff; }
 </style>
 
 <script type="importmap">
@@ -218,173 +208,246 @@ html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
 </head>
 <body>
 <div id="viewport">
+  
+  <!-- MAIN LOBBY -->
   <div id="app">
-    
-    <!-- 1. الشمال -->
-    <div class="left-panel">
-      <div class="player-profile">
-        <div class="player-avatar">👤</div>
-        <div class="player-details">
-          <p class="player-name" id="uiPlayerName">Mohamad Ahmed</p>
-          <p class="player-level">Lv. <span id="uiPlayerLevel">9</span></p>
+    <div class="char-glow"></div>
+
+    <!-- Left Side -->
+    <div class="left-side">
+      <div class="player-info-box">
+        <div class="avatar">👤</div>
+        <div class="details">
+          <h2>Mohamad Ahmed</h2>
+          <p>Lv. <span id="uiLvl">9</span> • <span id="uiRank">الغازي</span></p>
         </div>
       </div>
     </div>
 
-    <!-- 2. اليمين -->
-    <div class="right-panel">
-      <div class="currencies">
-        <div class="currency-item"><span>🪙</span> 71</div>
-        <div class="currency-item"><span>💎</span> UC 150</div>
-        <div class="currency-item"><span>🥈</span> 240</div>
-        <div class="currency-item"><span>🟡</span> BP <b id="uiBP">200</b></div>
-      </div>
-      <div class="top-icons">
-        <div class="icon-btn" onclick="openModal('shopModal')">🛒<div class="icon-badge">9</div></div>
-        <div class="icon-btn" onclick="openModal('cratesModal')">🎁</div>
-        <div class="icon-btn" onclick="openModal('inventoryModal')">🎒</div>
-        <div class="icon-btn">✉️</div>
-        <div class="icon-btn">⚙️</div>
-      </div>
-    </div>
-
-    <!-- 3. الوسط -->
-    <div class="char-stage">
-      <canvas id="threeCanvas"></canvas>
-      <div class="char-hint">↻ اسحب لتدوير الشخصية</div>
-    </div>
-
-    <!-- 4. الشمال تحت -->
-    <div class="start-btn-container">
-      <div class="map-preview-left" onclick="openModal('mapsModal')">
-        <span>🗺️</span>
-        <span id="leftMapName">Pharmacy Orientation</span>
+    <div class="start-container">
+      <div class="map-preview-btn" onclick="openModal('mapsModal')">
+        <span>🗺️</span> <span id="uiMapNameLeft">Pharmacy Orientation</span>
       </div>
       <button class="big-start-btn" onclick="startMatch()">
         START <span>▶</span>
       </button>
     </div>
 
-    <!-- 5. اليمين تحت -->
-    <div class="bottom-right-controls">
+    <!-- Right Side -->
+    <div class="right-side">
+      <div class="currency-bar">
+        <div class="currency-item"><span>🪙</span> 71</div>
+        <div class="currency-item"><span>💎</span> UC 150</div>
+        <div class="currency-item"><span>🥈</span> 240</div>
+        <div class="currency-item"><span>🟡</span> BP <span id="uiBP">200</span></div>
+      </div>
+      <div class="top-icon-bar">
+        <div class="top-icon-btn">⚙️</div>
+        <div class="top-icon-btn">✉️</div>
+        <div class="top-icon-btn" onclick="openInventory()">🎒</div>
+        <div class="top-icon-btn" onclick="openModal('shopModal')">🛒<div class="badge">9</div></div>
+        <div class="top-icon-btn" onclick="openModal('cratesModal')">🎁</div>
+      </div>
+    </div>
+
+    <!-- Right Bottom -->
+    <div class="right-bottom">
       <div class="mode-selector">
         <div class="active">TPP</div>
         <div>FPP</div>
       </div>
-      <div class="map-selector-btn" onclick="openModal('mapsModal')">
-        <div class="map-icon" id="rightMapIcon">💊</div>
-        <div class="map-info">
-          <div class="map-name" id="rightMapName">Pharmacy Orientation</div>
-          <div class="map-type" id="rightMapType">متوسطة • 45 دقيقة</div>
+      <div class="big-map-btn" onclick="openModal('mapsModal')">
+        <div class="icon" id="uiMapIconRight">💊</div>
+        <div class="info">
+          <h3 id="uiMapNameRight">Pharmacy Orientation</h3>
+          <p id="uiMapDescRight">متوسطة • 45 دقيقة</p>
         </div>
       </div>
     </div>
 
-    <!-- 6. الشريط السفلي -->
+    <!-- Bottom Nav -->
     <div class="bottom-nav">
-      <div class="nav-item" onclick="openModal('inventoryModal')"><span>🎒</span> المخزون</div>
-      <div class="nav-item" onclick="openModal('shopModal')"><span>🛒</span> المتجر</div>
-      <div class="nav-item" onclick="openModal('cratesModal')"><span>🎁</span> الصناديق</div>
-      <div class="nav-item" onclick="openModal('tasksModal')"><span>🏆</span> المهام</div>
-      <div class="nav-item" onclick="openModal('passModal')"><span>🎖️</span> الرويال باس</div>
-      <div class="nav-item"><span>🛡️</span> الكلان</div>
-      <div class="nav-item"><span>👤</span> الملف</div>
-      <div class="nav-item"><span>⚙️</span> الإعدادات</div>
+      <div class="nav-btn" onclick="openInventory()"><span>🎒</span> المخزون</div>
+      <div class="nav-btn" onclick="openModal('shopModal')"><span>🛒</span> المتجر</div>
+      <div class="nav-btn" onclick="openModal('cratesModal')"><span>🎁</span> الصناديق</div>
+      <div class="nav-btn"><span>🏆</span> المهام</div>
+      <div class="nav-btn"><span>🎖️</span> الرويال باس</div>
+      <div class="nav-btn"><span>🛡️</span> الكلان</div>
+      <div class="nav-btn"><span>👤</span> الملف</div>
+      <div class="nav-btn"><span>⚙️</span> الإعدادات</div>
     </div>
 
-    <!-- واجهة اللعب -->
-    <div id="battle-hud">
-      <div class="hud-top">
-        <div class="health-bar"><div id="hudHealth"></div></div>
-        <div class="hud-minimap">MINI MAP</div>
-      </div>
-      <div class="hud-center-info">
-        <h3 id="hudMapName" style="color: var(--gold); margin:0;">الخريطة</h3>
-        <div class="hud-timer" id="hudTimer">00:00</div>
-        <div style="font-size: 20px;">الصفحات: <b id="hudPages" style="color:var(--gold);">0</b></div>
-        <div style="display:flex; gap:15px; margin-top:20px; justify-content:center;">
-          <button style="padding:15px 30px; background:var(--gold); color:#000; border:none; border-radius:8px; font-weight:900; font-size:16px; cursor:pointer;" onclick="addPage()">+ صفحة</button>
-          <button style="padding:15px 30px; background:var(--red); color:#fff; border:none; border-radius:8px; font-weight:900; font-size:16px; cursor:pointer;" onclick="exitMatch()">انسحاب</button>
-        </div>
-      </div>
+    <!-- 3D Stage -->
+    <div class="char-stage">
+      <canvas id="threeCanvas"></canvas>
+      <div class="char-hint">↻ اسحب لتدوير الشخصية 3D</div>
     </div>
-
-    <!-- النوافذ -->
-    <div class="modal-overlay" id="mapsModal">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2>اختر المادة (الخريطة)</h2>
-          <button class="close-btn" onclick="closeModal('mapsModal')">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="maps-grid" id="mapsGridContainer"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-overlay" id="genericModal">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h2 id="genericModalTitle">عنوان</h2>
-          <button class="close-btn" onclick="closeModal('genericModal')">✕</button>
-        </div>
-        <div class="modal-body" id="genericModalBody"></div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- INVENTORY MODAL (PUBG STYLE) -->
+  <div id="inventoryModal">
+    <div class="inv-left">
+      <canvas id="invCanvas"></canvas>
+    </div>
+    <div class="inv-right">
+      <div class="inv-header">
+        <h2>🎒 المخزون (الخزانة)</h2>
+        <button class="close-modal" onclick="closeInventory()">✕</button>
+      </div>
+      <div class="inv-tabs" id="invTabs">
+        <!-- Tabs injected via JS -->
+      </div>
+      <div class="inv-grid" id="invGrid">
+        <!-- Items injected via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MAPS MODAL -->
+  <div class="overlay" id="mapsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>اختر المادة (الخريطة)</h2>
+        <button class="close-modal" onclick="closeModal('mapsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="maps-grid" id="mapsGridContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL (Shop/Crates) -->
+  <div class="overlay" id="genericModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="genericTitle">متجر</h2>
+        <button class="close-modal" onclick="closeModal('genericModal')">✕</button>
+      </div>
+      <div class="modal-body" id="genericBody"></div>
+    </div>
+  </div>
+
+  <!-- BATTLE HUD -->
+  <div id="battleHud">
+    <div class="hud-top">
+      <div class="hp-bar"><div class="hp-fill"></div></div>
+      <div class="mini-map"></div>
+    </div>
+    <div class="hud-center">
+      <h2 id="hudMapTitle" style="color:var(--pubg-gold); margin-bottom:10px;">الخريطة</h2>
+      <div class="hud-timer" id="hudTimer">00:00</div>
+      <p style="font-size:20px; margin-bottom:20px;">الصفحات المنجزة: <b id="hudPages" style="color:var(--pubg-gold); font-size:28px;">0</b></p>
+      <div>
+        <button class="hud-btn btn-add" onclick="addPage()">+ إنجاز صفحة</button>
+        <button class="hud-btn btn-exit" onclick="exitMatch()">انسحاب (-50)</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
 // ==========================================
-// 1. البيانات
+// 1. DATA & STATE
 // ==========================================
 const subjectsData = [
   { id: 'med_tech', name: 'Medical Technology', time: 90, icon: '🔬', type: 'large' },
-  { id: 'math', name: 'Mathematics', time: 25, icon: '📐', type: 'small' },
-  { id: 'it', name: 'Information Technology', time: 25, icon: '💻', type: 'small' },
+  { id: 'anatomy', name: 'Anatomy & Physiology', time: 60, icon: '🦴', type: 'large' },
   { id: 'social', name: 'Social Issues', time: 50, icon: '🌍', type: 'medium' },
   { id: 'problem', name: 'Problem Solving', time: 50, icon: '🧩', type: 'medium' },
   { id: 'org_chem', name: 'Pharm Organic Chemistry', time: 45, icon: '🧪', type: 'medium' },
   { id: 'orient', name: 'Pharmacy Orientation', time: 45, icon: '💊', type: 'medium' },
-  { id: 'anes', name: 'Anesthesia', time: 25, icon: '💉', type: 'small' },
-  { id: 'anatomy', name: 'Anatomy & Physiology', time: 60, icon: '🦴', type: 'large' },
-  { id: 'pharma', name: 'Pharmacology', time: 40, icon: '💊', type: 'medium' }
+  { id: 'pharma', name: 'Pharmacology', time: 40, icon: '💉', type: 'medium' },
+  { id: 'math', name: 'Mathematics', time: 25, icon: '📐', type: 'small' },
+  { id: 'it', name: 'Information Technology', time: 25, icon: '💻', type: 'small' },
+  { id: 'anes', name: 'Anesthesia', time: 25, icon: '🩺', type: 'small' }
 ];
 
-let gameState = {
+// نظام الخزانة (يمكنك إضافة المزيد من العناصر هنا)
+const inventoryData = {
+  outfits: [
+    { id: 'out_1', name: 'بدلة الشحن (الإفتراضي)', icon: '👖', rarity: 'عادي', owned: true },
+    { id: 'out_2', name: 'معطف الصيدلي الأبيض', icon: '🥼', rarity: 'نادر', owned: true },
+    { id: 'out_3', name: 'بدلة النخبة الذهبية', icon: '🕴️', rarity: 'أسطوري', owned: false, price: 800 }
+  ],
+  helmets: [
+    { id: 'hel_1', name: 'بدون خوذة', icon: '💇', rarity: 'عادي', owned: true },
+    { id: 'hel_2', name: 'خوذة المستوى 1', icon: '🪖', rarity: 'عادي', owned: true },
+    { id: 'hel_3', name: 'خوذة المستوى 3 (الغازي)', icon: '👑', rarity: 'أسطوري', owned: false, price: 1200 }
+  ],
+  bags: [
+    { id: 'bag_1', name: 'بدون حقيبة', icon: '🚫', rarity: 'عادي', owned: true },
+    { id: 'bag_2', name: 'حقيبة الكتب المستوى 2', icon: '🎒', rarity: 'نادر', owned: false, price: 500 }
+  ]
+};
+
+let state = {
   bp: 200,
-  selectedMapId: 'orient',
+  selectedMap: 'orient',
   isPlaying: false,
-  matchTime: 0,
-  matchPages: 0,
-  matchInterval: null,
-  ownedItems: [],
-  equippedItems: { outfit: 'default', head: 'none' }
+  time: 0,
+  pages: 0,
+  timerRef: null,
+  equipped: { outfit: 'out_1', helmet: 'hel_1', bag: 'bag_1' },
+  activeInvTab: 'outfits'
 };
 
 // ==========================================
-// 2. إدارة الواجهة
+// 2. AUDIO SYSTEM (Fixing Sound Issue)
+// ==========================================
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    
+    if (type === 'click') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.1);
+    } else if (type === 'start') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.3);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+    }
+  } catch(e) { console.log("Audio block by browser."); }
+}
+
+document.addEventListener('click', () => { if(!audioCtx) playSound('click'); }, { once: true });
+
+// ==========================================
+// 3. UI LOGIC & MAPS
 // ==========================================
 function initUI() {
+  document.getElementById('uiBP').innerText = state.bp;
   renderMapsGrid();
   updateSelectedMapUI();
-  document.getElementById('uiBP').innerText = gameState.bp;
 }
 
 function renderMapsGrid() {
   const container = document.getElementById('mapsGridContainer');
   container.innerHTML = '';
   subjectsData.forEach(map => {
-    let badgeClass = map.type === 'large' ? 'badge-large' : (map.type === 'medium' ? 'badge-medium' : 'badge-small');
+    let badgeClass = map.type === 'large' ? 'bg-large' : (map.type === 'medium' ? 'bg-medium' : 'bg-small');
     let typeText = map.type === 'large' ? 'كبرى (>50د)' : (map.type === 'medium' ? 'متوسطة (25-50د)' : 'صغرى (≤25د)');
+    
     const card = document.createElement('div');
-    card.className = `map-card ${gameState.selectedMapId === map.id ? 'selected' : ''}`;
+    card.className = `map-card ${state.selectedMap === map.id ? 'selected' : ''}`;
     card.onclick = () => selectMap(map.id);
     card.innerHTML = `
-      <div class="map-card-icon">${map.icon}</div>
-      <div class="map-card-name">${map.name}</div>
-      <div class="map-card-time">${map.time} دقيقة</div>
+      <div style="font-size:50px; margin-bottom:15px;">${map.icon}</div>
+      <h3>${map.name}</h3>
+      <p>${map.time} دقيقة</p>
       <div class="map-badge ${badgeClass}">${typeText}</div>
     `;
     container.appendChild(card);
@@ -392,170 +455,281 @@ function renderMapsGrid() {
 }
 
 function selectMap(id) {
-  gameState.selectedMapId = id;
+  state.selectedMap = id;
+  playSound('click');
   renderMapsGrid();
   updateSelectedMapUI();
   closeModal('mapsModal');
 }
 
 function updateSelectedMapUI() {
-  const map = subjectsData.find(m => m.id === gameState.selectedMapId);
+  const map = subjectsData.find(m => m.id === state.selectedMap);
   if (!map) return;
-  document.getElementById('leftMapName').innerText = map.name;
-  document.getElementById('rightMapIcon').innerText = map.icon;
-  document.getElementById('rightMapName').innerText = map.name;
+  document.getElementById('uiMapNameLeft').innerText = map.name;
+  document.getElementById('uiMapIconRight').innerText = map.icon;
+  document.getElementById('uiMapNameRight').innerText = map.name;
   let typeText = map.type === 'large' ? 'كبرى' : (map.type === 'medium' ? 'متوسطة' : 'صغرى');
-  document.getElementById('rightMapType').innerText = `${typeText} • ${map.time} دقيقة`;
+  document.getElementById('uiMapDescRight').innerText = `${typeText} • ${map.time} دقيقة`;
 }
 
 function openModal(id) {
-  if (id === 'mapsModal') {
-    document.getElementById('mapsModal').classList.add('active');
-    return;
-  }
-  const modal = document.getElementById('genericModal');
-  const title = document.getElementById('genericModalTitle');
-  const body = document.getElementById('genericModalBody');
-  
-  if (id === 'inventoryModal') {
-    title.innerText = '🎒 المخزون';
-    body.innerHTML = `<p style="text-align:center; font-size:18px;">ليس لديك عناصر في المخزون حالياً. اذهب للمتجر لشراء ملابس.</p>`;
-  } else if (id === 'shopModal') {
-    title.innerText = '🛒 المتجر';
-    body.innerHTML = `<div style="text-align:center; padding:20px;"><p>قميص طبي - 500 BP</p><button onclick="buyItem()" style="padding:10px 20px; background:var(--gold); border:none; border-radius:5px; cursor:pointer; font-weight:bold;">شراء</button></div>`;
+  playSound('click');
+  document.getElementById(id).classList.add('active');
+  if (id === 'shopModal') {
+    document.getElementById('genericTitle').innerText = '🛒 متجر ببجي';
+    document.getElementById('genericBody').innerHTML = `<p style="text-align:center;">قم بزيارة المخزون لشراء العناصر.</p>`;
   } else if (id === 'cratesModal') {
-    title.innerText = '🎁 الصناديق';
-    body.innerHTML = `<p style="text-align:center; font-size:18px;">لا توجد صناديق متاحة حالياً.</p>`;
-  } else if (id === 'tasksModal') {
-    title.innerText = '🏆 المهام';
-    body.innerHTML = `<p style="text-align:center; font-size:18px;">لا توجد مهام حالياً. أنجز صفحاتك في المعركة.</p>`;
-  } else if (id === 'passModal') {
-    title.innerText = '🎖️ الرويال باس';
-    body.innerHTML = `<p style="text-align:center; font-size:18px;">الموسم الأول قادم قريباً!</p>`;
+    document.getElementById('genericTitle').innerText = '🎁 الصناديق';
+    document.getElementById('genericBody').innerHTML = `<p style="text-align:center;">الصناديق متاحة في تحديثات المواسم.</p>`;
   }
-  modal.classList.add('active');
 }
-
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-function buyItem() {
-  if (gameState.bp >= 500) {
-    gameState.bp -= 500;
-    document.getElementById('uiBP').innerText = gameState.bp;
-    alert('تم شراء القميص بنجاح!');
-  } else { alert('رصيد BP غير كافٍ!'); }
-}
-
 // ==========================================
-// 3. نظام اللعب
+// 4. INVENTORY SYSTEM (PUBG STYLE)
 // ==========================================
-function startMatch() {
-  if (gameState.isPlaying) return;
-  const map = subjectsData.find(m => m.id === gameState.selectedMapId);
-  if (!map) return;
-
-  gameState.isPlaying = true;
-  gameState.matchTime = 0;
-  gameState.matchPages = 0;
-  
-  document.getElementById('app').style.filter = 'blur(5px) brightness(0.5)';
-  document.getElementById('battle-hud').classList.add('active');
-  
-  document.getElementById('hudMapName').innerText = map.name;
-  document.getElementById('hudPages').innerText = '0';
-  document.getElementById('hudTimer').innerText = '00:00';
-  
-  gameState.matchInterval = setInterval(() => {
-    gameState.matchTime++;
-    let m = Math.floor(gameState.matchTime / 60).toString().padStart(2, '0');
-    let s = (gameState.matchTime % 60).toString().padStart(2, '0');
-    document.getElementById('hudTimer').innerText = `${m}:${s}`;
-  }, 1000);
+function openInventory() {
+  playSound('click');
+  document.getElementById('inventoryModal').classList.add('active');
+  renderInvTabs();
+  renderInvGrid();
+  // تشغيل رندر الشخصية في المخزون
+  if (window.InvRenderer) window.InvRenderer.start();
 }
 
-function addPage() {
-  if (!gameState.isPlaying) return;
-  gameState.matchPages++;
-  document.getElementById('hudPages').innerText = gameState.matchPages;
+function closeInventory() {
+  document.getElementById('inventoryModal').classList.remove('active');
+  if (window.InvRenderer) window.InvRenderer.stop();
 }
 
-function exitMatch() {
-  if (!gameState.isPlaying) return;
-  clearInterval(gameState.matchInterval);
-  gameState.isPlaying = false;
-  gameState.bp = Math.max(0, gameState.bp - 50);
-  document.getElementById('uiBP').innerText = gameState.bp;
-  document.getElementById('battle-hud').classList.remove('active');
-  document.getElementById('app').style.filter = 'none';
-  alert('لقد انسحبت من المعركة! (-50 BP)');
+function renderInvTabs() {
+  const tabs = [
+    { id: 'outfits', name: 'ملابس', icon: '👕' },
+    { id: 'helmets', name: 'خوذ', icon: '🪖' },
+    { id: 'bags', name: 'شنط', icon: '🎒' }
+  ];
+  const container = document.getElementById('invTabs');
+  container.innerHTML = tabs.map(t => `
+    <div class="inv-tab ${state.activeInvTab === t.id ? 'active' : ''}" onclick="switchInvTab('${t.id}')">
+      ${t.icon} ${t.name}
+    </div>
+  `).join('');
+}
+
+function switchInvTab(tabId) {
+  state.activeInvTab = tabId;
+  playSound('click');
+  renderInvTabs();
+  renderInvGrid();
+}
+
+function renderInvGrid() {
+  const items = inventoryData[state.activeInvTab];
+  const container = document.getElementById('invGrid');
+  container.innerHTML = items.map(item => {
+    const isEquipped = state.equipped[state.activeInvTab.slice(0, -1)] === item.id; // outfits -> outfit
+    return `
+      <div class="inv-item ${isEquipped ? 'equipped' : ''}" onclick="handleItemClick('${item.id}')">
+        <div class="inv-item-icon">${item.icon}</div>
+        <div class="inv-item-name">${item.name}</div>
+        <div class="inv-item-rarity">${item.rarity}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function handleItemClick(id) {
+  playSound('click');
+  const type = state.activeInvTab.slice(0, -1); // outfits -> outfit
+  const item = inventoryData[state.activeInvTab].find(i => i.id === id);
+  
+  if (state.equipped[type] === id) {
+    // إذا كان ملبوساً، قم بخلعه (إرجاع الافتراضي)
+    state.equipped[type] = type === 'outfit' ? 'out_1' : (type === 'helmet' ? 'hel_1' : 'bag_1');
+  } else {
+    // إذا لم يكن ملبوساً، قم بتجهيزه
+    if (item.owned) {
+      state.equipped[type] = id;
+    } else {
+      if (state.bp >= item.price) {
+        state.bp -= item.price;
+        item.owned = true;
+        state.equipped[type] = id;
+        document.getElementById('uiBP').innerText = state.bp;
+      } else {
+        alert('رصيد BP غير كافٍ!');
+        return;
+      }
+    }
+  }
+  
+  renderInvGrid();
+  if (window.InvRenderer) window.InvRenderer.updateAppearance(state.equipped);
 }
 
 initUI();
 </script>
 
-<!-- محرك 3D -->
+<!-- ========================================== -->
+<!-- 5. THREE.JS ENGINE (LOBBY & INVENTORY)     -->
+<!-- ========================================== -->
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const canvas = document.getElementById('threeCanvas');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-camera.position.set(0, 1.5, 4.5);
-camera.lookAt(0, 1, 0);
+// ==========================================
+// A. LOBBY 3D ENGINE
+// ==========================================
+const lobbyCanvas = document.getElementById('threeCanvas');
+const lobbyScene = new THREE.Scene();
+const lobbyCamera = new THREE.PerspectiveCamera(45, lobbyCanvas.clientWidth / lobbyCanvas.clientHeight, 0.1, 1000);
+// إعداد الكاميرا لترى الشخصية كاملة (تم تعديل المسافة)
+lobbyCamera.position.set(0, 1.2, 5.5); 
+lobbyCamera.lookAt(0, 1, 0);
 
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.shadowMap.enabled = true;
+const lobbyRenderer = new THREE.WebGLRenderer({ canvas: lobbyCanvas, alpha: true, antialias: true });
+lobbyRenderer.setSize(lobbyCanvas.clientWidth, lobbyCanvas.clientHeight);
+lobbyRenderer.setPixelRatio(window.devicePixelRatio);
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
-scene.add(ambientLight);
-const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+lobbyScene.add(ambientLight);
+const dirLight = new THREE.DirectionalLight(0xffffff, 2);
 dirLight.position.set(5, 10, 5);
-dirLight.castShadow = true;
-scene.add(dirLight);
+lobbyScene.add(dirLight);
 
-const platformGeo = new THREE.CylinderGeometry(1.5, 1.5, 0.1, 32);
-const platformMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5, metalness: 0.8 });
-const platform = new THREE.Mesh(platformGeo, platformMat);
-platform.position.y = -0.05;
-scene.add(platform);
+const lobbyControls = new OrbitControls(lobbyCamera, lobbyCanvas);
+lobbyControls.target.set(0, 1, 0);
+lobbyControls.enablePan = false;
+lobbyControls.enableZoom = false;
 
+let mainAvatar = null;
 const loader = new GLTFLoader();
 loader.load('./character.glb', (gltf) => {
-    const avatarModel = gltf.scene;
-    avatarModel.position.y = 0;
-    avatarModel.scale.set(1.5, 1.5, 1.5); 
-    avatarModel.rotation.y = Math.PI;
-    avatarModel.traverse((node) => { if (node.isMesh) node.castShadow = true; });
-    scene.add(avatarModel);
-}, undefined, (error) => {
-    const boxGeo = new THREE.BoxGeometry(0.8, 1.8, 0.5);
-    const boxMat = new THREE.MeshStandardMaterial({ color: 0x3498db });
-    const box = new THREE.Mesh(boxGeo, boxMat);
-    box.position.y = 0.9;
-    scene.add(box);
+    mainAvatar = gltf.scene;
+    mainAvatar.position.y = 0;
+    mainAvatar.scale.set(1.5, 1.5, 1.5); // تعديل الحجم إذا لزم الأمر
+    mainAvatar.rotation.y = Math.PI; 
+    lobbyScene.add(mainAvatar);
+}, undefined, (err) => {
+    console.log('Fallback to box model');
+    const box = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial({color: 0x3498db}));
+    box.position.y = 1;
+    lobbyScene.add(box);
+    mainAvatar = box;
 });
 
-const controls = new OrbitControls(camera, canvas);
-controls.target.set(0, 1, 0);
-controls.enablePan = false;
-controls.enableZoom = false;
-
-function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
+function lobbyAnimate() {
+    requestAnimationFrame(lobbyAnimate);
+    lobbyControls.update();
+    lobbyRenderer.render(lobbyScene, lobbyCamera);
 }
-animate();
+lobbyAnimate();
 
 window.addEventListener('resize', () => {
-    camera.aspect = canvas.clientWidth / canvas.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    lobbyCamera.aspect = lobbyCanvas.clientWidth / lobbyCanvas.clientHeight;
+    lobbyCamera.updateProjectionMatrix();
+    lobbyRenderer.setSize(lobbyCanvas.clientWidth, lobbyCanvas.clientHeight);
+});
+
+// ==========================================
+// B. INVENTORY 3D ENGINE
+// ==========================================
+const invCanvas = document.getElementById('invCanvas');
+const invScene = new THREE.Scene();
+const invCamera = new THREE.PerspectiveCamera(45, invCanvas.clientWidth / invCanvas.clientHeight, 0.1, 1000);
+invCamera.position.set(0, 1.2, 5.5);
+invCamera.lookAt(0, 1, 0);
+
+const invRenderer = new THREE.WebGLRenderer({ canvas: invCanvas, alpha: true, antialias: true });
+invRenderer.setSize(invCanvas.clientWidth, invCanvas.clientHeight);
+invRenderer.setPixelRatio(window.devicePixelRatio);
+
+invScene.add(new THREE.AmbientLight(0xffffff, 1.5));
+const invDirLight = new THREE.DirectionalLight(0xffffff, 2);
+invDirLight.position.set(5, 10, 5);
+invScene.add(invDirLight);
+
+const invControls = new OrbitControls(invCamera, invCanvas);
+invControls.target.set(0, 1, 0);
+invControls.enablePan = false;
+invControls.enableZoom = false;
+
+let invAvatar = null;
+// Attachments groups for modular items
+let headGroup = new THREE.Group();
+let backGroup = new THREE.Group();
+
+loader.load('./character.glb', (gltf) => {
+    invAvatar = gltf.scene;
+    invAvatar.position.y = 0;
+    invAvatar.scale.set(1.5, 1.5, 1.5);
+    invAvatar.rotation.y = Math.PI;
+    
+    // ربط المجموعات بالشخصية
+    invAvatar.add(headGroup);
+    invAvatar.add(backGroup);
+    
+    invScene.add(invAvatar);
+}, undefined, (err) => {
+    invAvatar = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), new THREE.MeshStandardMaterial({color: 0x3498db}));
+    invAvatar.position.y = 1;
+    invScene.add(invAvatar);
+});
+
+let isInvRunning = false;
+function invAnimate() {
+    if (!isInvRunning) return;
+    requestAnimationFrame(invAnimate);
+    invControls.update();
+    invRenderer.render(invScene, invCamera);
+}
+
+// هذا هو النظام الذي يضيف الخوذ والشنط فوق الشخصية
+function updateAppearance(equipped) {
+    if (!invAvatar) return;
+    
+    // مسح العناصر القديمة
+    headGroup.clear();
+    backGroup.clear();
+    
+    // إضافة الخوذة (مثال برمجي: إضافة كرة فوق الرأس)
+    if (equipped.helmet === 'hel_2') {
+        const helmetGeo = new THREE.SphereGeometry(0.3, 16, 16);
+        const helmetMat = new THREE.MeshStandardMaterial({ color: 0x555555, metalness: 0.8 });
+        const helmet = new THREE.Mesh(helmetGeo, helmetMat);
+        helmet.position.set(0, 2.2, 0); // تعديل الموقع حسب حجم الموديل
+        headGroup.add(helmet);
+    } else if (equipped.helmet === 'hel_3') {
+        const helmetGeo = new THREE.ConeGeometry(0.4, 0.4, 4);
+        const helmetMat = new THREE.MeshStandardMaterial({ color: 0xFDDC1B, metalness: 1 });
+        const helmet = new THREE.Mesh(helmetGeo, helmetMat);
+        helmet.position.set(0, 2.3, 0);
+        headGroup.add(helmet);
+    }
+
+    // إضافة الحقيبة (مثال برمجي: إضافة صندوق خلف الظهر)
+    if (equipped.bag === 'bag_2') {
+        const bagGeo = new THREE.BoxGeometry(0.6, 0.8, 0.3);
+        const bagMat = new THREE.MeshStandardMaterial({ color: 0x2ecc71 });
+        const bag = new THREE.Mesh(bagGeo, bagMat);
+        bag.position.set(0, 1.2, 0.3);
+        backGroup.add(bag);
+    }
+}
+
+window.InvRenderer = {
+    start: () => { isInvRunning = true; invAnimate(); },
+    stop: () => { isInvRunning = false; },
+    updateAppearance: updateAppearance
+};
+
+// تحديث حجم الكانفس عند تغيير الحجم
+window.addEventListener('resize', () => {
+    invCamera.aspect = invCanvas.clientWidth / invCanvas.clientHeight;
+    invCamera.updateProjectionMatrix();
+    invRenderer.setSize(invCanvas.clientWidth, invCanvas.clientHeight);
 });
 </script>
 </body>
-            </html>
+</html>
