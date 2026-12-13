@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Study Battlegrounds - PUBG UI</title>
+    <title>Study Battlegrounds</title>
     <style>
         :root {
-            --pubg-yellow: #f2a900;
-            --pubg-yellow-dark: #c98600;
-            --pubg-dark: rgba(14, 18, 26, 0.85);
-            --pubg-panel: rgba(20, 26, 38, 0.78);
-            --pubg-border: rgba(255, 255, 255, 0.15);
-            --pubg-gold-border: rgba(242, 169, 0, 0.6);
-            --mythic-red: #d92b4b;
-            --legendary-pink: #d4389c;
-            --epic-purple: #8e44ad;
+            --gold: #c59e52;
+            --gold-bright: #e5be6b;
+            --gold-dark: #8e5a11;
+            --panel-bg: rgba(13, 18, 28, 0.84);
+            --glass-bg: rgba(16, 22, 34, 0.76);
+            --border-light: rgba(255, 255, 255, 0.16);
+            --border-gold: rgba(197, 158, 82, 0.65);
+            --mythic: #c92a42;
+            --legendary: #c2369c;
+            --epic: #7b3fe4;
+            --rare: #2563eb;
         }
 
         * {
@@ -26,939 +28,954 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body, html {
-            width: 100vw;
-            height: 100vh;
+        html, body {
+            width: 100%;
+            height: 100%;
             overflow: hidden;
-            background-color: #090c10;
+            background: #070a0f;
             color: #fff;
         }
 
-        /* =========================================
-           1. شاشة اللوبي الرئيسية (مطابقة للصورة 2)
-           ========================================= */
-        .lobby-container {
-            width: 100%;
-            height: 100%;
+        .svg-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .svg-icon-lg {
+            width: 34px;
+            height: 34px;
+        }
+
+        /* =========================================================
+           1. اللوبي الأساسي (مطابق لصورتك مع الحفاظ على كل الأنظمة)
+           ========================================================= */
+        .lobby-screen {
+            width: 100vw;
+            height: 100vh;
             background: url('lobby.webp') no-repeat center center;
             background-size: cover;
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
         }
 
-        /* تظليل خفيف للأطراف لإبراز الأيقونات مثل ببجي */
-        .lobby-vignette {
+        .lobby-overlay-tint {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.35) 0%,
+                rgba(0, 0, 0, 0.12) 45%,
+                rgba(0, 0, 0, 0.62) 100%
+            );
             pointer-events: none;
             z-index: 1;
         }
 
-        /* --- الشريط العلوي --- */
-        .top-hud {
-            position: relative;
-            z-index: 10;
+        /* الشريط العلوي */
+        .top-bar {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            padding: 12px 18px;
-            direction: ltr; /* لترتيب العناصر تماماً مثل ببجي: البروفايل يسار والعملات يمين */
-        }
-
-        /* القسم العلوي الأيسر: البروفايل + الفعاليات */
-        .top-left-cluster {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .profile-widget {
-            display: flex;
-            align-items: center;
-            background: linear-gradient(90deg, rgba(15, 20, 30, 0.9) 0%, rgba(15, 20, 30, 0.4) 100%);
-            border-left: 3px solid var(--pubg-yellow);
-            padding: 4px 14px 4px 6px;
-            border-radius: 3px;
-            gap: 10px;
-            cursor: pointer;
-        }
-
-        .avatar-frame {
-            width: 42px;
-            height: 42px;
-            border: 2px solid var(--pubg-yellow);
-            background: #1e2736;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            position: relative;
-        }
-
-        .lv-tag {
-            position: absolute;
-            bottom: -4px;
-            right: -4px;
-            background: var(--pubg-yellow);
-            color: #000;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 0 4px;
-            border-radius: 2px;
-        }
-
-        .player-meta {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .player-name {
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .xp-bar-wrap {
-            width: 110px;
-            height: 4px;
-            background: rgba(255,255,255,0.2);
-            margin-top: 4px;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .xp-fill {
-            width: 45%;
-            height: 100%;
-            background: var(--pubg-yellow);
-        }
-
-        /* أزرار الدعوة والفعاليات تحت البروفايل */
-        .left-mini-actions {
-            display: flex;
-            gap: 6px;
-        }
-
-        .mini-badge-btn {
-            background: var(--pubg-dark);
-            border: 1px solid var(--pubg-border);
-            padding: 4px 10px;
-            font-size: 11px;
-            border-radius: 3px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-        }
-
-        /* القسم العلوي الأيمن: العملات + زر الرويال باس + المتجر */
-        .top-right-cluster {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 8px;
-        }
-
-        .currencies-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(10, 14, 22, 0.75);
-            padding: 4px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--pubg-border);
-        }
-
-        .currency-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .plus-btn {
-            background: var(--pubg-yellow);
-            color: #000;
-            width: 14px;
-            height: 14px;
-            border-radius: 2px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 900;
-        }
-
-        /* صف أزرار RP والصناديق والمتجر أسفل العملات */
-        .top-right-menus {
-            display: flex;
-            gap: 6px;
-        }
-
-        .rp-banner-btn {
-            background: linear-gradient(135deg, #f2a900 0%, #b86b00 100%);
-            color: #000;
-            font-weight: 900;
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 13px;
-            border: 1px solid #fff3c4;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 10px rgba(242, 169, 0, 0.4);
-        }
-
-        .square-icon-btn {
-            background: var(--pubg-dark);
-            border: 1px solid var(--pubg-border);
-            width: 38px;
-            height: 36px;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            cursor: pointer;
-            color: #eee;
-        }
-        .square-icon-btn:hover { border-color: var(--pubg-yellow); }
-
-        /* --- المنطقة الوسطى (تدوير الشخصية) --- */
-        .character-touch-area {
-            position: absolute;
-            top: 15%;
-            left: 30%;
-            width: 40%;
-            height: 70%;
-            z-index: 2;
-            cursor: grab;
-        }
-
-        /* --- الشريط السفلي (مطابق لببجي: START يسار، القوائم يمين) --- */
-        .bottom-hud {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            padding: 12px 18px;
+            padding: 0 22px;
+            z-index: 20;
             direction: ltr;
-            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
         }
 
-        /* مجموعة البدء والخريطة (أسفل اليسار) */
-        .start-cluster {
+        .top-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
-            width: 210px;
+            gap: 8px;
         }
 
-        .map-selector-box {
-            background: rgba(16, 22, 34, 0.88);
-            border: 1px solid var(--pubg-border);
-            border-left: 3px solid #3498db;
-            padding: 6px 10px;
-            border-radius: 3px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .top-group.right-align {
+            align-items: flex-end;
         }
 
-        .map-title {
-            font-size: 12px;
+        .user-info {
+            background: rgba(12, 15, 20, 0.72);
+            backdrop-filter: blur(6px);
+            padding: 9px 18px;
+            border-radius: 5px;
+            border: 1px solid var(--border-gold);
             font-weight: bold;
-            color: #fff;
-        }
-        .map-sub {
-            font-size: 10px;
-            color: #aaa;
-        }
-
-        .pubg-start-btn {
-            background: linear-gradient(180deg, #ffbe1a 0%, #d98a00 100%);
-            border: 1px solid #ffe082;
-            color: #111;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            padding: 12px 0;
-            border-radius: 4px;
-            cursor: pointer;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(242, 169, 0, 0.45);
-            transition: transform 0.1s;
-        }
-        .pubg-start-btn:active { transform: scale(0.97); }
-
-        /* شريط القوائم السفلية (أسفل اليمين: الموسم - الورشة - المهام - المخزون) */
-        .bottom-right-nav {
+            font-size: 14px;
             display: flex;
             align-items: center;
-            gap: 4px;
-            background: rgba(12, 16, 24, 0.85);
-            border: 1px solid var(--pubg-border);
-            padding: 4px 8px;
-            border-radius: 4px;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
         }
 
-        .nav-tab-item {
-            padding: 8px 16px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #d0d7de;
+        .top-shortcuts {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mini-pill-btn {
+            background: rgba(14, 19, 28, 0.78);
+            border: 1px solid var(--border-light);
+            color: #f3f4f6;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
-            border-right: 1px solid rgba(255,255,255,0.1);
             display: flex;
             align-items: center;
             gap: 6px;
             transition: 0.2s;
         }
-        .nav-tab-item:last-child { border-right: none; }
-        .nav-tab-item:hover { color: var(--pubg-yellow); background: rgba(255,255,255,0.05); }
 
-        /* =========================================
-           2. شاشة المخزون (مطابقة للصورة 3 تماماً)
-           ========================================= */
-        .fullscreen-modal {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            display: none;
-            direction: ltr;
-        }
-        .fullscreen-modal.active { display: flex; }
-
-        /* خلفية شفافة تظهر الشخصية في اليسار */
-        .inv-layout {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            background: linear-gradient(90deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.4) 45%, rgba(12, 16, 24, 0.92) 50%);
+        .mini-pill-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-bright);
         }
 
-        /* النصف الأيسر: مساحة عرض الشخصية + أزرار اليمين الصغيرة */
-        .inv-left-stage {
-            width: 50%;
-            height: 100%;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 15px;
-        }
-
-        .inv-back-btn {
-            background: rgba(0,0,0,0.6);
-            border: 1px solid var(--pubg-border);
-            color: #fff;
-            padding: 6px 16px;
-            border-radius: 3px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            width: fit-content;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* أزرار التبديل السريع بجانب الشخصية (مثل الصورة 3) */
-        .character-side-presets {
+        /* زر START في المنتصف مثل الصورة المرفقة */
+        .center-launch-box {
             position: absolute;
-            right: 15px;
-            top: 20%;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
             display: flex;
             flex-direction: column;
+            align-items: center;
             gap: 8px;
         }
 
-        .preset-slot {
-            width: 38px;
-            height: 38px;
-            background: rgba(15, 20, 30, 0.8);
-            border: 1px solid var(--pubg-border);
+        .start-btn {
+            background: linear-gradient(to bottom, #6d260b, #3a1103);
+            color: #fff;
+            border: 1px solid rgba(197, 158, 82, 0.55);
+            min-width: 290px;
+            padding: 14px 56px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
             border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .start-btn:hover {
+            border-color: var(--gold-bright);
+            transform: scale(1.02);
+        }
+
+        .start-btn:active {
+            transform: scale(0.98);
+        }
+
+        .mode-chip {
+            background: rgba(12, 16, 24, 0.78);
+            border: 1px solid var(--border-light);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #e5e7eb;
+            cursor: pointer;
+        }
+
+        /* الشريط السفلي (المخزون + المتجر + أزرار الأنظمة الإضافية) */
+        .bottom-nav {
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 20;
+        }
+
+        .primary-bottom-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to bottom, #85530d, #593505);
+            color: #fff;
+            min-width: 175px;
+            padding: 11px 28px;
+            border-radius: 4px;
+            border: 1px solid rgba(197, 158, 82, 0.45);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
-            cursor: pointer;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: 0.2s;
         }
-        .preset-slot.active { border-color: var(--pubg-yellow); box-shadow: 0 0 8px rgba(242,169,0,0.4); }
 
-        /* النصف الأيمن: شبكة الملابس والأيقونات الجانبية (مطابق للصورة 3) */
-        .inv-right-panel {
-            width: 50%;
-            height: 100%;
-            background: rgba(14, 19, 28, 0.88);
-            backdrop-filter: blur(8px);
-            border-left: 1px solid var(--pubg-border);
+        .nav-btn:hover {
+            background: linear-gradient(to bottom, #a36813, #6d4107);
+            border-color: var(--gold-bright);
+        }
+
+        .secondary-bottom-row {
             display: flex;
-            flex-direction: column;
+            gap: 8px;
+            background: rgba(10, 14, 22, 0.8);
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
         }
 
-        /* شريط العملات العلوي داخل المخزون */
-        .inv-top-bar {
+        .sub-nav-tab {
+            background: transparent;
+            color: #d1d5db;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sub-nav-tab:hover {
+            background: rgba(197, 158, 82, 0.18);
+            color: var(--gold-bright);
+        }
+
+        /* =========================================================
+           2. الخزانة / المخزون (شفافة، زجاجية، مقسمة شخصية + شبكة)
+           ========================================================= */
+        .inventory-overlay {
+            position: fixed;
+            top: 8%;
+            left: 8%;
+            width: 84%;
+            height: 84%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+        }
+
+        .inventory-overlay.active {
+            display: flex;
+        }
+
+        .inv-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 15px;
-            border-bottom: 1px solid var(--pubg-border);
-            background: rgba(0,0,0,0.3);
+            padding: 14px 22px;
+            border-bottom: 1px solid var(--border-light);
+            background: rgba(0, 0, 0, 0.28);
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 19px;
         }
 
-        .inv-main-tabs {
+        .close-btn {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            font-size: 20px;
+            width: 34px;
+            height: 34px;
             display: flex;
-            gap: 10px;
-        }
-        .inv-main-tab {
-            padding: 5px 18px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 3px;
-            font-size: 13px;
-            font-weight: bold;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
         }
-        .inv-main-tab.active {
-            background: var(--pubg-yellow);
-            color: #000;
+
+        .close-btn:hover {
+            background: rgba(220, 38, 38, 0.35);
+            border-color: #f87171;
         }
 
-        /* محتوى المخزون: الشبكة + شريط الفئات الرأسي أقصى اليمين */
-        .inv-body-split {
+        .inv-content {
             display: flex;
             flex: 1;
             overflow: hidden;
         }
 
-        /* شبكة العناصر (3 أعمدة مثل ببجي) */
-        .inv-grid-container {
+        .inv-character-view {
             flex: 1;
-            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px;
+            border-left: 1px solid var(--border-light);
+            background: linear-gradient(to top, rgba(197, 158, 82, 0.16), transparent);
+            position: relative;
+        }
+
+        .char-stage-card {
+            width: 100%;
+            max-width: 280px;
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(10, 15, 24, 0.65);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .inv-grid-view {
+            flex: 2;
+            padding: 18px 22px;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inv-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e5e7eb;
+            padding: 8px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        .tab.active {
+            background: var(--gold-dark);
+            color: #fff;
+            font-weight: bold;
+            border-color: var(--gold);
+        }
+
+        .items-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            align-content: start;
+            gap: 14px;
         }
 
-        .pubg-item-box {
-            aspect-ratio: 1 / 1.15;
-            background: linear-gradient(180deg, rgba(40,45,55,0.7) 0%, rgba(20,24,32,0.9) 100%);
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 4px;
-            position: relative;
+        .item-card {
+            background: rgba(12, 16, 24, 0.72);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            min-height: 118px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
-            cursor: pointer;
-            padding: 6px;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
             text-align: center;
-            transition: 0.15s;
-        }
-
-        /* ألوان الندرة في ببجي (أحمر مثك، وردي، بنفسجي) */
-        .rarity-mythic {
-            background: linear-gradient(180deg, rgba(217, 43, 75, 0.45) 0%, rgba(60, 12, 22, 0.9) 100%);
-            border-bottom: 3px solid var(--mythic-red);
-        }
-        .rarity-legendary {
-            background: linear-gradient(180deg, rgba(212, 56, 156, 0.4) 0%, rgba(55, 15, 42, 0.9) 100%);
-            border-bottom: 3px solid var(--legendary-pink);
-        }
-        .rarity-epic {
-            background: linear-gradient(180deg, rgba(142, 68, 173, 0.4) 0%, rgba(38, 18, 48, 0.9) 100%);
-            border-bottom: 3px solid var(--epic-purple);
-        }
-
-        .pubg-item-box.equipped {
-            border: 2px solid var(--pubg-yellow);
-            box-shadow: inset 0 0 12px rgba(242, 169, 0, 0.35);
-        }
-
-        .equipped-check {
-            position: absolute;
-            top: 4px;
-            right: 4px;
-            background: var(--pubg-yellow);
-            color: #000;
-            font-size: 10px;
-            font-weight: bold;
-            padding: 1px 4px;
-            border-radius: 2px;
-            display: none;
-        }
-        .pubg-item-box.equipped .equipped-check { display: block; }
-
-        .item-emoji { font-size: 32px; margin-bottom: 6px; }
-        .item-label { font-size: 11px; font-weight: 600; color: #eee; line-height: 1.2; }
-
-        /* شريط الفئات العمودي أقصى اليمين (ملابس، خوذة، حقيبة، أسلحة، مركبات) */
-        .inv-category-sidebar {
-            width: 52px;
-            background: rgba(8, 11, 16, 0.95);
-            border-left: 1px solid var(--pubg-border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 10px;
-            gap: 12px;
-        }
-
-        .cat-icon-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #888;
             cursor: pointer;
             transition: 0.2s;
         }
-        .cat-icon-btn.active {
-            background: rgba(242, 169, 0, 0.2);
-            color: var(--pubg-yellow);
-            border-right: 3px solid var(--pubg-yellow);
+
+        .item-card:hover {
+            border-color: var(--gold);
+            background: rgba(197, 158, 82, 0.16);
         }
 
-        /* =========================================
-           3. نافذة الرويال باس والموسم والمهام (Overlay)
-           ========================================= */
-        .subpage-window {
+        .item-card.active-item {
+            border-color: var(--gold);
+            box-shadow: 0 0 12px rgba(197, 158, 82, 0.45);
+        }
+
+        .rarity-mythic { border-bottom: 3px solid var(--mythic); }
+        .rarity-legendary { border-bottom: 3px solid var(--legendary); }
+        .rarity-epic { border-bottom: 3px solid var(--epic); }
+        .rarity-rare { border-bottom: 3px solid var(--rare); }
+
+        /* =========================================================
+           3. نوافذ الأنظمة الإضافية (المتجر، الرويال باس، المهام، الموسم، جلسة المذاكرة)
+           ========================================================= */
+        .modal-panel {
             position: fixed;
-            inset: 5%;
-            background: rgba(13, 18, 28, 0.95);
-            border: 1px solid var(--pubg-gold-border);
-            border-radius: 6px;
-            z-index: 200;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-gold);
+            border-radius: 14px;
             display: none;
             flex-direction: column;
-            direction: rtl;
-            box-shadow: 0 0 40px rgba(0,0,0,0.9);
-        }
-        .subpage-window.active { display: flex; }
-
-        .window-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 20px;
-            background: linear-gradient(90deg, rgba(242,169,0,0.2) 0%, transparent 100%);
-            border-bottom: 1px solid var(--pubg-border);
+            z-index: 1100;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.88);
+            overflow: hidden;
         }
 
-        .window-title { font-size: 18px; font-weight: 800; color: var(--pubg-yellow); }
-        .close-x { font-size: 22px; cursor: pointer; color: #ccc; padding: 0 8px; }
-
-        /* مسار الرويال باس الأفقي */
-        .rp-track {
+        .modal-panel.active {
             display: flex;
-            gap: 12px;
+        }
+
+        .modal-body {
             padding: 20px;
-            overflow-x: auto;
-            flex: 1;
-            align-items: center;
-        }
-
-        .rp-tier-card {
-            min-width: 130px;
-            height: 220px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--pubg-border);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 10px;
-            text-align: center;
-        }
-        .rp-level-badge {
-            background: var(--pubg-yellow);
-            color: #000;
-            font-weight: 900;
-            padding: 2px 8px;
-            border-radius: 3px;
-            font-size: 12px;
-        }
-
-        /* قائمة المهام الدراسية */
-        .missions-list {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
             overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
-        .mission-row {
+
+        .card-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255,255,255,0.06);
-            padding: 12px 16px;
-            border-radius: 4px;
-            border-right: 4px solid var(--pubg-yellow);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-light);
+            padding: 14px 18px;
+            border-radius: 8px;
+            gap: 12px;
         }
-        .claim-btn {
-            background: var(--pubg-yellow);
-            color: #000;
+
+        .action-gold-btn {
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+            color: #fff;
             border: none;
-            padding: 6px 16px;
+            padding: 8px 18px;
+            border-radius: 6px;
             font-weight: bold;
-            border-radius: 3px;
             cursor: pointer;
+        }
+
+        .action-gold-btn:disabled {
+            background: #374151;
+            color: #9ca3af;
+            cursor: default;
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold-bright);
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        @media (max-width: 768px) {
+            .inventory-overlay, .modal-panel {
+                top: 4%;
+                left: 4%;
+                width: 92%;
+                height: 92%;
+            }
+            .inv-content {
+                flex-direction: column;
+            }
+            .inv-character-view {
+                flex: none;
+                height: 28%;
+                border-left: none;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .start-btn {
+                min-width: 220px;
+                padding: 12px 36px;
+                font-size: 20px;
+            }
+            .nav-btn {
+                min-width: 135px;
+                padding: 9px 18px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- ==========================================
-         1. واجهة اللوبي الرئيسية (مطابقة لببجي)
-         ========================================== -->
-    <div class="lobby-container" id="lobbyScreen">
-        <div class="lobby-vignette"></div>
+    <!-- رموز SVG موحدة تضمن ظهور الأيقونات على كل الأجهزة -->
+    <svg style="display: none;" aria-hidden="true">
+        <symbol id="icon-uc" viewBox="0 0 24 24">
+            <polygon points="12,2 21,9 12,22 3,9" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="icon-bp" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="#b45309"/>
+        </symbol>
+        <symbol id="icon-bag" viewBox="0 0 24 24">
+            <path d="M8 7V5a4 4 0 0 1 8 0v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3zm2-2v2h4V5h-4z" fill="#ef4444" stroke="#fca5a5" stroke-width="1.2"/>
+        </symbol>
+        <symbol id="icon-shop" viewBox="0 0 24 24">
+            <path d="M6 6h15l-1.5 9h-12L4 3H2" fill="none" stroke="#e5e7eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="19" r="1.8" fill="#fbbf24"/>
+            <circle cx="18" cy="19" r="1.8" fill="#fbbf24"/>
+        </symbol>
+        <symbol id="icon-crown" viewBox="0 0 24 24">
+            <path d="M3 18l2-11 5 5 2-7 2 7 5-5 2 11H3zm0 2h18v2H3v-2z" fill="#fbbf24"/>
+        </symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24">
+            <path d="M6 4h12v5a6 6 0 0 1-12 0V4zm-2 1h2v3H4V5zm14 0h2v3h-2V5zM10 15h4v3h-4v-3zm-3 4h10v2H7v-2z" fill="#f59e0b"/>
+        </symbol>
+        <symbol id="icon-tasks" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="#34d399" stroke-width="2"/>
+            <path d="M8 12l2.5 2.5L16 9" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-crate" viewBox="0 0 24 24">
+            <rect x="3" y="8" width="18" height="13" rx="2" fill="#d97706" stroke="#fde68a" stroke-width="1.5"/>
+            <path d="M12 8v13M3 12h18" stroke="#78350f" stroke-width="2"/>
+        </symbol>
+        <symbol id="icon-shirt" viewBox="0 0 24 24">
+            <path d="M8 4l4 2 4-2 5 4-3 3v9H6v-9L3 8l5-4z" fill="#60a5fa" stroke="#dbeafe" stroke-width="1.2"/>
+        </symbol>
+        <symbol id="icon-helmet" viewBox="0 0 24 24">
+            <path d="M4 13a8 8 0 0 1 16 0v3H4v-3zm-1 3h18v2H3v-2z" fill="#9ca3af" stroke="#e5e7eb" stroke-width="1.2"/>
+        </symbol>
+    </svg>
+
+    <!-- =========================================================
+         الشاشة الرئيسية (اللوبي)
+         ========================================================= -->
+    <div class="lobby-screen">
+        <div class="lobby-overlay-tint"></div>
 
         <!-- الشريط العلوي -->
-        <div class="top-hud">
-            <!-- اليسار: البروفايل والفعاليات -->
-            <div class="top-left-cluster">
-                <div class="profile-widget" onclick="openModal('seasonModal')">
-                    <div class="avatar-frame">
-                        👤
-                        <span class="lv-tag">Lv.9</span>
-                    </div>
-                    <div class="player-meta">
-                        <span class="player-name">Mohamad Ahmed</span>
-                        <span style="font-size: 10px; color: #aaa;">Tier: Ace Dominator ★</span>
-                        <div class="xp-bar-wrap"><div class="xp-fill"></div></div>
-                    </div>
+        <div class="top-bar">
+            <div class="top-group">
+                <div class="user-info">
+                    <svg class="svg-icon"><use href="#icon-bp"></use></svg>
+                    <span>BP <span id="bpValue">200</span></span>
+                    <span>|</span>
+                    <svg class="svg-icon"><use href="#icon-uc"></use></svg>
+                    <span>UC <span id="ucValue">150</span></span>
                 </div>
-
-                <div class="left-mini-actions">
-                    <div class="mini-badge-btn" onclick="openModal('missionsModal')">📋 المهام اليومية</div>
-                    <div class="mini-badge-btn" onclick="openModal('seasonModal')">🏆 الموسم C7S19</div>
+                <div class="top-shortcuts">
+                    <button class="mini-pill-btn" onclick="openPanel('rpPanel')">
+                        <svg class="svg-icon"><use href="#icon-crown"></use></svg>
+                        <span>رويال باس</span>
+                    </button>
+                    <button class="mini-pill-btn" onclick="openPanel('tasksPanel')">
+                        <svg class="svg-icon"><use href="#icon-tasks"></use></svg>
+                        <span>المهام</span>
+                    </button>
+                    <button class="mini-pill-btn" onclick="openPanel('seasonPanel')">
+                        <svg class="svg-icon"><use href="#icon-trophy"></use></svg>
+                        <span>الموسم</span>
+                    </button>
+                    <button class="mini-pill-btn" onclick="openPanel('cratesPanel')">
+                        <svg class="svg-icon"><use href="#icon-crate"></use></svg>
+                        <span>الصناديق</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- اليمين: العملات + RP + الصناديق + المتجر -->
-            <div class="top-right-cluster">
-                <div class="currencies-bar">
-                    <div class="currency-item">🟡 <span id="bpCount">200</span></div>
-                    <div class="currency-item">🥈 <span>240</span></div>
-                    <div class="currency-item">💎 <span id="ucCount">150</span> <span class="plus-btn">+</span></div>
+            <div class="top-group right-align">
+                <div class="user-info" onclick="openPanel('seasonPanel')">
+                    <span>Mohamad Ahmed | Lv. <span id="lvValue">9</span></span>
                 </div>
-
-                <div class="top-right-menus">
-                    <div class="rp-banner-btn" onclick="openModal('rpModal')">
-                        <span>👑</span>
-                        <span>RP</span>
-                    </div>
-                    <div class="square-icon-btn" onclick="openModal('shopModal')">
-                        <span>🎁</span>
-                        <span>Crates</span>
-                    </div>
-                    <div class="square-icon-btn" onclick="openModal('shopModal')">
-                        <span>🛒</span>
-                        <span>Shop</span>
-                    </div>
-                    <div class="square-icon-btn">
-                        <span>✉️</span>
-                        <span>Mail</span>
-                    </div>
+                <div class="mode-chip" onclick="cycleStudyMode()">
+                    الوضع الدراسي الحالي: <strong id="studyModeLabel">مذاكرة مركزة (45 د)</strong>
                 </div>
             </div>
         </div>
 
-        <!-- منطقة تدوير الشخصية -->
-        <div class="character-touch-area" title="اسحب لتدوير الشخصية"></div>
+        <!-- زر البدء في المنتصف -->
+        <div class="center-launch-box">
+            <button class="start-btn" onclick="openPanel('sessionPanel')">START</button>
+        </div>
 
         <!-- الشريط السفلي -->
-        <div class="bottom-hud">
-            <!-- أسفل اليسار: اختيار المادة + زر START -->
-            <div class="start-cluster">
-                <div class="map-selector-box" onclick="cycleSubject()">
-                    <div>
-                        <div class="map-title" id="currentSubjectTitle">Pharmacy Orientation</div>
-                        <div class="map-sub" id="currentSubjectTime">TPP • 45 دقيقة • Ranked</div>
-                    </div>
-                    <span style="color: var(--pubg-yellow);">▲</span>
-                </div>
-                <button class="pubg-start-btn" onclick="startStudyMatch()">START</button>
-            </div>
-
-            <!-- أسفل اليمين: شريط التنقل الرئيسي لببجي -->
-            <div class="bottom-right-nav">
-                <div class="nav-tab-item" onclick="openModal('seasonModal')">🏆 SEASON</div>
-                <div class="nav-tab-item" onclick="openModal('missionsModal')">📜 MISSIONS</div>
-                <div class="nav-tab-item" onclick="openInventory()" style="color: var(--pubg-yellow);">🎒 INVENTORY</div>
-                <div class="nav-tab-item">⚙️</div>
+        <div class="bottom-nav">
+            <div class="primary-bottom-row">
+                <button class="nav-btn" onclick="toggleInventory()">
+                    <svg class="svg-icon"><use href="#icon-bag"></use></svg>
+                    <span>المخزون</span>
+                </button>
+                <button class="nav-btn" onclick="openPanel('shopPanel')">
+                    <svg class="svg-icon"><use href="#icon-shop"></use></svg>
+                    <span>المتجر</span>
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         2. شاشة المخزون (مطابقة للصورة 3)
-         ========================================== -->
-    <div class="fullscreen-modal" id="inventoryModal">
-        <div class="inv-layout">
-            <!-- اليسار: عرض الشخصية الشفاف -->
-            <div class="inv-left-stage">
-                <button class="inv-back-btn" onclick="closeInventory()">❮ Back | المخزون</button>
+    <!-- =========================================================
+         المخزون (الخزانة الشفافة)
+         ========================================================= -->
+    <div class="inventory-overlay" id="inventoryScreen">
+        <div class="inv-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <svg class="svg-icon"><use href="#icon-bag"></use></svg>
+                <span>المخزون (الخزانة)</span>
+            </div>
+            <button class="close-btn" onclick="toggleInventory()">×</button>
+        </div>
 
-                <!-- أزرار التبديل السريع بجانب الشخصية -->
-                <div class="character-side-presets">
-                    <div class="preset-slot active">👕</div>
-                    <div class="preset-slot">🪖</div>
-                    <div class="preset-slot">🎒</div>
-                    <div class="preset-slot">🔫</div>
-                </div>
-
-                <div style="background: rgba(0,0,0,0.6); padding: 6px 12px; border-radius: 4px; width: fit-content; font-size: 12px;">
-                    المجهز حالياً: <span id="equippedName" style="color: var(--pubg-yellow); font-weight: bold;">بدلة الفرعون الذهبي</span>
+        <div class="inv-content">
+            <div class="inv-character-view">
+                <div class="char-stage-card">
+                    <div id="charPreviewIcon" style="margin-bottom: 10px;">
+                        <svg class="svg-icon svg-icon-lg"><use href="#icon-shirt"></use></svg>
+                    </div>
+                    <div style="font-size: 12px; color: #9ca3af;">المظهر المجهز حالياً</div>
+                    <div id="equippedItemLabel" style="margin-top: 6px; font-size: 15px; font-weight: bold; color: var(--gold-bright);">
+                        بدلة الشحن (الإفريقي)
+                    </div>
                 </div>
             </div>
 
-            <!-- اليمين: شبكة الملابس والأيقونات العمودية -->
-            <div class="inv-right-panel">
-                <div class="inv-top-bar">
-                    <div class="inv-main-tabs">
-                        <div class="inv-main-tab active">أزياء (Outfits)</div>
-                        <div class="inv-main-tab">مظاهر (Skins)</div>
-                    </div>
-                    <div style="font-size: 12px; color: var(--pubg-yellow);">💎 150 | 🟡 200</div>
+            <div class="inv-grid-view">
+                <div class="inv-tabs">
+                    <button class="tab active" onclick="switchInvCategory('clothes', this)">ملابس</button>
+                    <button class="tab" onclick="switchInvCategory('helmets', this)">خوذ</button>
+                    <button class="tab" onclick="switchInvCategory('bags', this)">شنط</button>
+                    <button class="tab" onclick="switchInvCategory('extras', this)">إضافات</button>
                 </div>
 
-                <div class="inv-body-split">
-                    <!-- شبكة العناصر -->
-                    <div class="inv-grid-container" id="inventoryGrid">
-                        <!-- يتم تعبئتها بالجافاسكريبت حسب الفئة -->
-                    </div>
-
-                    <!-- الشريط الجانبي العمودي للأيقونات -->
-                    <div class="inv-category-sidebar">
-                        <div class="cat-icon-btn active" onclick="filterInv('outfits', this)" title="ملابس">👕</div>
-                        <div class="cat-icon-btn" onclick="filterInv('helmets', this)" title="خوذ">🪖</div>
-                        <div class="cat-icon-btn" onclick="filterInv('bags', this)" title="حقائب">🎒</div>
-                        <div class="cat-icon-btn" onclick="filterInv('weapons', this)" title="أسلحة">🔫</div>
-                        <div class="cat-icon-btn" onclick="filterInv('vehicles', this)" title="مركبات">🏎️</div>
-                    </div>
-                </div>
+                <div class="items-grid" id="invItemsGrid"></div>
             </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         3. نافذة الرويال باس (Royale Pass)
-         ========================================== -->
-    <div class="subpage-window" id="rpModal">
-        <div class="window-header">
-            <span class="window-title">👑 الرويال باس (Royale Pass - موسم التفوق)</span>
-            <span class="close-x" onclick="closeModal('rpModal')">✖</span>
+    <!-- =========================================================
+         نوافذ الأنظمة: المتجر، الرويال باس، المهام، الموسم، الصناديق، الجلسة
+         ========================================================= -->
+    <div class="modal-panel" id="shopPanel">
+        <div class="inv-header">
+            <span>المتجر</span>
+            <button class="close-btn" onclick="closeAllPanels()">×</button>
         </div>
-        <div class="rp-track">
-            <div class="rp-tier-card rarity-epic">
-                <span class="rp-level-badge">RP 1</span>
-                <div style="font-size: 36px;">🥼</div>
-                <div style="font-size: 12px;">معطف الصيدلي الأسطوري</div>
-                <button class="claim-btn" onclick="this.innerText='تم الاستلام ✓'">استلام</button>
-            </div>
-            <div class="rp-tier-card rarity-legendary">
-                <span class="rp-level-badge">RP 10</span>
-                <div style="font-size: 36px;">🎒</div>
-                <div style="font-size: 12px;">حقيبة الكيمياء النادرة</div>
-                <button class="claim-btn" onclick="this.innerText='تم الاستلام ✓'">استلام</button>
-            </div>
-            <div class="rp-tier-card rarity-mythic">
-                <span class="rp-level-badge">RP 50</span>
-                <div style="font-size: 36px;">🏺</div>
-                <div style="font-size: 12px;">بدلة الفرعون المثك</div>
-                <button class="claim-btn" style="background:#555; color:#fff;">مغلق (Lv.15)</button>
-            </div>
-            <div class="rp-tier-card rarity-mythic">
-                <span class="rp-level-badge">RP 100</span>
-                <div style="font-size: 36px;">👑</div>
-                <div style="font-size: 12px;">تاج الأول على الدفعة</div>
-                <button class="claim-btn" style="background:#555; color:#fff;">مغلق</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         4. نافذة المهام الدراسية (Missions)
-         ========================================== -->
-    <div class="subpage-window" id="missionsModal">
-        <div class="window-header">
-            <span class="window-title">📜 المهام اليومية (Daily Study Missions)</span>
-            <span class="close-x" onclick="closeModal('missionsModal')">✖</span>
-        </div>
-        <div class="missions-list">
-            <div class="mission-row">
+        <div class="modal-body">
+            <div class="card-row">
                 <div>
-                    <div style="font-weight:bold;">إتمام جلسة مذاكرة لمدة 45 دقيقة</div>
-                    <div style="font-size:12px; color:#aaa;">المكافأة: +50 RP | +100 BP</div>
+                    <div style="font-weight: bold;">بدلة النخبة الذهبية</div>
+                    <div style="font-size: 12px; color: #9ca3af;">السعر: 80 UC</div>
                 </div>
-                <button class="claim-btn" onclick="claimReward(this, 100)">استلام</button>
+                <button class="action-gold-btn" onclick="buyItem('بدلة النخبة الذهبية', 80, 'clothes', 'rarity-mythic', this)">شراء</button>
             </div>
-            <div class="mission-row">
+            <div class="card-row">
                 <div>
-                    <div style="font-weight:bold;">مراجعة 20 صفحة إضافية</div>
-                    <div style="font-size:12px; color:#aaa;">المكافأة: +100 RP | +20 💎</div>
+                    <div style="font-weight: bold;">معطف الطبيب</div>
+                    <div style="font-size: 12px; color: #9ca3af;">السعر: 50 UC</div>
                 </div>
-                <button class="claim-btn" onclick="claimReward(this, 150)">استلام</button>
+                <button class="action-gold-btn" onclick="buyItem('معطف الطبيب', 50, 'clothes', 'rarity-legendary', this)">شراء</button>
+            </div>
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">خوذة المستوى 3</div>
+                    <div style="font-size: 12px; color: #9ca3af;">السعر: 100 BP</div>
+                </div>
+                <button class="action-gold-btn" onclick="buyBpItem('خوذة المستوى 3', 100, 'helmets', 'rarity-mythic', this)">شراء بـ BP</button>
             </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         5. نافذة الموسم (Season Tier)
-         ========================================== -->
-    <div class="subpage-window" id="seasonModal">
-        <div class="window-header">
-            <span class="window-title">🏆 تصنيف الموسم (Season Rank)</span>
-            <span class="close-x" onclick="closeModal('seasonModal')">✖</span>
+    <div class="modal-panel" id="rpPanel">
+        <div class="inv-header">
+            <span>الرويال باس (Royale Pass)</span>
+            <button class="close-btn" onclick="closeAllPanels()">×</button>
         </div>
-        <div style="padding: 30px; text-align: center;">
-            <div style="font-size: 60px;">🦅</div>
-            <h2 style="color: var(--pubg-yellow); margin: 10px 0;">الورقة الرابحة (Ace Dominator)</h2>
-            <p style="color: #ccc;">نقاط التقييم الحالية: 4,850 نقطة | ساعات المذاكرة هذا الموسم: 64 ساعة</p>
+        <div class="modal-body">
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">المستوى 1 — 25 BP مجانية</div>
+                    <div style="font-size: 12px; color: #9ca3af;">مكافأة الالتزام اليومي</div>
+                </div>
+                <button class="action-gold-btn" onclick="claimGeneric(25, 0, this)">استلام</button>
+            </div>
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">المستوى 5 — 30 UC + شارة التفوق</div>
+                    <div style="font-size: 12px; color: #9ca3af;">إنجاز الجولات الدراسية</div>
+                </div>
+                <button class="action-gold-btn" onclick="claimGeneric(0, 30, this)">استلام</button>
+            </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         6. نافذة المتجر والصناديق (Shop & Crates)
-         ========================================== -->
-    <div class="subpage-window" id="shopModal">
-        <div class="window-header">
-            <span class="window-title">🎁 الصناديق والمتجر (Crates & Shop)</span>
-            <span class="close-x" onclick="closeModal('shopModal')">✖</span>
+    <div class="modal-panel" id="tasksPanel">
+        <div class="inv-header">
+            <span>المهام اليومية</span>
+            <button class="close-btn" onclick="closeAllPanels()">×</button>
         </div>
-        <div style="padding: 30px; display: flex; gap: 20px; justify-content: center;">
-            <div class="rp-tier-card rarity-mythic" style="width: 200px;">
-                <span class="rp-level-badge">صندوق مميز</span>
-                <div style="font-size: 45px;">📦</div>
-                <div>صندوق النخبة الذهبي</div>
-                <button class="claim-btn" onclick="alert('تم فتح الصندوق! حصلت على 50 BP')">فتح (60 💎)</button>
+        <div class="modal-body">
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">إتمام جلسة مذاكرة واحدة</div>
+                    <div style="font-size: 12px; color: #9ca3af;">المكافأة: +60 BP</div>
+                </div>
+                <button class="action-gold-btn" onclick="claimGeneric(60, 0, this)">استلام</button>
+            </div>
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">مراجعة المخزون وتجهيز الزي</div>
+                    <div style="font-size: 12px; color: #9ca3af;">المكافأة: +20 UC</div>
+                </div>
+                <button class="action-gold-btn" onclick="claimGeneric(0, 20, this)">استلام</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-panel" id="seasonPanel">
+        <div class="inv-header">
+            <span>الموسم والتصنيف</span>
+            <button class="close-btn" onclick="closeAllPanels()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">اللاعب: Mohamad Ahmed</div>
+                    <div style="font-size: 12px; color: #9ca3af;">المستوى الحالي: 9 | التقييم: الورقة الرابحة</div>
+                </div>
+                <span style="color: var(--gold-bright); font-weight: bold;">الموسم النشط</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-panel" id="cratesPanel">
+        <div class="inv-header">
+            <span>الصناديق</span>
+            <button class="close-btn" onclick="closeAllPanels()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="card-row">
+                <div>
+                    <div style="font-weight: bold;">صندوق الإمداد الدراسي</div>
+                    <div style="font-size: 12px; color: #9ca3af;">يمنح نقاط BP أو UC عشوائياً</div>
+                </div>
+                <button class="action-gold-btn" onclick="openCrate(this)">فتح الصندوق</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-panel" id="sessionPanel">
+        <div class="inv-header">
+            <span>جولة المذاكرة</span>
+            <button class="close-btn" onclick="stopSessionAndClose()">×</button>
+        </div>
+        <div class="modal-body" style="align-items: center; justify-content: center;">
+            <div id="sessionModeText" style="font-size: 18px; color: var(--gold-bright); font-weight: bold;">
+                مذاكرة مركزة (45 د)
+            </div>
+            <div class="timer-display" id="timerDisplay">45:00</div>
+            <div style="display: flex; gap: 12px;">
+                <button class="action-gold-btn" id="toggleTimerBtn" onclick="toggleTimer()">بدء المؤقت</button>
+                <button class="action-gold-btn" onclick="completeSessionEarly()">إنهاء وحساب المكافأة</button>
             </div>
         </div>
     </div>
 
     <script>
-        // بيانات عناصر المخزون حسب الفئة
-        const inventoryData = {
-            outfits: [
-                { name: "بدلة الفرعون الذهبي", icon: "🏺", rarity: "rarity-mythic", equipped: true },
-                { name: "بدلة النخبة الملكية", icon: "👑", rarity: "rarity-mythic", equipped: false },
-                { name: "معطف الطبيب الصيدلي", icon: "🥼", rarity: "rarity-legendary", equipped: false },
-                { name: "بدلة القاتل الصامت", icon: "🥷", rarity: "rarity-epic", equipped: false },
-                { name: "سترة القائد الميداني", icon: "🧥", rarity: "rarity-epic", equipped: false },
-                { name: "الزي الكلاسيكي", icon: "👕", rarity: "", equipped: false }
-            ],
-            helmets: [
-                { name: "خوذة الجحيم (Lv.3)", icon: "🪖", rarity: "rarity-mythic", equipped: true },
-                { name: "خوذة الفارس الذهبي", icon: "⛑️", rarity: "rarity-legendary", equipped: false }
-            ],
-            bags: [
-                { name: "حقيبة الفرعون (Lv.3)", icon: "🎒", rarity: "rarity-mythic", equipped: true },
-                { name: "حقيبة المختبر", icon: "💼", rarity: "rarity-epic", equipped: false }
-            ],
-            weapons: [
-                { name: "M416 الجوكر", icon: "🔫", rarity: "rarity-mythic", equipped: true },
-                { name: "AKM التنين", icon: "🧨", rarity: "rarity-legendary", equipped: false }
-            ],
-            vehicles: [
-                { name: "سيارة لامبورغيني ذهبية", icon: "🏎️", rarity: "rarity-mythic", equipped: true }
-            ]
+        let state = {
+            bp: 200,
+            uc: 150,
+            lv: 9,
+            equipped: 'بدلة الشحن (الإفريقي)',
+            category: 'clothes',
+            items: {
+                clothes: [
+                    { name: 'بدلة النخبة الذهبية', rarity: 'rarity-mythic', icon: '#icon-shirt' },
+                    { name: 'بدلة الشحن (الإفريقي)', rarity: 'rarity-legendary', icon: '#icon-shirt' },
+                    { name: 'معطف الطبيب', rarity: 'rarity-epic', icon: '#icon-shirt' }
+                ],
+                helmets: [
+                    { name: 'خوذة المستوى 1', rarity: 'rarity-rare', icon: '#icon-helmet' }
+                ],
+                bags: [
+                    { name: 'حقيبة الميدان', rarity: 'rarity-epic', icon: '#icon-bag' }
+                ],
+                extras: [
+                    { name: 'بطاقة تركيز', rarity: 'rarity-rare', icon: '#icon-tasks' }
+                ]
+            }
         };
 
-        // تحميل عناصر المخزون
-        function renderInventory(category) {
-            const grid = document.getElementById('inventoryGrid');
-            grid.innerHTML = '';
-            const items = inventoryData[category] || [];
+        const studyModes = [
+            { label: 'مذاكرة مركزة (45 د)', seconds: 45 * 60 },
+            { label: 'مراجعة سريعة (25 د)', seconds: 25 * 60 },
+            { label: 'جلسة عميقة (60 د)', seconds: 60 * 60 }
+        ];
+        let modeIndex = 0;
+        let remainingSeconds = studyModes[0].seconds;
+        let timerInterval = null;
 
-            items.forEach((item, index) => {
-                const card = document.createElement('div');
-                card.className = `pubg-item-box ${item.rarity} ${item.equipped ? 'equipped' : ''}`;
-                card.innerHTML = `
-                    <span class="equipped-check">✓</span>
-                    <div class="item-emoji">${item.icon}</div>
-                    <div class="item-label">${item.name}</div>
+        function syncHud() {
+            document.getElementById('bpValue').innerText = state.bp;
+            document.getElementById('ucValue').innerText = state.uc;
+            document.getElementById('lvValue').innerText = state.lv;
+            document.getElementById('equippedItemLabel').innerText = state.equipped;
+        }
+
+        function closeAllPanels() {
+            document.getElementById('inventoryScreen').classList.remove('active');
+            document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('active'));
+        }
+
+        function openPanel(id) {
+            closeAllPanels();
+            document.getElementById(id).classList.add('active');
+            if (id === 'sessionPanel') {
+                updateTimerDisplay();
+            }
+        }
+
+        function toggleInventory() {
+            const inv = document.getElementById('inventoryScreen');
+            const isOpen = inv.classList.contains('active');
+            closeAllPanels();
+            if (!isOpen) {
+                inv.classList.add('active');
+                renderInventoryGrid();
+            }
+        }
+
+        function switchInvCategory(cat, btnEl) {
+            state.category = cat;
+            document.querySelectorAll('.inv-tabs .tab').forEach(t => t.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderInventoryGrid();
+        }
+
+        function renderInventoryGrid() {
+            const grid = document.getElementById('invItemsGrid');
+            grid.innerHTML = '';
+            const list = state.items[state.category] || [];
+
+            list.forEach(item => {
+                const div = document.createElement('div');
+                const isSelected = state.equipped === item.name;
+                div.className = `item-card ${item.rarity} ${isSelected ? 'active-item' : ''}`;
+                div.innerHTML = `
+                    <svg class="svg-icon svg-icon-lg"><use href="${item.icon}"></use></svg>
+                    <span>${item.name}</span>
                 `;
-                card.onclick = () => equipItem(category, index);
-                grid.appendChild(card);
+                div.onclick = () => {
+                    state.equipped = item.name;
+                    document.getElementById('charPreviewIcon').innerHTML =
+                        `<svg class="svg-icon svg-icon-lg"><use href="${item.icon}"></use></svg>`;
+                    syncHud();
+                    renderInventoryGrid();
+                };
+                grid.appendChild(div);
             });
         }
 
-        function equipItem(category, index) {
-            inventoryData[category].forEach((item, i) => item.equipped = (i === index));
-            document.getElementById('equippedName').innerText = inventoryData[category][index].name;
-            renderInventory(category);
-        }
-
-        function filterInv(category, btn) {
-            document.querySelectorAll('.cat-icon-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderInventory(category);
-        }
-
-        // فتح وإغلاق المخزون
-        function openInventory() {
-            document.getElementById('inventoryModal').classList.add('active');
-            renderInventory('outfits');
-        }
-        function closeInventory() {
-            document.getElementById('inventoryModal').classList.remove('active');
-        }
-
-        // فتح وإغلاق النوافذ الفرعية
-        function openModal(id) { document.getElementById(id).classList.add('active'); }
-        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-
-        // تغيير المادة الدراسية (مثل تغيير الخريطة في ببجي)
-        const subjects = [
-            { title: "Pharmacy Orientation", time: "TPP • 45 دقيقة • Ranked" },
-            { title: "Organic Chemistry", time: "TPP • 60 دقيقة • Ranked" },
-            { title: "Anatomy & Physiology", time: "FPP • 30 دقيقة • Arena" }
-        ];
-        let subIdx = 0;
-        function cycleSubject() {
-            subIdx = (subIdx + 1) % subjects.length;
-            document.getElementById('currentSubjectTitle').innerText = subjects[subIdx].title;
-            document.getElementById('currentSubjectTime').innerText = subjects[subIdx].time;
-        }
-
-        function startStudyMatch() {
-            const sub = subjects[subIdx].title;
-            alert(`جاري الدخول إلى جولة المذاكرة: ${sub}\nبالتوفيق يا بطل!`);
-        }
-
-        function claimReward(btn, bpAdd) {
-            if (btn.disabled) return;
-            btn.innerText = "تم الاستلام ✓";
-            btn.style.background = "#444";
-            btn.style.color = "#aaa";
+        function buyItem(name, costUc, cat, rarity, btn) {
+            if (state.uc < costUc) return;
+            state.uc -= costUc;
+            state.items[cat].push({ name, rarity, icon: cat === 'helmets' ? '#icon-helmet' : '#icon-shirt' });
+            state.equipped = name;
             btn.disabled = true;
-            const bpEl = document.getElementById('bpCount');
-            bpEl.innerText = parseInt(bpEl.innerText) + bpAdd;
+            btn.innerText = 'تم الشراء';
+            syncHud();
         }
 
-        // تفعيل وضع ملء الشاشة عند أول لمسة
-        document.body.addEventListener('click', () => {
+        function buyBpItem(name, costBp, cat, rarity, btn) {
+            if (state.bp < costBp) return;
+            state.bp -= costBp;
+            state.items[cat].push({ name, rarity, icon: '#icon-helmet' });
+            state.equipped = name;
+            btn.disabled = true;
+            btn.innerText = 'تم الشراء';
+            syncHud();
+        }
+
+        function claimGeneric(addBp, addUc, btn) {
+            state.bp += addBp;
+            state.uc += addUc;
+            btn.disabled = true;
+            btn.innerText = 'تم الاستلام';
+            syncHud();
+        }
+
+        function openCrate(btn) {
+            state.bp += 50;
+            state.uc += 15;
+            btn.disabled = true;
+            btn.innerText = 'تم الفتح (+50 BP, +15 UC)';
+            syncHud();
+        }
+
+        function cycleStudyMode() {
+            modeIndex = (modeIndex + 1) % studyModes.length;
+            remainingSeconds = studyModes[modeIndex].seconds;
+            document.getElementById('studyModeLabel').innerText = studyModes[modeIndex].label;
+            document.getElementById('sessionModeText').innerText = studyModes[modeIndex].label;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+            const secs = String(remainingSeconds % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('toggleTimerBtn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.innerText = 'استئناف';
+                return;
+            }
+            btn.innerText = 'إيقاف مؤقت';
+            timerInterval = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    completeSessionEarly();
+                }
+            }, 1000);
+        }
+
+        function completeSessionEarly() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('toggleTimerBtn').innerText = 'بدء المؤقت';
+            state.bp += 50;
+            remainingSeconds = studyModes[modeIndex].seconds;
+            updateTimerDisplay();
+            syncHud();
+            closeAllPanels();
+        }
+
+        function stopSessionAndClose() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('toggleTimerBtn').innerText = 'بدء المؤقت';
+            closeAllPanels();
+        }
+
+        document.body.addEventListener('click', function () {
             if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
                 document.documentElement.requestFullscreen().catch(() => {});
             }
         }, { once: true });
+
+        syncHud();
     </script>
 </body>
-                    </html>
+</html>
