@@ -1,11 +1,12 @@
 // ضع بيانات مشروع Firebase الخاص بك من لوحة Firebase Console
 window.SG_FIREBASE_CONFIG = {
-  apiKey: "PUT_YOUR_API_KEY_HERE",
-  authDomain: "PUT_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PUT_YOUR_PROJECT_ID",
-  storageBucket: "PUT_YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "PUT_YOUR_SENDER_ID",
-  appId: "PUT_YOUR_APP_ID"
+  apiKey: "AIzaSyA9CA6D2mf2vO67a4tC3Mjv4drveULzo6c",
+  authDomain: "study-gaming.firebaseapp.com",
+  projectId: "study-gaming",
+  storageBucket: "study-gaming.firebasestorage.app",
+  messagingSenderId: "343300127817",
+  appId: "1:343300127817:web:c02280b293b97318d15398",
+  measurementId: "G-CG8CTLXL79"
 };
 
 // حساب المطوّر بالملايين (يُنشأ تلقائياً عند أول دخول باسم dev_master وكلمة المرور المحددة)
@@ -27,5 +28,4 @@ window.SG_DEV_ACCOUNT = {
   accountLevel: 100,
   accountXp: 0,
   accountXpTotal: 999999
-
 };
