@@ -470,7 +470,7 @@ const OUTFITS_DATA=[];
         accent:pal[2],
         rarity,
         price,
-        owned: idx<6 // أول 6 مملوكة
+        owned: idx<6
       });
       idx++;
     });
@@ -726,7 +726,6 @@ function buildRealisticCharacter(){
 
   if(style==='coat'){
     const coatMat=mat(c1,0.6,0.05);
-    // معطف مفتوح من الأمام
     const leftPanel=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.66,0.26),coatMat);
     leftPanel.position.set(-0.17,1.12,0.04);outfitGroup.add(leftPanel);
     const rightPanel=leftPanel.clone();rightPanel.position.x=0.17;outfitGroup.add(rightPanel);
@@ -759,21 +758,17 @@ function buildRealisticCharacter(){
     vest.position.set(0,1.28,0);outfitGroup.add(vest);
     const pouches=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.12,0.08),mat('#1a2e05',0.6,0.1));
     pouches.position.set(0,1.14,0.17);outfitGroup.add(pouches);
-    // كتفين
     [-0.22,0.22].forEach(x=>{
       const pad=new THREE.Mesh(new THREE.SphereGeometry(0.10,12,10),mat(acc,0.4,0.4));
       pad.position.set(x,1.48,0);outfitGroup.add(pad);
     });
   }else if(style==='pharaoh'){
-    // ياقة فرعونية عريضة Usekh
     const collar=new THREE.Mesh(new THREE.TorusGeometry(0.20,0.07,12,24),mat(acc,0.25,0.85));
     collar.rotation.x=Math.PI/2;collar.position.set(0,1.47,0.02);outfitGroup.add(collar);
     const collar2=new THREE.Mesh(new THREE.TorusGeometry(0.16,0.055,12,24),mat('#2563eb',0.25,0.6));
     collar2.rotation.x=Math.PI/2;collar2.position.set(0,1.49,0.03);outfitGroup.add(collar2);
-    // حزام ذهبي
     const belt=new THREE.Mesh(new THREE.TorusGeometry(0.19,0.035,10,20),mat(acc,0.25,0.85));
     belt.rotation.x=Math.PI/2;belt.position.set(0,0.98,0);outfitGroup.add(belt);
-    // تنورة/إزار
     const kilt=new THREE.Mesh(new THREE.CylinderGeometry(0.20,0.25,0.48,18),mat('#f8fafc',0.7,0.05));
     kilt.position.y=0.72;outfitGroup.add(kilt);
     const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.46,0.02),mat(acc,0.25,0.8));
@@ -804,7 +799,7 @@ function buildRealisticCharacter(){
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.068,0.078,0.12,16),mat(skin,0.65,0.05));
   neck.position.y=1.58;group.add(neck);
 
-  // الرأس الكامل المغلق الواقعي (بدون أي قطع فارغ)
+  // الرأس الكامل المغلق الواقعي
   const headGroup=new THREE.Group();
   headGroup.position.y=1.80;
   group.add(headGroup);
@@ -852,7 +847,7 @@ function buildRealisticCharacter(){
   mouth.position.set(0,-0.072,0.142);
   headGroup.add(mouth);
 
-  // شعر واقعي مغطي أعلى الرأس بالكامل (بدون قطع فارغ)
+  // شعر واقعي مغطي أعلى الرأس بالكامل
   const hairMat=mat(hairCol,0.78,0.08);
   const hairTop=new THREE.Mesh(new THREE.SphereGeometry(0.165,24,18,0,Math.PI*2,0,Math.PI*0.58),hairMat);
   hairTop.scale.set(1.0,1.12,1.04);
@@ -897,7 +892,6 @@ function buildRealisticCharacter(){
         headGroup.add(spike);
       }
     }else if(hs==='nemes'){
-      // غطاء فرعوني مخطط
       const nMat=mat(hc,0.35,0.65);
       const nMat2=mat(eqHead.color2||'#1e3a8a',0.35,0.55);
       const top=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.08,0.34),nMat);
@@ -960,16 +954,16 @@ function buildRealisticCharacter(){
     }
   }
 
-  // الأذرع مع مفاصل وأكف
+  // الأذرع مع مفاصل وأكف (متوافق مع Three.js r128)
   const sleeveMat=mat(style==='pharaoh'?skin:(style==='suit'?c1:(style==='tactical'?'#2d3a2e':c1)),0.6,0.1);
   function makeArm(side){
     const g=new THREE.Group();
-    const upper=new THREE.Mesh(new THREE.CapsuleGeometry(0.062,0.22,8,12),sleeveMat);
+    const upper=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.056,0.24,12),sleeveMat);
     upper.position.y=-0.13;g.add(upper);
     const elbow=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,10),sleeveMat);
     elbow.position.y=-0.27;g.add(elbow);
     const foreMat=(style==='coat'||style==='suit'||style==='tactical'||style==='hoodie')?sleeveMat:mat(skin,0.65,0.05);
-    const fore=new THREE.Mesh(new THREE.CapsuleGeometry(0.052,0.20,8,12),foreMat);
+    const fore=new THREE.Mesh(new THREE.CylinderGeometry(0.054,0.046,0.22,12),foreMat);
     fore.position.y=-0.39;g.add(fore);
     const hand=new THREE.Mesh(new THREE.SphereGeometry(0.056,12,10),mat(skin,0.65,0.05));
     hand.scale.set(0.85,1.1,0.65);
@@ -981,24 +975,23 @@ function buildRealisticCharacter(){
   const armL=makeArm(-1), armR=makeArm(1);
   group.add(armL,armR);
 
-  // الساقين مع مفصل الركبة والحذاء
+  // الساقين مع مفصل الركبة والحذاء (متوافق مع Three.js r128)
   const pantsMat=mat(eqPants?.color||'#1e242b',0.7,0.05);
   function makeLeg(side){
     const g=new THREE.Group();
     if(eqPants?.style==='shorts'){
-      const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(0.082,0.22,8,12),pantsMat);
+      const thigh=new THREE.Mesh(new THREE.CylinderGeometry(0.084,0.076,0.24,12),pantsMat);
       thigh.position.y=-0.12;g.add(thigh);
-      const calf=new THREE.Mesh(new THREE.CapsuleGeometry(0.065,0.26,8,12),mat(skin,0.65,0.05));
+      const calf=new THREE.Mesh(new THREE.CylinderGeometry(0.066,0.056,0.28,12),mat(skin,0.65,0.05));
       calf.position.y=-0.38;g.add(calf);
     }else{
-      const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(0.084,0.26,8,12),pantsMat);
+      const thigh=new THREE.Mesh(new THREE.CylinderGeometry(0.086,0.078,0.28,12),pantsMat);
       thigh.position.y=-0.14;g.add(thigh);
       const knee=new THREE.Mesh(new THREE.SphereGeometry(0.075,12,10),pantsMat);
       knee.position.y=-0.30;g.add(knee);
-      const calf=new THREE.Mesh(new THREE.CapsuleGeometry(0.072,0.26,8,12),pantsMat);
+      const calf=new THREE.Mesh(new THREE.CylinderGeometry(0.074,0.062,0.28,12),pantsMat);
       calf.position.y=-0.46;g.add(calf);
     }
-    // الحذاء
     const shMat=mat(eqShoes?.color||'#f8fafc',0.55,0.1);
     const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.125,0.09,0.24),shMat);
     shoe.position.set(0,-0.68,0.045);g.add(shoe);
@@ -1135,7 +1128,6 @@ function initThreeStages(){
     const rimC=new THREE.PointLight(0x61d9e8,1.1,8);rimC.position.set(-2,2,-1.8);scene.add(rimC);
     const rimG=new THREE.PointLight(0xf4c34f,0.8,8);rimG.position.set(2,1.2,-1.6);scene.add(rimG);
 
-    // قاعدة دائرية
     const ringMat=new THREE.MeshStandardMaterial({color:0x61d9e8,emissive:0x2299aa,emissiveIntensity:0.75,metalness:0.6,roughness:0.3});
     const ring=new THREE.Mesh(new THREE.TorusGeometry(0.45,0.025,10,32),ringMat);
     ring.rotation.x=Math.PI/2;ring.position.y=0.16;scene.add(ring);
@@ -1143,7 +1135,6 @@ function initThreeStages(){
     let charRoot=new THREE.Group();scene.add(charRoot);
     charRoot.add(buildRealisticCharacter());
 
-    // محاولة تحميل character.glb إن وجد
     if(THREE.GLTFLoader){
       try{
         const loader=new THREE.GLTFLoader();
@@ -1166,7 +1157,6 @@ function initThreeStages(){
           clone.position.set(-center.x*s,-box.min.y*s,-center.z*s);
           clone.traverse(o=>{if(o.isMesh&&o.material){o.material=new THREE.MeshStandardMaterial({color:o.material.color||0xf1c29b,roughness:0.55,metalness:0.1})}});
           charRoot.add(clone);
-          // إضافة السلاح على ظهر نموذج GLB
           const eqW=getWeaponDef(st.sgEquippedWeapon);
           if(eqW){const wm=build3DWeaponMesh(eqW,st.sgEquippedAttachments);wm.scale.setScalar(0.75);wm.position.set(0.12,1.25,-0.25);wm.rotation.z=0.4;charRoot.add(wm)}
         }else{
@@ -1274,18 +1264,15 @@ function buildCrateMesh(type){
   const base=new THREE.Mesh(new THREE.BoxGeometry(1.05,0.62,0.78),matBox);
   base.position.y=-0.10;g.add(base);
 
-  // حواف معدنية
   const edgeGeo=new THREE.BoxGeometry(1.09,0.07,0.82);
   const topRim=new THREE.Mesh(edgeGeo,matTrim);topRim.position.y=0.22;g.add(topRim);
   const botRim=new THREE.Mesh(edgeGeo,matTrim);botRim.position.y=-0.42;g.add(botRim);
 
-  // خطوط متوهجة
   const stripe1=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.58,0.80),matGlow);
   stripe1.position.set(0,-0.10,0);g.add(stripe1);
   const stripe2=new THREE.Mesh(new THREE.BoxGeometry(1.06,0.06,0.80),matGlow);
   stripe2.position.set(0,-0.10,0);g.add(stripe2);
 
-  // الغطاء مرفوع قليلاً مع ضوء داخلي
   const lid=new THREE.Group();
   const lidTop=new THREE.Mesh(new THREE.BoxGeometry(1.08,0.14,0.82),matBox);
   lidTop.position.y=0.14;lid.add(lidTop);
@@ -1299,7 +1286,6 @@ function buildCrateMesh(type){
   innerLight.position.set(0,0.22,0);g.add(innerLight);
 
   if(type==='airdrop'){
-    // مظلة الإمداد
     const chute=new THREE.Mesh(new THREE.ConeGeometry(0.68,0.42,16),new THREE.MeshStandardMaterial({color:0xf8fafc,roughness:0.7}));
     chute.position.y=0.88;g.add(chute);
     [-0.35,0.35].forEach(x=>{
@@ -1322,7 +1308,6 @@ function start3DLoop(){
     const dt=Math.min(0.05,(now-last)/1000);last=now;
     const t=now*0.001;
 
-    // شخصية اللوبي
     if(charEngine){
       if(charAutoSpin&&!charDragging)charYaw+=dt*0.55;
       charEngine.charRoot.rotation.y=charYaw;
@@ -1336,14 +1321,12 @@ function start3DLoop(){
       }
       charEngine.renderer.render(charEngine.scene,charEngine.camera);
     }
-    // سلاح المخزون
     if(weaponEngine){
       if(weaponAutoSpin&&!weaponDragging)weaponYaw+=dt*0.85;
       weaponEngine.holder.rotation.y=weaponYaw;
       weaponEngine.holder.position.y=Math.sin(t*2.4)*0.025;
       weaponEngine.renderer.render(weaponEngine.scene,weaponEngine.camera);
     }
-    // صندوق 3D
     if(crateEngine){
       if(crateAutoSpin&&!crateDragging)crateYaw+=dt*0.9;
       crateEngine.crateGroup.rotation.y=crateYaw;
@@ -1725,7 +1708,6 @@ function renderSGInventory(body){
   }else if(show3DChar){
     const mc=$('sgModalCharCanvas');
     if(mc)bindDrag(mc,d=>{charYaw+=d});
-    // ربط معاينة الشخصية في المودال بنفس محرك الشخصية
     attachModalCharPreview(mc);
   }
   resizeThree();
@@ -1916,7 +1898,6 @@ function renderShop(body){
   let content='';
   if(['outfits','head','pants','shoes','accessories'].includes(shopTab)){
     const list=st.sgWardrobe.filter(x=>x.kind===shopTab);
-    // فلتر حسب المجموعة إذا ملابس
     const groups=[...new Set(list.map(x=>x.group).filter(Boolean))];
     let groupFilterHtml='';
     if(shopTab==='outfits'&&groups.length){
@@ -2069,7 +2050,6 @@ function getCrateContents(crateId){
 function openCrateStage(crateId){
   const crate=CRATES_CATALOG.find(c=>c.id===crateId);
   if(!crate)return;
-  // خصم تكلفة الفتح عند الدخول أو عند الاختيار؟ نخصم عند الفتح/الاختيار من العجلة.
   if(crate.costTickets){
     if((+st[crate.costTickets]||0)<crate.need)return note('تحتاج '+crate.need+' قسائم من نوع '+crate.costTickets);
   }else if(crate.costBp){
@@ -2129,7 +2109,7 @@ function bindPrizeWheelDrag(){
   const wrap=$('prizeWheelWrap');
   if(!wheel||!wrap)return;
   let drag=false,startX=0,startOffset=0;
-  const cardW=120; // عرض البطاقة + الفجوة
+  const cardW=120;
   const getX=e=>(e.touches?e.touches[0].clientX:e.clientX);
   const down=e=>{drag=true;startX=getX(e);startOffset=wheelOffset;wheel.style.transition='none'};
   const move=e=>{
@@ -2137,7 +2117,6 @@ function bindPrizeWheelDrag(){
     const dx=getX(e)-startX;
     wheelOffset=startOffset+dx;
     wheel.style.transform=`translateX(${wheelOffset}px)`;
-    // تحديد العنصر الأقرب لمنتصف الشاشة
     const centerOffset=-wheelOffset+(wrap.clientWidth/2)-56;
     const idx=Math.max(0,Math.min(activeCrateItems.length-1,Math.round(centerOffset/cardW)));
     if(idx!==wheelIndex){wheelIndex=idx;updateWheelSelection()}
@@ -2184,7 +2163,6 @@ function spinWheel(dir){
 function claimSelectedPrize(){
   const crate=CRATES_CATALOG.find(c=>c.id===activeCrateId);
   if(!crate)return;
-  // خصم التكلفة الآن
   if(crate.costTickets){
     if((+st[crate.costTickets]||0)<crate.need)return note('تحتاج قسائم كافية');
     st[crate.costTickets]-=crate.need;
@@ -2195,7 +2173,6 @@ function claimSelectedPrize(){
   const prize=activeCrateItems[wheelIndex];
   if(!prize)return;
 
-  // تطبيق الجائزة
   if(prize.type==='bp'){st.bp+=prize.amount}
   else if(prize.type==='uc'){st.uc=(st.uc||0)+prize.amount}
   else if(prize.type==='heal'){st.sgHeals[prize.healId]=(+st.sgHeals[prize.healId]||0)+prize.amount}
@@ -2215,7 +2192,6 @@ function claimSelectedPrize(){
   save();
   if(weaponEngine)weaponEngine.setWeapon(st.sgEquippedWeapon);
   note('🎉 تم فتح الصندوق والحصول على: '+prize.name+' (وتجهيزه على شخصيتك)');
-  // تحديث الصندوق مع بقاء نفس الصفحة
   renderCrateStage($('modalBody'));
 }
 
