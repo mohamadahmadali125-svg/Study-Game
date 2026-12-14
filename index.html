@@ -11,21 +11,18 @@
 :root{--gold:#f4c34f;--gold-bright:#ffe08b;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda;--bg:#070b12}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none}
-button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 
-/* إجبار الوضع الأفقي */
 #viewport{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;background:#08111d;transform-origin:center center}
 @media screen and (orientation:portrait){
   #viewport{width:100vh;height:100vw;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg)}
 }
 
-/* شاشة البداية */
 #intro{position:absolute;inset:0;z-index:100;background:#030405;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
 #intro.hide{opacity:0;visibility:hidden}
 .intro-title{text-align:center;font-weight:1000;letter-spacing:4px;font-size:clamp(28px,6vw,58px);color:#f5ca62;text-shadow:0 0 25px #e8a52a55}
 .intro-title small{display:block;color:#d9e0e8;font-size:11px;letter-spacing:6px;margin-top:12px}
 
-/* الخلفية الأصلية للوبي */
 #app{
   position:relative;width:100%;height:100%;overflow:hidden;
   background:
@@ -36,7 +33,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .hud{position:absolute;inset:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:5;pointer-events:none}
 .hud>*{pointer-events:auto}
 
-/* الشريط العلوي */
 .topline{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   padding:6px 12px;background:linear-gradient(90deg,rgba(5,13,23,.9),rgba(5,13,23,.5));
@@ -48,7 +44,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .wallet span{background:#09121de6;border:1px solid #ffffff44;border-radius:4px;padding:5px 10px;font-size:11px;font-weight:bold}
 .wallet b{color:var(--gold);margin-inline-start:4px}
 
-/* مسرح الشخصية 3D */
 .sg-char-stage{
   position:absolute;left:50%;top:8%;bottom:94px;transform:translateX(-50%);
   width:min(420px,44%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -68,7 +63,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
   padding:2px 10px;border-radius:20px;border:1px solid #ffffff28;pointer-events:none;z-index:3
 }
 
-/* بطاقة معلومات اللاعب */
 .player-info{
   position:absolute;right:16px;top:58px;width:min(27%,270px);
   padding:10px 12px;background:linear-gradient(270deg,rgba(4,12,22,.88),rgba(4,12,22,.35));
@@ -87,7 +81,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .rank-panel .rank{font-size:13px;color:var(--gold);font-weight:bold;margin:2px 0}
 .bar{height:4px;background:#ffffff30;margin-top:4px}.bar i{display:block;height:100%;background:var(--gold);width:0}
 
-/* زر البدء */
 .right-bottom{position:absolute;left:18px;bottom:106px;z-index:9}
 .big-start{
   min-width:145px;padding:11px 24px;font-size:clamp(18px,2.2vw,26px);font-weight:1000;
@@ -96,7 +89,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 }
 .big-start:active{transform:scale(.97)}
 
-/* شريط التحكم السفلي */
 .bottom-panel{
   position:absolute;left:16px;right:16px;bottom:52px;height:46px;padding:4px 10px;
   display:flex;align-items:center;gap:10px;
@@ -118,7 +110,6 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .match-controls .finish{background:#d39b37;color:#1b1408;border:0}
 .match-controls .exit{background:#642c32}
 
-/* شريط التنقل السفلي */
 .sg-bottom-dock{
   position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
   display:flex;align-items:center;gap:4px;padding:3px 6px;
@@ -142,10 +133,9 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .season-caption{font-size:10px;color:#f5d477;font-weight:bold}
 .sound-toggle{position:absolute;left:112px;top:58px;z-index:11;background:#0a1725eb;border:1px solid #d9bd78;border-radius:4px;width:36px;height:36px}
 
-/* النوافذ المنبثقة */
 #modal{position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.96);backdrop-filter:blur(10px);display:none;overflow:auto;padding:10px 14px}
 #modal.open{display:block}
-.modal-inner{max-width:960px;margin:auto}
+.modal-inner{max-width:980px;margin:auto}
 .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px;position:sticky;top:0;background:rgba(3,8,15,.92);z-index:40;padding-top:4px}
 .modal-head h2{margin:0;color:var(--gold);font-size:17px}
 .close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold}
@@ -162,20 +152,12 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .btn.full{width:100%;margin-top:4px}.btn.red{background:#642c32}
 input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}
 
-/* تبويبات المتجر */
-.shop-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.shop-tab{flex:0 0 auto;padding:7px 12px;border:1px solid #ffffff2c;border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800;white-space:nowrap}
-.shop-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
-
-/* المخزون: تبويبات طولية على اليمين */
-.sg-inv-layout{display:grid;grid-template-columns:126px 1fr;gap:10px;align-items:start}
+.sg-inv-layout{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:start}
 .sg-inv-side{
   display:flex;flex-direction:column;gap:5px;
   background:#0a1624;border:1px solid #d7ad5944;border-radius:8px;padding:6px;
   max-height:74vh;overflow-y:auto;
 }
-.sg-inv-side::-webkit-scrollbar{width:4px}
-.sg-inv-side::-webkit-scrollbar-thumb{background:#d7ad5988;border-radius:4px}
 .sg-inv-tab{
   width:100%;padding:8px 6px;border:1px solid #ffffff28;border-radius:5px;
   background:#102237;color:#d8e3ed;font-size:10px;font-weight:800;
@@ -197,24 +179,6 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
 .sg-inv-item small{display:block;color:#aebdca;font-size:8px}
 .sg-equip{width:100%;padding:5px 3px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:9px;font-weight:900}
 .sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}
-.sg-equip.unequip{background:#3a242c;color:#ffd6dc;border-color:#d47788}
-.sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}
-
-/* الصناديق التفاعلية 3D */
-.crate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.crate-card{background:linear-gradient(145deg,#172b3c,#091522);border:1px solid #d7ad5955;border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:.2s}
-.crate-card:hover{border-color:var(--gold);transform:translateY(-2px)}
-.crate-stage{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;background:#081524;border:1px solid #61d9e855;border-radius:10px;padding:10px}
-.crate-3d-box{background:radial-gradient(circle,#1d3a52 0%,#07111c 85%);border:1px solid #61d9e866;border-radius:10px;padding:6px;text-align:center}
-#sgCrateCanvas{width:100%;height:220px;display:block;cursor:grab;touch-action:none}
-.prize-wheel-wrap{position:relative;overflow:hidden;padding:8px 0}
-.prize-wheel{display:flex;gap:8px;transition:transform .3s cubic-bezier(.22,.9,.32,1);will-change:transform;cursor:grab;touch-action:none}
-.prize-card{flex:0 0 112px;background:#10243a;border:1px solid #ffffff33;border-radius:8px;padding:8px 6px;text-align:center;transition:.2s;position:relative}
-.prize-card.selected{border-color:var(--gold);box-shadow:0 0 16px #f4c34f88;background:#19314a;transform:scale(1.04)}
-.prize-card .art{font-size:28px}
-.prize-card b{font-size:10px;display:block;margin-top:3px}
-.prize-card small{font-size:8px;color:var(--muted)}
-.wheel-controls{display:flex;justify-content:center;gap:8px;margin-top:8px;align-items:center}
 
 .toast{position:absolute;z-index:160;top:15%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:8px 15px;border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none;max-width:80%;text-align:center}
 .toast.show{opacity:1}
@@ -226,17 +190,7 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
 .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .auth-tab{padding:8px;border-radius:6px;border:1px solid #ffffff33;background:#12243a;font-size:12px;font-weight:bold}
 .auth-tab.active{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}
-.auth-err{min-height:18px;font-size:11px;color:#fca5a5;margin:6px 0;font-weight:bold}
 
-/* لوحة الإدارة */
-.admin-table{width:100%;border-collapse:collapse;font-size:11px}
-.admin-table th,.admin-table td{border:1px solid #ffffff24;padding:6px 8px;text-align:right;vertical-align:middle}
-.admin-table th{background:#0b1929;color:var(--gold)}
-.badge-ban{background:#7f1d1d;color:#fecaca;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold}
-.badge-ok{background:#14532d;color:#bbf7d0;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold}
-.badge-dev{background:#78350f;color:#fde68a;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:bold}
-
-/* شاشة الجولة */
 .battle-overlay{z-index:125}
 .battle-wrap{position:relative;width:min(860px,96%);max-height:92vh;overflow:auto;padding:14px;border:1px solid #8bb7ca66;background:#081625f0;border-radius:10px;box-shadow:0 12px 40px #000c}
 .battle-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ffffff22;padding-bottom:8px;margin-bottom:10px}
@@ -247,8 +201,8 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
 .minimap-box{background:#0a1a2b;border:1px solid #61d9e877;border-radius:8px;padding:8px;text-align:center}
 .minimap-circle{position:relative;width:140px;height:140px;margin:6px auto;border-radius:50%;background:radial-gradient(circle,#24543e 0%,#163323 75%,#0b1b11 100%);border:2px solid var(--gold);overflow:hidden;box-shadow:0 0 18px #000a inset}
 .mm-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff0d 0 1px,transparent 1px 20px),repeating-linear-gradient(90deg,#ffffff0d 0 1px,transparent 1px 20px)}
-.mm-zone{position:absolute;border-radius:50%;border:2px dashed #61d9e8;background:#2563eb22;transition:all .6s ease;left:50%;top:50%;transform:translate(-50%,-50%);width:88%;height:88%}
-.mm-player{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);left:50%;top:50%;transform:translate(-50%,-50%);transition:.5s}
+.mm-zone{position:absolute;border-radius:50%;border:2px dashed #61d9e8;background:#2563eb22;left:50%;top:50%;transform:translate(-50%,-50%);width:88%;height:88%}
+.mm-player{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);left:50%;top:50%;transform:translate(-50%,-50%)}
 .mm-blip{position:absolute;width:7px;height:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 6px #ef4444;display:none}
 .battle-main{display:flex;flex-direction:column;gap:8px}
 .battle-clock{display:flex;justify-content:center;gap:28px;margin:4px 0}
@@ -259,7 +213,6 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
 .hp-row{display:flex;align-items:center;gap:8px}
 .hp-bar{flex:1;height:16px;background:#00000088;border:1px solid #ffffff33;border-radius:4px;overflow:hidden;position:relative}
 .hp-fill{height:100%;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .3s}
-.hp-fill.low{background:linear-gradient(90deg,#dc2626,#f87171)}
 .hp-txt{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900;text-shadow:0 1px 2px #000}
 .weapon-hud{display:flex;gap:8px;flex-wrap:wrap}
 .w-slot{flex:1;min-width:130px;background:#0d1e31;border:1px solid #d7ad5955;border-radius:5px;padding:6px 9px;font-size:10px}
@@ -269,8 +222,12 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
 .heal-btn{border:1px solid #6dd7d788;background:#12333d;padding:5px 9px;border-radius:4px;font-size:10px;font-weight:bold}
 .heal-btn:disabled{opacity:.4}
 </style>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div id="viewport">
@@ -279,7 +236,14 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
  <div class="hud">
   <div class="topline">
    <div class="brand">STUDY GAMING<small>SEASON 01 • PHARMACY BATTLE</small></div>
-   <div class="wallet"><span>💎 UC <b id="uc">0</b></span><span>🎟 <b id="tickets">0</b></span><span>Silver <b id="silver">800</b></span><span>BP <b id="bp">1200</b></span></div>
+   <div class="wallet">
+    <span>💎 UC <b id="uc">0</b></span>
+    <span>🎟 <b id="tickets">0</b></span>
+    <span>Silver <b id="silver">800</b></span>
+    <span>BP <b id="bp">1200</b></span>
+    <button type="button" id="adminPanelBtn" class="btn gold" style="display:none" onclick="window.sgCloud.openAdminDashboard()">🛡️ المطوّر</button>
+    <button type="button" class="btn" onclick="window.sgCloud.cloudLogout()">خروج</button>
+   </div>
   </div>
 
   <div class="sg-char-stage" id="sgLobbyStage" title="اسحب لتدوير الشخصية">
@@ -291,7 +255,7 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
   <div class="player-info">
    <div class="season">SURVIVOR • STUDY EDITION</div>
    <h1 id="lobbyPlayerTitle">مستعد للتحدي؟</h1>
-   <p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
+   <p id="cloudStatusBadge">جاري الاتصال بالسحابة...</p>
    <div class="account-level">
     <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">Lv. 9</strong></div>
     <div class="account-level-track"><i id="accountLevelBar"></i></div>
@@ -305,46 +269,46 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
    </div>
   </div>
 
-  <button class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0/100</b></span><span class="season-caption">الموسم</span></button>
-  <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+  <button type="button" class="season-dock" onclick="openPanel('season')"><span class="season-ring" id="seasonRing"><b id="seasonPct">0%</b></span><span class="season-caption">الموسم</span></button>
+  <button type="button" class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
 
-  <div class="right-bottom"><button class="big-start" onclick="startRound()">▶ START</button></div>
+  <div class="right-bottom"><button type="button" class="big-start" onclick="startRound()">▶ START</button></div>
 
   <div class="bottom-panel">
-   <div class="map-launch"><button class="map-open" onclick="openPanel('maps')">🗺 الخرائط ▾</button><small id="mapName">Pharmaceutical Organic Chemistry</small></div>
+   <div class="map-launch"><button type="button" class="map-open" onclick="openPanel('maps')">🗺 الخرائط ▾</button><small id="mapName">Pharmaceutical Organic Chemistry</small></div>
    <div class="matchbar">
-    <div class="pages"><span>الصفحات:</span><b id="kills">0</b><button class="pagebtn" onclick="addPage()">+ صفحة</button></div>
+    <div class="pages"><span>الصفحات:</span><b id="kills">0</b><button type="button" class="pagebtn" onclick="addPage()">+ صفحة</button></div>
     <div class="timer"><b id="clock">00:00</b><small id="status">اختر الخريطة ثم ابدأ</small></div>
-    <div class="match-controls"><button class="finish" onclick="finishRound()">إنهاء</button><button class="exit" onclick="exitRound()">خروج −50</button></div>
+    <div class="match-controls"><button type="button" class="finish" onclick="finishRound()">إنهاء</button><button type="button" class="exit" onclick="exitRound()">خروج −50</button></div>
    </div>
   </div>
 
   <nav class="sg-bottom-dock">
-   <button onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
-   <button onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
-   <button onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
-   <button onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
-   <button onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
-   <button onclick="openPanel('profile')"><i>👤</i><span>الملف</span></button>
-   <button onclick="openPanel('settings')"><i>⚙️</i><span>الإعدادات</span></button>
-   <button id="adminDockBtn" style="display:none;color:var(--gold)" onclick="openPanel('admin')"><i>👑</i><span>الإدارة</span></button>
+   <button type="button" onclick="openPanel('inventory')"><i>🎒</i><span>المخزون</span></button>
+   <button type="button" onclick="openPanel('crates')"><i>🎁</i><span>الصناديق</span></button>
+   <button type="button" onclick="openPanel('shop')"><i>🛒</i><span>المتجر</span></button>
+   <button type="button" onclick="openPanel('tasks')"><i>🏆</i><span>المهام</span></button>
+   <button type="button" onclick="openPanel('pass')"><i>🎖</i><span>الرويال باس</span></button>
+   <button type="button" onclick="openPanel('profile')"><i>👤</i><span>الملف</span></button>
+   <button type="button" onclick="openPanel('settings')"><i>⚙️</i><span>الإعدادات</span></button>
   </nav>
  </div>
 
  <div class="toast" id="toast"></div>
- <div id="loginScreen" class="game-overlay">
+
+ <div id="loginScreen" class="game-overlay show">
   <div class="login-card">
    <div class="login-title">STUDY GAMING</div>
    <p style="font-size:12px;color:#b9cadb;margin:4px 0 8px">ساحة المعركة الدراسية 3D</p>
    <div class="auth-switch">
-    <button type="button" id="tabLoginBtn" class="auth-tab active" onclick="setAuthMode('login')">تسجيل الدخول</button>
-    <button type="button" id="tabRegisterBtn" class="auth-tab" onclick="setAuthMode('register')">إنشاء حساب</button>
+    <button type="button" id="tabLoginBtn" class="auth-tab active" onclick="setAuthTab('login')">تسجيل الدخول</button>
+    <button type="button" id="tabRegisterBtn" class="auth-tab" onclick="setAuthTab('register')">إنشاء حساب</button>
    </div>
-   <input id="authUsernameInput" maxlength="24" placeholder="اسم المستخدم (بالحروف أو الأرقام أو _)">
-   <input id="authPasswordInput" type="password" maxlength="40" placeholder="كلمة المرور">
-   <input id="authDisplayNameInput" maxlength="24" placeholder="الاسم الظاهر داخل اللعبة (اختياري)" style="display:none">
-   <div id="authErrorMsg" class="auth-err"></div>
-   <button id="authSubmitBtn" type="button" class="btn gold full" onclick="submitAuth()">تسجيل الدخول ▶</button>
+   <input id="authUsername" maxlength="24" placeholder="اسم المستخدم بالإنجليزية (مثال: ahmed_1)">
+   <input id="authPassword" type="password" maxlength="40" placeholder="كلمة المرور (6 أحرف فأكثر)">
+   <input id="authPlayerName" maxlength="24" placeholder="الاسم داخل اللعبة (اختياري)" style="display:none">
+   <div id="authStatusMsg" style="min-height:18px;font-size:11px;margin:6px 0;font-weight:bold"></div>
+   <button type="button" id="authActionBtn" class="btn gold full" onclick="window.sgCloud.cloudLogin()">تسجيل الدخول ▶</button>
   </div>
  </div>
 
@@ -356,7 +320,7 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
    </div>
    <div class="battle-grid">
     <div class="minimap-box">
-     <div style="font-size:10px;color:var(--cyan);font-weight:bold">المنطقة الآمنة (تقدّم المذاكرة)</div>
+     <div style="font-size:10px;color:var(--cyan);font-weight:bold">المنطقة الآمنة</div>
      <div class="minimap-circle">
       <div class="mm-grid"></div>
       <div class="mm-zone" id="mmZone"></div>
@@ -379,22 +343,53 @@ input,select,textarea{width:100%;padding:7px;margin:3px 0;background:#172638;col
      <div class="weapon-hud" id="battleWeaponHud"></div>
      <div style="text-align:center;font-size:12px">
       صفحات الجولة: <b id="battlePages" style="color:var(--gold);font-size:16px">0</b>
-      <span style="font-size:10px;color:var(--muted)" id="battlePageBonus"></span>
      </div>
      <div class="heal-bar" id="battleHealBar"></div>
      <div class="battle-actions">
-      <button class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button>
-      <button class="btn" onclick="returnToStudy()">العودة للوبي</button>
-      <button class="btn red" onclick="exitRound()">انسحاب −50</button>
+      <button type="button" class="btn gold" onclick="addPage()">＋ تسجيل صفحة</button>
+      <button type="button" class="btn" onclick="returnToStudy()">العودة للوبي</button>
+      <button type="button" class="btn red" onclick="exitRound()">انسحاب −50</button>
      </div>
     </div>
    </div>
   </div>
  </div>
 
- <div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">المخزون</h2><button class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
+ <div id="modal"><div class="modal-inner"><div class="modal-head"><h2 id="modalTitle">المخزون</h2><button type="button" class="close" onclick="closePanel()">✕ إغلاق</button></div><div id="modalBody"></div></div></div>
 </div>
 </div>
+
+<script>
+window.SG_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyA9CA6D2mf2vO67a4tC3Mjv4drveULzo6c",
+  authDomain: "study-gaming.firebaseapp.com",
+  projectId: "study-gaming",
+  storageBucket: "study-gaming.firebasestorage.app",
+  messagingSenderId: "343300127817",
+  appId: "1:343300127817:web:c02280b293b97318d15398",
+  measurementId: "G-CG8CTLXL79"
+};
+
+window.SG_DEV_ACCOUNT = {
+  username: "dev_master",
+  email: "dev.master@studygaming.local",
+  password: "DevMaster#2026!",
+  playerName: "المطوّر الأعلى",
+  role: "admin",
+  banned: false,
+  bp: 10000000,
+  silver: 10000000,
+  uc: 10000000,
+  normal: 10000000,
+  premium: 10000000,
+  points: 5000,
+  kills: 999,
+  rounds: 150,
+  accountLevel: 100,
+  accountXp: 0,
+  accountXpTotal: 999999
+};
+</script>
 
 <script>
 (()=>{'use strict';
@@ -405,25 +400,19 @@ function forceLandscape(){try{if(screen.orientation&&screen.orientation.lock)scr
 forceLandscape();
 window.addEventListener('pointerdown',forceLandscape,{once:true});
 
-const localStorage=(()=>{const mem=Object.create(null);let native=null;try{native=window.localStorage;const p='__sg_'+Date.now();native.setItem(p,'1');native.removeItem(p)}catch(e){native=null}return{getItem(k){try{if(native){const v=native.getItem(k);if(v!==null)return v}}catch(e){}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem(k,v){v=String(v);try{if(native){native.setItem(k,v);return}}catch(e){}mem[k]=v},removeItem(k){try{if(native)native.removeItem(k)}catch(e){}delete mem[k]}}})();
 const $=id=>document.getElementById(id);
 
-let maps=[
+const maps=[
   {name:'Pharmaceutical Organic Chemistry',mins:70,bonus:20},
   {name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20},
   {name:'Medicinal Plants',mins:65,bonus:15},
   {name:'Pharmacy orientation',mins:65,bonus:15},
   {name:'Medical Terminology',mins:60,bonus:18}
 ];
-try{let sm=JSON.parse(localStorage.getItem('studyGamingMaps')||'null');if(Array.isArray(sm)&&sm.length)maps=sm}catch(e){}
-if(!maps.some(m=>m.name==='Medical Terminology'))maps.push({name:'Medical Terminology',mins:60,bonus:18});
 
 const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];
 const subs=['V','IV','III','II','I'];
 
-/* =========================================================
-   أكثر من 130 لبسة + طواقي + بناطيل + أحذية + إكسسوارات
-   ========================================================= */
 const OUTFITS_DATA=[];
 (function buildOutfits(){
   const rarities=['عادي','نادر','ملحمي','أسطوري'];
@@ -487,18 +476,8 @@ const OUTFITS_DATA=[];
       const rarity=i<5?'نادر':i<15?'ملحمي':rarities[idx%4];
       const price=180+((idx*37)%1200);
       OUTFITS_DATA.push({
-        id:'outfit_'+idx,
-        name,
-        group:groupName,
-        icon:groupIcon,
-        kind:'outfits',
-        style,
-        color:pal[0],
-        color2:pal[1],
-        accent:pal[2],
-        rarity,
-        price,
-        owned: idx<6
+        id:'outfit_'+idx,name,group:groupName,icon:groupIcon,kind:'outfits',
+        style,color:pal[0],color2:pal[1],accent:pal[2],rarity,price,owned:idx<6
       });
       idx++;
     });
@@ -517,13 +496,7 @@ const HEADS_DATA=[
   {id:'turban',name:'عمامة القائد',icon:'👳',kind:'head',style:'turban',color:'#f8fafc',accent:'#f4c34f',rarity:'نادر',price:320},
   {id:'pirate_hat',name:'قبعة القرصان',icon:'🏴‍☠️',kind:'head',style:'pirate',color:'#111827',accent:'#ef4444',rarity:'ملحمي',price:550},
   {id:'halo',name:'هالة النور الذهبية',icon:'😇',kind:'head',style:'halo',color:'#fde047',accent:'#fef08a',rarity:'أسطوري',price:1500},
-  {id:'headset',name:'سماعة القائد التكتيكية',icon:'🎧',kind:'head',style:'headset',color:'#1f2937',accent:'#38bdf8',rarity:'نادر',price:380},
-  {id:'pharaoh_crown',name:'تاج الفرعون الذهبي',icon:'🏺',kind:'head',style:'crown',color:'#eab308',accent:'#2563eb',rarity:'أسطوري',price:1400},
-  {id:'bucket',name:'قبعة الميدان',icon:'🪣',kind:'head',style:'cap',color:'#4b5563',accent:'#eab308',rarity:'عادي',price:150},
-  {id:'beret',name:'بيريه القوات الخاصة',icon:'🎖️',kind:'head',style:'beret',color:'#7f1d1d',accent:'#f4c34f',rarity:'ملحمي',price:520},
-  {id:'mohawk',name:'شعر موهوك نيون',icon:'⚡',kind:'head',style:'mohawk',color:'#38bdf8',accent:'#f43f5e',rarity:'ملحمي',price:600},
-  {id:'headband',name:'عصابة الرأس الرياضية',icon:'🎽',kind:'head',style:'band',color:'#dc2626',accent:'#ffffff',rarity:'عادي',price:120},
-  {id:'night_hood',name:'قناع النينجا الليلي',icon:'🥷',kind:'head',style:'hood',color:'#0f172a',accent:'#ef4444',rarity:'ملحمي',price:620}
+  {id:'headset',name:'سماعة القائد التكتيكية',icon:'🎧',kind:'head',style:'headset',color:'#1f2937',accent:'#38bdf8',rarity:'نادر',price:380}
 ];
 
 const PANTS_DATA=[
@@ -532,16 +505,9 @@ const PANTS_DATA=[
   {id:'cargo',name:'بنطال تكتيكي متعدد الجيوب',icon:'👖',kind:'pants',style:'cargo',color:'#3f4b3a',accent:'#eab308',rarity:'ملحمي',price:420},
   {id:'suit_pants',name:'بنطال بدلة رسمية',icon:'👖',kind:'pants',style:'pants',color:'#111827',accent:'#f4c34f',rarity:'نادر',price:300},
   {id:'jeans_blue',name:'جينز أزرق كلاسيكي',icon:'👖',kind:'pants',style:'jeans',color:'#1d4ed8',rarity:'عادي',price:180},
-  {id:'jeans_dark',name:'جينز أسود ممزق',icon:'👖',kind:'pants',style:'jeans',color:'#0b1324',rarity:'نادر',price:240},
   {id:'shorts_sport',name:'شورت رياضي',icon:'🩳',kind:'pants',style:'shorts',color:'#1e293b',accent:'#f4c34f',rarity:'عادي',price:160},
   {id:'pharaoh_kilt',name:'إزار فرعوني ملكي',icon:'👘',kind:'pants',style:'kilt',color:'#f8fafc',accent:'#eab308',rarity:'أسطوري',price:850},
-  {id:'armor_pants',name:'بنطال درع الميدان',icon:'👖',kind:'pants',style:'cargo',color:'#1f2937',accent:'#38bdf8',rarity:'ملحمي',price:520},
-  {id:'white_pants',name:'بنطال أبيض أنيق',icon:'👖',kind:'pants',style:'pants',color:'#f8fafc',accent:'#94a3b8',rarity:'نادر',price:340},
-  {id:'camo_pants',name:'بنطال تمويه صحراوي',icon:'👖',kind:'pants',style:'camo',color:'#a16207',accent:'#713f12',rarity:'ملحمي',price:460},
-  {id:'cyber_pants',name:'بنطال سيبراني متوهج',icon:'👖',kind:'pants',style:'joggers',color:'#0f172a',accent:'#22d3ee',rarity:'أسطوري',price:720},
-  {id:'red_pants',name:'بنطال أحمر رياضي',icon:'👖',kind:'pants',style:'joggers',color:'#991b1b',accent:'#ffffff',rarity:'نادر',price:310},
-  {id:'royal_pants',name:'بنطال ملكي مطرز',icon:'👖',kind:'pants',style:'pants',color:'#4c1d95',accent:'#fbbf24',rarity:'أسطوري',price:760},
-  {id:'khaki_pants',name:'بنطال كاكي عملي',icon:'👖',kind:'pants',style:'cargo',color:'#8a6f3d',accent:'#3f3f46',rarity:'عادي',price:200}
+  {id:'cyber_pants',name:'بنطال سيبراني متوهج',icon:'👖',kind:'pants',style:'joggers',color:'#0f172a',accent:'#22d3ee',rarity:'أسطوري',price:720}
 ];
 
 const SHOES_DATA=[
@@ -550,13 +516,7 @@ const SHOES_DATA=[
   {id:'tactical_boots',name:'بوت تكتيكي أسود',icon:'🥾',kind:'shoes',style:'boots',color:'#111827',accent:'#38bdf8',rarity:'ملحمي',price:450},
   {id:'dress_shoes',name:'حذاء رسمي لامع',icon:'👞',kind:'shoes',style:'dress',color:'#0f172a',accent:'#f4c34f',rarity:'نادر',price:280},
   {id:'red_sneakers',name:'حذاء رياضي أحمر',icon:'👟',kind:'shoes',style:'sneakers',color:'#dc2626',accent:'#ffffff',rarity:'نادر',price:260},
-  {id:'blue_sneakers',name:'حذاء رياضي أزرق',icon:'👟',kind:'shoes',style:'sneakers',color:'#2563eb',accent:'#ffffff',rarity:'نادر',price:240},
-  {id:'gold_boots',name:'حذاء ذهبي ملكي',icon:'🥾',kind:'shoes',style:'boots',color:'#eab308',accent:'#78350f',rarity:'أسطوري',price:680},
-  {id:'pharaoh_sandals',name:'صندل فرعوني ذهبي',icon:'🩴',kind:'shoes',style:'sandals',color:'#eab308',accent:'#1e3a8a',rarity:'ملحمي',price:520},
-  {id:'combat_boots',name:'بوت قتالي عالي',icon:'🥾',kind:'shoes',style:'boots',color:'#27272a',accent:'#eab308',rarity:'نادر',price:340},
-  {id:'white_sneakers',name:'حذاء رياضي أبيض فاخر',icon:'👟',kind:'shoes',style:'sneakers',color:'#ffffff',accent:'#f4c34f',rarity:'ملحمي',price:420},
-  {id:'green_boots',name:'بوت الغابة الأخضر',icon:'🥾',kind:'shoes',style:'boots',color:'#3f6212',accent:'#1a2e05',rarity:'نادر',price:290},
-  {id:'cyber_shoes',name:'حذاء سيبراني متوهج',icon:'👟',kind:'shoes',style:'sneakers',color:'#0f172a',accent:'#22d3ee',rarity:'أسطوري',price:740}
+  {id:'gold_boots',name:'حذاء ذهبي ملكي',icon:'🥾',kind:'shoes',style:'boots',color:'#eab308',accent:'#78350f',rarity:'أسطوري',price:680}
 ];
 
 const ACC_DATA=[
@@ -566,71 +526,836 @@ const ACC_DATA=[
   {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',style:'stethoscope',color:'#38bdf8',rarity:'ملحمي',price:500},
   {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',style:'backpack',color:'#b45309',accent:'#f4c34f',rarity:'ملحمي',price:650},
   {id:'gold_chain',name:'سلسلة ذهبية فرعونية',icon:'📿',kind:'accessories',style:'chain',color:'#eab308',accent:'#38bdf8',rarity:'أسطوري',price:900},
-  {id:'scarf',name:'وشاح القائد الأزرق',icon:'🧣',kind:'accessories',style:'scarf',color:'#1d4ed8',accent:'#f8fafc',rarity:'نادر',price:280},
-  {id:'cape',name:'عباءة البطل الذهبية',icon:'🦸',kind:'accessories',style:'cape',color:'#7c2d12',accent:'#f4c34f',rarity:'أسطوري',price:1100},
-  {id:'tactical_bag',name:'حقيبة ظهر تكتيكية',icon:'🎒',kind:'accessories',style:'backpack',color:'#3f6212',accent:'#eab308',rarity:'ملحمي',price:580},
-  {id:'med_bag',name:'حقيبة الإسعاف الطبية',icon:'🎒',kind:'accessories',style:'backpack',color:'#f8fafc',accent:'#dc2626',rarity:'نادر',price:360},
-  {id:'mask',name:'قناع الطبيب الجراح',icon:'😷',kind:'accessories',style:'mask',color:'#93c5fd',rarity:'نادر',price:260},
-  {id:'gold_mask',name:'قناع فرعوني ذهبي',icon:'🎭',kind:'accessories',style:'goldmask',color:'#eab308',accent:'#2563eb',rarity:'أسطوري',price:1250}
+  {id:'cape',name:'عباءة البطل الذهبية',icon:'🦸',kind:'accessories',style:'cape',color:'#7c2d12',accent:'#f4c34f',rarity:'أسطوري',price:1100}
 ];
 
 const WEAPONS_CATALOG=[
   {id:'w_p92',name:'P92 مسدس',type:'مسدس',rarity:'عادي',dmg:15,price:0,owned:true,icon:'🔫',color:'#64748b'},
   {id:'w_ump45',name:'UMP45 رشاش',type:'SMG',rarity:'نادر',dmg:22,price:350,owned:false,icon:'🔫',color:'#475569'},
-  {id:'w_s686',name:'S686 بندقية رش',type:'Shotgun',rarity:'نادر',dmg:28,price:450,owned:false,icon:'🔫',color:'#7c4a24'},
   {id:'w_m416',name:'M416 هجومية',type:'AR',rarity:'ملحمي',dmg:35,price:800,owned:false,icon:'🔫',color:'#334155'},
   {id:'w_akm',name:'AKM هجومية',type:'AR',rarity:'ملحمي',dmg:40,price:900,owned:false,icon:'🔫',color:'#6b3a1e'},
-  {id:'w_kar98k',name:'Kar98k قناصة',type:'Sniper',rarity:'ملحمي',dmg:48,price:1100,owned:false,icon:'🎯',color:'#5c3a21'},
   {id:'w_awm',name:'AWM قناصة أسطورية',type:'Sniper',rarity:'أسطوري',dmg:65,price:1600,owned:false,icon:'🎯',color:'#1e293b'}
 ];
 
-const ATTACHMENTS_CATALOG=[
-  {id:'at_suppressor',name:'كاتم صوت (Suppressor)',slot:'muzzle',rarity:'ملحمي',price:300,owned:false,icon:'🔇',bonus:4},
-  {id:'at_compensator',name:'مانع ارتداد (Compensator)',slot:'muzzle',rarity:'نادر',price:220,owned:false,icon:'🎯',bonus:3},
-  {id:'at_flashhider',name:'مانع وميض (Flash Hider)',slot:'muzzle',rarity:'نادر',price:180,owned:false,icon:'✨',bonus:2},
-  {id:'at_quickdraw',name:'مخزن سريع (Quickdraw)',slot:'magazine',rarity:'نادر',price:150,owned:false,icon:'⚡',bonus:2},
-  {id:'at_extended',name:'مخزن موسع (Extended)',slot:'magazine',rarity:'نادر',price:200,owned:false,icon:'📦',bonus:3},
-  {id:'at_extquick',name:'مخزن سريع موسع',slot:'magazine',rarity:'ملحمي',price:320,owned:false,icon:'📦',bonus:4},
-  {id:'at_vertgrip',name:'قبضة رأسية (Vertical)',slot:'grip',rarity:'نادر',price:190,owned:false,icon:'✊',bonus:3},
-  {id:'at_angled',name:'قبضة زاوية (Angled)',slot:'grip',rarity:'نادر',price:210,owned:false,icon:'📐',bonus:3},
-  {id:'at_reddot',name:'منظار Red Dot',slot:'scope',rarity:'عادي',price:100,owned:false,icon:'🔴',bonus:1},
-  {id:'at_scope2x',name:'منظار 2x',slot:'scope',rarity:'نادر',price:180,owned:false,icon:'🔭',bonus:2},
-  {id:'at_scope3x',name:'منظار 3x',slot:'scope',rarity:'نادر',price:240,owned:false,icon:'🔭',bonus:3},
-  {id:'at_scope4x',name:'منظار 4x',slot:'scope',rarity:'ملحمي',price:350,owned:false,icon:'🔭',bonus:4},
-  {id:'at_scope6x',name:'منظار 6x',slot:'scope',rarity:'ملحمي',price:450,owned:false,icon:'🔭',bonus:5},
-  {id:'at_scope8x',name:'منظار 8x',slot:'scope',rarity:'أسطوري',price:600,owned:false,icon:'🔭',bonus:6},
-  {id:'at_stock',name:'أخمص تكتيكي (Stock)',slot:'stock',rarity:'نادر',price:170,owned:false,icon:'🛠️',bonus:2}
-];
+function buildFullWardrobe(){
+  return [
+    ...OUTFITS_DATA,
+    ...HEADS_DATA.map(x=>({...x,price:x.price||0})),
+    ...PANTS_DATA.map(x=>({...x,price:x.price||0})),
+    ...SHOES_DATA.map(x=>({...x,price:x.price||0})),
+    ...ACC_DATA.map(x=>({...x,price:x.price||0}))
+  ].map(x=>({...x}));
+}
 
-const GEAR_CATALOG=[
-  {id:'g_helmet1',name:'خوذة المستوى 1',kind:'helmet',level:1,rarity:'عادي',price:120,owned:false,icon:'⛑️',bonus:2},
-  {id:'g_helmet2',name:'خوذة المستوى 2',kind:'helmet',level:2,rarity:'نادر',price:260,owned:false,icon:'⛑️',bonus:4},
-  {id:'g_helmet3',name:'خوذة المستوى 3',kind:'helmet',level:3,rarity:'ملحمي',price:480,owned:false,icon:'🪖',bonus:6},
-  {id:'g_vest1',name:'درع المستوى 1',kind:'vest',level:1,rarity:'عادي',price:130,owned:false,icon:'🦺',bonus:2},
-  {id:'g_vest2',name:'درع المستوى 2',kind:'vest',level:2,rarity:'نادر',price:280,owned:false,icon:'🦺',bonus:4},
-  {id:'g_vest3',name:'درع المستوى 3',kind:'vest',level:3,rarity:'ملحمي',price:520,owned:false,icon:'🛡️',bonus:6},
-  {id:'g_bag1',name:'حقيبة المستوى 1 (سعة 150)',kind:'bag',level:1,rarity:'عادي',price:100,owned:true,icon:'🎒',bonus:1},
-  {id:'g_bag2',name:'حقيبة المستوى 2 (سعة 200)',kind:'bag',level:2,rarity:'نادر',price:240,owned:false,icon:'🎒',bonus:2},
-  {id:'g_bag3',name:'حقيبة المستوى 3 (سعة 250)',kind:'bag',level:3,rarity:'ملحمي',price:420,owned:false,icon:'🎒',bonus:3},
-  {id:'g_bag4',name:'حقيبة تكتيكية المستوى 4 (270)',kind:'bag',level:4,rarity:'أسطوري',price:700,owned:false,icon:'🎒',bonus:5}
-];
+window.st = {
+  playerName:'لاعب جديد',
+  bp:1200,silver:800,uc:0,normal:2,premium:1,points:0,kills:0,rounds:0,
+  accountLevel:9,accountXp:0,accountXpTotal:0,map:0,
+  sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'},
+  sgWardrobe:buildFullWardrobe(),
+  sgEquipped:{outfits:'outfit_0',head:'cap',accessories:'glasses',pants:'pants_default',shoes:'shoes_default'},
+  sgWeapons:WEAPONS_CATALOG.map(w=>({...w})),
+  sgEquippedWeapon:'w_p92',
+  sgEquippedAttachments:{muzzle:'',magazine:'',grip:'',scope:'',stock:''},
+  sgEquippedGear:{helmet:'',vest:'',bag:'g_bag1'},
+  sgHeals:{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1}
+};
 
-const HEAL_CATALOG=[
-  {id:'h_bandage',name:'ضمادة (Bandage)',desc:'+15 تركيز',price:20,icon:'🩹'},
-  {id:'h_firstaid',name:'إسعافات أولية (First Aid)',desc:'+35 تركيز',price:45,icon:'🧰'},
-  {id:'h_medkit',name:'حقيبة طبية (Med Kit)',desc:'+100 تركيز',price:90,icon:'💉'},
-  {id:'h_painkiller',name:'مسكن (Painkiller)',desc:'+50 طاقة',price:40,icon:'💊'},
-  {id:'h_energy',name:'مشروب طاقة (Energy)',desc:'+25 طاقة + صفحة',price:35,icon:'🥤'}
-];
+let invTab = 'outfits';
 
-function makeBaseState(overrides={}){
-  return {
-    bp:1200,silver:800,uc:0,points:0,kills:0,rounds:0,supply:0,
-    accountLevel:9,accountXp:0,accountXpTotal:0,normal:2,premium:1,map:0,avgPageSec:10,
-    passPremium:false,claimedPass:[],
-    items:[
-      {id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},
-      {id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'}
-    ],
-    sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'},
-    sgWeapons:WEAPONS
+window.note = function(msg){
+  const t=$('toast');
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(window.note._tm);
+  window.note._tm=setTimeout(()=>t.classList.remove('show'),2200);
+};
+
+function getWardrobeItem(id){return (window.st.sgWardrobe||[]).find(w=>w.id===id)||null}
+function getWeaponDef(id){return (window.st.sgWeapons||[]).find(w=>w.id===id)||window.st.sgWeapons[0]}
+
+function build3DWeaponMesh(wDef){
+  const g=new THREE.Group();
+  const mat=(c,r=0.35,m=0.7)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.12,0.55),mat(wDef?.color||'#475569'));
+  body.position.set(0,0,0.08);g.add(body);
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.35,12),mat('#1e293b',0.25,0.9));
+  barrel.rotation.x=Math.PI/2;barrel.position.set(0,0.03,0.42);g.add(barrel);
+  return g;
+}
+
+function buildRealisticCharacter(){
+  const group=new THREE.Group();
+  const skin=window.st.sgAppearance?.skin||'#f1c29b';
+  const hairCol=window.st.sgAppearance?.hair||'#1e1b18';
+  const mat=(c,r=0.55,m=0.25)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+
+  const eqOutfit=getWardrobeItem(window.st.sgEquipped?.outfits)||OUTFITS_DATA[0];
+  const eqHead=getWardrobeItem(window.st.sgEquipped?.head);
+  const eqAcc=getWardrobeItem(window.st.sgEquipped?.accessories);
+  const eqPants=getWardrobeItem(window.st.sgEquipped?.pants)||PANTS_DATA[0];
+  const eqShoes=getWardrobeItem(window.st.sgEquipped?.shoes)||SHOES_DATA[0];
+
+  const style=eqOutfit?.style||'coat';
+  const c1=eqOutfit?.color||'#f4f7fb';
+  const c2=eqOutfit?.color2||'#1e293b';
+  const acc=eqOutfit?.accent||'#38bdf8';
+
+  const pelvis=new THREE.Mesh(new THREE.SphereGeometry(0.20,20,14),mat(eqPants?.color||'#1e242b',0.7,0.1));
+  pelvis.scale.set(1.15,0.72,0.85);pelvis.position.y=0.93;group.add(pelvis);
+
+  const torsoMat=mat(style==='pharaoh'?c1:c2,0.55,0.1);
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.23,0.18,0.56,20),torsoMat);
+  torso.position.y=1.25;group.add(torso);
+
+  if(style==='coat'){
+    const coatMat=mat(c1,0.6,0.05);
+    const leftPanel=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.66,0.26),coatMat);
+    leftPanel.position.set(-0.17,1.12,0.04);group.add(leftPanel);
+    const rightPanel=leftPanel.clone();rightPanel.position.x=0.17;group.add(rightPanel);
+  }else if(style==='pharaoh'){
+    const collar=new THREE.Mesh(new THREE.TorusGeometry(0.20,0.07,12,24),mat(acc,0.25,0.85));
+    collar.rotation.x=Math.PI/2;collar.position.set(0,1.47,0.02);group.add(collar);
+  }else if(style==='armor'||style==='tactical'){
+    const vest=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.40,0.30),mat(c1,0.5,0.3));
+    vest.position.set(0,1.28,0);group.add(vest);
+  }
+
+  const headGroup=new THREE.Group();
+  headGroup.position.y=1.80;
+  group.add(headGroup);
+
+  const headMat=mat(skin,0.62,0.05);
+  const cranium=new THREE.Mesh(new THREE.SphereGeometry(0.155,26,20),headMat);
+  cranium.scale.set(0.95,1.12,1.0);headGroup.add(cranium);
+
+  const hairTop=new THREE.Mesh(new THREE.SphereGeometry(0.165,24,18,0,Math.PI*2,0,Math.PI*0.58),mat(hairCol,0.78,0.08));
+  hairTop.scale.set(1.0,1.12,1.04);hairTop.position.set(0,0.015,-0.01);headGroup.add(hairTop);
+
+  if(eqHead&&eqHead.style&&eqHead.style!=='none'){
+    const hc=eqHead.color||'#1d4ed8', ha=eqHead.accent||'#f4c34f';
+    if(eqHead.style==='crown'){
+      const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.155,0.15,0.08,20,1,true),mat(hc,0.25,0.85));
+      ring.position.y=0.13;headGroup.add(ring);
+    }else{
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(0.17,20,14,0,Math.PI*2,0,Math.PI*0.52),mat(hc,0.6,0.05));
+      dome.position.y=0.06;headGroup.add(dome);
+      const brim=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.02,0.16),mat(ha,0.5,0.1));
+      brim.position.set(0,0.055,0.15);headGroup.add(brim);
+    }
+  }
+
+  const sleeveMat=mat(style==='pharaoh'?skin:c1,0.6,0.1);
+  function makeArm(side){
+    const g=new THREE.Group();
+    const upper=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.054,0.46,12),sleeveMat);
+    upper.position.y=-0.24;g.add(upper);
+    g.position.set(side*0.30,1.46,0);g.rotation.z=side*-0.08;
+    return g;
+  }
+  const armL=makeArm(-1), armR=makeArm(1);
+  group.add(armL,armR);
+
+  const pantsMat=mat(eqPants?.color||'#1e242b',0.7,0.05);
+  const shMat=mat(eqShoes?.color||'#f8fafc',0.55,0.1);
+  function makeLeg(side){
+    const g=new THREE.Group();
+    const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.084,0.066,0.56,12),pantsMat);
+    leg.position.y=-0.28;g.add(leg);
+    const shoe=new THREE.Mesh(new THREE.BoxGeometry(0.125,0.09,0.24),shMat);
+    shoe.position.set(0,-0.62,0.045);g.add(shoe);
+    g.position.set(side*0.135,0.93,0);
+    return g;
+  }
+  const legL=makeLeg(-1), legR=makeLeg(1);
+  group.add(legL,legR);
+
+  if(eqAcc&&eqAcc.style==='backpack'){
+    const bp=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.38,0.16),mat(eqAcc.color||'#b45309',0.65,0.1));
+    bp.position.set(0,1.26,-0.22);group.add(bp);
+  }
+
+  const eqW=getWeaponDef(window.st.sgEquippedWeapon);
+  if(eqW){
+    const wGroup=build3DWeaponMesh(eqW);
+    wGroup.scale.setScalar(0.8);
+    wGroup.position.set(0.08,1.24,-0.26);
+    wGroup.rotation.z=0.42;
+    group.add(wGroup);
+  }
+
+  group.userData={armL,armR,legL,legR,headGroup};
+  return group;
+}
+
+let charYaw=0.35, charDragging=false, lastX=0;
+let lobbyRenderer=null, lobbyScene=null, lobbyCamera=null, lobbyChar=null;
+let invRenderer=null, invScene=null, invCamera=null, invChar=null;
+
+function setup3DStage(canvas, isInv=false){
+  if(!window.THREE||!canvas)return;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(36,canvas.clientWidth/(canvas.clientHeight||1),0.1,50);
+  camera.position.set(0,1.25,3.4);
+  camera.lookAt(0,1.15,0);
+  scene.add(new THREE.AmbientLight(0xffffff,0.95));
+  const dir=new THREE.DirectionalLight(0xffe9a6,1.1);
+  dir.position.set(2.5,4,3);
+  scene.add(dir);
+  const charMesh=buildRealisticCharacter();
+  charMesh.position.y=-0.35;
+  scene.add(charMesh);
+  if(isInv){invRenderer=renderer;invScene=scene;invCamera=camera;invChar=charMesh}
+  else{lobbyRenderer=renderer;lobbyScene=scene;lobbyCamera=camera;lobbyChar=charMesh}
+}
+
+window.charEngine = {
+  rebuild(){
+    [
+      {renderer:lobbyRenderer, scene:lobbyScene, ref:'lobby'},
+      {renderer:invRenderer, scene:invScene, ref:'inv'}
+    ].forEach(ctx=>{
+      if(!ctx.renderer||!ctx.scene)return;
+      const old=ctx.scene.children.find(c=>c.userData&&c.userData.headGroup);
+      if(old)ctx.scene.remove(old);
+      const fresh=buildRealisticCharacter();
+      fresh.position.y=-0.35;
+      fresh.rotation.y=charYaw;
+      ctx.scene.add(fresh);
+      if(ctx.ref==='lobby')lobbyChar=fresh;
+      if(ctx.ref==='inv')invChar=fresh;
+    });
+  }
+};
+
+function animate3D(){
+  requestAnimationFrame(animate3D);
+  if(!charDragging)charYaw+=0.008;
+  const t=performance.now()*0.002;
+  [lobbyChar,invChar].forEach(ch=>{
+    if(!ch)return;
+    ch.rotation.y=charYaw;
+    if(ch.userData){
+      ch.userData.armL.rotation.x=Math.sin(t)*0.12;
+      ch.userData.armR.rotation.x=-Math.sin(t)*0.12;
+      ch.userData.headGroup.rotation.y=Math.sin(t*0.7)*0.08;
+    }
+  });
+  [
+    {r:lobbyRenderer,s:lobbyScene,c:lobbyCamera},
+    {r:invRenderer,s:invScene,c:invCamera}
+  ].forEach(({r,s,c})=>{
+    if(!r||!s||!c)return;
+    const w=r.domElement.clientWidth, h=r.domElement.clientHeight;
+    if(w&&h&&(r.domElement.width!==w||r.domElement.height!==h)){
+      r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();
+    }
+    r.render(s,c);
+  });
+}
+
+function bindDrag(el){
+  if(!el)return;
+  el.addEventListener('pointerdown',e=>{charDragging=true;lastX=e.clientX});
+  window.addEventListener('pointermove',e=>{if(!charDragging)return;charYaw+=(e.clientX-lastX)*0.012;lastX=e.clientX});
+  window.addEventListener('pointerup',()=>{charDragging=false});
+}
+
+function rankInfo(pts){
+  const p=Math.max(0,Number(pts)||0);
+  const step=100;
+  const idx=Math.min(tiers.length*subs.length-1,Math.floor(p/step));
+  return {name:`${tiers[Math.floor(idx/subs.length)]} ${subs[idx%subs.length]}`,pct:Math.min(100,Math.round(((p%step)/step)*100))};
+}
+
+window.render = function(){
+  const s=window.st;
+  $('lobbyPlayerTitle').textContent=s.playerName||'لاعب';
+  $('bp').textContent=s.bp??0;
+  $('silver').textContent=s.silver??0;
+  $('uc').textContent=s.uc??0;
+  $('tickets').textContent=(s.normal||0)+(s.premium||0);
+  $('kills').textContent=s.kills??0;
+  $('points').textContent=s.points??0;
+  $('accountLevel').textContent='Lv. '+(s.accountLevel||9);
+  const xpPct=Math.min(100,Math.round(((s.accountXp||0)/100)*100));
+  $('accountLevelBar').style.width=xpPct+'%';
+  $('accountXpText').textContent=(s.accountXp||0)+' / 100 XP';
+  const rk=rankInfo(s.points);
+  $('rank').textContent=rk.name;
+  $('rankbar').style.width=rk.pct+'%';
+  $('seasonPct').textContent=rk.pct+'%';
+  $('seasonRing').style.setProperty('--progress',rk.pct+'%');
+  $('mapName').textContent=(maps[s.map]||maps[0]).name;
+  window.charEngine.rebuild();
+};
+
+window.setAuthTab = function(mode){
+  const isReg = mode === 'register';
+  $('tabLoginBtn').classList.toggle('active',!isReg);
+  $('tabRegisterBtn').classList.toggle('active',isReg);
+  $('authPlayerName').style.display=isReg?'block':'none';
+  $('authActionBtn').textContent=isReg?'إنشاء حساب جديد ▶':'تسجيل الدخول ▶';
+  $('authActionBtn').onclick=isReg?window.sgCloud.cloudRegister:window.sgCloud.cloudLogin;
+  $('authStatusMsg').textContent='';
+};
+
+window.addPage=function(){
+  window.st.kills=(window.st.kills||0)+1;
+  window.st.points=(window.st.points||0)+10;
+  window.st.bp=(window.st.bp||0)+15;
+  window.st.accountXp=(window.st.accountXp||0)+20;
+  if(window.st.accountXp>=100){window.st.accountXp-=100;window.st.accountLevel=(window.st.accountLevel||9)+1}
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  window.note('+1 صفحة • +10 نقاط');
+};
+
+window.startRound=function(){
+  window.st.rounds=(window.st.rounds||0)+1;
+  $('battleMap').textContent=(maps[window.st.map]||maps[0]).name;
+  $('battleScreen').classList.add('show');
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+};
+window.returnToStudy=function(){$('battleScreen').classList.remove('show')};
+window.finishRound=function(){
+  $('battleScreen').classList.remove('show');
+  window.st.points=(window.st.points||0)+50;
+  window.st.silver=(window.st.silver||0)+100;
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  window.note('أنهيت الجولة! +50 نقطة و +100 Silver');
+};
+window.exitRound=function(){
+  $('battleScreen').classList.remove('show');
+  window.st.points=Math.max(0,(window.st.points||0)-50);
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  window.note('تم الانسحاب (−50 نقطة)');
+};
+
+window.openPanel=function(tab){
+  if(tab)invTab=tab;
+  $('modalTitle').textContent=tab==='inventory'?'المخزون والأزياء':tab==='shop'?'المتجر':tab==='maps'?'الخرائط':'لوحة '+tab;
+  const body=$('modalBody');
+  if(tab==='inventory'||tab==='shop'){
+    const list=(window.st.sgWardrobe||[]).filter(x=>x.kind===invTab);
+    body.innerHTML=`
+      <div class="sg-inv-layout">
+        <div class="sg-inv-side">
+          ${['outfits','head','pants','shoes','accessories'].map(k=>`
+            <button type="button" class="sg-inv-tab ${invTab===k?'active':''}" onclick="switchInvKind('${k}')">
+              <span>${k==='outfits'?'🥼 أزياء':k==='head'?'🧢 رأس':k==='pants'?'👖 بنطال':k==='shoes'?'👟 حذاء':'🎒 إكسسوار'}</span>
+              <span>${(window.st.sgWardrobe||[]).filter(i=>i.kind===k).length}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="sg-inv-main">
+          <div class="sg-3d-box">
+            <canvas id="sgInvCanvas"></canvas>
+            <small style="color:var(--cyan)">اسحب لتدوير الشخصية</small>
+          </div>
+          <div class="sg-inv-grid">
+            ${list.map(it=>{
+              const isEq=window.st.sgEquipped[it.kind]===it.id;
+              return `
+                <div class="sg-inv-item ${isEq?'active-item':''}">
+                  <div class="sg-inv-art">${it.icon||'✨'}</div>
+                  <b>${it.name}</b>
+                  <small>${it.rarity||''} ${it.price?('• '+it.price+' BP'):''}</small>
+                  ${it.owned
+                    ? `<button type="button" class="sg-equip ${isEq?'equipped':''}" onclick="equipItem('${it.kind}','${it.id}')">${isEq?'مُجهّز':'تجهيز'}</button>`
+                    : `<button type="button" class="sg-equip" onclick="buyWardrobeItem('${it.id}')">شراء</button>`
+                  }
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+    const invCanvas=$('sgInvCanvas');
+    if(invCanvas){setup3DStage(invCanvas,true);bindDrag(invCanvas)}
+  }else if(tab==='maps'){
+    body.innerHTML=`<div class="grid">${maps.map((m,i)=>`
+      <div class="item ${window.st.map===i?'active-item':''}">
+        <div class="art">🗺️</div>
+        <b>${m.name}</b>
+        <small>${m.mins} دقيقة • +${m.bonus} مكافأة</small>
+        <button type="button" class="btn gold full" onclick="selectMap(${i})">اختيار</button>
+      </div>
+    `).join('')}</div>`;
+  }else{
+    body.innerHTML=`<div class="card"><h3>${$('modalTitle').textContent}</h3><p style="font-size:12px;color:#dce6ef">الاسم: ${window.st.playerName} • المستوى: ${window.st.accountLevel} • النقاط: ${window.st.points}</p></div>`;
+  }
+  $('modal').classList.add('open');
+};
+
+window.switchInvKind=function(k){invTab=k;openPanel(invTab)};
+window.equipItem=function(kind,id){
+  window.st.sgEquipped[kind]=id;
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  openPanel(invTab);
+  window.note('تم تجهيز العنصر');
+};
+window.buyWardrobeItem=function(id){
+  const it=getWardrobeItem(id);
+  if(!it)return;
+  const cost=it.price||200;
+  if((window.st.bp||0)<cost){window.note('رصيد BP غير كافٍ');return}
+  window.st.bp-=cost;
+  it.owned=true;
+  window.st.sgEquipped[it.kind]=it.id;
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  openPanel(invTab);
+  window.note('تم شراء وتجهيز '+it.name);
+};
+window.selectMap=function(i){
+  window.st.map=i;
+  window.render();
+  if(window.sgCloud)window.sgCloud.syncAccountToCloud();
+  closePanel();
+  window.note('تم اختيار الخريطة');
+};
+window.closePanel=function(){$('modal').classList.remove('open')};
+window.toggleSound=function(){window.note('تم تبديل الصوت')};
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const lobbyCanvas=$('sgCharCanvas');
+  if(lobbyCanvas){setup3DStage(lobbyCanvas,false);bindDrag(lobbyCanvas)}
+  animate3D();
+  window.render();
+  const intro=$('intro');
+  if(intro){intro.classList.add('hide');setTimeout(()=>{intro.style.display='none'},800)}
+});
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  const DEV = window.SG_DEV_ACCOUNT || {
+    username: "dev_master",
+    email: "dev.master@studygaming.local",
+    password: "DevMaster#2026!",
+    playerName: "المطوّر الأعلى",
+    role: "admin",
+    banned: false,
+    bp: 10000000,
+    silver: 10000000,
+    uc: 10000000,
+    normal: 10000000,
+    premium: 10000000
+  };
+
+  let auth = null;
+  let db = null;
+  let cloudReady = false;
+  let currentUid = null;
+  let currentAccountDoc = null;
+  let saveTimer = null;
+
+  function isConfigValid(cfg){
+    return cfg && cfg.apiKey && !String(cfg.apiKey).startsWith("PUT_YOUR_") && cfg.projectId && !String(cfg.projectId).startsWith("PUT_YOUR_");
+  }
+
+  function usernameToEmail(username){
+    const clean = String(username || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_");
+    return (clean || "player") + "@players.studygaming.local";
+  }
+
+  function initCloud(){
+    const cfg = window.SG_FIREBASE_CONFIG;
+    if(!window.firebase || !isConfigValid(cfg)){
+      cloudReady = false;
+      updateCloudBadge("وضع غير متصل — أضف إعدادات Firebase", false);
+      return;
+    }
+    try{
+      if(!firebase.apps.length){
+        firebase.initializeApp(cfg);
+      }
+      auth = firebase.auth();
+      db = firebase.firestore();
+      cloudReady = true;
+      updateCloudBadge("متصل بالسحابة (Firebase Firestore)", true);
+
+      auth.onAuthStateChanged(async (user) => {
+        if(!user){
+          currentUid = null;
+          currentAccountDoc = null;
+          return;
+        }
+        currentUid = user.uid;
+        await loadUserAccount(user.uid, user.email);
+      });
+    }catch(err){
+      cloudReady = false;
+      updateCloudBadge("خطأ في تهيئة السحابة: " + err.message, false);
+    }
+  }
+
+  function updateCloudBadge(text, ok){
+    const el = document.getElementById("cloudStatusBadge");
+    if(!el) return;
+    el.textContent = text;
+    el.style.color = ok ? "#4ade80" : "#fbbf24";
+  }
+
+  function buildNewPlayerPayload(uid, username, playerName, email){
+    return {
+      uid,
+      username,
+      playerName: playerName || username,
+      email,
+      role: "player",
+      banned: false,
+      bp: 1200,
+      silver: 800,
+      uc: 0,
+      normal: 2,
+      premium: 1,
+      points: 0,
+      kills: 0,
+      rounds: 0,
+      accountLevel: 1,
+      accountXp: 0,
+      accountXpTotal: 0,
+      map: 0,
+      sgAppearance: { skin: "#f1c29b", hair: "#1e1b18" },
+      sgEquipped: { outfits: "outfit_0", head: "cap", accessories: "glasses", pants: "pants_default", shoes: "shoes_default" },
+      sgEquippedWeapon: "w_p92",
+      sgEquippedAttachments: { muzzle: "", magazine: "", grip: "", scope: "", stock: "" },
+      sgEquippedGear: { helmet: "", vest: "", bag: "g_bag1" },
+      sgHeals: { h_bandage: 2, h_firstaid: 1, h_medkit: 0, h_painkiller: 1, h_energy: 1 },
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+  }
+
+  function buildDevPayload(uid, email){
+    return {
+      uid,
+      username: DEV.username,
+      playerName: DEV.playerName,
+      email,
+      role: "admin",
+      banned: false,
+      bp: DEV.bp,
+      silver: DEV.silver,
+      uc: DEV.uc,
+      normal: DEV.normal,
+      premium: DEV.premium,
+      points: DEV.points || 5000,
+      kills: DEV.kills || 999,
+      rounds: DEV.rounds || 150,
+      accountLevel: DEV.accountLevel || 100,
+      accountXp: DEV.accountXp || 0,
+      accountXpTotal: DEV.accountXpTotal || 999999,
+      map: 0,
+      sgAppearance: { skin: "#f1c29b", hair: "#1e1b18" },
+      sgEquipped: { outfits: "outfit_0", head: "crown", accessories: "gold_chain", pants: "pants_default", shoes: "gold_boots" },
+      sgEquippedWeapon: "w_awm",
+      sgEquippedAttachments: { muzzle: "at_suppressor", magazine: "at_extquick", grip: "at_vertgrip", scope: "at_scope8x", stock: "at_stock" },
+      sgEquippedGear: { helmet: "g_helmet3", vest: "g_vest3", bag: "g_bag4" },
+      sgHeals: { h_bandage: 99, h_firstaid: 99, h_medkit: 99, h_painkiller: 99, h_energy: 99 },
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+  }
+
+  function applyAccountToGame(data){
+    if(!window.st) return;
+    window.st.playerName = data.playerName || data.username || "لاعب";
+    window.st.bp = Number(data.bp ?? 1200);
+    window.st.silver = Number(data.silver ?? 800);
+    window.st.uc = Number(data.uc ?? 0);
+    window.st.normal = Number(data.normal ?? 2);
+    window.st.premium = Number(data.premium ?? 1);
+    window.st.points = Number(data.points ?? 0);
+    window.st.kills = Number(data.kills ?? 0);
+    window.st.rounds = Number(data.rounds ?? 0);
+    window.st.accountLevel = Number(data.accountLevel ?? 1);
+    window.st.accountXp = Number(data.accountXp ?? 0);
+    window.st.accountXpTotal = Number(data.accountXpTotal ?? 0);
+    if(typeof data.map === "number") window.st.map = data.map;
+    if(data.sgAppearance) window.st.sgAppearance = data.sgAppearance;
+    if(data.sgEquipped) window.st.sgEquipped = data.sgEquipped;
+    if(data.sgEquippedWeapon) window.st.sgEquippedWeapon = data.sgEquippedWeapon;
+    if(data.sgEquippedAttachments) window.st.sgEquippedAttachments = data.sgEquippedAttachments;
+    if(data.sgEquippedGear) window.st.sgEquippedGear = data.sgEquippedGear;
+    if(data.sgHeals) window.st.sgHeals = data.sgHeals;
+
+    currentAccountDoc = data;
+    toggleAdminButton(data.role === "admin");
+    if(typeof window.render === "function") window.render();
+    if(window.charEngine && typeof window.charEngine.rebuild === "function") window.charEngine.rebuild();
+  }
+
+  function toggleAdminButton(isAdmin){
+    const btn = document.getElementById("adminPanelBtn");
+    if(btn) btn.style.display = isAdmin ? "inline-flex" : "none";
+  }
+
+  async function loadUserAccount(uid, email){
+    if(!db) return;
+    const ref = db.collection("accounts").doc(uid);
+    const snap = await ref.get();
+    if(!snap.exists){
+      const isDev = (email === (DEV.email || usernameToEmail(DEV.username)));
+      const payload = isDev
+        ? buildDevPayload(uid, email)
+        : buildNewPlayerPayload(uid, email.split("@")[0], email.split("@")[0], email);
+      await ref.set(payload);
+      const fresh = await ref.get();
+      handleLoadedDoc(fresh.data());
+      return;
+    }
+    handleLoadedDoc(snap.data());
+  }
+
+  async function handleLoadedDoc(data){
+    if(!data) return;
+    if(data.banned === true){
+      setAuthMessage("هذا الحساب محظور من قِبل الإدارة ولا يمكنه الدخول.", true);
+      if(auth) await auth.signOut();
+      return;
+    }
+    applyAccountToGame(data);
+    const loginScreen = document.getElementById("loginScreen");
+    if(loginScreen) loginScreen.classList.remove("show");
+  }
+
+  function setAuthMessage(msg, isErr){
+    const el = document.getElementById("authStatusMsg");
+    if(!el) return;
+    el.textContent = msg || "";
+    el.style.color = isErr ? "#f87171" : "#61d9e8";
+  }
+
+  async function cloudRegister(){
+    if(!cloudReady){
+      setAuthMessage("السحابة غير مهيأة بعد", true);
+      return;
+    }
+    const uEl = document.getElementById("authUsername");
+    const pEl = document.getElementById("authPassword");
+    const nEl = document.getElementById("authPlayerName");
+    const username = (uEl?.value || "").trim().toLowerCase();
+    const password = pEl?.value || "";
+    const playerName = (nEl?.value || "").trim();
+
+    if(username.length < 3 || !/^[a-z0-9._-]+$/.test(username)){
+      return setAuthMessage("اسم المستخدم يجب أن يكون 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات.", true);
+    }
+    if(username === DEV.username.toLowerCase()){
+      return setAuthMessage("هذا اسم المستخدم محجوز لحساب المطوّر.", true);
+    }
+    if(password.length < 6){
+      return setAuthMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل.", true);
+    }
+
+    const email = usernameToEmail(username);
+    setAuthMessage("جاري إنشاء الحساب الجديد على السحابة...", false);
+    try{
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      const uid = cred.user.uid;
+      const payload = buildNewPlayerPayload(uid, username, playerName || username, email);
+      await db.collection("accounts").doc(uid).set(payload);
+      applyAccountToGame(payload);
+      setAuthMessage("تم إنشاء الحساب وتسجيل الدخول بنجاح!", false);
+      const loginScreen = document.getElementById("loginScreen");
+      if(loginScreen) loginScreen.classList.remove("show");
+    }catch(err){
+      setAuthMessage("تعذر إنشاء الحساب: " + err.message, true);
+    }
+  }
+
+  async function cloudLogin(){
+    if(!cloudReady){
+      setAuthMessage("السحابة غير مهيأة بعد", true);
+      return;
+    }
+    const uEl = document.getElementById("authUsername");
+    const pEl = document.getElementById("authPassword");
+    const username = (uEl?.value || "").trim().toLowerCase();
+    const password = pEl?.value || "";
+
+    if(!username || !password){
+      return setAuthMessage("أدخل اسم المستخدم وكلمة المرور.", true);
+    }
+
+    const isDevLogin = (username === DEV.username.toLowerCase());
+    const email = isDevLogin ? (DEV.email || usernameToEmail(DEV.username)) : usernameToEmail(username);
+
+    setAuthMessage("جاري التحقق من الحساب...", false);
+    try{
+      let cred;
+      try{
+        cred = await auth.signInWithEmailAndPassword(email, password);
+      }catch(signErr){
+        if(isDevLogin && password === DEV.password){
+          cred = await auth.createUserWithEmailAndPassword(email, password);
+          await db.collection("accounts").doc(cred.user.uid).set(buildDevPayload(cred.user.uid, email));
+        }else{
+          throw signErr;
+        }
+      }
+      await loadUserAccount(cred.user.uid, email);
+    }catch(err){
+      setAuthMessage("فشل تسجيل الدخول: " + err.message, true);
+    }
+  }
+
+  async function cloudLogout(){
+    if(auth && cloudReady){
+      await auth.signOut();
+    }
+    toggleAdminButton(false);
+    const loginScreen = document.getElementById("loginScreen");
+    if(loginScreen) loginScreen.classList.add("show");
+    setAuthMessage("تم تسجيل الخروج.", false);
+  }
+
+  function syncAccountToCloud(){
+    if(!cloudReady || !db || !currentUid || !window.st) return;
+    if(currentAccountDoc && currentAccountDoc.banned === true) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try{
+        await db.collection("accounts").doc(currentUid).set({
+          playerName: window.st.playerName || "",
+          bp: Number(window.st.bp || 0),
+          silver: Number(window.st.silver || 0),
+          uc: Number(window.st.uc || 0),
+          normal: Number(window.st.normal || 0),
+          premium: Number(window.st.premium || 0),
+          points: Number(window.st.points || 0),
+          kills: Number(window.st.kills || 0),
+          rounds: Number(window.st.rounds || 0),
+          accountLevel: Number(window.st.accountLevel || 1),
+          accountXp: Number(window.st.accountXp || 0),
+          accountXpTotal: Number(window.st.accountXpTotal || 0),
+          map: Number(window.st.map || 0),
+          sgAppearance: window.st.sgAppearance || null,
+          sgEquipped: window.st.sgEquipped || null,
+          sgEquippedWeapon: window.st.sgEquippedWeapon || "",
+          sgEquippedAttachments: window.st.sgEquippedAttachments || null,
+          sgEquippedGear: window.st.sgEquippedGear || null,
+          sgHeals: window.st.sgHeals || null,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+      }catch(e){}
+    }, 350);
+  }
+
+  async function openAdminDashboard(){
+    if(!cloudReady || !db || currentAccountDoc?.role !== "admin"){
+      if(typeof window.note === "function") window.note("هذه اللوحة متاحة لحساب المطوّر فقط");
+      return;
+    }
+    const modal = document.getElementById("modal");
+    const title = document.getElementById("modalTitle");
+    const body = document.getElementById("modalBody");
+    if(!modal || !title || !body) return;
+
+    title.textContent = "🛡️ لوحة تحكم المطوّر — إدارة الحسابات السحابية";
+    body.innerHTML = "<p style='color:var(--muted)'>جاري جلب الحسابات من قاعدة البيانات...</p>";
+    modal.classList.add("open");
+
+    try{
+      const snap = await db.collection("accounts").get();
+      const rows = [];
+      snap.forEach(doc => rows.push({ id: doc.id, ...doc.data() }));
+
+      body.innerHTML = `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div><b>إجمالي الحسابات:</b> <span style="color:var(--gold);font-size:16px">${rows.length}</span></div>
+          <button type="button" class="btn" onclick="window.sgCloud.openAdminDashboard()">↻ تحديث القائمة</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:11px;background:#0d1b2a">
+            <thead>
+              <tr style="background:#16293d;color:var(--gold);text-align:right">
+                <th style="padding:8px;border:1px solid #ffffff22">المستخدم</th>
+                <th style="padding:8px;border:1px solid #ffffff22">الدور</th>
+                <th style="padding:8px;border:1px solid #ffffff22">BP</th>
+                <th style="padding:8px;border:1px solid #ffffff22">Silver</th>
+                <th style="padding:8px;border:1px solid #ffffff22">الحالة</th>
+                <th style="padding:8px;border:1px solid #ffffff22">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const isBanned = r.banned === true;
+                const isSelf = r.id === currentUid;
+                return `
+                  <tr>
+                    <td style="padding:7px;border:1px solid #ffffff18"><b>${escapeHtml(r.username || r.playerName || r.id)}</b></td>
+                    <td style="padding:7px;border:1px solid #ffffff18">${r.role === "admin" ? "مطوّر" : "لاعب"}</td>
+                    <td style="padding:7px;border:1px solid #ffffff18">${Number(r.bp || 0).toLocaleString()}</td>
+                    <td style="padding:7px;border:1px solid #ffffff18">${Number(r.silver || 0).toLocaleString()}</td>
+                    <td style="padding:7px;border:1px solid #ffffff18;color:${isBanned ? "#f87171" : "#4ade80"}">${isBanned ? "محظور" : "نشط"}</td>
+                    <td style="padding:7px;border:1px solid #ffffff18">
+                      ${isSelf ? "<small style='color:var(--muted)'>حسابك الحالي</small>" : `
+                        <button type="button" class="btn" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.setBanStatus('${r.id}', ${!isBanned})">${isBanned ? "فك الحظر" : "حظر"}</button>
+                        <button type="button" class="btn red" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.deleteAccountDoc('${r.id}')">حذف</button>
+                      `}
+                    </td>
+                  </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }catch(err){
+      body.innerHTML = `<div class="card" style="color:#f87171">تعذر قراءة الحسابات: ${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  async function setBanStatus(targetUid, banned){
+    if(!db || currentAccountDoc?.role !== "admin") return;
+    await db.collection("accounts").doc(targetUid).update({
+      banned: Boolean(banned),
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    if(typeof window.note === "function") window.note(banned ? "تم حظر الحساب" : "تم فك الحظر عن الحساب");
+    await openAdminDashboard();
+  }
+
+  async function deleteAccountDoc(targetUid){
+    if(!db || currentAccountDoc?.role !== "admin" || targetUid === currentUid) return;
+    if(!confirm("هل أنت متأكد من حذف بيانات هذا الحساب نهائياً؟")) return;
+    await db.collection("accounts").doc(targetUid).delete();
+    if(typeof window.note === "function") window.note("تم حذف الحساب من قاعدة البيانات");
+    await openAdminDashboard();
+  }
+
+  function escapeHtml(s){
+    return String(s ?? "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    initCloud();
+  });
+
+  window.sgCloud = {
+    cloudRegister,
+    cloudLogin,
+    cloudLogout,
+    syncAccountToCloud,
+    openAdminDashboard,
+    setBanStatus,
+    deleteAccountDoc
+  };
+})();
+</script>
+</body>
+    </html>
