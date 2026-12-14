@@ -8,12 +8,12 @@
 <link rel="manifest" href="./manifest.json">
 <title>Study Gaming • 3D Edition</title>
 <style>
-:root{--gold:#f4c34f;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda}
+:root{--gold:#f4c34f;--gold-bright:#ffe08b;--cyan:#61d9e8;--panel:#111b29;--line:#ffffff38;--muted:#c5cfda;--red:#dc2626;--green:#22c55e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070b12;color:#fff;font-family:Tahoma,Arial,sans-serif;user-select:none}
-button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+button,input,select{font:inherit;touch-action:manipulation}button{cursor:pointer;color:inherit}
 
-/* إجبار الواجهة على الوضع الأفقي الدائم حتى لو كان تدوير الهاتف مغلقاً */
+/* إجبار الواجهة على الوضع الأفقي الدائم */
 #viewport{
   position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;
   background:#08111d;transform-origin:center center;
@@ -41,7 +41,8 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
     url('./lobby.webp') center center / cover no-repeat;
 }
 
-.hud{position:absolute;inset:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:5}
+.hud{position:absolute;inset:0;padding:10px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:5;pointer-events:none}
+.hud>*{pointer-events:auto}
 
 /* الشريط العلوي */
 .topline{
@@ -57,14 +58,14 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 
 /* مسرح الشخصية ثلاثية الأبعاد الحية في المنتصف */
 .sg-char-stage{
-  position:absolute;left:50%;top:10%;bottom:96px;transform:translateX(-50%);
-  width:min(380px,42%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:absolute;left:50%;top:8%;bottom:96px;transform:translateX(-50%);
+  width:min(400px,44%);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;
   touch-action:none;cursor:grab;
 }
 .sg-char-stage:active{cursor:grabbing}
-#sgCharCanvas{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 24px rgba(0,0,0,.85))}
+#sgCharCanvas{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 28px rgba(0,0,0,.85))}
 .sg-char-pedestal{
-  position:absolute;bottom:14px;width:190px;height:34px;border-radius:50%;
+  position:absolute;bottom:14px;width:195px;height:34px;border-radius:50%;
   background:radial-gradient(ellipse at center,rgba(97,217,232,.5) 0%,rgba(244,195,79,.25) 55%,transparent 75%);
   border:1px solid rgba(97,217,232,.6);box-shadow:0 0 25px rgba(97,217,232,.4);
   pointer-events:none;z-index:-1;animation:pedestalPulse 2.4s ease-in-out infinite alternate;
@@ -85,11 +86,11 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .player-info h1{font-size:clamp(16px,2.2vw,24px);margin:4px 0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player-info p{font-size:10px;line-height:1.4;margin:0;color:#dce6ef}
 .account-level{margin-top:7px;padding:6px 8px;background:#06101dd9;border:1px solid #ffffff28;border-radius:3px}
-.account-level-head{display:flex;justify-content:space-between;font-size:9px}
+.account-level-head{display:flex;justify-content:space-between;font-size:9px;direction:ltr}
 .account-level-head strong{color:var(--gold)}
 .account-level-track{height:5px;background:#ffffff25;margin:4px 0;overflow:hidden}
 .account-level-track i{display:block;height:100%;background:linear-gradient(90deg,#bd842b,#ffe08b);width:0}
-.account-level small{font-size:8px;color:#b8c6d4}
+.account-level small{font-size:8px;color:#b8c6d4;display:block;direction:ltr;text-align:left}
 .rank-panel{margin-top:6px;padding:6px 8px;background:#07111de0;border:1px solid #ffffff28;border-radius:3px}
 .rank-panel .rank{font-size:13px;color:var(--gold);font-weight:bold;margin:2px 0}
 .bar{height:4px;background:#ffffff30;margin-top:4px}.bar i{display:block;height:100%;background:var(--gold);width:0}
@@ -103,14 +104,14 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 }
 .big-start:active{transform:scale(.97)}
 
-/* شريط التحكم السفلي للجولة + القائمة السفلية */
+/* شريط التحكم السفلي للجولة */
 .bottom-panel{
   position:absolute;left:16px;right:16px;bottom:52px;height:46px;padding:4px 10px;
   display:flex;align-items:center;gap:10px;
   background:linear-gradient(90deg,rgba(4,11,20,.94),rgba(4,11,20,.78));
   border:1px solid #ffffff28;border-bottom:2px solid #d7ad59;border-radius:4px;z-index:8;
 }
-.map-launch{display:flex;align-items:center;gap:8px;min-width:190px;max-width:250px}
+.map-launch{display:flex;align-items:center;gap:8px;min-width:190px;max-width:260px}
 .map-open{background:linear-gradient(180deg,#f1d17c,#b57a27);border:1px solid #fff0bd;color:#17120a;padding:5px 10px;border-radius:3px;font-size:11px;font-weight:900;white-space:nowrap}
 .map-launch>small{font-size:9px;color:#e6edf4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .matchbar{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -149,39 +150,119 @@ button,input,select{font:inherit}button{cursor:pointer;color:inherit}
 .sound-toggle{position:absolute;left:112px;top:58px;z-index:11;background:#0a1725eb;border:1px solid #d9bd78;border-radius:4px;width:36px;height:36px}
 
 /* النوافذ المنبثقة والمخزون */
-#modal{position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.95);backdrop-filter:blur(10px);display:none;overflow:auto;padding:12px 16px}
+#modal{position:absolute;inset:0;z-index:30;background:rgba(3,8,15,.96);backdrop-filter:blur(10px);display:none;overflow:auto;padding:10px 14px}
 #modal.open{display:block}
-.modal-inner{max-width:860px;margin:auto}
-.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px}
+.modal-inner{max-width:940px;margin:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d7ad5944;padding-bottom:8px;margin-bottom:10px;gap:8px}
 .modal-head h2{margin:0;color:var(--gold);font-size:17px}
-.close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px}
+.close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold}
 .card{background:#111d2c;border:1px solid var(--line);padding:12px;margin-bottom:10px;border-radius:5px}
 .card h3{color:var(--gold);font-size:13px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .item{background:#18283a;border:1px solid var(--line);padding:10px;border-radius:5px;text-align:center}
 .btn{background:#233b54;border:1px solid #ffffff44;padding:8px 12px;border-radius:4px;font-size:11px;font-weight:bold}
 .btn.gold{background:linear-gradient(135deg,#ffe28a,#c68c29);color:#1a1306;border:0}
 .btn.full{width:100%;margin-top:6px}.btn.red{background:#642c32}
 input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;border:1px solid #ffffff44;border-radius:4px}
 
-/* شاشة المخزون 3D */
-.sg-inv-tabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:8px}
-.sg-inv-tab{flex:1;min-width:75px;padding:7px 6px;border:1px solid #ffffff2c;border-radius:5px;background:#102237;color:#d8e3ed;font-size:11px;font-weight:800}
-.sg-inv-tab.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
-.sg-wardrobe-layout{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
-.sg-wardrobe-3d-box{background:radial-gradient(circle at 50% 40%,#244b6666,#08121e 85%);border:1px solid #6ed6e566;border-radius:8px;padding:8px;text-align:center}
-#sgModalCharCanvas{width:100%;height:210px;display:block;cursor:grab;touch-action:none}
-#sgWeaponCanvas{width:100%;height:190px;display:block;cursor:grab;touch-action:none}
-.sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:7px}
-.sg-inv-item{padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;background:linear-gradient(145deg,#172b3c,#091522)}
-.sg-inv-item.active-item{box-shadow:0 0 12px #f4c34f66}
-.sg-inv-art{height:44px;display:grid;place-items:center;font-size:28px}
-.sg-inv-item b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sg-inv-item small{display:block;color:#aebdca;font-size:9px;margin:3px}
-.sg-equip{width:100%;padding:6px 3px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:10px;font-weight:900}
+/* =========================================================
+   المخزون الجديد: قائمة جانبية رأسية يمين + مسرح 3D + شبكة
+   ========================================================= */
+.sg-inv-layout{
+  display:grid;
+  grid-template-columns:135px minmax(190px,260px) 1fr;
+  gap:12px;
+  align-items:start;
+  min-height:400px;
+}
+.sg-inv-sidebar{
+  display:flex;flex-direction:column;gap:5px;
+  background:#0a1624;border:1px solid #ffffff28;border-radius:8px;padding:6px;
+  max-height:72vh;overflow-y:auto;
+}
+.sg-inv-tab{
+  width:100%;padding:8px 8px;border:1px solid #ffffff22;border-radius:6px;
+  background:#102237;color:#d8e3ed;font-size:11px;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:right;
+}
+.sg-inv-tab.active{
+  background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;
+  border-color:#ffe6a3;box-shadow:0 0 10px #f4c34f55;
+}
+.sg-inv-tab span.cnt{font-size:9px;opacity:.85;background:#00000033;padding:1px 5px;border-radius:8px}
+
+.sg-stage-col{
+  display:flex;flex-direction:column;gap:8px;
+}
+.sg-wardrobe-3d-box{
+  background:radial-gradient(circle at 50% 38%,#244b6677,#08121e 88%);
+  border:1px solid #6ed6e588;border-radius:10px;padding:8px;text-align:center;
+  position:relative;
+}
+#sgModalCharCanvas,#sgWeaponCanvas{width:100%;height:270px;display:block;cursor:grab;touch-action:none}
+.sg-preview-actions{
+  background:#0d1b2c;border:1px solid #ffffff26;border-radius:8px;padding:8px;text-align:center;
+}
+.sg-preview-actions b{color:var(--gold);display:block;font-size:12px;margin-bottom:2px}
+.sg-preview-actions small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+
+.sg-items-col{display:flex;flex-direction:column;gap:8px;max-height:72vh;overflow-y:auto;padding-left:2px}
+.sg-inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:7px}
+.sg-inv-item{
+  padding:8px 6px;text-align:center;border:1px solid #ffffff24;border-radius:6px;
+  background:linear-gradient(145deg,#172b3c,#091522);position:relative;
+}
+.sg-inv-item.active-item{box-shadow:0 0 12px #f4c34f88;border-color:var(--gold)}
+.sg-inv-item.previewing{border-color:var(--cyan);box-shadow:0 0 10px #61d9e866}
+.sg-inv-art{height:40px;display:grid;place-items:center;font-size:26px}
+.sg-inv-item b{display:block;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sg-inv-item small{display:block;color:#aebdca;font-size:8.5px;margin:2px 0 4px}
+.rar-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:3px}
+.sg-equip{width:100%;padding:5px 2px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:9.5px;font-weight:900}
 .sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}
 .sg-equip.unequip{background:#3a242c;color:#ffd6dc;border-color:#d47788;margin-top:4px}
 .sg-equip.buy{background:#203a57;color:#ffe6a3;border-color:#d9b55b88}
+
+/* المتجر المقسم */
+.store-cats{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;
+  background:#0a1624;padding:6px;border-radius:8px;border:1px solid #ffffff28;
+}
+.store-cat-btn{
+  padding:6px 11px;border-radius:5px;border:1px solid #ffffff2b;
+  background:#12253a;color:#dce6f0;font-size:11px;font-weight:800;
+}
+.store-cat-btn.active{background:linear-gradient(120deg,#f8d987,#b9802a);color:#201707;border-color:#ffe6a3}
+.store-search-row{display:flex;gap:8px;margin-bottom:10px}
+.store-search-row input{flex:1;margin:0}
+
+/* الصناديق الدوارة 3D */
+.crate-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.crate-card{
+  background:linear-gradient(160deg,#172b41,#0a1522);
+  border:1px solid #ffffff2c;border-radius:10px;padding:12px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.crate-card .crate-art{font-size:42px;filter:drop-shadow(0 6px 12px #000)}
+.crate-stage-wrap{
+  display:grid;grid-template-columns:1fr 240px;gap:12px;align-items:start;
+}
+.crate-3d-box{
+  position:relative;background:radial-gradient(circle at 50% 45%,#1a3954,#060e18 82%);
+  border:1px solid #6ed6e588;border-radius:10px;padding:8px;text-align:center;
+}
+#crateCanvas{width:100%;height:290px;display:block;cursor:grab;touch-action:none}
+.crate-contents-list{
+  display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;
+}
+.crate-item-row{
+  display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:6px;
+  background:#102034;border:1px solid #ffffff24;cursor:pointer;font-size:11px;
+}
+.crate-item-row.selected{border-color:var(--gold);background:#1e334b;box-shadow:0 0 10px #f4c34f55}
+.crate-item-row .ci-ico{font-size:20px}
+.crate-item-row b{display:block;font-size:11px;color:#fff}
+.crate-item-row small{display:block;font-size:9px;color:var(--muted)}
 
 .toast{position:absolute;z-index:50;top:16%;left:50%;transform:translateX(-50%);background:#10283b;border:1px solid #ffffff77;padding:8px 15px;border-radius:4px;font-size:11px;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1}
@@ -191,7 +272,7 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 .login-card{width:min(380px,90%);padding:20px;border:1px solid #f4c34f88;border-radius:14px;background:#0b1726f2;text-align:center}
 .login-title{font-size:26px;font-weight:1000;color:var(--gold);letter-spacing:2px}
 
-/* شاشة المعركة الدراسية - مطورة بنمط PUBG */
+/* شاشة المعركة الدراسية */
 .battle-overlay{background:radial-gradient(circle at 50% 45%, #15334d 0%, #071221 65%, #03070d 100%);z-index:125}
 .battle-wrap{position:relative;width:min(860px,96%);max-height:92vh;overflow:auto;padding:14px;border:1px solid #8bb7ca66;background:#081625f0;border-radius:10px;box-shadow:0 12px 40px #000c}
 .battle-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #ffffff22;padding-bottom:8px;margin-bottom:10px}
@@ -228,12 +309,19 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
 
 .weapon-hud{display:flex;gap:8px;flex-wrap:wrap}
 .w-slot{flex:1;min-width:130px;background:#0d1e31;border:1px solid #d7ad5955;border-radius:5px;padding:6px 9px;font-size:10px}
-.w-slot b{color:var(--gold-bright,#ffe08b);display:block;font-size:12px}
+.w-slot b{color:var(--gold-bright);display:block;font-size:12px}
 
 .battle-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .heal-bar{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 .heal-btn{border:1px solid #6dd7d788;background:#12333d;padding:5px 9px;border-radius:4px;font-size:10px;font-weight:bold}
 .heal-btn:disabled{opacity:.4}
+
+@media (max-width:760px){
+  .sg-inv-layout{grid-template-columns:105px 175px 1fr;gap:7px}
+  #sgModalCharCanvas,#sgWeaponCanvas{height:210px}
+  .crate-stage-wrap{grid-template-columns:1fr 180px}
+  #crateCanvas{height:230px}
+}
 </style>
 </head>
 <body>
@@ -258,7 +346,7 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
    <h1 id="lobbyPlayerTitle">مستعد للتحدي؟</h1>
    <p>أنجز صفحاتك، اجمع النقاط، وارتقِ في الرتب.</p>
    <div class="account-level">
-    <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">0 / 100</strong></div>
+    <div class="account-level-head"><b>مستوى الحساب</b><strong id="accountLevel">9 / 100</strong></div>
     <div class="account-level-track"><i id="accountLevelBar"></i></div>
     <small id="accountXpText">0 / 100 XP إلى المستوى التالي</small>
    </div>
@@ -298,7 +386,7 @@ input,select{width:100%;padding:8px;margin:4px 0;background:#172638;color:#fff;b
  <div class="toast" id="toast"></div>
  <div id="loginScreen" class="game-overlay"><div class="login-card"><div class="login-title">STUDY GAMING</div><p style="font-size:12px;color:#b9cadb">ساحة المعركة الدراسية 3D</p><input id="playerNameInput" maxlength="24" placeholder="اكتب اسم اللاعب"><button class="btn gold full" onclick="enterGame()">دخول إلى اللعبة ▶</button></div></div>
 
- <!-- شاشة المعركة الدراسية المطورة -->
+ <!-- شاشة المعركة الدراسية -->
  <div id="battleScreen" class="game-overlay battle-overlay">
   <div class="battle-wrap">
    <div class="battle-top">
@@ -385,6 +473,238 @@ try{let sm=JSON.parse(localStorage.getItem('studyGamingMaps')||'null');if(Array.
 const tiers=['برونزي','فضي','ذهبي','بلاتيني','ألماسي','التاج','المتفوق','المتفوق البارع','المتفوق المسيطر'];
 const subs=['V','IV','III','II','I'];
 
+/* =========================================================
+   أكثر من 125 لبسة وأطقم متنوعة (فرعونية، بذلات، معاطف، هودي، عسكري، عباءات...)
+   ========================================================= */
+const OUTFITS_CATALOG=[];
+
+function buildOutfits(){
+  // الأساسيات المملوكة
+  OUTFITS_CATALOG.push(
+    {id:'labcoat',name:'معطف الصيدلي الأبيض',icon:'🥼',kind:'outfits',owned:true,rarity:'نادر',style:'labcoat',c1:'#f4f7fb',c2:'#1e293b',c3:'#38bdf8'},
+    {id:'campus',name:'تيشيرت الجامعة الأزرق',icon:'👕',kind:'outfits',owned:true,rarity:'عادي',style:'casual',c1:'#2563eb',c2:'#ffffff',c3:'#f4c34f'}
+  );
+
+  // الفرعونية والحضارات القديمة (12)
+  const pharaoh=[
+    ['pharaoh_gold','طقم الفرعون الملكي الذهبي','👑','أسطوري','pharaoh','#eab308','#1d4ed8','#fde047',1400],
+    ['pharaoh_cleo','زي كليوباترا الملكي','💎','أسطوري','pharaoh','#0ea5e9','#facc15','#38bdf8',1300],
+    ['pharaoh_anubis','درع أنوبيس الأسود','🐺','أسطوري','armor','#111827','#eab308','#374151',1350],
+    ['pharaoh_priest','رداء كاهن النيل','🏺','ملحمي','robe','#f8fafc','#d97706','#0f172a',900],
+    ['pharaoh_nemes','نمس رمسيس المخطط','🦅','ملحمي','pharaoh','#1e40af','#f59e0b','#fef08a',950],
+    ['pharaoh_nefertiti','تاج نفرتيتي الأزرق','👸','ملحمي','robe','#0f766e','#fbbf24','#99f6e4',880],
+    ['pharaoh_horus','درع حورس الذهبي','🦅','أسطوري','armor','#ca8a04','#1e3a8a','#fef08a',1250],
+    ['pharaoh_scarab','عباءة الجعران','🪲','نادر','robe','#14532d','#eab308','#4ade80',520],
+    ['pharaoh_isis','زي إيزيس السماوي','✨','ملحمي','robe','#0369a1','#fde047','#bae6fd',840],
+    ['pharaoh_osiris','بدلة أوزوريس الملكية','⚜️','أسطوري','suit','#065f46','#fbbf24','#d1fae5',1200],
+    ['pharaoh_sand','درع محارب الصحراء','🏜️','نادر','tactical','#b45309','#fde68a','#78350f',560],
+    ['pharaoh_luxor','معطف معبد الأقصر','🏛️','ملحمي','coat','#d6d3d1','#b45309','#1c1917',790]
+  ];
+  pharaoh.forEach(([id,name,icon,rarity,style,c1,c2,c3,price])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:false,rarity,style,c1,c2,c3,price});
+  });
+
+  // البدلات الرسمية والنخبة (18)
+  const suits=[
+    ['formal','بدلة النخبة الذهبية','🕴️','أسطوري','suit','#111827','#f4c34f','#f8fafc',800,true],
+    ['suit_tuxedo','توكسيدو كلاسيك أسود','🤵','ملحمي','suit','#0f172a','#ffffff','#111827',650],
+    ['suit_navy','بدلة كحلية ملكية','👔','ملحمي','suit','#1e3a8a','#facc15','#eff6ff',620],
+    ['suit_burgundy','بدلة عنابي فاخرة','🍷','ملحمي','suit','#7f1d1d','#fde047','#fff1f2',640],
+    ['suit_emerald','بدلة زمردية VIP','💚','أسطوري','suit','#064e3b','#fbbf24','#ecfdf5',1100],
+    ['suit_white','بدلة بيضاء ناصعة','🤍','ملحمي','suit','#f8fafc','#0f172a','#cbd5e1',700],
+    ['suit_grey','بدلة رمادية تنفيذية','💼','نادر','suit','#475569','#f59e0b','#f1f5f9',380],
+    ['suit_velvet','بدلة مخملية أرجوانية','💜','أسطوري','suit','#3b0764','#eab308','#f3e8ff',1150],
+    ['suit_bronze','بدلة برونزية كلاسيكية','🥉','نادر','suit','#78350f','#fde68a','#fff7ed',340],
+    ['suit_ruby','بدلة الياقوت الأحمر','❤️','ملحمي','suit','#991b1b','#fbbf24','#fee2e2',720],
+    ['suit_sapphire','بدلة الياقوت الأزرق','💙','ملحمي','suit','#1d4ed8','#fde047','#dbeafe',720],
+    ['suit_amber','بدلة العنبر الذهبي','🧡','نادر','suit','#b45309','#1e293b','#fef3c7',360],
+    ['suit_midnight','بدلة منتصف الليل','🌙','ملحمي','suit','#020617','#38bdf8','#94a3b8',690],
+    ['suit_silver','بدلة الفضي الأنيق','🥈','نادر','suit','#94a3b8','#111827','#f8fafc',330],
+    ['suit_royal','بدلة القصر الملكي','🏰','أسطوري','suit','#172554','#f4c34f','#dbeafe',1080],
+    ['suit_imperial','بدلة الإمبراطور','👑','أسطوري','suit','#4c1d95','#fbbf24','#ede9fe',1180],
+    ['suit_director','بدلة مدير الصيدلية','🏥','ملحمي','labcoat','#ffffff','#0f172a','#0ea5e9',620],
+    ['suit_inspector','بدلة المفتش التكتيكي','🕵️','ملحمي','tactical','#1f2937','#f59e0b','#374151',600]
+  ];
+  suits.forEach(([id,name,icon,rarity,style,c1,c2,c3,price,owned])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:Boolean(owned),rarity,style,c1,c2,c3,price});
+  });
+
+  // معاطف المختبر والصيدلة والطب (14)
+  const labs=[
+    ['lab_gold','معطف الصيدلي الذهبي','🥼','ملحمي','labcoat','#fef9c3','#b45309','#eab308',580],
+    ['lab_black','معطف المختبر الأسود','🖤','ملحمي','labcoat','#18181b','#38bdf8','#27272a',540],
+    ['lab_cyan','معطف التحليل الكيميائي','🧪','نادر','labcoat','#e0f2fe','#0284c7','#38bdf8',320],
+    ['lab_green','معطف الأحياء الدقيقة','🦠','نادر','labcoat','#dcfce7','#15803d','#22c55e',310],
+    ['lab_red','معطف الطوارئ الطبية','🚑','ملحمي','labcoat','#fee2e2','#b91c1c','#ef4444',450],
+    ['lab_surgeon','بدلة الجراح الخضراء','🩺','ملحمي','labcoat','#ccfbf1','#0f766e','#14b8a6',470],
+    ['lab_night','معطف المناوبة الليلية','🌃','نادر','labcoat','#1e1b4b','#818cf8','#312e81',340],
+    ['lab_research','معطف الباحث العلمي','🔬','نادر','labcoat','#f1f5f9','#4f46e5','#6366f1',330],
+    ['lab_professor','معطف البروفيسور','🎓','ملحمي','coat','#1e293b','#f4c34f','#0f172a',560],
+    ['lab_dean','معطف عميد الكلية','🏛️','أسطوري','coat','#111827','#f4c34f','#7f1d1d',980],
+    ['lab_bio','بدلة الأبحاث الحيوية','🧬','ملحمي','labcoat','#f0fdf4','#166534','#4ade80',480],
+    ['lab_pharma','زي شركة الأدوية','💊','نادر','tactical','#0369a1','#e0f2fe','#0c4a6e',350],
+    ['lab_toxic','بدلة المواد الخطرة','☢️','أسطوري','tactical','#eab308','#111827','#fef08a',920],
+    ['lab_sterile','زي التعقيم الكامل','🧴','نادر','labcoat','#ffffff','#06b6d4','#cffafe',300]
+  ];
+  labs.forEach(([id,name,icon,rarity,style,c1,c2,c3,price])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:false,rarity,style,c1,c2,c3,price});
+  });
+
+  // الهوديات والملابس الرياضية والشبابية (20)
+  const hoodies=[
+    ['hoodie','هودي الساحة الرياضي','🧥','ملحمي','hoodie','#7c2d12','#f59e0b','#fff7ed',450,true],
+    ['hoodie_black','هودي أسود كلاسيك','🖤','نادر','hoodie','#111827','#ef4444','#374151',260],
+    ['hoodie_blue','هودي أزرق نيون','💙','نادر','hoodie','#1e3a8a','#38bdf8','#dbeafe',280],
+    ['hoodie_purple','هودي بنفسجي ملكي','💜','ملحمي','hoodie','#581c87','#e879f9','#f3e8ff',420],
+    ['hoodie_crimson','هودي قرمزي ناري','❤️','نادر','hoodie','#991b1b','#fb923c','#fee2e2',270],
+    ['hoodie_emerald','هودي أخضر زمردي','💚','نادر','hoodie','#14532d','#4ade80','#dcfce7',270],
+    ['hoodie_gold','هودي ذهبي فاخر','💛','ملحمي','hoodie','#854d0e','#fde047','#fef9c3',430],
+    ['hoodie_white','هودي أبيض ثلجي','🤍','نادر','hoodie','#f8fafc','#0ea5e9','#e2e8f0',250],
+    ['hoodie_camo','هودي تمويه عسكري','🪖','ملحمي','tactical','#3f6212','#a3e635','#1a2e05',480],
+    ['hoodie_cyber','هودي سايبربانك نيون','⚡','أسطوري','cyber','#0f172a','#22d3ee','#f472b6',780],
+    ['hoodie_neon','هودي نيون أخضر','🟢','ملحمي','cyber','#052e16','#4ade80','#bbf7d0',520],
+    ['hoodie_royal','هودي أزرق ملكي','👑','ملحمي','hoodie','#172554','#fbbf24','#bfdbfe',460],
+    ['hoodie_brown','هودي بني دافئ','🤎','عادي','hoodie','#78350f','#fcd34d','#fef3c7',200],
+    ['hoodie_mint','هودي نعناعي','🌿','نادر','hoodie','#115e59','#5eead4','#ccfbf1',270],
+    ['hoodie_pink','هودي وردي عصري','🩷','نادر','hoodie','#9d174d','#fbcfe8','#fdf2f8',270],
+    ['hoodie_orange','هودي برتقالي حيوي','🧡','عادي','hoodie','#c2410c','#fed7aa','#ffedd5',210],
+    ['hoodie_street','هودي ستريت وير','🧢','ملحمي','hoodie','#1f2937','#facc15','#9ca3af',470],
+    ['hoodie_scholar','هودي الطالب المتفوق','📚','نادر','hoodie','#312e81','#fde047','#e0e7ff',290],
+    ['hoodie_winter','هودي الشتاء الصوفي','❄️','نادر','coat','#334155','#93c5fd','#f1f5f9',310],
+    ['hoodie_phoenix','هودي العنقاء الناري','🔥','أسطوري','hoodie','#7f1d1d','#f97316','#fde047',760]
+  ];
+  hoodies.forEach(([id,name,icon,rarity,style,c1,c2,c3,price,owned])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:Boolean(owned),rarity,style,c1,c2,c3,price});
+  });
+
+  // العسكري والتكتيكي والدروع (16)
+  const tactical=[
+    ['tactical','درع محارب المذاكرة','🦺','أسطوري','tactical','#3f6212','#eab308','#1a2e05',1100],
+    ['tac_swat','زي القوات الخاصة','🚔','ملحمي','tactical','#1e293b','#38bdf8','#0f172a',680],
+    ['tac_desert','درع الصحراء التكتيكي','🏜️','ملحمي','tactical','#a16207','#fef08a','#713f12',640],
+    ['tac_arctic','درع القطب الشمالي','❄️','ملحمي','tactical','#e2e8f0','#38bdf8','#94a3b8',660],
+    ['tac_urban','درع العمليات الحضرية','🏙️','نادر','tactical','#334155','#f97316','#1e293b',390],
+    ['tac_elite','درع النخبة الذهبي','🥇','أسطوري','tactical','#111827','#f4c34f','#334155',1050],
+    ['tac_recon','زي الاستطلاع الليلي','🌙','ملحمي','tactical','#0f172a','#22c55e','#1e293b',620],
+    ['tac_jungle','درع الأدغال','🌴','نادر','tactical','#14532d','#86efac','#052e16',380],
+    ['tac_crimson','درع القرمزي','🔴','ملحمي','tactical','#7f1d1d','#fca5a5','#450a0a',610],
+    ['tac_level3','درع المستوى 3 الكلاسيكي','🛡️','ملحمي','tactical','#374151','#9ca3af','#111827',550],
+    ['tac_ghillie','بدلة التمويه الشجري','🍃','أسطوري','tactical','#365314','#a3e635','#1a2e05',1120],
+    ['tac_medic','درع المسعف الميداني','🚑','نادر','tactical','#b91c1c','#ffffff','#7f1d1d',360],
+    ['knight_steel','درع الفارس الفولاذي','⚔️','أسطوري','armor','#64748b','#f4c34f','#1e293b',1150],
+    ['knight_gold','درع الفارس الذهبي','🏅','أسطوري','armor','#ca8a04','#fef08a','#713f12',1300],
+    ['samurai','درع الساموراي','🗡️','أسطوري','armor','#18181b','#dc2626','#3f3f46',1180],
+    ['viking','درع الفايكنج','🪓','ملحمي','armor','#44403c','#d6d3d1','#1c1917',850]
+  ];
+  tactical.forEach(([id,name,icon,rarity,style,c1,c2,c3,price])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:false,rarity,style,c1,c2,c3,price});
+  });
+
+  // عباءات وجلابيات وزي تقليدي (12)
+  const robes=[
+    ['robe_galabeya','جلابية مصرية بيضاء','👳','نادر','robe','#f8fafc','#d97706','#e2e8f0',260],
+    ['robe_gulf','بشت خليجي فاخر','🧥','ملحمي','robe','#1c1917','#f4c34f','#d6d3d1',680],
+    ['robe_bedouin','عباءة بدوي صحراوي','🏜️','نادر','robe','#3f3a34','#eab308','#a8a29e',340],
+    ['robe_alazhar','زي الأزهر الشريف','🕌','ملحمي','robe','#f8fafc','#0f766e','#dcfce7',520],
+    ['robe_judge','رداء القاضي الأسود','⚖️','ملحمي','robe','#111827','#ffffff','#374151',580],
+    ['robe_monk','عباءة الراهب البنية','📿','نادر','robe','#78350f','#fde68a','#451a03',320],
+    ['robe_wizard','رداء الساحر الأزرق','🧙','أسطوري','robe','#1e3a8a','#fbbf24','#dbeafe',880],
+    ['robe_royal_red','عباءة الملك القرمزي','👑','أسطوري','robe','#7f1d1d','#f4c34f','#fee2e2',1020],
+    ['robe_emerald','عباءة الزمرد','💚','ملحمي','robe','#065f46','#fde047','#d1fae5',610],
+    ['robe_sand','عباءة الرمال الذهبية','🏖️','نادر','robe','#d6b475','#78350f','#fef3c7',310],
+    ['robe_night','عباءة الليل المرصعة','🌌','ملحمي','robe','#0f172a','#818cf8','#38bdf8',650],
+    ['robe_scholar','عباءة العالم الكبير','🎓','ملحمي','robe','#1e293b','#f4c34f','#94a3b8',590]
+  ];
+  robes.forEach(([id,name,icon,rarity,style,c1,c2,c3,price])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:false,rarity,style,c1,c2,c3,price});
+  });
+
+  // بدلات مستقبلية ورياضية وطبية إضافية (18)
+  const modern=[
+    ['cyber_blue','بدلة السايبر الزرقاء','🤖','أسطوري','cyber','#0f172a','#22d3ee','#38bdf8',820],
+    ['cyber_pink','بدلة النيون الوردية','🌸','ملحمي','cyber','#18181b','#f472b6','#fbcfe8',690],
+    ['cyber_gold','بدلة المستقبل الذهبية','✨','أسطوري','cyber','#111827','#f4c34f','#fde047',960],
+    ['cyber_green','بدلة المصفوفة الخضراء','🟩','ملحمي','cyber','#052e16','#22c55e','#86efac',670],
+    ['space_suit','بدلة رائد الفضاء','🚀','أسطوري','cyber','#e2e8f0','#f97316','#38bdf8',1250],
+    ['space_black','بدلة الفضاء السوداء','🛰️','ملحمي','cyber','#0f172a','#38bdf8','#64748b',780],
+    ['jersey_red','تيشيرت الفريق الأحمر','🏀','نادر','jersey','#b91c1c','#ffffff','#fbbf24',240],
+    ['jersey_blue','تيشيرت الفريق الأزرق','⚽','نادر','jersey','#1d4ed8','#ffffff','#38bdf8',240],
+    ['jersey_green','تيشيرت الفريق الأخضر','🏈','نادر','jersey','#15803d','#ffffff','#86efac',240],
+    ['jersey_yellow','تيشيرت الفريق الأصفر','🎽','نادر','jersey','#ca8a04','#111827','#fef08a',240],
+    ['jersey_black','تيشيرت الفريق الأسود','🥊','ملحمي','jersey','#111827','#ef4444','#9ca3af',380],
+    ['jersey_gold','تيشيرت الأبطال الذهبي','🏆','ملحمي','jersey','#713f12','#fde047','#fff7ed',420],
+    ['scrubs_blue','سكراب العمليات الأزرق','🏥','نادر','labcoat','#0284c7','#e0f2fe','#0c4a6e',280],
+    ['scrubs_green','سكراب الجراحة الأخضر','💉','نادر','labcoat','#15803d','#dcfce7','#052e16',280],
+    ['scrubs_purple','سكراب التمريض البنفسجي','🩺','نادر','labcoat','#7e22ce','#f3e8ff','#4c1d95',290],
+    ['casual_denim','جاكيت جينز كلاسيك','🧥','عادي','casual','#1e3a8a','#f8fafc','#93c5fd',190],
+    ['casual_stripe','قميص مخطط أنيق','👔','عادي','casual','#f8fafc','#2563eb','#cbd5e1',180],
+    ['casual_varsity','جاكيت الجامعة الرياضي','🎓','ملحمي','casual','#1e293b','#f4c34f','#f8fafc',460]
+  ];
+  modern.forEach(([id,name,icon,rarity,style,c1,c2,c3,price])=>{
+    OUTFITS_CATALOG.push({id,name,icon,kind:'outfits',owned:false,rarity,style,c1,c2,c3,price});
+  });
+}
+buildOutfits();
+
+const HEAD_CATALOG=[
+  {id:'none_head',name:'بدون غطاء رأس',icon:'💇',kind:'head',owned:true,rarity:'عادي'},
+  {id:'cap',name:'طاقية الأكاديمية',icon:'🧢',kind:'head',owned:true,rarity:'عادي',style:'cap',c1:'#1d4ed8',c2:'#f4c34f'},
+  {id:'gradcap',name:'قبعة التخرج الملكية',icon:'🎓',kind:'head',owned:false,price:350,rarity:'نادر',style:'gradcap',c1:'#0f172a',c2:'#f4c34f'},
+  {id:'helmet',name:'خوذة الساحة المستوى 3',icon:'🪖',kind:'head',owned:false,price:700,rarity:'ملحمي',style:'helmet',c1:'#334155',c2:'#38bdf8'},
+  {id:'crown',name:'تاج الغازي الذهبي',icon:'👑',kind:'head',owned:false,price:1200,rarity:'أسطوري',style:'crown',c1:'#f4c34f',c2:'#38bdf8'},
+  {id:'nemes',name:'نمس الفرعون الذهبي',icon:'🐍',kind:'head',owned:false,price:950,rarity:'أسطوري',style:'nemes',c1:'#1d4ed8',c2:'#f4c34f'},
+  {id:'turban_white',name:'عمامة بيضاء فاخرة',icon:'👳',kind:'head',owned:false,price:320,rarity:'نادر',style:'turban',c1:'#f8fafc',c2:'#d97706'},
+  {id:'turban_red',name:'عمامة حمراء ملكية',icon:'🧕',kind:'head',owned:false,price:400,rarity:'ملحمي',style:'turban',c1:'#b91c1c',c2:'#fde047'},
+  {id:'cap_black',name:'كاب أسود تكتيكي',icon:'🧢',kind:'head',owned:false,price:220,rarity:'نادر',style:'cap',c1:'#111827',c2:'#ef4444'},
+  {id:'cap_green',name:'كاب ميداني أخضر',icon:'🧢',kind:'head',owned:false,price:200,rarity:'عادي',style:'cap',c1:'#3f6212',c2:'#a3e635'},
+  {id:'helmet_lvl1',name:'خوذة المستوى 1',icon:'⛑️',kind:'head',owned:false,price:180,rarity:'عادي',style:'helmet',c1:'#64748b',c2:'#94a3b8'},
+  {id:'helmet_lvl2',name:'خوذة المستوى 2',icon:'⛑️',kind:'head',owned:false,price:350,rarity:'نادر',style:'helmet',c1:'#475569',c2:'#38bdf8'},
+  {id:'cowboy',name:'قبعة الراعي الغربي',icon:'🤠',kind:'head',owned:false,price:340,rarity:'نادر',style:'cowboy',c1:'#78350f',c2:'#fde68a'},
+  {id:'pirate',name:'قبعة القرصان',icon:'🏴‍☠️',kind:'head',owned:false,price:520,rarity:'ملحمي',style:'pirate',c1:'#111827',c2:'#f4c34f'},
+  {id:'hood_cap',name:'قلنسوة الظل السوداء',icon:'🥷',kind:'head',owned:false,price:480,rarity:'ملحمي',style:'hood',c1:'#111827',c2:'#38bdf8'},
+  {id:'wizard_hat',name:'قبعة الساحر المدببة',icon:'🧙',kind:'head',owned:false,price:620,rarity:'ملحمي',style:'wizard',c1:'#1e3a8a',c2:'#fbbf24'},
+  {id:'crown_ruby',name:'تاج الياقوت الملكي',icon:'💎',kind:'head',owned:false,price:1100,rarity:'أسطوري',style:'crown',c1:'#991b1b',c2:'#fde047'}
+];
+
+const PANTS_CATALOG=[
+  {id:'pants_default',name:'بنطال الدراسة الكلاسيكي',icon:'👖',kind:'pants',owned:true,rarity:'عادي',c1:'#1e242b'},
+  {id:'joggers',name:'بنطال رياضي داكن',icon:'👖',kind:'pants',owned:false,price:320,rarity:'نادر',c1:'#0f172a',c2:'#38bdf8'},
+  {id:'pants_cargo',name:'بنطال كارجو تكتيكي',icon:'👖',kind:'pants',owned:false,price:360,rarity:'نادر',c1:'#3f6212',c2:'#a3e635'},
+  {id:'pants_chino',name:'بنطال تشينو بيج',icon:'👖',kind:'pants',owned:false,price:280,rarity:'عادي',c1:'#a8906d',c2:'#5c4d38'},
+  {id:'pants_black_formal',name:'بنطال رسمي أسود',icon:'👖',kind:'pants',owned:false,price:300,rarity:'عادي',c1:'#111827',c2:'#374151'},
+  {id:'pants_navy',name:'بنطال كحلي أنيق',icon:'👖',kind:'pants',owned:false,price:310,rarity:'نادر',c1:'#1e3a8a',c2:'#93c5fd'},
+  {id:'pants_kilt',name:'إزار فرعوني ذهبي',icon:'👘',kind:'pants',owned:false,price:550,rarity:'ملحمي',c1:'#f8fafc',c2:'#f4c34f'},
+  {id:'pants_cyber',name:'بنطال سايبر نيون',icon:'👖',kind:'pants',owned:false,price:490,rarity:'ملحمي',c1:'#0f172a',c2:'#22d3ee'},
+  {id:'pants_white',name:'بنطال أبيض طبي',icon:'👖',kind:'pants',owned:false,price:260,rarity:'عادي',c1:'#f1f5f9',c2:'#cbd5e1'},
+  {id:'pants_camo',name:'بنطال تمويه عسكري',icon:'👖',kind:'pants',owned:false,price:380,rarity:'نادر',c1:'#365314',c2:'#84cc16'}
+];
+
+const SHOES_CATALOG=[
+  {id:'shoes_default',name:'حذاء الساحة الأبيض',icon:'👟',kind:'shoes',owned:true,rarity:'عادي',c1:'#ffffff',c2:'#cbd5e1'},
+  {id:'boots',name:'حذاء الميدان الذهبي',icon:'🥾',kind:'shoes',owned:false,price:380,rarity:'ملحمي',c1:'#d97706',c2:'#fde047'},
+  {id:'shoes_black',name:'حذاء رسمي أسود',icon:'👞',kind:'shoes',owned:false,price:240,rarity:'عادي',c1:'#111827',c2:'#374151'},
+  {id:'shoes_tactical',name:'بوت تكتيكي عسكري',icon:'🥾',kind:'shoes',owned:false,price:360,rarity:'نادر',c1:'#3f3a34',c2:'#a8a29e'},
+  {id:'shoes_neon',name:'حذاء نيون مستقبلي',icon:'👟',kind:'shoes',owned:false,price:480,rarity:'ملحمي',c1:'#0f172a',c2:'#38bdf8'},
+  {id:'shoes_sandals',name:'صندل فرعوني ذهبي',icon:'🩴',kind:'shoes',owned:false,price:320,rarity:'نادر',c1:'#f4c34f',c2:'#1d4ed8'},
+  {id:'shoes_red',name:'حذاء رياضي أحمر',icon:'👟',kind:'shoes',owned:false,price:250,rarity:'عادي',c1:'#b91c1c',c2:'#ffffff'},
+  {id:'shoes_blue',name:'حذاء رياضي أزرق',icon:'👟',kind:'shoes',owned:false,price:250,rarity:'عادي',c1:'#1d4ed8',c2:'#ffffff'}
+];
+
+const ACC_CATALOG=[
+  {id:'none_acc',name:'بدون إكسسوار',icon:'✨',kind:'accessories',owned:true,rarity:'عادي'},
+  {id:'glasses',name:'نظارة المختبر الواقية',icon:'🥽',kind:'accessories',owned:true,rarity:'نادر',style:'glasses',c1:'#67e8f9'},
+  {id:'sunglasses',name:'نظارة شمسية تكتيكية',icon:'🕶️',kind:'accessories',owned:false,price:300,rarity:'نادر',style:'sunglasses',c1:'#090d16',c2:'#f4c34f'},
+  {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',owned:false,price:500,rarity:'ملحمي',style:'stethoscope',c1:'#38bdf8'},
+  {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',owned:false,price:650,rarity:'ملحمي',style:'backpack',c1:'#b45309',c2:'#f4c34f'},
+  {id:'gold_mask',name:'قناع فرعوني ذهبي',icon:'🎭',kind:'accessories',owned:false,price:780,rarity:'أسطوري',style:'mask',c1:'#f4c34f',c2:'#1d4ed8'},
+  {id:'scarf_red',name:'وشاح قرمزي',icon:'🧣',kind:'accessories',owned:false,price:260,rarity:'نادر',style:'scarf',c1:'#b91c1c',c2:'#fde047'},
+  {id:'scarf_blue',name:'وشاح أزرق سماوي',icon:'🧣',kind:'accessories',owned:false,price:260,rarity:'نادر',style:'scarf',c1:'#0284c7',c2:'#bae6fd'},
+  {id:'chain_gold',name:'سلسلة ذهبية فاخرة',icon:'📿',kind:'accessories',owned:false,price:440,rarity:'ملحمي',style:'chain',c1:'#f4c34f'},
+  {id:'headphones',name:'سماعات الألعاب',icon:'🎧',kind:'accessories',owned:false,price:390,rarity:'نادر',style:'headphones',c1:'#111827',c2:'#ef4444'},
+  {id:'cape_royal',name:'عباءة الظهر الملكية',icon:'🦸',kind:'accessories',owned:false,price:850,rarity:'أسطوري',style:'cape',c1:'#7f1d1d',c2:'#f4c34f'},
+  {id:'wings_cyber',name:'أجنحة سايبر متوهجة',icon:'⚡',kind:'accessories',owned:false,price:950,rarity:'أسطوري',style:'wings',c1:'#0f172a',c2:'#38bdf8'}
+];
+
 const WEAPONS_CATALOG=[
   {id:'w_p92',name:'P92 مسدس',type:'مسدس',rarity:'عادي',dmg:15,price:0,owned:true,icon:'🔫',color:'#64748b'},
   {id:'w_ump45',name:'UMP45 رشاش',type:'SMG',rarity:'نادر',dmg:22,price:350,owned:false,icon:'🔫',color:'#475569'},
@@ -443,18 +763,7 @@ const defaults={
     {id:'n',title:'قسيمة صندوق عادي',cur:'silver',price:100,type:'normal',icon:'🎁'},
     {id:'p',title:'قسيمة صندوق مميز',cur:'bp',price:150,type:'premium',icon:'💎'},
     {id:'r',title:'جلسة قراءة إضافية',cur:'silver',price:140,icon:'📚'},
-    {id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'},
-    {id:'cos_hoodie',title:'هودي الساحة الرياضي',cur:'bp',price:450,type:'wardrobe',wardrobeId:'hoodie',icon:'🧥'},
-    {id:'cos_formal',title:'بدلة النخبة الذهبية',cur:'bp',price:800,type:'wardrobe',wardrobeId:'formal',icon:'🕴️'},
-    {id:'cos_tactical',title:'درع محارب المذاكرة',cur:'bp',price:1100,type:'wardrobe',wardrobeId:'tactical',icon:'🦺'},
-    {id:'cos_gradcap',title:'قبعة التخرج الملكية',cur:'bp',price:350,type:'wardrobe',wardrobeId:'gradcap',icon:'🎓'},
-    {id:'cos_helmet',title:'خوذة الساحة المستوى 3',cur:'bp',price:700,type:'wardrobe',wardrobeId:'helmet',icon:'🪖'},
-    {id:'cos_crown',title:'تاج الغازي الذهبي',cur:'bp',price:1200,type:'wardrobe',wardrobeId:'crown',icon:'👑'},
-    {id:'cos_sunglasses',title:'نظارة شمسية تكتيكية',cur:'bp',price:300,type:'wardrobe',wardrobeId:'sunglasses',icon:'🕶️'},
-    {id:'cos_stethoscope',title:'سماعة طبية احترافية',cur:'bp',price:500,type:'wardrobe',wardrobeId:'stethoscope',icon:'🩺'},
-    {id:'cos_backpack',title:'حقيبة الكتب المستوى 3',cur:'bp',price:650,type:'wardrobe',wardrobeId:'backpack',icon:'🎒'},
-    {id:'cos_joggers',title:'بنطال رياضي داكن',cur:'bp',price:320,type:'wardrobe',wardrobeId:'joggers',icon:'👖'},
-    {id:'cos_boots',title:'حذاء الميدان الذهبي',cur:'bp',price:380,type:'wardrobe',wardrobeId:'boots',icon:'🥾'}
+    {id:'v',title:'محتوى علمي إضافي',cur:'bp',price:200,icon:'🎓'}
   ],
   sgAppearance:{skin:'#f1c29b',hair:'#1e1b18'},
   sgWeapons:WEAPONS_CATALOG.map(w=>({...w})),
@@ -476,50 +785,49 @@ if(!st.sgHeals)st.sgHeals={h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_
 if(!st.sgEquippedAttachments)st.sgEquippedAttachments={muzzle:'',magazine:'',grip:'',scope:'',stock:''};
 if(!st.sgEquippedGear)st.sgEquippedGear={helmet:'',vest:'',bag:'g_bag1'};
 if(!st.sgEquippedWeapon)st.sgEquippedWeapon='w_p92';
+if(!Array.isArray(st.items))st.items=defaults.items.map(x=>({...x}));
 
+/* دمج الكتالوج الجديد بالكامل مع الحفاظ على المملوك والقطع المخصصة */
 function sgInitWardrobe(){
-  const catalog=[
-    {id:'labcoat',name:'معطف الصيدلي الأبيض',icon:'🥼',kind:'outfits',owned:true,rarity:'نادر'},
-    {id:'campus',name:'تيشيرت الجامعة الأزرق',icon:'👕',kind:'outfits',owned:true,rarity:'عادي'},
-    {id:'hoodie',name:'هودي الساحة الرياضي',icon:'🧥',kind:'outfits',owned:false,price:450,rarity:'ملحمي'},
-    {id:'formal',name:'بدلة النخبة الذهبية',icon:'🕴️',kind:'outfits',owned:false,price:800,rarity:'أسطوري'},
-    {id:'tactical',name:'درع محارب المذاكرة',icon:'🦺',kind:'outfits',owned:false,price:1100,rarity:'أسطوري'},
-    {id:'none_head',name:'بدون طاقية',icon:'💇',kind:'head',owned:true,rarity:'عادي'},
-    {id:'cap',name:'طاقية الأكاديمية',icon:'🧢',kind:'head',owned:true,rarity:'عادي'},
-    {id:'gradcap',name:'قبعة التخرج الملكية',icon:'🎓',kind:'head',owned:false,price:350,rarity:'نادر'},
-    {id:'helmet',name:'خوذة الساحة المستوى 3',icon:'🪖',kind:'head',owned:false,price:700,rarity:'ملحمي'},
-    {id:'crown',name:'تاج الغازي الذهبي',icon:'👑',kind:'head',owned:false,price:1200,rarity:'أسطوري'},
-    {id:'none_acc',name:'بدون إكسسوار',icon:'✨',kind:'accessories',owned:true,rarity:'عادي'},
-    {id:'glasses',name:'نظارة المختبر الواقية',icon:'🥽',kind:'accessories',owned:true,rarity:'نادر'},
-    {id:'sunglasses',name:'نظارة شمسية تكتيكية',icon:'🕶️',kind:'accessories',owned:false,price:300,rarity:'نادر'},
-    {id:'stethoscope',name:'سماعة طبية احترافية',icon:'🩺',kind:'accessories',owned:false,price:500,rarity:'ملحمي'},
-    {id:'backpack',name:'حقيبة الكتب المستوى 3',icon:'🎒',kind:'accessories',owned:false,price:650,rarity:'ملحمي'},
-    {id:'pants_default',name:'بنطال الدراسة الكلاسيكي',icon:'👖',kind:'pants',owned:true,rarity:'عادي'},
-    {id:'joggers',name:'بنطال رياضي داكن',icon:'👖',kind:'pants',owned:false,price:320,rarity:'نادر'},
-    {id:'shoes_default',name:'حذاء الساحة الأبيض',icon:'👟',kind:'shoes',owned:true,rarity:'عادي'},
-    {id:'boots',name:'حذاء الميدان الذهبي',icon:'🥾',kind:'shoes',owned:false,price:380,rarity:'ملحمي'}
-  ];
-  if(!Array.isArray(st.sgWardrobe)||st.sgWardrobe.length<10){
-    const oldOwned=new Set((st.sgWardrobe||[]).filter(x=>x.owned).map(x=>x.id));
-    st.sgWardrobe=catalog.map(item=>({...item,owned:item.owned||oldOwned.has(item.id)}));
-  }else{
-    const existingIds=new Set(st.sgWardrobe.map(x=>x.id));
-    for(const item of catalog){
-      if(!existingIds.has(item.id))st.sgWardrobe.push({...item});
+  const fullCatalog=[...OUTFITS_CATALOG,...HEAD_CATALOG,...PANTS_CATALOG,...SHOES_CATALOG,...ACC_CATALOG];
+  if(!Array.isArray(st.sgWardrobe))st.sgWardrobe=[];
+  const existingMap=new Map(st.sgWardrobe.map(x=>[x.id,x]));
+  const merged=[];
+  for(const cat of fullCatalog){
+    const old=existingMap.get(cat.id);
+    if(old){
+      merged.push({...cat,...old,owned:Boolean(old.owned||cat.owned)});
+    }else{
+      merged.push({...cat,owned:Boolean(cat.owned)});
     }
   }
+  // الحفاظ على أي قطع مخصصة أضافها المستخدم
+  for(const old of st.sgWardrobe){
+    if(!fullCatalog.some(c=>c.id===old.id)&&old.custom){
+      merged.push(old);
+    }
+  }
+  st.sgWardrobe=merged;
+
   if(!st.sgEquipped)st.sgEquipped={outfits:'labcoat',head:'cap',accessories:'glasses',pants:'pants_default',shoes:'shoes_default'};
   if(!st.sgEquipped.pants)st.sgEquipped.pants='pants_default';
   if(!st.sgEquipped.shoes)st.sgEquipped.shoes='shoes_default';
 }
 sgInitWardrobe();
 
-let charYaw=0.3, charAutoSpin=true;
-let weaponYaw=0.5, weaponAutoSpin=true;
+/* =========================================================
+   محرك 3D عالمي مغلق مع إضاءة وتظليل ومفاتيح مظهر
+   ========================================================= */
+let charYaw=0.3,charAutoSpin=true;
+let weaponYaw=0.5,weaponAutoSpin=true;
 let activeWeaponPreviewId=null;
+let previewCosmeticOverride=null; // {kind,id} للمعاينة الفورية غير المملوكة
 
 function hexToRgb(hex){
-  const m=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex||'#ffffff');
+  if(!hex)return[200,200,200];
+  let h=String(hex).replace('#','');
+  if(h.length===3)h=h.split('').map(c=>c+c).join('');
+  const m=/^([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
   return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[200,200,200];
 }
 function shadeColor(hex,lum){
@@ -527,69 +835,15 @@ function shadeColor(hex,lum){
   const f=v=>Math.max(0,Math.min(255,Math.round(v*lum)));
   return `rgb(${f(r)},${f(g)},${f(b)})`;
 }
-
-function draw3DBox(ctx,cx,cy,scale,yaw,bob,opts){
-  const {x,y,z,w,h,d,color,rx=0,rz=0}=opts;
-  const hw=w/2,hh=h/2,hd=d/2;
-  const verts=[
-    [-hw,-hh,-hd],[hw,-hh,-hd],[hw,hh,-hd],[-hw,hh,-hd],
-    [-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]
-  ];
-  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-  const cosX=Math.cos(rx),sinX=Math.sin(rx);
-  const cosZ=Math.cos(rz),sinZ=Math.sin(rz);
-
-  const proj=verts.map(([vx,vy,vz])=>{
-    let y1=vy*cosX-vz*sinX, z1=vy*sinX+vz*cosX;
-    let x2=vx*cosZ-y1*sinZ, y2=vx*sinZ+y1*cosZ;
-    let wx=x+x2, wy=y+y2+bob, wz=z+z1;
-    let rxp=wx*cosY-wz*sinY;
-    let rzp=wx*sinY+wz*cosY;
-    const fov=4.2;
-    const p=fov/(fov+rzp);
-    return {sx:cx+rxp*scale*p, sy:cy-wy*scale*p, z:rzp};
-  });
-
-  const faces=[
-    {idx:[4,5,6,7],shade:1.06},
-    {idx:[1,0,3,2],shade:0.65},
-    {idx:[5,1,2,6],shade:0.88},
-    {idx:[0,4,7,3],shade:0.78},
-    {idx:[3,2,6,7],shade:1.18},
-    {idx:[0,1,5,4],shade:0.55}
-  ];
-
-  const sorted=faces.map(f=>{
-    const avgZ=f.idx.reduce((s,i)=>s+proj[i].z,0)/4;
-    const p0=proj[f.idx[0]],p1=proj[f.idx[1]],p2=proj[f.idx[2]];
-    const cross=(p1.sx-p0.sx)*(p2.sy-p0.sy)-(p1.sy-p0.sy)*(p2.sx-p0.sx);
-    return {...f,avgZ,visible:cross<0};
-  }).filter(f=>f.visible).sort((a,b)=>b.avgZ-a.avgZ);
-
-  for(const f of sorted){
-    ctx.beginPath();
-    f.idx.forEach((vi,k)=>{
-      const pt=proj[vi];
-      if(k===0)ctx.moveTo(pt.sx,pt.sy);else ctx.lineTo(pt.sx,pt.sy);
-    });
-    ctx.closePath();
-    ctx.fillStyle=shadeColor(color,f.shade);
-    ctx.fill();
-    ctx.strokeStyle='rgba(0,0,0,0.22)';
-    ctx.lineWidth=0.8;
-    ctx.stroke();
-  }
+function mixColor(hexA,hexB,t){
+  const a=hexToRgb(hexA),b=hexToRgb(hexB);
+  const f=i=>Math.round(a[i]+(b[i]-a[i])*t);
+  return `rgb(${f(0)},${f(1)},${f(2)})`;
 }
 
-function getWeaponDef(id){
-  return st.sgWeapons.find(w=>w.id===id)||st.sgWeapons[0];
-}
-function getAttachmentDef(id){
-  return st.sgAttachments.find(a=>a.id===id)||null;
-}
-function getGearDef(id){
-  return st.sgGear.find(g=>g.id===id)||null;
-}
+function getWeaponDef(id){return st.sgWeapons.find(w=>w.id===id)||st.sgWeapons[0]}
+function getAttachmentDef(id){return st.sgAttachments.find(a=>a.id===id)||null}
+function getGearDef(id){return st.sgGear.find(g=>g.id===id)||null}
 
 function totalWeaponBonus(){
   const w=getWeaponDef(st.sgEquippedWeapon);
@@ -605,819 +859,231 @@ function totalWeaponBonus(){
   return bonus;
 }
 
-function render3DCharacterToCanvas(canvas,timeSec){
-  if(!canvas)return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const W=canvas.offsetWidth||canvas.clientWidth||240;
-  const H=canvas.offsetHeight||canvas.clientHeight||260;
-  if(W<=0||H<=0)return;
-  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
-    canvas.width=Math.round(W*dpr);
-    canvas.height=Math.round(H*dpr);
-  }
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  ctx.save();
-  ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
+/* منشئ شبكة 3D لكل الفئات: كل الأوجه تُجمع في مصفوفة عالمية وتُفرز حسب العمق */
+const LIGHT_DIR=(()=>{const x=-0.35,y=0.62,z=0.70;const l=Math.hypot(x,y,z);return[x/l,y/l,z/l]})();
 
-  const cx=W/2;
-  const cy=H*0.56;
-  const scale=Math.min(W*0.44,H*0.27);
-  const breath=Math.sin(timeSec*2.8)*0.028;
-  const armSwing=Math.sin(timeSec*2.2)*0.11;
-  const headTurn=Math.sin(timeSec*1.4)*0.08;
-  const isBlinking=(timeSec%4.2)>4.02;
+function renderCharacterMesh(ctx,W,H,timeSec,yaw){
+  const cx=W/2, cy=H*0.58;
+  const scale=Math.min(W*0.36,H*0.235);
+  const breath=Math.sin(timeSec*2.4)*0.012;
+  const armSway=Math.sin(timeSec*1.9)*0.05;
+  const headBob=Math.sin(timeSec*2.1)*0.008;
+  const isBlink=(timeSec%4.4)>4.24;
 
   const skin=st.sgAppearance?.skin||'#f1c29b';
-  const hair=st.sgAppearance?.hair||'#1e1b18';
-  const outfit=st.sgEquipped?.outfits||'';
-  const headItem=st.sgEquipped?.head||'';
-  const accItem=st.sgEquipped?.accessories||'';
-  const pantsItem=st.sgEquipped?.pants||'pants_default';
-  const shoesItem=st.sgEquipped?.shoes||'shoes_default';
-
+  const hairCol=st.sgAppearance?.hair||'#1e1b18';
   const findW=id=>Array.isArray(st.sgWardrobe)?st.sgWardrobe.find(v=>v.id===id):null;
-  const outfitObj=findW(outfit);
-  const headObj=findW(headItem);
-  const accObj=findW(accItem);
-  const pantsObj=findW(pantsItem);
-  const shoesObj=findW(shoesItem);
 
-  let torsoColor='#64748b',innerShirt='#94a3b8',sleeveColor='#64748b',isCoat=false;
-  if(outfit==='labcoat'){torsoColor='#f4f7fb';innerShirt='#1e293b';sleeveColor='#f4f7fb';isCoat=true}
-  else if(outfit==='campus'){torsoColor='#2563eb';innerShirt='#ffffff';sleeveColor='#2563eb';isCoat=false}
-  else if(outfit==='hoodie'){torsoColor='#7c2d12';innerShirt='#f59e0b';sleeveColor='#7c2d12';isCoat=false}
-  else if(outfit==='formal'){torsoColor='#111827';innerShirt='#f8fafc';sleeveColor='#111827';isCoat=true}
-  else if(outfit==='tactical'){torsoColor='#3f6212';innerShirt='#1a2e05';sleeveColor='#3f6212';isCoat=false}
-  else if(outfitObj&&outfitObj.color){torsoColor=outfitObj.color;innerShirt=shadeColor(outfitObj.color,0.7);sleeveColor=outfitObj.color;isCoat=false}
+  const outfitId=(previewCosmeticOverride&&previewCosmeticOverride.kind==='outfits')?previewCosmeticOverride.id:(st.sgEquipped?.outfits||'labcoat');
+  const headId=(previewCosmeticOverride&&previewCosmeticOverride.kind==='head')?previewCosmeticOverride.id:(st.sgEquipped?.head||'');
+  const accId=(previewCosmeticOverride&&previewCosmeticOverride.kind==='accessories')?previewCosmeticOverride.id:(st.sgEquipped?.accessories||'');
+  const pantsId=(previewCosmeticOverride&&previewCosmeticOverride.kind==='pants')?previewCosmeticOverride.id:(st.sgEquipped?.pants||'pants_default');
+  const shoesId=(previewCosmeticOverride&&previewCosmeticOverride.kind==='shoes')?previewCosmeticOverride.id:(st.sgEquipped?.shoes||'shoes_default');
 
-  let pantsColor='#1e242b';
-  if(pantsItem==='joggers')pantsColor='#0f172a';
-  else if(pantsObj&&pantsObj.color)pantsColor=pantsObj.color;
+  const outfitObj=findW(outfitId)||{style:'labcoat',c1:'#f4f7fb',c2:'#1e293b',c3:'#38bdf8'};
+  const headObj=findW(headId);
+  const accObj=findW(accId);
+  const pantsObj=findW(pantsId)||{c1:'#1e242b',c2:'#374151'};
+  const shoesObj=findW(shoesId)||{c1:'#ffffff',c2:'#cbd5e1'};
 
-  let shoeColor='#ffffff';
-  if(shoesItem==='boots')shoeColor='#d97706';
-  else if(shoesObj&&shoesObj.color)shoeColor=shoesObj.color;
+  const outfitStyle=outfitObj.style||'casual';
+  const c1=outfitObj.c1||'#64748b';
+  const c2=outfitObj.c2||'#f4c34f';
+  const c3=outfitObj.c3||'#1e293b';
 
-  const parts=[];
-  const add=(opts,isHead=false)=>{
-    const yaw=isHead?charYaw+headTurn:charYaw;
-    const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
-    const rz=opts.x*sinY+opts.z*cosY;
-    parts.push({opts,rz,yaw});
-  };
+  let torsoC1=c1, torsoC2=c2, innerC=c3, sleeveC1=c1, pantsC=pantsObj.c1||'#1e242b', shoeC=shoesObj.c1||'#ffffff', shoeC2=shoesObj.c2||'#cbd5e1';
+  let isCoat=false, isLongRobe=false, isArmor=false, isPharaoh=false, isHood=false;
 
-  add({x:-0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:0.17,y:-1.25,z:0.06,w:0.22,h:0.14,d:0.36,color:shoeColor});
-  add({x:-0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
-  add({x:0.17,y:-0.78,z:0,w:0.21,h:0.82,d:0.22,color:pantsColor});
+  if(outfitStyle==='labcoat'){isCoat=true;torsoC1=c1;innerC=c3;sleeveC1=c1;}
+  else if(outfitStyle==='suit'){isCoat=true;torsoC1=c1;innerC=c3;sleeveC1=c1;}
+  else if(outfitStyle==='robe'){isLongRobe=true;torsoC1=c1;innerC=c2;sleeveC1=c1;pantsC=c1;}
+  else if(outfitStyle==='tactical'||outfitStyle==='armor'){isArmor=true;torsoC1=c1;innerC=c2;sleeveC1=c1;}
+  else if(outfitStyle==='pharaoh'){isPharaoh=true;torsoC1=c1;innerC=c1;sleeveC1=c1;pantsC='#f8fafc';}
+  else if(outfitStyle==='hoodie'){isHood=true;torsoC1=c1;innerC=c2;sleeveC1=c1;}
+  else if(outfitStyle==='cyber'){torsoC1='#0f172a';innerC=c2;sleeveC1='#0f172a';}
 
-  add({x:0,y:-0.05,z:0,w:0.62,h:0.78,d:0.32,color:innerShirt});
+  // قائمة جميع الأوجه في العالم
+  const faces=[];
+  const cosY=Math.cos(yaw),sinY=Math.sin(yaw);
+
+  // دالة إضافة رباعي 3D مع تظليل إضاءة
+  function addQuad(p0,p1,p2,p3,color,offsetLight=1){
+    // p = [x,y,z] عالمي
+    const ux=p1[0]-p0[0],uy=p1[1]-p0[1],uz=p1[2]-p0[2];
+    const vx=p2[0]-p0[0],vy=p2[1]-p0[1],vz=p2[2]-p0[2];
+    let nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+    const nl=Math.hypot(nx,ny,nz)||1;
+    nx/=nl;ny/=nl;nz/=nl;
+    const dot=Math.abs(nx*LIGHT_DIR[0]+ny*LIGHT_DIR[1]+nz*LIGHT_DIR[2]);
+    const lum=(0.56+0.54*dot)*offsetLight;
+    faces.push({pts:[p0,p1,p2,p3],color:shadeColor(color,lum),z:(p0[2]+p1[2]+p2[2]+p3[2])/4});
+  }
+
+  function addBox(lx,ly,lz,w,h,d,color,isHead=false){
+    const hw=w/2,hh=h/2,hd=d/2;
+    const yy=yaw+(isHead?headBob:0);
+    const cyw=Math.cos(yy),syw=Math.sin(yy);
+    const tr=(x,y,z)=>[x*cyw-z*syw, y, x*syw+z*cyw];
+    const v=[
+      tr(lx-hw,ly-hh,lz-hd),tr(lx+hw,ly-hh,lz-hd),tr(lx+hw,ly+hh,lz-hd),tr(lx-hw,ly+hh,lz-hd),
+      tr(lx-hw,ly-hh,lz+hd),tr(lx+hw,ly-hh,lz+hd),tr(lx+hw,ly+hh,lz+hd),tr(lx-hw,ly+hh,lz+hd)
+    ];
+    addQuad(v[4],v[5],v[6],v[7],color);
+    addQuad(v[1],v[0],v[3],v[2],shadeColor(color,0.85));
+    addQuad(v[5],v[1],v[2],v[6],shadeColor(color,0.92));
+    addQuad(v[0],v[4],v[7],v[3],shadeColor(color,0.9));
+    addQuad(v[3],v[2],v[6],v[7],color);
+    addQuad(v[0],v[1],v[5],v[4],shadeColor(color,0.82));
+  }
+
+  // إضافة مجسم كروي/بيضاوي مغلق تماماً (لا ثقوب أبداً)
+  function addEllipsoid(lx,ly,lz,rx,ry,rz,color,segU=10,segV=6,isHead=false,lyOffset=0){
+    const yy=yaw+(isHead?headBob:0);
+    const cyw=Math.cos(yy),syw=Math.sin(yy);
+    const tr=(x,y,z)=>[x*cyw-z*syw, y+lyOffset, x*syw+z*cyw];
+    const grid=[];
+    for(let v=0;v<=segV;v++){
+      const phi=Math.PI*v/segV;
+      const sp=Math.sin(phi),cp=Math.cos(phi);
+      const row=[];
+      for(let u=0;u<=segU;u++){
+        const th=2*Math.PI*u/segU;
+        const x=Math.cos(th)*sp*rx;
+        const z=Math.sin(th)*sp*rz;
+        const y=cp*ry;
+        row.push({p:tr(lx+x,ly+y,lz+z),nx:Math.cos(th)*sp,ny:cp,nz:Math.sin(th)*sp});
+      }
+      grid.push(row);
+    }
+    for(let v=0;v<segV;v++){
+      for(let u=0;u<segU;u++){
+        const p00=grid[v][u].p,p10=grid[v][u+1].p,p11=grid[v+1][u+1].p,p01=grid[v+1][u].p;
+        // تظليل حسب normal
+        const n=grid[v][u];
+        const nx=(n.nx*cyw-n.nz*syw),ny=n.ny,nz=(n.nx*syw+n.nz*cyw);
+        const dot=Math.abs(nx*LIGHT_DIR[0]+ny*LIGHT_DIR[1]+nz*LIGHT_DIR[2]);
+        const lum=0.58+0.50*dot;
+        faces.push({pts:[p00,p10,p11,p01],color:shadeColor(color,lum),z:(p00[2]+p10[2]+p11[2]+p01[2])/4});
+      }
+    }
+  }
+
+  // إضافة أسطوانة/طرف مغلق بين نقطتين
+  function addLimb(x1,y1,z1,x2,y2,z2,r1,r2,color,seg=8){
+    const cyw=Math.cos(yaw),syw=Math.sin(yaw);
+    const tr=(x,y,z)=>[x*cyw-z*syw,y,x*syw+z*cyw];
+    const dx=x2-x1,dy=y2-y1,dz=z2-z1;
+    const len=Math.hypot(dx,dy,dz)||1;
+    const ux=dx/len,uy=dy/len,uz=dz/len;
+    // متجه عمودي
+    let ax=0,ay=0,az=1;
+    if(Math.abs(uz)>0.9){ax=1;az=0;}
+    let vx=uy*az-uz*ay,vy=uz*ax-ux*az,vz=ux*ay-uy*ax;
+    const vl=Math.hypot(vx,vy,vz)||1;vx/=vl;vy/=vl;vz/=vl;
+    let wx=uy*vz-uz*vy,wy=uz*vx-ux*vz,wz=ux*vy-uy*vx;
+    const ring1=[],ring2=[];
+    for(let i=0;i<seg;i++){
+      const a=2*Math.PI*i/seg;
+      const ca=Math.cos(a),sa=Math.sin(a);
+      const px=vx*ca+wx*sa,py=vy*ca+wy*sa,pz=vz*ca+wz*sa;
+      ring1.push(tr(x1+px*r1,y1+py*r1,z1+pz*r1));
+      ring2.push(tr(x2+px*r2,y2+py*r2,z2+pz*r2));
+    }
+    for(let i=0;i<seg;i++){
+      const ni=(i+1)%seg;
+      addQuad(ring1[i],ring1[ni],ring2[ni],ring2[i],color);
+    }
+    // كلا الطرفين مغلقان
+    const c1p=tr(x1,y1,z1),c2p=tr(x2,y2,z2);
+    for(let i=0;i<seg;i++){
+      const ni=(i+1)%seg;
+      addQuad(c1p,ring1[ni],ring1[i],c1p,color);
+      addQuad(c2p,ring2[i],ring2[ni],c2p,color);
+    }
+  }
+
+  // ================= الأرجل والحذاء =================
+  const legLift=armSway*0.02;
+  addLimb(-0.16,-0.12,0,-0.18,-0.72,0.01,0.125,0.10,pantsC,8);
+  addLimb( 0.16,-0.12,0, 0.18,-0.72,0.01,0.125,0.10,pantsC,8);
+  addLimb(-0.18,-0.72,0.01,-0.19,-1.18,0.02,0.095,0.075,pantsC,8);
+  addLimb( 0.18,-0.72,0.01, 0.19,-1.18,0.02,0.095,0.075,pantsC,8);
+
+  // الحذاء
+  addBox(-0.19,-1.25,0.06,0.19,0.13,0.36,shoeC);
+  addBox( 0.19,-1.25,0.06,0.19,0.13,0.36,shoeC);
+  addBox(-0.19,-1.30,0.14,0.20,0.05,0.16,shoeC2);
+  addBox( 0.19,-1.30,0.14,0.20,0.05,0.16,shoeC2);
+
+  // إزار فرعوني أو بنطال
+  if(isPharaoh){
+    addLimb(-0.17,-0.15,0,-0.17,-0.78,0,0.17,0.155,c1,8);
+    addLimb( 0.17,-0.15,0, 0.17,-0.78,0,0.17,0.155,c1,8);
+    addBox(0,-0.22,0.02,0.68,0.10,0.36,c2);
+    addBox(0,-0.22,0.20,0.16,0.16,0.05,c3); // مشبك الإزار
+  }
+
+  // ================= الجذع والحوض =================
+  const torsoY=-0.02+breath;
+  // الحوض
+  addEllipsoid(0,-0.16,0,0.30,0.16,0.22,isPharaoh?c1:(isLongRobe?c1:pantsC),10,5);
+  // الصدر/الخصر
+  addEllipsoid(0,0.06+torsoY,0,0.34,0.30,0.23,innerC,12,7);
+  // الكتفين والسترة الخارجية
+  if(!isPharaoh){
+    addEllipsoid(0,0.16+torsoY,0,0.40,0.26,0.245,torsoC1,12,7);
+  }
   if(isCoat){
-    add({x:-0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0.21,y:-0.16,z:0.02,w:0.24,h:0.98,d:0.35,color:torsoColor});
-    add({x:0,y:-0.16,z:-0.14,w:0.64,h:0.98,d:0.08,color:torsoColor});
-    if(outfit==='formal')add({x:0,y:0.12,z:0.17,w:0.08,h:0.36,d:0.03,color:'#f4c34f'});
-  }else if(outfit){
-    add({x:0,y:-0.04,z:0,w:0.65,h:0.80,d:0.35,color:torsoColor});
-    if(outfit==='tactical')add({x:0,y:0.05,z:0.19,w:0.52,h:0.46,d:0.07,color:'#eab308'});
-  }
-
-  add({x:-0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:armSwing,rz:0.08});
-  add({x:0.44,y:-0.02,z:0,w:0.19,h:0.64,d:0.20,color:sleeveColor,rx:-armSwing,rz:-0.08});
-  add({x:-0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:armSwing});
-  add({x:0.47,y:-0.40,z:0.03,w:0.15,h:0.16,d:0.16,color:skin,rx:-armSwing});
-
-  add({x:0,y:0.40,z:0,w:0.18,h:0.14,d:0.18,color:skin});
-  add({x:0,y:0.70,z:0,w:0.48,h:0.48,d:0.46,color:skin},true);
-  add({x:0,y:0.94,z:-0.02,w:0.51,h:0.14,d:0.50,color:hair},true);
-  add({x:0,y:0.74,z:-0.22,w:0.50,h:0.42,d:0.08,color:hair},true);
-  if(!isBlinking){
-    add({x:-0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:0.11,y:0.73,z:0.235,w:0.08,h:0.05,d:0.02,color:'#ffffff'},true);
-    add({x:-0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
-    add({x:0.11,y:0.73,z:0.242,w:0.04,h:0.04,d:0.02,color:'#111827'},true);
+    // ذيل المعطف/البدلة
+    addBox(0,-0.28,0,0.66,0.42,0.36,torsoC1);
+    addBox(-0.20,-0.12,0.02,0.20,0.82,0.37,torsoC1);
+    addBox( 0.20,-0.12,0.02,0.20,0.82,0.37,torsoC1);
+    addBox(0,0.10,0.185,0.16,0.42,0.04,c3); // قميص داخلي
+    addBox(0,0.14,0.205,0.07,0.34,0.03,c2); // كرافة/ربطة
+    // ياقة
+    addBox(-0.10,0.34,0.12,0.14,0.08,0.12,torsoC1,false);
+    addBox( 0.10,0.34,0.12,0.14,0.08,0.12,torsoC1,false);
+  }else if(isLongRobe){
+    addLimb(0,-0.18,0,0,-1.02,0,0.35,0.42,c1,10);
+    addBox(0,0.12,0.21,0.10,0.50,0.03,c2);
+    addBox(0,-0.22,0.02,0.66,0.08,0.38,c2);
+  }else if(isArmor){
+    // درع صدر بارز
+    addBox(0,0.08+torsoY,0.19,0.58,0.48,0.12,c1);
+    addBox(0,0.14+torsoY,0.25,0.36,0.28,0.05,c2);
+    // أكتاف مدرعة
+    addEllipsoid(-0.44,0.26+torsoY,0,0.15,0.13,0.16,c1,8,5);
+    addEllipsoid( 0.44,0.26+torsoY,0,0.15,0.13,0.16,c1,8,5);
+  }else if(isPharaoh){
+    // طوق Usekh الفرعوني
+    addEllipsoid(0,0.25+torsoY,0.02,0.38,0.14,0.26,c2,12,5);
+    addEllipsoid(0,0.18+torsoY,0.04,0.32,0.12,0.25,c3,12,5);
+    // صدر عاري أو قماش
+    addEllipsoid(0,0.02+torsoY,0,0.32,0.22,0.21,skin,10,6);
+    // أساور ذهبية
+    addLimb(-0.37,0.10,0,-0.40,-0.05,0,0.11,0.10,c2,8);
+    addLimb( 0.37,0.10,0, 0.40,-0.05,0,0.11,0.10,c2,8);
+  }else if(isHood){
+    // جيب الكنغر وحبال الهودي
+    addBox(0,-0.16+torsoY,0.22,0.34,0.16,0.04,shadeColor(c1,0.85));
+    addBox(-0.07,0.12+torsoY,0.235,0.03,0.26,0.02,c2);
+    addBox( 0.07,0.12+torsoY,0.235,0.03,0.26,0.02,c2);
+    addEllipsoid(0,0.26, -0.18, 0.25, 0.18, 0.12, c1, 8, 5); // قلنسوة خلفية
+  }else if(outfitStyle==='cyber'){
+    addBox(0,0.12+torsoY,0.22,0.06,0.48,0.03,c2);
+    addBox(-0.24,0.05+torsoY,0.18,0.04,0.40,0.04,c3);
+    addBox( 0.24,0.05+torsoY,0.18,0.04,0.40,0.04,c3);
+  }else if(outfitStyle==='jersey'){
+    addBox(0,0.12+torsoY,0.225,0.26,0.16,0.02,c2);
+    addBox(0,0.06+torsoY,0.225,0.10,0.18,0.025,c3);
   }else{
-    add({x:-0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-    add({x:0.11,y:0.72,z:0.238,w:0.09,h:0.015,d:0.02,color:hair},true);
-  }
-  add({x:-0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0.11,y:0.79,z:0.236,w:0.11,h:0.025,d:0.02,color:hair},true);
-  add({x:0,y:0.67,z:0.245,w:0.05,h:0.08,d:0.04,color:shadeColor(skin,0.9)},true);
-  add({x:0,y:0.57,z:0.236,w:0.14,h:0.025,d:0.02,color:'#9a3412'},true);
-
-  // السلاح المجهز على الظهر
-  const eqW=getWeaponDef(st.sgEquippedWeapon);
-  if(eqW){
-    const wc=eqW.color||'#334155';
-    add({x:0.28,y:0.15,z:-0.26,w:0.10,h:0.88,d:0.10,color:wc,rz:0.28});
-    add({x:0.12,y:0.48,z:-0.22,w:0.28,h:0.14,d:0.14,color:'#111827',rz:0.28});
-    if(st.sgEquippedAttachments?.scope){
-      add({x:0.16,y:0.62,z:-0.18,w:0.18,h:0.10,d:0.12,color:'#0f172a'});
-    }
+    // قميص عادي مع تفاصيل
+    addBox(0,0.14+torsoY,0.22,0.28,0.22,0.03,c2);
   }
 
-  if(headItem==='cap'){
-    add({x:0,y:0.98,z:0,w:0.52,h:0.18,d:0.52,color:'#1d4ed8'},true);
-    add({x:0,y:0.91,z:0.32,w:0.46,h:0.04,d:0.26,color:'#f4c34f'},true);
-  }else if(headItem==='gradcap'){
-    add({x:0,y:0.98,z:0,w:0.48,h:0.14,d:0.48,color:'#0f172a'},true);
-    add({x:0,y:1.07,z:0,w:0.76,h:0.04,d:0.76,color:'#0f172a'},true);
-    add({x:0.32,y:0.96,z:0.28,w:0.04,h:0.22,d:0.04,color:'#f4c34f'},true);
-  }else if(headItem==='helmet'){
-    add({x:0,y:0.84,z:-0.01,w:0.58,h:0.42,d:0.56,color:'#334155'},true);
-    add({x:0,y:0.76,z:0.27,w:0.48,h:0.16,d:0.06,color:'#38bdf8'},true);
-  }else if(headItem==='crown'){
-    add({x:0,y:1.04,z:0,w:0.46,h:0.16,d:0.46,color:'#f4c34f'},true);
-    add({x:-0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
-    add({x:0,y:1.17,z:0.18,w:0.08,h:0.14,d:0.08,color:'#38bdf8'},true);
-    add({x:0.16,y:1.15,z:0.18,w:0.08,h:0.10,d:0.08,color:'#fde047'},true);
-  }
-
-  if(accItem==='glasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.17,h:0.09,d:0.03,color:'#67e8f9'},true);
-    add({x:0,y:0.74,z:0.255,w:0.08,h:0.03,d:0.03,color:'#cbd5e1'},true);
-  }else if(accItem==='sunglasses'){
-    add({x:-0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0.12,y:0.73,z:0.255,w:0.18,h:0.09,d:0.03,color:'#090d16'},true);
-    add({x:0,y:0.74,z:0.255,w:0.48,h:0.03,d:0.03,color:'#f4c34f'},true);
-  }else if(accItem==='stethoscope'){
-    add({x:-0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0.15,y:0.22,z:0.18,w:0.05,h:0.32,d:0.05,color:'#38bdf8'});
-    add({x:0,y:0.05,z:0.18,w:0.34,h:0.05,d:0.05,color:'#38bdf8'});
-    add({x:0,y:-0.06,z:0.19,w:0.09,h:0.09,d:0.04,color:'#e2e8f0'});
-  }else if(accItem==='backpack'){
-    add({x:0,y:-0.02,z:-0.28,w:0.48,h:0.64,d:0.24,color:'#b45309'});
-    add({x:0,y:-0.10,z:-0.41,w:0.36,h:0.32,d:0.08,color:'#f4c34f'});
-  }else if(accObj&&accObj.color){
-    add({x:0,y:-0.02,z:-0.28,w:0.46,h:0.60,d:0.22,color:accObj.color});
-  }
-  if(headObj&&!['cap','gradcap','helmet','crown','none_head'].includes(headItem)&&headObj.color){
-    add({x:0,y:0.99,z:0,w:0.52,h:0.16,d:0.52,color:headObj.color},true);
-  }
-
-  parts.sort((a,b)=>b.rz-a.rz);
-  for(const p of parts){
-    const isUpper=p.opts.y>-0.4;
-    draw3DBox(ctx,cx,cy,scale,p.yaw,isUpper?breath:0,p.opts);
-  }
-  ctx.restore();
-}
-
-/* رندر السلاح ثلاثي الأبعاد القابل للتدوير في المخزون */
-function render3DWeaponToCanvas(canvas,timeSec){
-  if(!canvas)return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  const W=canvas.offsetWidth||canvas.clientWidth||220;
-  const H=canvas.offsetHeight||canvas.clientHeight||180;
-  if(W<=0||H<=0)return;
-  if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){
-    canvas.width=Math.round(W*dpr);
-    canvas.height=Math.round(H*dpr);
-  }
-  const ctx=canvas.getContext('2d');
-  if(!ctx)return;
-  ctx.save();
-  ctx.scale(dpr,dpr);
-  ctx.clearRect(0,0,W,H);
-
-  const w=getWeaponDef(activeWeaponPreviewId||st.sgEquippedWeapon);
-  const cx=W/2, cy=H*0.58;
-  const scale=Math.min(W*0.34,H*0.34);
-  const bob=Math.sin(timeSec*2.4)*0.02;
-
-  // أرضية عرض
-  ctx.fillStyle='rgba(97,217,232,0.14)';
-  ctx.beginPath();
-  ctx.ellipse(cx,cy+scale*1.15,scale*1.05,scale*0.22,0,0,Math.PI*2);
-  ctx.fill();
-
-  const col=w.color||'#334155';
-  const parts=[];
-  const push=(opts)=>{parts.push(opts)};
-
-  const isSniper=w.type==='Sniper';
-  const isPistol=w.type==='مسدس';
-  const isShotgun=w.type==='Shotgun';
-  const isSmg=w.type==='SMG';
-
-  if(isPistol){
-    push({x:0,y:0,z:0,w:0.75,h:0.22,d:0.18,color:col});
-    push({x:-0.18,y:-0.24,z:0,w:0.22,h:0.42,d:0.18,color:'#1f2937',rz:0.18});
-  }else{
-    const bodyLen=isSniper?1.5:isShotgun?1.25:isSmg?1.05:1.2;
-    push({x:0,y:0,z:0,w:bodyLen,h:0.24,d:0.20,color:col});
-    // الماسورة
-    push({x:bodyLen*0.58,y:0.03,z:0,w:bodyLen*0.52,h:0.10,d:0.10,color:'#1f2937'});
-    // الأخمص
-    push({x:-bodyLen*0.56,y:-0.04,z:0,w:0.45,h:0.24,d:0.18,color:'#1e293b'});
-    // المخزن
-    push({x:-0.05,y:-0.30,z:0,w:0.22,h:0.38,d:0.14,color:'#111827',rz:-0.12});
-    // المقبض
-    push({x:-0.32,y:-0.26,z:0,w:0.16,h:0.28,d:0.14,color:'#111827',rz:0.22});
-    // كاتم الصوت إن وجد
-    if(st.sgEquippedAttachments?.muzzle==='at_suppressor'){
-      push({x:bodyLen*0.94,y:0.03,z:0,w:0.42,h:0.14,d:0.14,color:'#0f172a'});
-    }
-  }
-  // المنظار إن وجد
-  if(st.sgEquippedAttachments?.scope){
-    const sc=st.sgEquippedAttachments.scope;
-    const scLen=sc==='at_scope8x'?0.68:sc==='at_scope6x'?0.58:sc==='at_scope4x'?0.48:0.36;
-    push({x:0.06,y:0.28,z:0,w:scLen,h:0.14,d:0.14,color:'#0f172a'});
-    push({x:scLen*0.45,y:0.28,z:0,w:0.10,h:0.16,d:0.16,color:'#38bdf8'});
-  }
-
-  const sorted=parts.map(o=>{
-    const cosY=Math.cos(weaponYaw),sinY=Math.sin(weaponYaw);
-    const rz=o.x*sinY+o.z*cosY;
-    return {o,rz};
-  }).sort((a,b)=>b.rz-a.rz);
-
-  for(const item of sorted){
-    draw3DBox(ctx,cx,cy,scale,weaponYaw,bob,item.o);
-  }
-  ctx.restore();
-}
-
-function bindDragRotate(el,kind){
-  if(!el||el.dataset.dragBound)return;
-  el.dataset.dragBound='1';
-  let dragging=false,lastPos=0;
-  const getPos=e=>window.matchMedia('(orientation:portrait)').matches?e.clientY:e.clientX;
-  const down=p=>{dragging=true;lastPos=p;if(kind==='weapon')weaponAutoSpin=false;else charAutoSpin=false};
-  const move=p=>{
-    if(!dragging)return;
-    const d=(p-lastPos)*0.015;
-    lastPos=p;
-    if(kind==='weapon')weaponYaw+=d;else charYaw+=d;
-  };
-  const up=()=>{dragging=false};
-  el.addEventListener('mousedown',e=>down(getPos(e)));
-  window.addEventListener('mousemove',e=>move(getPos(e)));
-  window.addEventListener('mouseup',up);
-  el.addEventListener('touchstart',e=>{if(e.touches[0])down(getPos(e.touches[0]))},{passive:true});
-  el.addEventListener('touchmove',e=>{if(e.touches[0])move(getPos(e.touches[0]))},{passive:true});
-  el.addEventListener('touchend',up);
-}
-bindDragRotate($('sgLobbyStage'),'char');
-
-function start3DLoop(){
-  function frame(now){
-    const t=now*0.001;
-    if(charAutoSpin)charYaw=Math.sin(t*0.75)*0.45;
-    if(weaponAutoSpin)weaponYaw=Math.sin(t*1.1)*0.65;
-    render3DCharacterToCanvas($('sgCharCanvas'),t);
-    const modalCanvas=$('sgModalCharCanvas');
-    if(modalCanvas)render3DCharacterToCanvas(modalCanvas,t);
-    const wCanvas=$('sgWeaponCanvas');
-    if(wCanvas)render3DWeaponToCanvas(wCanvas,t);
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
-start3DLoop();
-
-let running=false,startAt=0,elapsed=0,timer=null,roundPages=0;
-let battleFocus=100,battleEnergy=100,zoneWarned=false;
-
-function accountXpNeeded(level){return 100+Math.max(0,level)*25}
-function grantAccountXp(amount){let gain=Math.max(0,Math.floor(+amount||0));st.accountXpTotal=(+st.accountXpTotal||0)+gain;st.accountXp=(+st.accountXp||0)+gain;while(st.accountLevel<100&&st.accountXp>=accountXpNeeded(st.accountLevel)){st.accountXp-=accountXpNeeded(st.accountLevel);st.accountLevel++}if(st.accountLevel>=100){st.accountLevel=100;st.accountXp=0}return gain}
-function accountXpForRound(pages,seconds){return Math.max(0,50+Math.max(0,pages)*15+Math.floor(Math.max(0,seconds)/60)*2)}
-function save(){localStorage.setItem('studyGamingFull',JSON.stringify(st));render()}
-function rank(){if(st.points>=4500)return'الغازي';let n=Math.floor(st.points/500),s=Math.floor(st.points%500/100);return tiers[Math.min(n,8)]+' '+subs[s]}
-
-function render(){
-  $('bp').textContent=st.bp;$('silver').textContent=st.silver;$('tickets').textContent=(+st.normal||0)+(+st.premium||0);
-  $('points').textContent=st.points;$('rank').textContent=rank();$('kills').textContent=roundPages;
-  if($('lobbyPlayerTitle')&&st.playerName)$('lobbyPlayerTitle').textContent=st.playerName;
-  if($('battlePages'))$('battlePages').textContent=roundPages;
-  $('rankbar').style.width=(st.points>=4500?100:st.points%100)+'%';
-  $('mapName').textContent=maps[st.map]?.name||'اختر خريطة';
-  let pct=st.points>=4500?100:st.points%100;$('seasonPct').textContent=pct+'/100';
-  $('seasonRing').style.setProperty('--progress',pct+'%');
-  let al=Math.min(100,+st.accountLevel||0),ax=Math.max(0,+st.accountXp||0),need=accountXpNeeded(al);
-  $('accountLevel').textContent=al+' / 100';
-  $('accountLevelBar').style.width=(al>=100?100:Math.min(100,ax/need*100))+'%';
-  $('accountXpText').textContent=al>=100?'وصلت إلى المستوى الأقصى':ax+' / '+need+' XP';
-}
-function note(t){let e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(note.t);note.t=setTimeout(()=>e.classList.remove('show'),1800)}
-function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function total(){return elapsed+(running?(Date.now()-startAt)/1000:0)}
-
-function clock(){
-  let t=total(),limit=(maps[st.map]?.mins||60)*60,remain=Math.max(0,limit-t);
-  $('clock').textContent=fmt(t);
-  if($('battleElapsed'))$('battleElapsed').textContent=fmt(t);
-  if($('battleRemaining'))$('battleRemaining').textContent=fmt(remain);
-  const prog=Math.min(100,t/limit*100);
-  if($('battleProgress'))$('battleProgress').style.width=prog+'%';
-
-  // تحديث الدائرة الآمنة على المصغرة مع تقدم المذاكرة
-  if($('mmZone')){
-    const zSize=Math.max(28,92-prog*0.62);
-    $('mmZone').style.width=zSize+'%';
-    $('mmZone').style.height=zSize+'%';
-    const isLate=prog>75;
-    if($('zoneLabel'))$('zoneLabel').textContent=isLate?'⚠ الدائرة صغرت — ركز!':'المنطقة آمنة';
-    $('mmZone').style.borderColor=isLate?'#ef4444':'#61d9e8';
-  }
-
-  if(running&&t>=limit)finishRound();
-}
-
-function enterGame(){let n=$('playerNameInput').value.trim()||'لاعب Study Gaming';st.playerName=n;save();$('loginScreen').classList.remove('show');forceLandscape();note('أهلاً بك يا '+n)}
-function showLogin(){$('loginScreen').classList.add('show');$('playerNameInput').value=st.playerName||''}
-
-function renderBattleGearHud(){
-  const w=getWeaponDef(st.sgEquippedWeapon);
-  const badgeBox=$('battleGearBadges');
-  if(badgeBox){
-    const parts=[];
-    if(w)parts.push(`<span class="b-badge">🔫 ${safe(w.name)} <b>+${Math.round(w.dmg*0.25)}</b></span>`);
-    if(st.sgEquippedAttachments?.scope){const a=getAttachmentDef(st.sgEquippedAttachments.scope);if(a)parts.push(`<span class="b-badge">${a.icon} ${safe(a.name)}</span>`)}
-    if(st.sgEquippedAttachments?.muzzle){const a=getAttachmentDef(st.sgEquippedAttachments.muzzle);if(a)parts.push(`<span class="b-badge">${a.icon} ${safe(a.name)}</span>`)}
-    if(st.sgEquippedGear?.helmet){const g=getGearDef(st.sgEquippedGear.helmet);if(g)parts.push(`<span class="b-badge">⛑️ ${safe(g.name)}</span>`)}
-    if(st.sgEquippedGear?.vest){const g=getGearDef(st.sgEquippedGear.vest);if(g)parts.push(`<span class="b-badge">🦺 ${safe(g.name)}</span>`)}
-    badgeBox.innerHTML=parts.join('')||'<span class="b-badge">🎒 عتاد أساسي</span>';
-  }
-  const wHud=$('battleWeaponHud');
-  if(wHud){
-    const slot1=w?w.name:'يدوي';
-    const slot2=st.sgEquippedAttachments?.scope?(getAttachmentDef(st.sgEquippedAttachments.scope)?.name||'إضافات'):'بدون منظار';
-    wHud.innerHTML=`
-      <div class="w-slot">السلاح الأساسي<b>${safe(slot1)}</b></div>
-      <div class="w-slot">الإضافات<b>${safe(slot2)}</b></div>
-      <div class="w-slot">بونص التركيز<b>+${totalWeaponBonus()} لكل صفحة</b></div>`;
-  }
-  const bonusTxt=$('battlePageBonus');
-  if(bonusTxt)bonusTxt.textContent=`(بونص العتاد: +${totalWeaponBonus()} نقطة/صفحة)`;
-  renderBattleHeals();
-  updateBattleHp();
-}
-
-function renderBattleHeals(){
-  const bar=$('battleHealBar');
-  if(!bar)return;
-  bar.innerHTML=HEAL_CATALOG.map(h=>{
-    const cnt=+st.sgHeals?.[h.id]||0;
-    return `<button class="heal-btn" ${cnt<=0?'disabled':''} onclick="useHeal('${h.id}')">${h.icon} ${h.name} (${cnt})</button>`;
-  }).join('');
-}
-
-function updateBattleHp(){
-  if(!$('hpFill'))return;
-  const hp=Math.max(0,Math.min(100,Math.round(battleFocus)));
-  $('hpFill').style.width=hp+'%';
-  $('hpFill').classList.toggle('low',hp<40);
-  $('hpTxt').textContent=hp+' / 100';
-}
-
-function useHeal(id){
-  if(!running)return note('ابدأ الجولة أولاً');
-  const cnt=+st.sgHeals?.[id]||0;
-  if(cnt<=0)return note('لا تملك هذا العنصر');
-  st.sgHeals[id]=cnt-1;
-  if(id==='h_bandage'){battleFocus=Math.min(100,battleFocus+15);note('🩹 +15 تركيز')}
-  else if(id==='h_firstaid'){battleFocus=Math.min(100,battleFocus+35);note('🧰 +35 تركيز')}
-  else if(id==='h_medkit'){battleFocus=100;note('💉 استعادة كاملة للتركيز')}
-  else if(id==='h_painkiller'){battleEnergy=Math.min(100,battleEnergy+50);note('💊 +50 طاقة')}
-  else if(id==='h_energy'){battleEnergy=Math.min(100,battleEnergy+25);if(running){roundPages++;note('🥤 +25 طاقة وصفحة إضافية!')}}
-  save();
-  renderBattleHeals();
-  updateBattleHp();
-}
-
-function startRound(){
-  if(running)return note('الجولة جارية');
-  roundPages=0;elapsed=0;startAt=Date.now();running=true;
-  battleFocus=100;battleEnergy=100;zoneWarned=false;
-  $('battleMap').textContent=maps[st.map]?.name||'خريطة الدراسة';
-  renderBattleGearHud();
-  $('status').textContent='المؤقت يعمل...';
-  $('battleScreen').classList.add('show');
-  // إظهار点位 العدو على المصغرة بشكل رمزي
-  if($('mmBlip'))$('mmBlip').style.display='block';
-  timer=setInterval(()=>{
-    clock();
-    if(running){
-      battleEnergy=Math.max(0,battleEnergy-0.08);
-      if(battleEnergy<=0)battleFocus=Math.max(0,battleFocus-0.12);
-      updateBattleHp();
-    }
-  },500);
-  clock();
-}
-
-function stop(){if(timer)clearInterval(timer);timer=null;running=false}
-function returnToStudy(){$('battleScreen').classList.remove('show');if($('mmBlip'))$('mmBlip').style.display='none'}
-
-function finishRound(){
-  if(!running)return;
-  elapsed=total();
-  stop();
-  const mins=Math.max(elapsed/60,1/60);
-  const mapBonus=maps[st.map]?.bonus||15;
-  const gearBonus=totalWeaponBonus()*roundPages;
-  const basePoints=Math.max(0,Math.floor((roundPages*20*10)/mins));
-  const earned=basePoints+Math.floor(gearBonus/2)+mapBonus;
-  const bpEarned=roundPages*10+Math.floor(gearBonus/2);
-  st.points+=earned;
-  st.bp+=bpEarned;
-  st.rounds++;
-  grantAccountXp(accountXpForRound(roundPages,elapsed));
-  $('battleScreen').classList.remove('show');
-  save();
-  note(`انتهت الجولة • +${earned} نقطة (+${bpEarned} BP) • بونص ${mapBonus}`);
-}
-function exitRound(){
-  if(!running)return;
-  stop();
-  st.points=Math.max(0,st.points-50);
-  $('battleScreen').classList.remove('show');
-  save();
-  note('تم الانسحاب −50');
-}
-function addPage(){
-  if(!running)return note('ابدأ الجولة أولاً');
-  roundPages++;st.kills++;
-  save();
-  note('صفحة منجزة: '+roundPages+' (+'+(10+totalWeaponBonus())+' BP)');
-  if(roundPages===5||roundPages===10){
-    setTimeout(()=>note('🔥 أداء ممتاز! استمر داخل المنطقة الآمنة'),900);
-  }
-}
-
-let sgInvTab='outfits';
-function renderSGInventory(body){
-  sgInitWardrobe();
-  $('modalTitle').textContent='🎒 المخزون وتخصيص الشخصية 3D';
-  const tabs=[
-    ['outfits','👕 الملابس'],
-    ['head','🧢 الطواقي'],
-    ['pants','👖 البنطال'],
-    ['shoes','👟 الأحذية'],
-    ['accessories','🥽 الإكسسوارات'],
-    ['weapons','🔫 الأسلحة 3D'],
-    ['attachments','🔩 الإضافات'],
-    ['gear','🛡️ العتاد'],
-    ['appearance','🎨 الملامح'],
-    ['vouchers','🎟 القسائم']
-  ];
-  const tabbar=tabs.map(([id,label])=>`<button class="sg-inv-tab ${sgInvTab===id?'active':''}" onclick="sgInvTab='${id}';renderSGInventory(document.getElementById('modalBody'))">${label}</button>`).join('');
-
-  let rightContent='';
-  let left3D=`<div class="sg-wardrobe-3d-box">
-        <canvas id="sgModalCharCanvas"></canvas>
-        <small style="color:var(--muted);font-size:10px">اسحب لتدوير الشخصية 360°</small>
-      </div>`;
-
-  if(['outfits','head','pants','shoes','accessories'].includes(sgInvTab)){
-    let list=st.sgWardrobe.filter(x=>x.kind===sgInvTab);
-    rightContent=`<div class="sg-inv-grid">${list.map(x=>{
-      const isEq=st.sgEquipped[sgInvTab]===x.id;
-      const canUnequip=isEq&&!x.id.startsWith('none_')&&x.id!=='pants_default'&&x.id!=='shoes_default';
-      return `
-      <article class="sg-inv-item ${isEq?'active-item':''}">
-        <div class="sg-inv-art">${x.icon}</div>
-        <b>${safe(x.name)}</b>
-        <small>${safe(x.rarity||'عادي')}</small>
-        ${x.owned
-          ?`<button class="sg-equip ${isEq?'equipped':''}" onclick="equipSGCosmetic('${x.id}')">${isEq?'مجهز ✓':'ارتداء'}</button>${canUnequip?`<button class="sg-equip unequip" onclick="unequipSGCosmetic('${sgInvTab}')">إزالة التجهيز</button>`:''}`
-          :`<button class="sg-equip buy" onclick="buySGCosmetic('${x.id}')">${x.price} BP • شراء</button>`}
-      </article>`}).join('')}</div>`;
-  }else if(sgInvTab==='weapons'){
-    // عرض السلاح ثلاثي الأبعاد القابل للتدوير
-    left3D=`<div class="sg-wardrobe-3d-box">
-        <canvas id="sgWeaponCanvas"></canvas>
-        <small style="color:var(--muted);font-size:10px">↻ اسحب لتدوير السلاح 3D 360°</small>
-      </div>`;
-    activeWeaponPreviewId=activeWeaponPreviewId||st.sgEquippedWeapon;
-    rightContent=`<div class="sg-inv-grid">${st.sgWeapons.map(w=>{
-      const isEq=st.sgEquippedWeapon===w.id;
-      return `<article class="sg-inv-item ${isEq?'active-item':''}">
-        <div class="sg-inv-art">${w.icon}</div>
-        <b>${safe(w.name)}</b>
-        <small>${safe(w.type)} • ضرر ${w.dmg} • ${safe(w.rarity)}</small>
-        ${w.owned
-          ?`<button class="sg-equip ${isEq?'equipped':''}" onclick="equipSGWeapon('${w.id}')">${isEq?'مجهز ✓':'تجهيز'}</button>`
-          :`<button class="sg-equip buy" onclick="buySGWeapon('${w.id}')">${w.price} BP • شراء</button>`}
-        <button class="sg-equip" style="margin-top:4px" onclick="previewWeapon('${w.id}')">معاينة 3D</button>
-      </article>`}).join('')}</div>`;
-  }else if(sgInvTab==='attachments'){
-    const slots=[['muzzle','الفوهة'],['magazine','المخزن'],['grip','المقبض'],['scope','المنظار'],['stock','الأخمص']];
-    let slotHtml=slots.map(([slot,label])=>{
-      const curId=st.sgEquippedAttachments[slot];
-      const cur=getAttachmentDef(curId);
-      return `<div class="card" style="margin-bottom:6px;padding:8px">
-        <b style="font-size:11px;color:var(--cyan)">${label}:</b> ${cur?safe(cur.name):'<span style="color:var(--muted)">فارغ</span>'}
-        ${cur?`<button class="btn red" style="float:left;padding:3px 8px;font-size:10px" onclick="unequipAttachment('${slot}')">إزالة</button>`:''}
-      </div>`;
-    }).join('');
-    rightContent=`<div>${slotHtml}</div><div class="sg-inv-grid" style="margin-top:8px">${st.sgAttachments.map(a=>{
-      const isEq=st.sgEquippedAttachments[a.slot]===a.id;
-      return `<article class="sg-inv-item ${isEq?'active-item':''}">
-        <div class="sg-inv-art">${a.icon}</div>
-        <b>${safe(a.name)}</b>
-        <small>+${a.bonus} بونص • ${safe(a.rarity)}</small>
-        ${a.owned
-          ?`<button class="sg-equip ${isEq?'equipped':''}" onclick="equipAttachment('${a.id}')">${isEq?'مجهز ✓':'تجهيز'}</button>`
-          :`<button class="sg-equip buy" onclick="buyAttachment('${a.id}')">${a.price} BP • شراء</button>`}
-      </article>`}).join('')}</div>`;
-  }else if(sgInvTab==='gear'){
-    rightContent=`<div class="sg-inv-grid">${st.sgGear.map(g=>{
-      const isEq=st.sgEquippedGear[g.kind]===g.id;
-      return `<article class="sg-inv-item ${isEq?'active-item':''}">
-        <div class="sg-inv-art">${g.icon}</div>
-        <b>${safe(g.name)}</b>
-        <small>+${g.bonus} بونص • ${safe(g.rarity)}</small>
-        ${g.owned
-          ?`<button class="sg-equip ${isEq?'equipped':''}" onclick="equipGear('${g.id}')">${isEq?'مجهز ✓':'تجهيز'}</button>`
-          :`<button class="sg-equip buy" onclick="buyGear('${g.id}')">${g.price} BP • شراء</button>`}
-      </article>`}).join('')}</div>
-      <div class="card" style="margin-top:10px">
-        <h3>💊 الدواهي (تُستخدم أثناء الجولة)</h3>
-        <div class="grid">${HEAL_CATALOG.map(h=>{
-          const cnt=+st.sgHeals?.[h.id]||0;
-          return `<div class="item"><div style="font-size:22px">${h.icon}</div><b>${safe(h.name)}</b><p style="font-size:10px;color:var(--muted)">${safe(h.desc)} • مملوك: ${cnt}</p><button class="btn gold full" onclick="buyHeal('${h.id}')">شراء (${h.price} BP)</button></div>`;
-        }).join('')}</div>
-      </div>`;
-  }else if(sgInvTab==='appearance'){
-    const skins=[['#f8d3b4','فاتح'],['#f1c29b','قمحي'],['#d49b6a','أسمر'],['#8d5524','داكن']];
-    const hairs=[['#1e1b18','أسود'],['#5c3a21','بني'],['#d97706','ذهبي'],['#2563eb','أزرق نيون'],['#dc2626','أحمر']];
-    rightContent=`<div class="card"><h3>لون البشرة</h3><div class="grid">${skins.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('skin','${c}')">${n} ${st.sgAppearance.skin===c?'✓':''}</button>`).join('')}</div></div>
-    <div class="card"><h3>لون الشعر</h3><div class="grid">${hairs.map(([c,n])=>`<button class="btn" style="border-right:16px solid ${c}" onclick="setSGAppearance('hair','${c}')">${n} ${st.sgAppearance.hair===c?'✓':''}</button>`).join('')}</div></div>`;
-  }else{
-    rightContent=`<div class="grid">
-      <div class="item"><b>قسائم عادية</b><h2 style="color:var(--gold)">${+st.normal||0}</h2></div>
-      <div class="item"><b>قسائم مميزة</b><h2 style="color:var(--gold)">${+st.premium||0}</h2></div>
-    </div>`;
-  }
-
-  body.innerHTML=`
-    <div class="sg-inv-tabs">${tabbar}</div>
-    <div class="sg-wardrobe-layout">
-      ${left3D}
-      <div>${rightContent}</div>
-    </div>`;
-  bindDragRotate($('sgModalCharCanvas'),'char');
-  bindDragRotate($('sgWeaponCanvas'),'weapon');
-}
-
-function setSGAppearance(key,val){st.sgAppearance[key]=val;save();renderSGInventory($('modalBody'));note('تم تحديث المظهر')}
-function equipSGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||!x.owned)return;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم ارتداء '+x.name)}
-function unequipSGCosmetic(kind){sgInitWardrobe();if(!st.sgEquipped||!(kind in st.sgEquipped))return;st.sgEquipped[kind]='';save();renderSGInventory($('modalBody'));note('تمت إزالة التجهيز')}
-function buySGCosmetic(id){sgInitWardrobe();const x=st.sgWardrobe.find(v=>v.id===id);if(!x||x.owned)return;if((+st.bp||0)<x.price)return note('رصيد BP غير كافٍ');st.bp-=x.price;x.owned=true;st.sgEquipped[x.kind]=id;save();renderSGInventory($('modalBody'));note('تم شراء وارتداء '+x.name)}
-
-function equipSGWeapon(id){const w=st.sgWeapons.find(x=>x.id===id);if(!w||!w.owned)return;st.sgEquippedWeapon=id;activeWeaponPreviewId=id;save();renderSGInventory($('modalBody'));note('تم تجهيز '+w.name)}
-function buySGWeapon(id){const w=st.sgWeapons.find(x=>x.id===id);if(!w||w.owned)return;if((+st.bp||0)<w.price)return note('رصيد BP غير كافٍ');st.bp-=w.price;w.owned=true;st.sgEquippedWeapon=id;activeWeaponPreviewId=id;save();renderSGInventory($('modalBody'));note('تم شراء وتجهيز '+w.name)}
-function previewWeapon(id){activeWeaponPreviewId=id;note('معاينة السلاح 3D — اسحب لتدويره')}
-
-function equipAttachment(id){const a=st.sgAttachments.find(x=>x.id===id);if(!a||!a.owned)return;st.sgEquippedAttachments[a.slot]=id;save();renderSGInventory($('modalBody'));note('تم تجهيز '+a.name)}
-function unequipAttachment(slot){st.sgEquippedAttachments[slot]='';save();renderSGInventory($('modalBody'));note('تمت إزالة الإضافة')}
-function buyAttachment(id){const a=st.sgAttachments.find(x=>x.id===id);if(!a||a.owned)return;if((+st.bp||0)<a.price)return note('رصيد BP غير كافٍ');st.bp-=a.price;a.owned=true;st.sgEquippedAttachments[a.slot]=id;save();renderSGInventory($('modalBody'));note('تم شراء وتجهيز '+a.name)}
-
-function equipGear(id){const g=st.sgGear.find(x=>x.id===id);if(!g||!g.owned)return;st.sgEquippedGear[g.kind]=id;save();renderSGInventory($('modalBody'));note('تم تجهيز '+g.name)}
-function buyGear(id){const g=st.sgGear.find(x=>x.id===id);if(!g||g.owned)return;if((+st.bp||0)<g.price)return note('رصيد BP غير كافٍ');st.bp-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=id;save();renderSGInventory($('modalBody'));note('تم شراء وتجهيز '+g.name)}
-function buyHeal(id){const h=HEAL_CATALOG.find(x=>x.id===id);if(!h)return;if((+st.bp||0)<h.price)return note('رصيد BP غير كافٍ');st.bp-=h.price;st.sgHeals[id]=(+st.sgHeals[id]||0)+1;save();renderSGInventory($('modalBody'));note('تم شراء '+h.name)}
-
-function openPanel(type){
-  let body=$('modalBody');$('modal').classList.add('open');
-  if(type==='inventory'){renderSGInventory(body);return}
-  if(type==='maps'){
-    $('modalTitle').textContent='🗺 اختيار الخريطة (المادة الدراسية)';
-    body.innerHTML=`<div class="grid">${maps.map((m,i)=>`
-      <div class="item ${st.map===i?'active-item':''}" style="${st.map===i?'box-shadow:0 0 12px #f4c34f88;border-color:#f4c34f':''}">
-        <b>${safe(m.name)}</b>
-        <p style="font-size:11px;color:var(--muted)">المدة: ${m.mins} دقيقة • مكافأة: +${m.bonus}</p>
-        <button class="btn ${st.map===i?'':'gold'} full" onclick="chooseMap(${i})">${st.map===i?'مختارة ✓':'اختيار'}</button>
-      </div>`).join('')}</div>`;
-    return;
-  }
-  if(type==='season'){let pct=st.points>=4500?100:st.points%100;$('modalTitle').textContent='🏆 الموسم';body.innerHTML=`<div class="card" style="text-align:center"><h2>${rank()}</h2><p>نقاط الموسم: ${st.points} (${pct}/100)</p></div>`}
-  if(type==='pass'){
-    const lvl=Math.min(45,Math.floor(st.points/100));
-    $('modalTitle').textContent='🎖 الرويال باس';
-    body.innerHTML=`
-      <div class="card"><h3>المستوى ${lvl} / 45</h3><p style="font-size:12px;color:var(--muted)">كل 100 نقطة موسم ترفع مستواك وتحصل على مكافآت.</p></div>
-      <div class="card"><b>المكافأة 1:</b> 100 BP <button class="btn gold" style="float:left" onclick="claimPass('rp1',100,0,this)">استلام</button></div>
-      <div class="card"><b>المكافأة 2:</b> 25 UC <button class="btn gold" style="float:left" onclick="claimPass('rp2',0,25,this)">استلام</button></div>
-      <div class="card"><b>المكافأة 3:</b> صندوق عادي <button class="btn gold" style="float:left" onclick="claimPass('rp3',0,0,this)">استلام</button></div>`;
-  }
-  if(type==='tasks'){$('modalTitle').textContent='🏆 المهام';body.innerHTML=`<div class="card"><p>إجمالي الصفحات المنجزة: <b>${st.kills}</b></p><p>الجولات المكتملة: <b>${st.rounds}</b></p><p>السلاح المجهز: <b>${safe(getWeaponDef(st.sgEquippedWeapon)?.name||'-')}</b></p><p>بونص العتاد الحالي: <b>+${totalWeaponBonus()}</b></p></div>`}
-  if(type==='crates'){
-    $('modalTitle').textContent='🎁 الصناديق';
-    body.innerHTML=`
-      <div class="grid">
-        <div class="item"><h3>الصندوق العادي</h3><p>${st.normal}/10 قسائم</p><button class="btn gold full" onclick="openCrate('normal')">فتح (+100 BP)</button></div>
-        <div class="item"><h3>الصندوق المميز</h3><p>${st.premium}/10 قسائم</p><button class="btn gold full" onclick="openCrate('premium')">فتح (+250 BP + 15 UC)</button></div>
-        <div class="item"><h3>📦 صندوق الإمداد الجوي (Airdrop)</h3><p>يفتح مباشرة بـ 80 BP — يعطي عتاد/سلاح/BP</p><button class="btn gold full" onclick="openAirdrop()">فتح الإمداد (80 BP)</button></div>
-        <div class="item"><h3>🔫 صندوق الأسلحة</h3><p>يفتح بـ 120 BP — فرصة لسلاح أو إضافات أو دواهي</p><button class="btn gold full" onclick="openWeaponCrate()">فتح صندوق الأسلحة (120 BP)</button></div>
-      </div>`;
-  }
-  if(type==='shop'){
-    $('modalTitle').textContent='🛒 المتجر';
-    sgInitWardrobe();
-    body.innerHTML=`
-      <div class="card">
-        <h3>➕ إضافة قطعة يدوية إلى المتجر</h3>
-        <div class="grid">
-          <div><label style="font-size:10px;color:var(--muted)">اسم القطعة</label><input id="customShopTitle" maxlength="36" placeholder="مثال: هودي الليل"></div>
-          <div><label style="font-size:10px;color:var(--muted)">النوع</label><select id="customShopKind"><option value="outfits">ملابس علوية</option><option value="pants">بنطال</option><option value="shoes">حذاء</option><option value="head">طواقي / قبعات</option><option value="accessories">إكسسوار / شنطة</option></select></div>
-          <div><label style="font-size:10px;color:var(--muted)">العملة</label><select id="customShopCur"><option value="bp">BP</option><option value="silver">Silver</option></select></div>
-          <div><label style="font-size:10px;color:var(--muted)">السعر</label><input id="customShopPrice" type="number" min="0" value="350"></div>
-          <div><label style="font-size:10px;color:var(--muted)">أيقونة</label><input id="customShopIcon" maxlength="4" value="👕"></div>
-          <div><label style="font-size:10px;color:var(--muted)">اللون</label><input id="customShopColor" type="color" value="#38bdf8" style="height:34px;padding:2px"></div>
-          <div><label style="font-size:10px;color:var(--muted)">الندرة</label><select id="customShopRarity"><option value="عادي">عادي</option><option value="نادر">نادر</option><option value="ملحمي">ملحمي</option><option value="أسطوري">أسطوري</option></select></div>
-        </div>
-        <button class="btn gold full" onclick="addCustomShopItem()">＋ إضافة للمتجر</button>
-      </div>
-
-      <h3 style="color:var(--gold);font-size:13px;margin:8px 0">🔫 أسلحة المتجر</h3>
-      <div class="grid">${st.sgWeapons.map(w=>`
-        <div class="item"><div style="font-size:22px">${w.icon}</div><b>${safe(w.name)}</b><p style="font-size:10px;color:var(--muted)">${safe(w.type)} • ${safe(w.rarity)} • ضرر ${w.dmg}</p>
-        ${w.owned?`<button class="btn full" onclick="equipSGWeapon('${w.id}')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buySGWeapon('${w.id}');openPanel('shop')">${w.price} BP • شراء</button>`}
-        </div>`).join('')}</div>
-
-      <h3 style="color:var(--gold);font-size:13px;margin:8px 0">🔩 إضافات المتجر</h3>
-      <div class="grid">${st.sgAttachments.map(a=>`
-        <div class="item"><div style="font-size:22px">${a.icon}</div><b>${safe(a.name)}</b><p style="font-size:10px;color:var(--muted)">+${a.bonus} بونص • ${safe(a.rarity)}</p>
-        ${a.owned?`<button class="btn full" onclick="equipAttachment('${a.id}');openPanel('shop')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buyAttachment('${a.id}');openPanel('shop')">${a.price} BP • شراء</button>`}
-        </div>`).join('')}</div>
-
-      <h3 style="color:var(--gold);font-size:13px;margin:8px 0">🛡️ عتاد ودواهي</h3>
-      <div class="grid">${st.sgGear.map(g=>`
-        <div class="item"><div style="font-size:22px">${g.icon}</div><b>${safe(g.name)}</b><p style="font-size:10px;color:var(--muted)">+${g.bonus} بونص • ${safe(g.rarity)}</p>
-        ${g.owned?`<button class="btn full" onclick="equipGear('${g.id}');openPanel('shop')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buyGear('${g.id}');openPanel('shop')">${g.price} BP • شراء</button>`}
-        </div>`).join('')}
-        ${HEAL_CATALOG.map(h=>`<div class="item"><div style="font-size:22px">${h.icon}</div><b>${safe(h.name)}</b><p style="font-size:10px;color:var(--muted)">${safe(h.desc)}</p><button class="btn gold full" onclick="buyHeal('${h.id}');openPanel('shop')">${h.price} BP • شراء</button></div>`).join('')}
-      </div>
-
-      <h3 style="color:var(--gold);font-size:13px;margin:8px 0">🛒 باقي عناصر المتجر</h3>
-      <div class="grid">${st.items.map(x=>{
-      const wItem=x.type==='wardrobe'?st.sgWardrobe.find(v=>v.id===x.wardrobeId):null;
-      const alreadyOwned=Boolean(wItem&&wItem.owned);
-      return `<div class="item"><div>${x.icon}</div><b>${safe(x.title)}</b><p>${x.price} ${x.cur.toUpperCase()}</p>${alreadyOwned?`<button class="btn full" onclick="equipSGCosmetic('${wItem.id}');openPanel('inventory')">مملوك • تجهيز</button>`:`<button class="btn gold full" onclick="buy('${x.id}')">شراء</button>`}</div>`;
-    }).join('')}</div>`;
-  }
-  if(type==='profile'){$('modalTitle').textContent='👤 الملف الشخصي';body.innerHTML=`<div class="card" style="text-align:center"><h3>${safe(st.playerName||'لاعب Study Gaming')}</h3><h2 style="color:var(--gold)">${rank()}</h2><p>المستوى: ${st.accountLevel} • الصفحات: ${st.kills} • الجولات: ${st.rounds}</p><p>السلاح المجهز: ${safe(getWeaponDef(st.sgEquippedWeapon)?.name||'-')} • بونص العتاد: +${totalWeaponBonus()}</p></div>`}
-  if(type==='settings'){$('modalTitle').textContent='⚙️ الإعدادات';body.innerHTML=`<div class="card"><button class="btn full" onclick="toggleSound()">تشغيل / كتم الصوت</button></div><div class="card"><button class="btn red full" onclick="resetProgress()">إعادة تعيين التقدم (حذر)</button></div>`}
-}
-
-function claimPass(id,bp,uc,btn){
-  if(!Array.isArray(st.claimedPass))st.claimedPass=[];
-  if(st.claimedPass.includes(id))return note('تم الاستلام مسبقاً');
-  st.claimedPass.push(id);
-  st.bp+=bp;st.uc=(st.uc||0)+uc;
-  if(id==='rp3')st.normal=(+st.normal||0)+1;
-  if(btn){btn.disabled=true;btn.textContent='تم ✓'}
-  save();note(`تم استلام المكافأة (+${bp} BP، +${uc} UC)`);
-}
-
-function openAirdrop(){
-  if((+st.bp||0)<80)return note('تحتاج 80 BP');
-  st.bp-=80;
-  const roll=Math.random();
-  if(roll<0.35){
-    const unowned=st.sgWeapons.filter(w=>!w.owned);
-    if(unowned.length){const w=unowned[Math.floor(Math.random()*unowned.length)];w.owned=true;st.sgEquippedWeapon=w.id;note('🪂 حصلت على سلاح: '+w.name);save();openPanel('crates');return}
-  }
-  if(roll<0.65){
-    const unowned=st.sgAttachments.filter(a=>!a.owned);
-    if(unowned.length){const a=unowned[Math.floor(Math.random()*unowned.length)];a.owned=true;st.sgEquippedAttachments[a.slot]=a.id;note('🪂 حصلت على إضافة: '+a.name);save();openPanel('crates');return}
-  }
-  if(roll<0.85){
-    const unowned=st.sgGear.filter(g=>!g.owned);
-    if(unowned.length){const g=unowned[Math.floor(Math.random()*unowned.length)];g.owned=true;st.sgEquippedGear[g.kind]=g.id;note('🪂 حصلت على عتاد: '+g.name);save();openPanel('crates');return}
-  }
-  st.bp+=200;st.sgHeals.h_bandage=(+st.sgHeals.h_bandage||0)+2;st.sgHeals.h_firstaid=(+st.sgHeals.h_firstaid||0)+1;
-  note('🪂 الإمداد: +200 BP + دواهي');
-  save();openPanel('crates');
-}
-
-function openWeaponCrate(){
-  if((+st.bp||0)<120)return note('تحتاج 120 BP');
-  st.bp-=120;
-  const roll=Math.random();
-  if(roll<0.45){
-    const unowned=st.sgWeapons.filter(w=>!w.owned&&w.id!=='w_awm');
-    if(unowned.length){const w=unowned[Math.floor(Math.random()*unowned.length)];w.owned=true;st.sgEquippedWeapon=w.id;note('🔫 حصلت على سلاح: '+w.name);save();openPanel('crates');return}
-  }
-  if(roll<0.8){
-    const unowned=st.sgAttachments.filter(a=>!a.owned);
-    if(unowned.length){const a=unowned[Math.floor(Math.random()*unowned.length)];a.owned=true;st.sgEquippedAttachments[a.slot]=a.id;note('🔩 حصلت على إضافة: '+a.name);save();openPanel('crates');return}
-  }
-  st.sgHeals.h_painkiller=(+st.sgHeals.h_painkiller||0)+2;st.bp+=60;
-  note('🔫 صندوق الأسلحة: +60 BP + مسكنات');
-  save();openPanel('crates');
-}
-
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function closePanel(){$('modal').classList.remove('open')}
-
-function buy(id){
-  let x=st.items.find(i=>i.id===id);if(!x)return;
-  if(x.type==='wardrobe'&&x.wardrobeId){
-    sgInitWardrobe();
-    const wItem=st.sgWardrobe.find(v=>v.id===x.wardrobeId);
-    if(wItem&&wItem.owned){st.sgEquipped[wItem.kind]=wItem.id;save();openPanel('inventory');return note('تم تجهيز '+wItem.name)}
-  }
-  if(x.cur==='bp'){if(st.bp<x.price)return note('BP غير كافٍ');st.bp-=x.price}
-  else{if(st.silver<x.price)return note('Silver غير كافٍ');st.silver-=x.price}
-  if(x.type==='normal')st.normal++;
-  if(x.type==='premium')st.premium++;
-  if(x.type==='wardrobe'&&x.wardrobeId){
-    sgInitWardrobe();
-    const wItem=st.sgWardrobe.find(v=>v.id===x.wardrobeId);
-    if(wItem){wItem.owned=true;st.sgEquipped[wItem.kind]=wItem.id}
-  }
-  save();openPanel('shop');note('تم الشراء');
-}
-
-function openCrate(type){
-  let k=type==='premium'?'premium':'normal';
-  if(st[k]<10)return note('تحتاج 10 قسائم');
-  st[k]-=10;
-  if(type==='premium'){st.bp+=250;st.sgHeals.h_firstaid=(+st.sgHeals.h_firstaid||0)+1;note('🎁 حصلت على 250 BP + إسعافات!')}
-  else{st.bp+=100;note('🎁 حصلت على 100 BP!')}
-  save();openPanel('crates');
-}
-
-function chooseMap(i){st.map=i;save();closePanel();note('تم اختيار الخريطة: '+maps[i].name+' ('+maps[i].mins+' د)')}
-
-let soundOn=true;
-function toggleSound(){soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊':'🔇';note(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')}
-
-function resetProgress(){
-  if(!confirm('هل تريد إعادة تعيين كل التقدم؟'))return;
-  st={...defaults,sgWeapons:WEAPONS_CATALOG.map(w=>({...w})),sgAttachments:ATTACHMENTS_CATALOG.map(a=>({...a})),sgGear:GEAR_CATALOG.map(g=>({...g})),sgHeals:{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1},sgEquippedWeapon:'w_p92',sgEquippedAttachments:{muzzle:'',magazine:'',grip:'',scope:'',stock:''},sgEquippedGear:{helmet:'',vest:'',bag:'g_bag1'}};
-  sgInitWardrobe();
-  save();closePanel();note('تمت إعادة التعيين');
-}
-
-function addCustomShopItem(){
-  const titleEl=$('customShopTitle');
-  const kindEl=$('customShopKind');
-  const curEl=$('customShopCur');
-  const priceEl=$('customShopPrice');
-  const iconEl=$('customShopIcon');
-  const rarityEl=$('customShopRarity');
-  const colorEl=$('customShopColor');
-  if(!titleEl||!kindEl||!curEl||!priceEl)return;
-
-  const title=titleEl.value.trim();
-  const kind=kindEl.value||'outfits';
-  const cur=curEl.value==='silver'?'silver':'bp';
-  const price=Math.max(0,parseInt(priceEl.value,10)||0);
-  const icon=(iconEl&&iconEl.value.trim())||(kind==='pants'?'👖':kind==='shoes'?'👟':kind==='head'?'🧢':kind==='accessories'?'🎒':'👕');
-  const rarity=(rarityEl&&rarityEl.value)||'نادر';
-  const color=(colorEl&&colorEl.value)||'#38bdf8';
-
-  if(!title)return note('اكتب اسم القطعة أولاً');
-
-  sgInitWardrobe();
-  const slug='custom_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
-  st.sgWardrobe.push({
-    id:slug,
-    name:title,
-    icon:icon,
-    kind:kind,
-    owned:false,
-    price:price,
-    rarity:rarity,
-    color:color,
-    custom:true
-  });
-
-  st.items.push({
-    id:'shop_'+slug,
-    title:title,
-    cur:cur,
-    price:price,
-    type:'wardrobe',
-    wardrobeId:slug,
-    icon:icon,
-    custom:true
-  });
-
-  save();
-  openPanel('shop');
-  note('تمت إضافة "'+title+'" إلى المتجر');
-}
-
-window.enterGame=enterGame;window.returnToStudy=returnToStudy;window.chooseMap=chooseMap;window.toggleSound=toggleSound;
-window.startRound=startRound;window.finishRound=finishRound;window.exitRound=exitRound;window.addPage=addPage;window.openPanel=openPanel;window.closePanel=closePanel;window.renderSGInventory=renderSGInventory;window.equipSGCosmetic=equipSGCosmetic;window.unequipSGCosmetic=unequipSGCosmetic;window.buySGCosmetic=buySGCosmetic;window.setSGAppearance=setSGAppearance;window.buy=buy;window.addCustomShopItem=addCustomShopItem;window.openCrate=openCrate;
-window.equipSGWeapon=equipSGWeapon;window.buySGWeapon=buySGWeapon;window.previewWeapon=previewWeapon;
-window.equipAttachment=equipAttachment;window.unequipAttachment=unequipAttachment;window.buyAttachment=buyAttachment;
-window.equipGear=equipGear;window.buyGear=buyGear;window.buyHeal=buyHeal;
-window.useHeal=useHeal;window.openAirdrop=openAirdrop;window.openWeaponCrate=openWeaponCrate;
-window.claimPass=claimPass;window.resetProgress=resetProgress;
-
-render();
-setTimeout(()=>{const intro=$('intro');if(intro)intro.classList.add('hide');setTimeout(showLogin,350)},500);
-})();
-</script>
-</body>
-  </html>
+  // ================= الذراعان واليدان =================
+  const lArmX=-0.44, rArmX=0.44;
+  addEllipsoid(lArmX,0.26+torsoY,0,0.12,0.12,0.13,sleeveC1,8,5);
+  addEllipsoid(rArmX,0.26+torsoY,0,0.12,0.12,0.13,sleeveC1,8,5);
+  addLimb(lArmX,0.20+torsoY,0,lArmX-0.04,-0.18+torsoY,0.02+armSway,0.105,0.09,sleeveC1,8);
+  addLimb(rArmX,0.20+torsoY,0,rArmX+0.04,-0.18+torsoY,0.02-armSway,0.105,0.09,sleeve
