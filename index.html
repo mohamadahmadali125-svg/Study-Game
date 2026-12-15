@@ -63,7 +63,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   display:flex;flex-direction:column;align-items:flex-start;gap:6px;
 }
 .map-chip{
-  display:flex;align-items:center;gap:6px;max-width:240px;
+  display:flex;align-items:center;gap:6px;max-width:260px;
   padding:4px 8px;border-radius:4px;
   background:rgba(6,15,26,.88);border:1px solid #d7ad5988;
   font-size:10px;font-weight:bold;color:#f5e6be;
@@ -125,7 +125,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold}
 .card{background:#111d2c;border:1px solid var(--line);padding:12px;margin-bottom:10px;border-radius:6px}
 .card h3{color:var(--gold);font-size:13px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
 .item{background:#18283a;border:1px solid var(--line);padding:9px 7px;border-radius:6px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
 .item.active-item{border-color:var(--gold);box-shadow:0 0 12px #f4c34f66}
 .item .art{font-size:26px;line-height:1.1}
@@ -306,7 +306,7 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
   <div class="left-start-cluster">
    <div class="map-chip" onclick="openPanel('maps')">
     <span>🗺️ خريطة</span>
-    <small id="mapName">Pharmaceutical Organic Chemistry</small>
+    <small id="mapName">Pharmaceutical Organic Chemistry (نظري)</small>
    </div>
    <button type="button" class="big-start" onclick="startRound()">▶ START</button>
   </div>
@@ -469,100 +469,53 @@ const localStorage=(()=>{const mem=Object.create(null);let native=null;try{nativ
 const $=id=>document.getElementById(id);
 
 const SoundFX=(()=>{
-  let ctx=null;
-  function ensureCtx(){if(!window.st||!window.st.soundOn)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume().catch(()=>{});return ctx}
+  let audioCtx=null;
+  function ensureCtx(){if(!window.st||!window.st.soundOn)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx}
   function tone(f,d=0.07,t='sine',gv=0.06,st=null){const c=ensureCtx();if(!c)return;const now=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,now);if(st)o.frequency.exponentialRampToValueAtTime(st,now+d);g.gain.setValueAtTime(0.0001,now);g.gain.linearRampToValueAtTime(gv,now+0.012);g.gain.exponentialRampToValueAtTime(0.0001,now+d);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+d+0.02)}
   return{click(){tone(560,0.045,'triangle',0.045,740)},move(){tone(150,0.055,'sine',0.04,95)},equip(){tone(440,0.08,'triangle',0.06,660)},crateTick(){tone(780,0.035,'square',0.03,520)},win(){tone(523,0.09,'triangle',0.07,659);setTimeout(()=>tone(784,0.14,'triangle',0.07,1046),90)}}
 })();
 
-/* ============ الكليات والخرائط ============ */
+/* ============ الكليات والخرائط (مواد الصيدلة نظري + عملي وخريطة لكل كلية أخرى) ============ */
 const PHARMACY_MAPS=[
-  {name:'Pharmaceutical Organic Chemistry',mins:70,bonus:20},
-  {name:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20},
-  {name:'Medicinal Plants',mins:65,bonus:15},
-  {name:'Pharmacy orientation',mins:65,bonus:15},
-  {name:'Medical Terminology',mins:60,bonus:18},
-  {name:'Pharmaceutics & Dosage Forms',mins:75,bonus:25},
-  {name:'Human Anatomy & Physiology',mins:60,bonus:18},
-  {name:'Biochemistry & Metabolism',mins:70,bonus:22}
+  {name:'Pharmaceutical Organic Chemistry (نظري)',mins:70,bonus:20},
+  {name:'Pharmaceutical Organic Chemistry (عملي)',mins:45,bonus:16},
+  {name:'Pharmaceutical Analytical Chemistry (نظري)',mins:70,bonus:20},
+  {name:'Pharmaceutical Analytical Chemistry (عملي)',mins:45,bonus:16},
+  {name:'Medicinal Plants (نظري)',mins:65,bonus:15},
+  {name:'Medicinal Plants (عملي)',mins:40,bonus:14},
+  {name:'Pharmacy Orientation (نظري)',mins:65,bonus:15},
+  {name:'Medical Terminology (نظري)',mins:60,bonus:18},
+  {name:'Problem Solving (نظري)',mins:50,bonus:16},
+  {name:'Math (نظري)',mins:55,bonus:17},
+  {name:'IT (نظري)',mins:45,bonus:14},
+  {name:'قضايا مجتمعية (نظري)',mins:40,bonus:12}
 ];
 
-const COLLEGE_CATALOG={
-  general:{
-    'الصيدلة':PHARMACY_MAPS,
-    'الطب البشري':[
-      {name:'Anatomy & Embryology',mins:70,bonus:24},
-      {name:'Histology & Cell Biology',mins:50,bonus:18},
-      {name:'Medical Physiology',mins:65,bonus:22},
-      {name:'Pathology & Microbiology',mins:60,bonus:20}
-    ],
-    'الهندسة':[
-      {name:'Calculus & Differential Equations',mins:65,bonus:20},
-      {name:'Mechanics & Statics',mins:50,bonus:16},
-      {name:'Electric Circuits',mins:60,bonus:20},
-      {name:'Programming & Logic',mins:45,bonus:15}
-    ],
-    'الحاسبات والمعلومات':[
-      {name:'Data Structures & Algorithms',mins:65,bonus:22},
-      {name:'Operating Systems',mins:50,bonus:18},
-      {name:'Database Systems',mins:45,bonus:16},
-      {name:'Computer Networks',mins:50,bonus:18}
-    ],
-    'العلوم':[
-      {name:'General Chemistry',mins:60,bonus:18},
-      {name:'Quantum & Modern Physics',mins:65,bonus:20},
-      {name:'Molecular Biology',mins:50,bonus:16}
-    ],
-    'التجارة':[
-      {name:'Principles of Accounting',mins:50,bonus:16},
-      {name:'Micro & Macro Economics',mins:45,bonus:15},
-      {name:'Financial Management',mins:50,bonus:16}
-    ],
-    'الحقوق':[
-      {name:'Constitutional Law',mins:45,bonus:14},
-      {name:'Civil Obligations',mins:60,bonus:18},
-      {name:'Criminal Law',mins:50,bonus:16}
-    ],
-    'الآداب والتربية':[
-      {name:'Educational Psychology',mins:45,bonus:14},
-      {name:'Modern Literary Criticism',mins:25,bonus:10},
-      {name:'Curriculum & Methods',mins:45,bonus:14}
-    ]
-  },
-  azhar:{
-    'صيدلة الأزهر':PHARMACY_MAPS,
-    'طب الأزهر':[
-      {name:'Human Anatomy',mins:70,bonus:24},
-      {name:'Medical Biochemistry',mins:65,bonus:22},
-      {name:'Pharmacology',mins:60,bonus:20}
-    ],
-    'هندسة الأزهر':[
-      {name:'Structural Analysis',mins:65,bonus:20},
-      {name:'Thermodynamics',mins:50,bonus:16},
-      {name:'Electronics',mins:60,bonus:20}
-    ],
-    'الشريعة والقانون':[
-      {name:'أصول الفقه',mins:65,bonus:20},
-      {name:'الفقه المقارن',mins:60,bonus:18},
-      {name:'القانون المدني',mins:50,bonus:16}
-    ],
-    'اللغة العربية':[
-      {name:'النحو والصرف',mins:50,bonus:16},
-      {name:'البلاغة والأدب',mins:45,bonus:15},
-      {name:'العروض واللغة',mins:25,bonus:10}
-    ],
-    'أصول الدين':[
-      {name:'التفسير وعلوم القرآن',mins:50,bonus:16},
-      {name:'الحديث ومصطلحه',mins:45,bonus:15},
-      {name:'العقيدة والفلسفة',mins:50,bonus:16}
-    ]
-  }
+const COLLEGE_SINGLE_MAPS={
+  'الطب البشري':[{name:'خريطة الطب البشري — قاعة التشريح والمختبر',mins:70,bonus:24}],
+  'الهندسة':[{name:'خريطة الهندسة — معمل التصميم والميكانيكا',mins:65,bonus:20}],
+  'الحاسبات والمعلومات':[{name:'خريطة الحاسبات — مختبر الخوارزميات والأنظمة',mins:65,bonus:22}],
+  'العلوم':[{name:'خريطة العلوم — مختبر الكيمياء والفيزياء',mins:60,bonus:18}],
+  'التجارة':[{name:'خريطة التجارة — قاعة المحاسبة والاقتصاد',mins:50,bonus:16}],
+  'الحقوق':[{name:'خريطة الحقوق — قاعة القانون والمرافعات',mins:45,bonus:14}],
+  'الآداب والتربية':[{name:'خريطة الآداب والتربية — قاعة الدراسات التربوية',mins:45,bonus:14}],
+  'طب الأزهر':[{name:'خريطة طب الأزهر — قاعة التشريح والعلوم الطبية',mins:70,bonus:24}],
+  'هندسة الأزهر':[{name:'خريطة هندسة الأزهر — معمل الهندسة والإنشاءات',mins:65,bonus:20}],
+  'الشريعة والقانون':[{name:'خريطة الشريعة والقانون — قاعة الفقه والأصول',mins:65,bonus:20}],
+  'اللغة العربية':[{name:'خريطة اللغة العربية — قاعة النحو والبلاغة',mins:50,bonus:16}],
+  'أصول الدين':[{name:'خريطة أصول الدين — قاعة التفسير والحديث',mins:50,bonus:16}]
+};
+
+const COLLEGE_LIST_BY_DIV={
+  general:['الصيدلة','الطب البشري','الهندسة','الحاسبات والمعلومات','العلوم','التجارة','الحقوق','الآداب والتربية'],
+  azhar:['صيدلة الأزهر','طب الأزهر','هندسة الأزهر','الشريعة والقانون','اللغة العربية','أصول الدين']
 };
 
 function getMapsForCollege(div,col){
   if(col==='الصيدلة'||col==='صيدلة الأزهر')return PHARMACY_MAPS.map(m=>({...m}));
-  const d=COLLEGE_CATALOG[div]||COLLEGE_CATALOG.general;
-  return (d[col]||PHARMACY_MAPS).map(m=>({...m}));
+  const custom=COLLEGE_SINGLE_MAPS[col];
+  if(custom&&custom.length)return custom.map(m=>({...m}));
+  return [{name:`خريطة ${col||'الكلية'} — ساحة المذاكرة`,mins:60,bonus:18}];
 }
 
 let maps=PHARMACY_MAPS.map(m=>({...m}));
@@ -570,7 +523,7 @@ let maps=PHARMACY_MAPS.map(m=>({...m}));
 window.populateCollegeSelect=function(divId,colId,selectedCol){
   const divEl=$(divId),colEl=$(colId);
   if(!divEl||!colEl)return;
-  const cols=Object.keys(COLLEGE_CATALOG[divEl.value]||COLLEGE_CATALOG.general);
+  const cols=COLLEGE_LIST_BY_DIV[divEl.value]||COLLEGE_LIST_BY_DIV.general;
   colEl.innerHTML=cols.map(c=>`<option value="${c}" ${c===selectedCol?'selected':''}>${c}</option>`).join('');
 };
 
@@ -851,23 +804,23 @@ window.st=st;
 
 (function migrateWardrobe(){
   const oldList=Array.isArray(st.sgWardrobe)?st.sgWardrobe:[];const oldEquipped=st.sgEquipped||{};
-  const oldMap=new Map(oldList.map(x=>[x.kind+'|'+x.name,x]));
-  const oldById=new Map(oldList.map(x=>[x.id,x]));
+  const oldMap=new Map(oldList.map(item=>[item.kind+'|'+item.name,item]));
+  const oldById=new Map(oldList.map(item=>[item.id,item]));
   const full=[...OUTFITS,...HEADS,...PANTS,...SHOES,...ACCS];
   const seen=new Set(),unique=[];
-  full.forEach(it=>{
-    const k=it.kind+'|'+it.name;
+  full.forEach(item=>{
+    const k=item.kind+'|'+item.name;
     if(seen.has(k))return;seen.add(k);
-    const prev=oldMap.get(k)||oldById.get(it.id);
-    unique.push({...it,owned:Boolean(it.owned)||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))});
+    const prev=oldMap.get(k)||oldById.get(item.id);
+    unique.push({...item,owned:Boolean(item.owned)||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))});
   });
   st.sgWardrobe=unique;st.sgEquipped=st.sgEquipped||{};
   ['outfits','head','pants','shoes','accessories'].forEach(kind=>{
-    const oldId=oldEquipped[kind],oldItem=oldList.find(x=>x.id===oldId);
-    const byName=oldItem?unique.find(x=>x.kind===kind&&x.name===oldItem.name):null;
-    const existing=unique.find(x=>x.id===st.sgEquipped[kind]);
+    const oldId=oldEquipped[kind],oldItem=oldList.find(item=>item.id===oldId);
+    const byName=oldItem?unique.find(item=>item.kind===kind&&item.name===oldItem.name):null;
+    const existing=unique.find(item=>item.id===st.sgEquipped[kind]);
     if(byName)st.sgEquipped[kind]=byName.id;
-    else if(!existing||existing.kind!==kind){const defOwned=unique.find(x=>x.kind===kind&&x.owned);st.sgEquipped[kind]=(defOwned||unique.find(x=>x.kind===kind)).id}
+    else if(!existing||existing.kind!==kind){const defOwned=unique.find(item=>item.kind===kind&&item.owned);st.sgEquipped[kind]=(defOwned||unique.find(item=>item.kind===kind)).id}
   });
 })();
 
@@ -1029,7 +982,7 @@ function getThumb(item){
   const url=c.toDataURL('image/png');THUMB_CACHE.set(key,url);return url;
 }
 
-/* ============ 3D: تحكم يدوي فقط + أرضية + صديق باللوبي ============ */
+/* ============ 3D: تحكم يدوي فقط + أرضية + صديق متصل باللوبي ============ */
 let charYaw=0.25,charDragging=false,lastX=0,crateYaw=0.5,crateDragging=false,lastCX=0;
 let lobbyRenderer=null,lobbyScene=null,lobbyCamera=null,lobbyChar=null,lobbyCompanion=null;
 let invRenderer=null,invScene=null,invCamera=null,invChar=null;
@@ -1313,16 +1266,26 @@ function build3DEnvironmentGround(scene){
   shadow.rotation.x=-Math.PI/2;shadow.position.y=0.005;scene.add(shadow);
 }
 
+function isPeerCurrentlyOnline(peer){
+  if(!peer)return false;
+  if(peer.isOnline!==true)return false;
+  const last=Number(peer.lastSeen||0);
+  if(!last)return false;
+  return (Date.now()-last) < 2*60*1000;
+}
+
 function syncCompanionInLobby(){
   if(!lobbyScene)return;
   if(lobbyCompanion){lobbyScene.remove(lobbyCompanion);lobbyCompanion=null}
-  if(st.companionFriend){
+  if(st.companionFriend && isPeerCurrentlyOnline(st.companionFriend)){
     const comp=buildRealisticCharacter(st.companionFriend.outfitId||'o2','w2');
     comp.position.set(0.88,0,-0.15);
     comp.rotation.y=-0.25;
     comp.scale.setScalar(0.95);
     lobbyScene.add(comp);
     lobbyCompanion=comp;
+  }else if(st.companionFriend){
+    st.companionFriend=null;
   }
 }
 
@@ -1387,7 +1350,7 @@ let invTab='outfits',shopTab='bp',activeCrateType='normal',selectedPrizeIdx=0,cr
 let roundActive=false,roundElapsedSec=0,roundTargetSec=70*60,roundPages=0,roundStudyPages=0,roundReviewPages=0,hp=100,energy=100,roundInterval=null;
 let lastSeasonDelta=0;
 
-window.note=function(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.note._tm);window.note._tm=setTimeout(()=>t.classList.remove('show'),2500)};
+window.note=function(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.note._tm);window.note._tm=setTimeout(()=>t.classList.remove('show'),2600)};
 
 function totalWeaponBonus(){
   const w=getSkinDef(st.sgEquippedWeapon);
@@ -1637,8 +1600,8 @@ window.confirmExitRound=function(){
   window.note(`تم الخروج (${netSeasonChange>=0?'+':' '}${netSeasonChange} موسم • +${expGain} EXP)`);
 };
 
-/* ============ الأصدقاء والرفيق في اللوبي ============ */
-window.openFriendsModal=function(filterMode='general'){
+/* ============ الأصدقاء والدعوات: لا يُقبل ولا يُدعى إلا المتصل حالياً ============ */
+window.openFriendsModal=async function(filterMode='general'){
   SoundFX.click();
   if(filterMode==='college'&&(!st.collegeName||st.collegeName==='غير محددة')){
     window.openPanel('profile');
@@ -1647,20 +1610,30 @@ window.openFriendsModal=function(filterMode='general'){
   }
   $('modal').classList.add('open');
   $('modalTitle').textContent=filterMode==='college'?`🎓 أصدقاء نفس الكلية (${st.collegeName})`:'🌐 أصدقاء عامة';
+  $('modalBody').innerHTML="<p style='color:var(--muted)'>جاري تحديث حالة الاتصال للأصدقاء...</p>";
+
+  if(window.sgCloud&&typeof window.sgCloud.refreshFriendsOnlineStatus==='function'){
+    await window.sgCloud.refreshFriendsOnlineStatus();
+  }
+
   const friends=(st.friends||[]).filter(f=>filterMode==='general'||f.collegeName===st.collegeName);
-  const reqs=st.friendRequests||[];
+  const reqs=(st.friendRequests||[]).filter(r=>isPeerCurrentlyOnline(r));
+
   $('modalBody').innerHTML=`
     <div class="card">
-      <h3>🔍 البحث عن لاعب وإرسال طلب صداقة على السحابة</h3>
+      <h3>🔍 البحث عن لاعب متصل وإرسال دعوة صداقة</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="friendSearchInput" placeholder="اكتب اسم المستخدم أو اسم اللاعب..." style="flex:1;min-width:180px">
-        <button type="button" class="btn gold" onclick="searchAndRequestFriend('${filterMode}')">إرسال طلب صداقة</button>
+        <input id="friendSearchInput" placeholder="اكتب اسم المستخدم للبحث..." style="flex:1;min-width:180px">
+        <button type="button" class="btn gold" onclick="searchAndRequestFriend('${filterMode}')">إرسال دعوة (للمتصل فقط)</button>
       </div>
     </div>
-    ${reqs.length?`<div class="card"><h3>📩 طلبات الصداقة الواردة (${reqs.length})</h3>${reqs.map((r,idx)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff15"><span><b>${escapeHtml(r.playerName||r.username)}</b> <small style="color:var(--muted)">(${escapeHtml(r.collegeName||'')})</small></span><button type="button" class="btn gold" onclick="acceptFriendRequest(${idx},'${filterMode}')">قبول</button></div>`).join('')}</div>`:''}
+    ${reqs.length?`<div class="card"><h3>📩 دعوات الصداقة الواردة من متصلين (${reqs.length})</h3>${reqs.map((r,idx)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff15"><span>🟢 <b>${escapeHtml(r.playerName||r.username)}</b> <small style="color:var(--muted)">(${escapeHtml(r.collegeName||'')})</small></span><button type="button" class="btn gold" onclick="acceptFriendRequest(${idx},'${filterMode}')">قبول</button></div>`).join('')}</div>`:''}
     <div class="card">
-      <h3>👥 القائمة (${friends.length}) ${st.companionFriend?`• المرافق الحالي: <span style="color:var(--gold)">${escapeHtml(st.companionFriend.playerName)}</span> <button type="button" class="btn red" style="padding:3px 8px;font-size:10px" onclick="clearLobbyCompanion('${filterMode}')">إزالة من اللوبي</button>`:''}</h3>
-      ${friends.length?`<div class="grid">${friends.map(f=>`<div class="item"><div class="art">🧑‍🎓</div><b>${escapeHtml(f.playerName||f.username)}</b><small>${escapeHtml(f.collegeName||'')} • ${escapeHtml(f.academicYear||'')}</small><button type="button" class="btn cyan full" onclick="summonFriendToLobby('${escapeHtml(f.uid||f.username)}')">دعوة للوبي واللعب معاً</button></div>`).join('')}</div>`:'<p style="color:var(--muted);font-size:11px">لا يوجد أصدقاء في هذه القائمة بعد. أرسل طلب صداقة بالاسم.</p>'}
+      <h3>👥 القائمة (${friends.length}) ${st.companionFriend&&isPeerCurrentlyOnline(st.companionFriend)?`• المرافق المتصل باللوبي: <span style="color:var(--gold)">${escapeHtml(st.companionFriend.playerName)}</span> <button type="button" class="btn red" style="padding:3px 8px;font-size:10px" onclick="clearLobbyCompanion('${filterMode}')">إزالة من اللوبي</button>`:''}</h3>
+      ${friends.length?`<div class="grid">${friends.map(f=>{
+        const online=isPeerCurrentlyOnline(f);
+        return `<div class="item"><div class="art">${online?'🟢':'⚫'}</div><b>${escapeHtml(f.playerName||f.username)}</b><small style="color:${online?'#4ade80':'#94a3b8'}">${online?'متصل الآن':'غير متصل'}</small><small>${escapeHtml(f.collegeName||'')}</small><button type="button" class="btn ${online?'cyan':''} full" ${online?'':'disabled'} onclick="summonFriendToLobby('${escapeHtml(f.uid||f.username)}')">${online?'دعوة للوبي واللعب معاً':'غير متصل — لا يمكن دعوته'}</button></div>`;
+      }).join('')}</div>`:'<p style="color:var(--muted);font-size:11px">لا يوجد أصدقاء في هذه القائمة بعد.</p>'}
     </div>
   `;
 };
@@ -1668,30 +1641,42 @@ window.openFriendsModal=function(filterMode='general'){
 window.searchAndRequestFriend=async function(filterMode){
   const q=($('friendSearchInput')?.value||'').trim().toLowerCase();
   if(!q)return window.note('أدخل اسم المستخدم للبحث');
-  if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
-    const found=await window.sgCloud.searchCloudUser(q);
-    if(found){
-      st.friendRequests=st.friendRequests||[];
-      if(!st.friends.some(x=>x.username===found.username)&&!st.friendRequests.some(x=>x.username===found.username)){
-        st.friendRequests.push(found);
-        persistAll(true);
-        window.note(`تم إرسال طلب الصداقة إلى ${found.playerName||found.username}`);
-        openFriendsModal(filterMode);
-        return;
-      }
-    }
+  if(!window.sgCloud||typeof window.sgCloud.searchCloudUser!=='function'){
+    return window.note('السحابة غير متاحة للتحقق من حالة الاتصال');
   }
-  const newPeer={uid:'peer_'+Date.now(),username:q,playerName:q,collegeDivision:st.collegeDivision||'general',collegeName:st.collegeName||'الصيدلة',academicYear:st.academicYear||'الفرقة الأولى',outfitId:'o2'};
-  st.friends=st.friends||[];
-  if(!st.friends.some(x=>x.username===q))st.friends.push(newPeer);
-  persistAll(true);
-  window.note(`تمت إضافة ${q} إلى قائمة الأصدقاء`);
-  openFriendsModal(filterMode);
+  const found=await window.sgCloud.searchCloudUser(q);
+  if(!found){
+    return window.note('هذا الحساب غير موجود على السحابة');
+  }
+  if(!isPeerCurrentlyOnline(found)){
+    return window.note(`الحساب (${found.playerName||found.username}) غير متصل حالياً — لا يمكن إرسال الدعوة`);
+  }
+  st.friendRequests=st.friendRequests||[];
+  if(!st.friends.some(x=>x.username===found.username)&&!st.friendRequests.some(x=>x.username===found.username)){
+    st.friendRequests.push(found);
+    persistAll(true);
+    window.note(`تم إرسال الدعوة إلى ${found.playerName||found.username} لأنه متصل حالياً`);
+    openFriendsModal(filterMode);
+  }else{
+    window.note('هذا اللاعب موجود بالفعل في قائمتك أو دعواتك');
+  }
 };
 
-window.acceptFriendRequest=function(idx,filterMode){
+window.acceptFriendRequest=async function(idx,filterMode){
   const req=(st.friendRequests||[])[idx];
   if(!req)return;
+  if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
+    const live=await window.sgCloud.searchCloudUser(req.username);
+    if(!live||!isPeerCurrentlyOnline(live)){
+      st.friendRequests.splice(idx,1);
+      persistAll(true);
+      window.note('اللاعب أصبح غير متصل الآن، تم إلغاء الدعوة');
+      openFriendsModal(filterMode);
+      return;
+    }
+    req.isOnline=live.isOnline;
+    req.lastSeen=live.lastSeen;
+  }
   st.friendRequests.splice(idx,1);
   st.friends=st.friends||[];
   st.friends.push(req);
@@ -1700,14 +1685,26 @@ window.acceptFriendRequest=function(idx,filterMode){
   openFriendsModal(filterMode);
 };
 
-window.summonFriendToLobby=function(uidOrUser){
+window.summonFriendToLobby=async function(uidOrUser){
   const f=(st.friends||[]).find(x=>(x.uid===uidOrUser||x.username===uidOrUser));
   if(!f)return;
-  st.companionFriend={uid:f.uid,username:f.username,playerName:f.playerName||f.username,collegeName:f.collegeName||'',outfitId:f.outfitId||'o2'};
+  if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
+    const live=await window.sgCloud.searchCloudUser(f.username);
+    if(live){
+      f.isOnline=live.isOnline;
+      f.lastSeen=live.lastSeen;
+      f.outfitId=live.outfitId||f.outfitId;
+    }
+  }
+  if(!isPeerCurrentlyOnline(f)){
+    persistAll(true);
+    return window.note(`لا يمكن دخول ${f.playerName||f.username} لأنه غير متصل حالياً`);
+  }
+  st.companionFriend={uid:f.uid,username:f.username,playerName:f.playerName||f.username,collegeName:f.collegeName||'',outfitId:f.outfitId||'o2',isOnline:true,lastSeen:Date.now()};
   syncCompanionInLobby();
   persistAll(true);
   closePanel();
-  window.note(`انضم ${st.companionFriend.playerName} إلى اللوبي بجانبك!`);
+  window.note(`تمت دعوة المتصل ${st.companionFriend.playerName} للوبي!`);
 };
 
 window.clearLobbyCompanion=function(filterMode){
@@ -2002,7 +1999,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
   'use strict';
   const DEV=window.SG_DEV_ACCOUNT||{username:"dev_master",email:"dev.master@studygaming.local",password:"DevMaster#2026!",playerName:"المطوّر الأعلى",role:"admin",banned:false,bp:10000000,silver:10000000,uc:10000000,normal:10000000,premium:10000000};
-  let auth=null,db=null,cloudReady=false,currentUid=null,currentAccountDoc=null,saveTimer=null,authBusy=false;
+  let auth=null,db=null,cloudReady=false,currentUid=null,currentAccountDoc=null,saveTimer=null,authBusy=false,heartbeatTimer=null;
 
   function isConfigValid(cfg){return cfg&&cfg.apiKey&&!String(cfg.apiKey).startsWith("PUT_YOUR_")&&cfg.projectId&&!String(cfg.projectId).startsWith("PUT_YOUR_")}
   function usernameToEmail(u){const c=String(u||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"_");return (c||"player")+"@players.studygaming.local"}
@@ -2018,6 +2015,21 @@ window.addEventListener('DOMContentLoaded',()=>{
     ]);
   }
 
+  function startOnlineHeartbeat(){
+    clearInterval(heartbeatTimer);
+    const beat=async()=>{
+      if(!cloudReady||!db||!currentUid)return;
+      try{await db.collection("accounts").doc(currentUid).set({isOnline:true,lastSeen:Date.now()},{merge:true})}catch(_e){}
+    };
+    beat();
+    heartbeatTimer=setInterval(beat,25000);
+    window.addEventListener("beforeunload",()=>{
+      if(cloudReady&&db&&currentUid){
+        db.collection("accounts").doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true}).catch(()=>{});
+      }
+    });
+  }
+
   function initCloud(){
     const cfg=window.SG_FIREBASE_CONFIG;
     if(!window.firebase||!isConfigValid(cfg)){cloudReady=false;updateCloudBadge("وضع غير متصل",false);return}
@@ -2025,8 +2037,9 @@ window.addEventListener('DOMContentLoaded',()=>{
       if(!firebase.apps.length)firebase.initializeApp(cfg);
       auth=firebase.auth();db=firebase.firestore();cloudReady=true;updateCloudBadge("متصل بالسحابة • Firebase",true);
       auth.onAuthStateChanged(user=>{
-        if(!user){currentUid=null;currentAccountDoc=null;return}
+        if(!user){currentUid=null;currentAccountDoc=null;clearInterval(heartbeatTimer);return}
         currentUid=user.uid;
+        startOnlineHeartbeat();
       });
     }catch(err){cloudReady=false;updateCloudBadge("خطأ بالسحابة: "+err.message,false)}
   }
@@ -2037,7 +2050,8 @@ window.addEventListener('DOMContentLoaded',()=>{
       collegeDivision:extra.collegeDivision||"general",
       collegeName:extra.collegeName||"الصيدلة",
       academicYear:extra.academicYear||"الفرقة الأولى",
-      role:"player",banned:false,bp:1200,silver:800,uc:0,normal:2,premium:1,points:0,kills:0,rounds:0,
+      role:"player",banned:false,isOnline:true,lastSeen:Date.now(),
+      bp:1200,silver:800,uc:0,normal:2,premium:1,points:0,kills:0,rounds:0,
       accountLevel:1,accountXp:0,accountXpTotal:0,map:0,
       friends:[],friendRequests:[],
       sgAppearance:{skin:"#e8b288",hair:"#1e1b18"},
@@ -2053,7 +2067,8 @@ window.addEventListener('DOMContentLoaded',()=>{
     return {
       uid,username:DEV.username,playerName:DEV.playerName,email,
       collegeDivision:"general",collegeName:"الصيدلة",academicYear:"الفرقة الأولى",
-      role:"admin",banned:false,bp:DEV.bp,silver:DEV.silver,uc:DEV.uc,normal:DEV.normal,premium:DEV.premium,
+      role:"admin",banned:false,isOnline:true,lastSeen:Date.now(),
+      bp:DEV.bp,silver:DEV.silver,uc:DEV.uc,normal:DEV.normal,premium:DEV.premium,
       points:DEV.points||5000,kills:DEV.kills||999,rounds:DEV.rounds||150,
       accountLevel:DEV.accountLevel||100,accountXp:DEV.accountXp||0,accountXpTotal:DEV.accountXpTotal||250000,
       map:0,friends:[],friendRequests:[],
@@ -2113,6 +2128,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         showLoginOverlay();
         return;
       }
+      await ref.set({isOnline:true,lastSeen:Date.now()},{merge:true});
       applyAccountToGame(data);
     }catch(_err){}
   }
@@ -2139,9 +2155,14 @@ window.addEventListener('DOMContentLoaded',()=>{
       applyAccountToGame(payload);
       hideLoginOverlay();
       setAuthMessage("",false);
+      startOnlineHeartbeat();
       db.collection("accounts").doc(uid).set(payload).catch(()=>{});
     }catch(err){
-      setAuthMessage("تعذر إنشاء الحساب: "+err.message,true);
+      if(err&&err.code==="auth/email-already-in-use"){
+        setAuthMessage("اسم المستخدم مسجل مسبقاً! اختر اسماً آخر أو انتقل لتسجيل الدخول.",true);
+      }else{
+        setAuthMessage("تعذر إنشاء الحساب: "+(err.message||""),true);
+      }
     }finally{
       authBusy=false;
     }
@@ -2170,16 +2191,21 @@ window.addEventListener('DOMContentLoaded',()=>{
       currentUid=cred.user.uid;
       hideLoginOverlay();
       setAuthMessage("",false);
+      startOnlineHeartbeat();
       await loadUserAccountFast(cred.user.uid,email,{username,playerName:username,email});
     }catch(err){
       showLoginOverlay();
-      setAuthMessage("فشل تسجيل الدخول: "+err.message,true);
+      setAuthMessage("فشل تسجيل الدخول: "+(err.message||""),true);
     }finally{
       authBusy=false;
     }
   }
 
   async function cloudLogout(){
+    if(cloudReady&&db&&currentUid){
+      try{await db.collection("accounts").doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true})}catch(_e){}
+    }
+    clearInterval(heartbeatTimer);
     if(auth&&cloudReady)try{await auth.signOut()}catch(_e){}
     currentUid=null;currentAccountDoc=null;
     toggleAdminButton(false);
@@ -2198,6 +2224,7 @@ window.addEventListener('DOMContentLoaded',()=>{
           collegeDivision:window.st.collegeDivision||"general",
           collegeName:window.st.collegeName||"الصيدلة",
           academicYear:window.st.academicYear||"الفرقة الأولى",
+          isOnline:true,lastSeen:Date.now(),
           friends:window.st.friends||[],friendRequests:window.st.friendRequests||[],
           bp:Number(window.st.bp||0),silver:Number(window.st.silver||0),uc:Number(window.st.uc||0),
           normal:Number(window.st.normal||0),premium:Number(window.st.premium||0),
@@ -2216,9 +2243,46 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(!cloudReady||!db)return null;
     try{
       const snap=await withTimeout(db.collection("accounts").where("username","==",queryStr).limit(1).get(),3500);
-      if(!snap.empty){const d=snap.docs[0].data();return{uid:d.uid||snap.docs[0].id,username:d.username,playerName:d.playerName||d.username,collegeDivision:d.collegeDivision||"general",collegeName:d.collegeName||"الصيدلة",academicYear:d.academicYear||"الفرقة الأولى",outfitId:d.sgEquipped?.outfits||"o2"}}
+      if(!snap.empty){
+        const d=snap.docs[0].data();
+        return{
+          uid:d.uid||snap.docs[0].id,
+          username:d.username,
+          playerName:d.playerName||d.username,
+          collegeDivision:d.collegeDivision||"general",
+          collegeName:d.collegeName||"الصيدلة",
+          academicYear:d.academicYear||"الفرقة الأولى",
+          outfitId:d.sgEquipped?.outfits||"o2",
+          isOnline:Boolean(d.isOnline),
+          lastSeen:Number(d.lastSeen||0)
+        };
+      }
     }catch(_e){}
     return null;
+  }
+
+  async function refreshFriendsOnlineStatus(){
+    if(!cloudReady||!db||!window.st||!Array.isArray(window.st.friends))return;
+    for(const f of window.st.friends){
+      if(!f.username)continue;
+      const live=await searchCloudUser(f.username);
+      if(live){
+        f.isOnline=live.isOnline;
+        f.lastSeen=live.lastSeen;
+        f.outfitId=live.outfitId||f.outfitId;
+      }else{
+        f.isOnline=false;
+      }
+    }
+    if(Array.isArray(window.st.friendRequests)){
+      for(const r of window.st.friendRequests){
+        if(!r.username)continue;
+        const live=await searchCloudUser(r.username);
+        r.isOnline=live?live.isOnline:false;
+        r.lastSeen=live?live.lastSeen:0;
+      }
+    }
+    if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby();
   }
 
   async function openAdminDashboard(){
@@ -2242,7 +2306,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   async function deleteAccountDoc(targetUid){if(!db||currentAccountDoc?.role!=="admin"||targetUid===currentUid)return;if(!confirm("هل أنت متأكد من حذف بيانات هذا الحساب نهائياً؟"))return;await db.collection("accounts").doc(targetUid).delete();if(typeof window.note==="function")window.note("تم حذف الحساب");await openAdminDashboard()}
   function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
   window.addEventListener("DOMContentLoaded",()=>{initCloud()});
-  window.sgCloud={cloudRegister,cloudLogin,cloudLogout,syncAccountToCloud,openAdminDashboard,grantRichBalance,setBanStatus,deleteAccountDoc,searchCloudUser};
+  window.sgCloud={cloudRegister,cloudLogin,cloudLogout,syncAccountToCloud,openAdminDashboard,grantRichBalance,setBanStatus,deleteAccountDoc,searchCloudUser,refreshFriendsOnlineStatus};
 })();
 </script>
 </body>
