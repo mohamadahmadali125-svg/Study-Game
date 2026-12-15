@@ -169,7 +169,6 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
 .sg-inv-item small{display:block;color:#aebdca;font-size:8px}
 .sg-equip{width:100%;padding:4px 3px;border:1px solid #6dd7d788;border-radius:4px;background:#123d45;color:#c9fff7;font-size:9px;font-weight:900}
 .sg-equip.equipped{background:#b98a35;color:#201707;border-color:#ffe6a3}
-.sg-equip.upg{background:#163452;color:#7dd3fc;border-color:#38bdf888}
 
 .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
 .shop-card{padding:9px 7px;text-align:center;border:2px solid #ffffff24;border-radius:9px;background:linear-gradient(145deg,#172b3c,#091522);display:flex;flex-direction:column;gap:4px}
@@ -935,77 +934,77 @@ function animateYellowGainBar(pointsDelta){
 }
 
 const THUMB_CACHE=new Map();
-function drawRounded(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.lineTo(px+w-r,py);x.quadraticCurveTo(px+w,py,px+w,py+r);x.lineTo(px+w,py+h-r);x.quadraticCurveTo(px+w,py+h,px+w-r,py+h);x.lineTo(px+r,py+h);x.quadraticCurveTo(px,py+h,px,py+h-r);x.lineTo(px,py+r);x.quadraticCurveTo(px,py,px+r,py);x.closePath()}
-function drawOutfitThumb(x,it){
+function drawRounded(ctx,px,py,w,h,r){ctx.beginPath();ctx.moveTo(px+r,py);ctx.lineTo(px+w-r,py);ctx.quadraticCurveTo(px+w,py,px+w,py+r);ctx.lineTo(px+w,py+h-r);ctx.quadraticCurveTo(px+w,py+h,px+w-r,py+h);ctx.lineTo(px+r,py+h);ctx.quadraticCurveTo(px,py+h,px,py+h-r);ctx.lineTo(px,py+r);ctx.quadraticCurveTo(px,py,px+r,py);ctx.closePath()}
+function drawOutfitThumb(ctx,it){
   const c1=it.color||'#3b82f6',c2=it.color2||'#111827',acc=it.accent||'#f4c34f';
-  x.fillStyle=c2;drawRounded(x,44,72,40,46,5);x.fill();
-  x.fillStyle='rgba(255,255,255,0.08)';x.fillRect(62,74,3,42);
-  x.fillStyle='#1f2937';x.fillRect(44,114,18,8);x.fillRect(66,114,18,8);
-  x.fillStyle=c1;drawRounded(x,34,34,60,44,7);x.fill();
-  drawRounded(x,18,36,20,22,6);x.fill();drawRounded(x,90,36,20,22,6);x.fill();
-  x.fillStyle=acc;x.beginPath();x.moveTo(52,34);x.lineTo(64,48);x.lineTo(76,34);x.closePath();x.fill();
-  if(it.style==='pubg_default'){x.fillStyle=acc;for(let y=40;y<78;y+=8)x.fillRect(36,y,56,3)}
-  if(it.style==='armor'){x.strokeStyle=acc;x.lineWidth=3;drawRounded(x,44,42,40,30,5);x.stroke();x.fillStyle=acc;x.beginPath();x.arc(64,56,5,0,Math.PI*2);x.fill()}
-  if(it.style==='pharaoh'){x.strokeStyle=acc;x.lineWidth=4;x.beginPath();x.arc(64,46,14,0,Math.PI);x.stroke();x.fillStyle=acc;x.fillRect(54,50,20,4)}
-  if(it.style==='suit'){x.fillStyle=acc;x.beginPath();x.moveTo(62,40);x.lineTo(66,40);x.lineTo(65,66);x.lineTo(63,66);x.closePath();x.fill()}
-  if(it.style==='coat'){x.fillStyle='#1e293b';x.fillRect(62,38,4,38)}
+  ctx.fillStyle=c2;drawRounded(ctx,44,72,40,46,5);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(62,74,3,42);
+  ctx.fillStyle='#1f2937';ctx.fillRect(44,114,18,8);ctx.fillRect(66,114,18,8);
+  ctx.fillStyle=c1;drawRounded(ctx,34,34,60,44,7);ctx.fill();
+  drawRounded(ctx,18,36,20,22,6);ctx.fill();drawRounded(ctx,90,36,20,22,6);ctx.fill();
+  ctx.fillStyle=acc;ctx.beginPath();ctx.moveTo(52,34);ctx.lineTo(64,48);ctx.lineTo(76,34);ctx.closePath();ctx.fill();
+  if(it.style==='pubg_default'){ctx.fillStyle=acc;for(let y=40;y<78;y+=8)ctx.fillRect(36,y,56,3)}
+  if(it.style==='armor'){ctx.strokeStyle=acc;ctx.lineWidth=3;drawRounded(ctx,44,42,40,30,5);ctx.stroke();ctx.fillStyle=acc;ctx.beginPath();ctx.arc(64,56,5,0,Math.PI*2);ctx.fill()}
+  if(it.style==='pharaoh'){ctx.strokeStyle=acc;ctx.lineWidth=4;ctx.beginPath();ctx.arc(64,46,14,0,Math.PI);ctx.stroke();ctx.fillStyle=acc;ctx.fillRect(54,50,20,4)}
+  if(it.style==='suit'){ctx.fillStyle=acc;ctx.beginPath();ctx.moveTo(62,40);ctx.lineTo(66,40);ctx.lineTo(65,66);ctx.lineTo(63,66);ctx.closePath();ctx.fill()}
+  if(it.style==='coat'){ctx.fillStyle='#1e293b';ctx.fillRect(62,38,4,38)}
 }
-function drawHeadThumb(x,it){
+function drawHeadThumb(ctx,it){
   const c=it.color||'#1d4ed8',a=it.accent||'#f4c34f';
-  if(it.style==='none'){x.fillStyle='#f5cba7';x.beginPath();x.arc(64,64,26,0,Math.PI*2);x.fill();x.fillStyle='#1e1b18';x.beginPath();x.arc(64,48,27,Math.PI,0);x.fill();return}
-  if(it.style==='crown'){x.fillStyle=c;x.beginPath();x.moveTo(34,78);x.lineTo(38,42);x.lineTo(52,58);x.lineTo(64,34);x.lineTo(76,58);x.lineTo(90,42);x.lineTo(94,78);x.closePath();x.fill();x.strokeStyle=a;x.lineWidth=3;x.stroke();x.fillStyle=a;x.beginPath();x.arc(64,56,5,0,Math.PI*2);x.fill()}
-  else if(it.style==='helmet'||it.style==='hood'){x.fillStyle=c;x.beginPath();x.arc(64,64,32,Math.PI,0);x.lineTo(96,82);x.lineTo(32,82);x.closePath();x.fill();x.fillStyle=a;x.fillRect(42,64,44,12)}
-  else if(it.style==='nemes'){x.fillStyle=c;x.fillRect(36,44,56,18);x.fillRect(28,44,16,50);x.fillRect(84,44,16,50);x.fillStyle=a;x.fillRect(34,60,60,5)}
-  else if(it.style==='halo'){x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.ellipse(64,40,30,10,0,0,Math.PI*2);x.stroke()}
-  else if(it.style==='headset'){x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.arc(64,64,28,Math.PI,0);x.stroke();x.fillStyle=a;x.fillRect(30,58,12,20);x.fillRect(86,58,12,20)}
-  else{x.fillStyle=c;x.beginPath();x.arc(64,58,28,Math.PI,0);x.lineTo(92,64);x.lineTo(36,64);x.closePath();x.fill();x.fillStyle=a;x.fillRect(30,62,68,8);if(it.style==='gradcap'){x.fillStyle=c;x.fillRect(26,54,76,6)}if(it.style==='pirate'){x.fillStyle=a;x.beginPath();x.arc(64,52,5,0,Math.PI*2);x.fill()}}
+  if(it.style==='none'){ctx.fillStyle='#f5cba7';ctx.beginPath();ctx.arc(64,64,26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1e1b18';ctx.beginPath();ctx.arc(64,48,27,Math.PI,0);ctx.fill();return}
+  if(it.style==='crown'){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(34,78);ctx.lineTo(38,42);ctx.lineTo(52,58);ctx.lineTo(64,34);ctx.lineTo(76,58);ctx.lineTo(90,42);ctx.lineTo(94,78);ctx.closePath();ctx.fill();ctx.strokeStyle=a;ctx.lineWidth=3;ctx.stroke();ctx.fillStyle=a;ctx.beginPath();ctx.arc(64,56,5,0,Math.PI*2);ctx.fill()}
+  else if(it.style==='helmet'||it.style==='hood'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,64,32,Math.PI,0);ctx.lineTo(96,82);ctx.lineTo(32,82);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(42,64,44,12)}
+  else if(it.style==='nemes'){ctx.fillStyle=c;ctx.fillRect(36,44,56,18);ctx.fillRect(28,44,16,50);ctx.fillRect(84,44,16,50);ctx.fillStyle=a;ctx.fillRect(34,60,60,5)}
+  else if(it.style==='halo'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(64,40,30,10,0,0,Math.PI*2);ctx.stroke()}
+  else if(it.style==='headset'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,64,28,Math.PI,0);ctx.stroke();ctx.fillStyle=a;ctx.fillRect(30,58,12,20);ctx.fillRect(86,58,12,20)}
+  else{ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,58,28,Math.PI,0);ctx.lineTo(92,64);ctx.lineTo(36,64);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(30,62,68,8);if(it.style==='gradcap'){ctx.fillStyle=c;ctx.fillRect(26,54,76,6)}if(it.style==='pirate'){ctx.fillStyle=a;ctx.beginPath();ctx.arc(64,52,5,0,Math.PI*2);ctx.fill()}}
 }
-function drawPantsThumb(x,it){
-  const c=it.color||'#1e242b',a=it.accent||'#000';x.fillStyle=c;
-  drawRounded(x,36,26,56,16,4);x.fill();drawRounded(x,36,38,25,72,5);x.fill();drawRounded(x,67,38,25,72,5);x.fill();
-  if(it.style==='cargo'){x.fillStyle=a;x.fillRect(30,66,14,18);x.fillRect(84,66,14,18)}
-  if(it.style==='kilt'){x.fillStyle=a;x.fillRect(58,40,12,64)}
-  if(it.style==='shorts'){x.clearRect(38,86,54,30)}
-  x.fillStyle='rgba(255,255,255,0.1)';x.fillRect(62,42,4,62);
+function drawPantsThumb(ctx,it){
+  const c=it.color||'#1e242b',a=it.accent||'#000';ctx.fillStyle=c;
+  drawRounded(ctx,36,26,56,16,4);ctx.fill();drawRounded(ctx,36,38,25,72,5);ctx.fill();drawRounded(ctx,67,38,25,72,5);ctx.fill();
+  if(it.style==='cargo'){ctx.fillStyle=a;ctx.fillRect(30,66,14,18);ctx.fillRect(84,66,14,18)}
+  if(it.style==='kilt'){ctx.fillStyle=a;ctx.fillRect(58,40,12,64)}
+  if(it.style==='shorts'){ctx.clearRect(38,86,54,30)}
+  ctx.fillStyle='rgba(255,255,255,0.1)';ctx.fillRect(62,42,4,62);
 }
-function drawShoesThumb(x,it){
+function drawShoesThumb(ctx,it){
   const c=it.color||'#f8fafc',a=it.accent||'#94a3b8';
-  if(it.style==='barefoot'){x.fillStyle='#e8b288';drawRounded(x,34,54,58,26,12);x.fill();for(let i=0;i<5;i++){x.beginPath();x.arc(38+i*11,54,6,0,Math.PI*2);x.fill()}return}
-  x.fillStyle=c;drawRounded(x,28,50,68,30,12);x.fill();drawRounded(x,54,30,40,30,10);x.fill();x.fillStyle=a;x.fillRect(26,78,74,10);
-  if(it.style==='sandals'){x.fillStyle=c;x.fillRect(46,52,10,22);x.fillRect(70,52,10,22)}
-  if(it.style==='boots'){x.fillStyle='rgba(0,0,0,0.25)';x.fillRect(58,34,4,26)}
+  if(it.style==='barefoot'){ctx.fillStyle='#e8b288';drawRounded(ctx,34,54,58,26,12);ctx.fill();for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(38+i*11,54,6,0,Math.PI*2);ctx.fill()}return}
+  ctx.fillStyle=c;drawRounded(ctx,28,50,68,30,12);ctx.fill();drawRounded(ctx,54,30,40,30,10);ctx.fill();ctx.fillStyle=a;ctx.fillRect(26,78,74,10);
+  if(it.style==='sandals'){ctx.fillStyle=c;ctx.fillRect(46,52,10,22);ctx.fillRect(70,52,10,22)}
+  if(it.style==='boots'){ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fillRect(58,34,4,26)}
 }
-function drawAccThumb(x,it){
+function drawAccThumb(ctx,it){
   const c=it.color||'#38bdf8',a=it.accent||'#f4c34f';
-  if(it.style==='none'){x.strokeStyle='#94a3b8';x.lineWidth=4;x.beginPath();x.arc(64,64,26,0,Math.PI*2);x.stroke();return}
-  if(it.style==='glasses'||it.style==='sunglasses'){x.fillStyle=c;drawRounded(x,24,50,34,26,8);x.fill();drawRounded(x,70,50,34,26,8);x.fill();x.fillRect(56,60,16,5);if(it.style==='sunglasses'){x.strokeStyle=a;x.lineWidth=3;drawRounded(x,24,50,34,26,8);x.stroke();drawRounded(x,70,50,34,26,8);x.stroke()}return}
-  if(it.style==='backpack'){x.fillStyle=c;drawRounded(x,36,30,56,68,14);x.fill();x.fillStyle=a;drawRounded(x,44,66,40,22,8);x.fill();x.strokeStyle='#00000055';x.lineWidth=3;x.beginPath();x.arc(64,36,18,Math.PI,0);x.stroke();return}
-  if(it.style==='stethoscope'){x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.arc(64,50,26,Math.PI*0.15,Math.PI*0.85);x.stroke();x.beginPath();x.moveTo(40,54);x.lineTo(54,96);x.moveTo(88,54);x.lineTo(74,96);x.stroke();x.fillStyle='#e2e8f0';x.beginPath();x.arc(64,100,10,0,Math.PI*2);x.fill();return}
-  if(it.style==='chain'){x.strokeStyle=c;x.lineWidth=6;x.beginPath();x.arc(64,44,34,0.2,Math.PI-0.2);x.stroke();x.fillStyle=a;x.beginPath();x.arc(64,86,9,0,Math.PI*2);x.fill();return}
-  if(it.style==='cape'){x.fillStyle=c;x.beginPath();x.moveTo(28,34);x.lineTo(100,34);x.lineTo(86,108);x.lineTo(64,94);x.lineTo(42,108);x.closePath();x.fill();x.strokeStyle=a;x.lineWidth=4;x.stroke();return}
-  if(it.style==='mask'){x.fillStyle=c;drawRounded(x,32,50,64,34,12);x.fill();x.strokeStyle='#ffffff88';x.lineWidth=2;x.beginPath();x.moveTo(36,60);x.lineTo(92,60);x.moveTo(36,72);x.lineTo(92,72);x.stroke();return}
+  if(it.style==='none'){ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(64,64,26,0,Math.PI*2);ctx.stroke();return}
+  if(it.style==='glasses'||it.style==='sunglasses'){ctx.fillStyle=c;drawRounded(ctx,24,50,34,26,8);ctx.fill();drawRounded(ctx,70,50,34,26,8);ctx.fill();ctx.fillRect(56,60,16,5);if(it.style==='sunglasses'){ctx.strokeStyle=a;ctx.lineWidth=3;drawRounded(ctx,24,50,34,26,8);ctx.stroke();drawRounded(ctx,70,50,34,26,8);ctx.stroke()}return}
+  if(it.style==='backpack'){ctx.fillStyle=c;drawRounded(ctx,36,30,56,68,14);ctx.fill();ctx.fillStyle=a;drawRounded(ctx,44,66,40,22,8);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=3;ctx.beginPath();ctx.arc(64,36,18,Math.PI,0);ctx.stroke();return}
+  if(it.style==='stethoscope'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,50,26,Math.PI*0.15,Math.PI*0.85);ctx.stroke();ctx.beginPath();ctx.moveTo(40,54);ctx.lineTo(54,96);ctx.moveTo(88,54);ctx.lineTo(74,96);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(64,100,10,0,Math.PI*2);ctx.fill();return}
+  if(it.style==='chain'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,44,34,0.2,Math.PI-0.2);ctx.stroke();ctx.fillStyle=a;ctx.beginPath();ctx.arc(64,86,9,0,Math.PI*2);ctx.fill();return}
+  if(it.style==='cape'){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(28,34);ctx.lineTo(100,34);ctx.lineTo(86,108);ctx.lineTo(64,94);ctx.lineTo(42,108);ctx.closePath();ctx.fill();ctx.strokeStyle=a;ctx.lineWidth=4;ctx.stroke();return}
+  if(it.style==='mask'){ctx.fillStyle=c;drawRounded(ctx,32,50,64,34,12);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(36,60);ctx.lineTo(92,60);ctx.moveTo(36,72);ctx.lineTo(92,72);ctx.stroke();return}
 }
-function drawWeaponThumb(x,it){
+function drawWeaponThumb(ctx,it){
   const c=it.color||'#1e293b',c2=it.color2||'#0f172a',a=it.accent||'#38bdf8';
-  x.fillStyle=c2;x.beginPath();x.moveTo(62,68);x.lineTo(82,68);x.lineTo(78,98);x.lineTo(58,94);x.closePath();x.fill();
-  x.fillStyle=c;drawRounded(x,26,50,66,16,4);x.fill();x.fillStyle=c2;drawRounded(x,10,46,24,20,4);x.fill();
-  x.fillStyle=c2;drawRounded(x,86,55,30,7,3);x.fill();x.fillStyle=c2;x.beginPath();x.moveTo(38,64);x.lineTo(52,64);x.lineTo(46,84);x.lineTo(34,80);x.closePath();x.fill();
-  x.fillStyle=a;x.fillRect(34,54,44,3);
+  ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(62,68);ctx.lineTo(82,68);ctx.lineTo(78,98);ctx.lineTo(58,94);ctx.closePath();ctx.fill();
+  ctx.fillStyle=c;drawRounded(ctx,26,50,66,16,4);ctx.fill();ctx.fillStyle=c2;drawRounded(ctx,10,46,24,20,4);ctx.fill();
+  ctx.fillStyle=c2;drawRounded(ctx,86,55,30,7,3);ctx.fill();ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(38,64);ctx.lineTo(52,64);ctx.lineTo(46,84);ctx.lineTo(34,80);ctx.closePath();ctx.fill();
+  ctx.fillStyle=a;ctx.fillRect(34,54,44,3);
 }
-function drawAttThumb(x){x.fillStyle='#334155';drawRounded(x,30,42,68,44,10);x.fill();x.fillStyle='#f4c34f';x.beginPath();x.arc(64,64,14,0,Math.PI*2);x.fill();x.fillStyle='#0f172a';x.beginPath();x.arc(64,64,7,0,Math.PI*2);x.fill()}
-function drawGearThumb(x,it){
+function drawAttThumb(ctx){ctx.fillStyle='#334155';drawRounded(ctx,30,42,68,44,10);ctx.fill();ctx.fillStyle='#f4c34f';ctx.beginPath();ctx.arc(64,64,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(64,64,7,0,Math.PI*2);ctx.fill()}
+function drawGearThumb(ctx,it){
   const c=it.kind==='helmet'?'#334155':(it.kind==='vest'?'#3f4b3a':'#b45309'),a='#f4c34f';
-  if(it.kind==='helmet'){x.fillStyle=c;x.beginPath();x.arc(64,66,32,Math.PI,0);x.lineTo(96,84);x.lineTo(32,84);x.closePath();x.fill();x.fillStyle=a;x.fillRect(46,68,36,8)}
-  else if(it.kind==='vest'){x.fillStyle=c;drawRounded(x,32,36,64,64,12);x.fill();x.fillStyle=a;x.fillRect(56,40,16,56);x.fillRect(40,60,48,8)}
-  else{x.fillStyle=c;drawRounded(x,34,32,60,72,14);x.fill();x.fillStyle=a;drawRounded(x,44,66,40,22,8);x.fill()}
+  if(it.kind==='helmet'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,66,32,Math.PI,0);ctx.lineTo(96,84);ctx.lineTo(32,84);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(46,68,36,8)}
+  else if(it.kind==='vest'){ctx.fillStyle=c;drawRounded(ctx,32,36,64,64,12);ctx.fill();ctx.fillStyle=a;ctx.fillRect(56,40,16,56);ctx.fillRect(40,60,48,8)}
+  else{ctx.fillStyle=c;drawRounded(ctx,34,32,60,72,14);ctx.fill();ctx.fillStyle=a;drawRounded(ctx,44,66,40,22,8);ctx.fill()}
 }
-function drawHealThumb(x,it){const c=it.id==='h_medkit'?'#dc2626':(it.id==='h_firstaid'?'#f97316':'#38bdf8');x.fillStyle='#e2e8f0';drawRounded(x,26,40,76,52,10);x.fill();x.fillStyle=c;x.fillRect(56,44,16,44);x.fillRect(42,58,44,16)}
+function drawHealThumb(ctx,it){const c=it.id==='h_medkit'?'#dc2626':(it.id==='h_firstaid'?'#f97316':'#38bdf8');ctx.fillStyle='#e2e8f0';drawRounded(ctx,26,40,76,52,10);ctx.fill();ctx.fillStyle=c;ctx.fillRect(56,44,16,44);ctx.fillRect(42,58,44,16)}
 function drawCurrencyThumb(cur,amount){
   const key='cur_'+cur+'_'+amount;if(THUMB_CACHE.has(key))return THUMB_CACHE.get(key);
-  const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
   const col=cur==='uc'?'#38bdf8':(cur==='bp'?'#f4c34f':'#cbd5e1');
-  x.fillStyle='#06101a';x.beginPath();x.arc(64,64,48,0,Math.PI*2);x.fill();x.strokeStyle=col;x.lineWidth=7;x.stroke();
-  x.fillStyle=col;x.font='bold 30px Tahoma';x.textAlign='center';x.textBaseline='middle';x.fillText(cur==='uc'?'UC':(cur==='bp'?'BP':'SV'),64,58);x.font='bold 16px Tahoma';x.fillText(String(amount),64,86);
+  ctx.fillStyle='#06101a';ctx.beginPath();ctx.arc(64,64,48,0,Math.PI*2);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=7;ctx.stroke();
+  ctx.fillStyle=col;ctx.font='bold 30px Tahoma';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(cur==='uc'?'UC':(cur==='bp'?'BP':'SV'),64,58);ctx.font='bold 16px Tahoma';ctx.fillText(String(amount),64,86);
   const url=c.toDataURL();THUMB_CACHE.set(key,url);return url;
 }
 function getThumb(item){
@@ -1013,20 +1012,20 @@ function getThumb(item){
   const lv=item.lv||1;
   const key=(item.kind||'item')+'|'+item.id+'|'+item.style+'|'+item.color+'|'+item.rarity+'|lv'+lv;
   if(THUMB_CACHE.has(key))return THUMB_CACHE.get(key);
-  const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
   const rar=RARITY_DEF[item.rarity]||RARITY_DEF.common;
-  const g=x.createLinearGradient(0,0,128,128);g.addColorStop(0,'rgba(255,255,255,0.07)');g.addColorStop(1,'rgba(0,0,0,0.25)');x.fillStyle=g;x.fillRect(0,0,128,128);
-  x.strokeStyle=rar.color;x.globalAlpha=0.5;x.lineWidth=4;drawRounded(x,4,4,120,120,14);x.stroke();x.globalAlpha=1;
-  if(item.kind==='outfits')drawOutfitThumb(x,item);
-  else if(item.kind==='head')drawHeadThumb(x,item);
-  else if(item.kind==='pants')drawPantsThumb(x,item);
-  else if(item.kind==='shoes')drawShoesThumb(x,item);
-  else if(item.kind==='accessories')drawAccThumb(x,item);
-  else if(item.kind==='weaponSkins')drawWeaponThumb(x,item);
-  else if(item.kind==='attachments')drawAttThumb(x,item);
-  else if(item.kind==='gear')drawGearThumb(x,item);
-  else if(item.kind==='heals')drawHealThumb(x,item);
-  else{x.fillStyle='#f4c34f';x.beginPath();x.arc(64,64,30,0,Math.PI*2);x.fill()}
+  const g=ctx.createLinearGradient(0,0,128,128);g.addColorStop(0,'rgba(255,255,255,0.07)');g.addColorStop(1,'rgba(0,0,0,0.25)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+  ctx.strokeStyle=rar.color;ctx.globalAlpha=0.5;ctx.lineWidth=4;drawRounded(ctx,4,4,120,120,14);ctx.stroke();ctx.globalAlpha=1;
+  if(item.kind==='outfits')drawOutfitThumb(ctx,item);
+  else if(item.kind==='head')drawHeadThumb(ctx,item);
+  else if(item.kind==='pants')drawPantsThumb(ctx,item);
+  else if(item.kind==='shoes')drawShoesThumb(ctx,item);
+  else if(item.kind==='accessories')drawAccThumb(ctx,item);
+  else if(item.kind==='weaponSkins')drawWeaponThumb(ctx,item);
+  else if(item.kind==='attachments')drawAttThumb(ctx,item);
+  else if(item.kind==='gear')drawGearThumb(ctx,item);
+  else if(item.kind==='heals')drawHealThumb(ctx,item);
+  else{ctx.fillStyle='#f4c34f';ctx.beginPath();ctx.arc(64,64,30,0,Math.PI*2);ctx.fill()}
   const url=c.toDataURL('image/png');THUMB_CACHE.set(key,url);return url;
 }
 
@@ -1037,8 +1036,8 @@ let invRenderer=null,invScene=null,invCamera=null,invChar=null;
 let crateRenderer=null,crateScene=null,crateCamera=null,crateMesh=null;
 
 function makeCanvasTex(draw,size=256){const cv=document.createElement('canvas');cv.width=size;cv.height=size;draw(cv.getContext('2d'),size);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-function texStripedTee(base,stripe){return makeCanvasTex(c=>{c.fillStyle=base;c.fillRect(0,0,256,256);c.fillStyle=stripe;for(let y=0;y<256;y+=18)c.fillRect(0,y,256,7);for(let i=0;i<260;i++){c.fillStyle=Math.random()>0.5?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.045)';c.fillRect(Math.random()*256,Math.random()*256,2,2)}})}
-function texCargoPants(base,blotch){return makeCanvasTex(c=>{c.fillStyle=base;c.fillRect(0,0,256,256);c.globalAlpha=0.4;for(let i=0;i<50;i++){c.fillStyle=blotch;c.beginPath();c.ellipse(Math.random()*256,Math.random()*256,9+Math.random()*20,6+Math.random()*12,Math.random()*3,0,Math.PI*2);c.fill()}c.globalAlpha=1;c.strokeStyle='rgba(0,0,0,0.22)';c.lineWidth=2;for(let x=0;x<256;x+=64){c.beginPath();x.moveTo(x,0);x.lineTo(x,256);x.stroke()}})}
+function texStripedTee(base,stripe){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.fillStyle=stripe;for(let y=0;y<256;y+=18)ctx.fillRect(0,y,256,7);for(let i=0;i<260;i++){ctx.fillStyle=Math.random()>0.5?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.045)';ctx.fillRect(Math.random()*256,Math.random()*256,2,2)}})}
+function texCargoPants(base,blotch){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.globalAlpha=0.4;for(let i=0;i<50;i++){ctx.fillStyle=blotch;ctx.beginPath();ctx.ellipse(Math.random()*256,Math.random()*256,9+Math.random()*20,6+Math.random()*12,Math.random()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.strokeStyle='rgba(0,0,0,0.22)';ctx.lineWidth=2;for(let px=0;px<256;px+=64){ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,256);ctx.stroke()}})}
 
 function makeLoftGeometry(sections,radialSegs=20){
   const sorted=sections.slice().sort((a,b)=>(a.y||0)-(b.y||0));
@@ -1211,10 +1210,10 @@ function buildRealisticCharacter(overrideOutfitId=null,overrideWeaponId=null){
   const hairMat=new THREE.MeshStandardMaterial({color:hairCol,roughness:0.86,metalness:0.02,side:THREE.DoubleSide});
   const mat=(c,r=0.65,m=0.05,em=null,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:em||'#000000',emissiveIntensity:ei});
 
-  const eqOutfit=getWardrobeItem(overrideOutfitId||st.sgEquipped?.outfits)||st.sgWardrobe.find(x=>x.kind==='outfits');
+  const eqOutfit=getWardrobeItem(overrideOutfitId||st.sgEquipped?.outfits)||st.sgWardrobe.find(item=>item.kind==='outfits');
   const eqHead=getWardrobeItem(st.sgEquipped?.head),eqAcc=getWardrobeItem(st.sgEquipped?.accessories);
-  const eqPants=getWardrobeItem(st.sgEquipped?.pants)||st.sgWardrobe.find(x=>x.kind==='pants');
-  const eqShoes=getWardrobeItem(st.sgEquipped?.shoes)||st.sgWardrobe.find(x=>x.kind==='shoes');
+  const eqPants=getWardrobeItem(st.sgEquipped?.pants)||st.sgWardrobe.find(item=>item.kind==='pants');
+  const eqShoes=getWardrobeItem(st.sgEquipped?.shoes)||st.sgWardrobe.find(item=>item.kind==='shoes');
 
   const lv=Math.min(MAX_UPGRADE_LV,Math.max(1,Number(eqOutfit&&eqOutfit.lv)||1));
   const upgBoost=(lv-1)*0.15;
@@ -1353,13 +1352,13 @@ function setup3DStage(canvas,kind='lobby'){
 }
 
 window.charEngine={rebuild(){
-  [{r:lobbyRenderer,s:lobbyScene,ref:'lobby'},{r:invRenderer,s:invScene,ref:'inv'}].forEach(ctx=>{
-    if(!ctx.r||!ctx.s)return;
-    const old=ctx.ref==='lobby'?lobbyChar:invChar;
-    if(old)ctx.s.remove(old);
-    const fresh=buildRealisticCharacter();fresh.position.set(0,0,0);fresh.rotation.y=charYaw;ctx.s.add(fresh);
-    if(ctx.ref==='lobby'){lobbyChar=fresh;syncCompanionInLobby()}
-    if(ctx.ref==='inv')invChar=fresh;
+  [{r:lobbyRenderer,s:lobbyScene,ref:'lobby'},{r:invRenderer,s:invScene,ref:'inv'}].forEach(ctx3d=>{
+    if(!ctx3d.r||!ctx3d.s)return;
+    const old=ctx3d.ref==='lobby'?lobbyChar:invChar;
+    if(old)ctx3d.s.remove(old);
+    const fresh=buildRealisticCharacter();fresh.position.set(0,0,0);fresh.rotation.y=charYaw;ctx3d.s.add(fresh);
+    if(ctx3d.ref==='lobby'){lobbyChar=fresh;syncCompanionInLobby()}
+    if(ctx3d.ref==='inv')invChar=fresh;
   });
   if(crateRenderer&&crateScene){const oldC=crateScene.children.find(c=>c.userData&&c.userData.lid);if(oldC)crateScene.remove(oldC);const freshC=build3DCrateMesh(activeCrateType);freshC.rotation.y=crateYaw;crateScene.add(freshC);crateMesh=freshC}
 }};
@@ -1777,7 +1776,7 @@ window.openPanel=function(tab){
     const isWard=['outfits','head','pants','shoes','accessories'].includes(invTab);let cards='';
     if(isWard){
       const eqId=st.sgEquipped[invTab];
-      const list=(st.sgWardrobe||[]).filter(x=>x.kind===invTab&&x.owned).slice().sort((a,b)=>{
+      const list=(st.sgWardrobe||[]).filter(item=>item.kind===invTab&&item.owned).slice().sort((a,b)=>{
         if(a.id===eqId)return -1;
         if(b.id===eqId)return 1;
         return (RARITY_RANK[b.rarity]||1)-(RARITY_RANK[a.rarity]||1);
@@ -1809,7 +1808,7 @@ window.openPanel=function(tab){
   }
 
   if(tab==='upgrades'){
-    const upgOutfits=(st.sgWardrobe||[]).filter(x=>x.kind==='outfits'&&x.owned&&(x.style==='pharaoh'||x.style==='armor'||RARITY_RANK[x.rarity]>=3));
+    const upgOutfits=(st.sgWardrobe||[]).filter(item=>item.kind==='outfits'&&item.owned&&(item.style==='pharaoh'||item.style==='armor'||RARITY_RANK[item.rarity]>=3));
     const upgWeapons=(st.sgWeapons||[]).filter(w=>w.owned);
     body.innerHTML=`
       <div class="card">
@@ -1836,15 +1835,15 @@ window.openPanel=function(tab){
   if(tab==='shop'){
     const tabs=[['bp','🪙 متجر BP'],['silver','🥈 متجر Silver'],['uc','💎 عروض UC']];let html='';
     if(shopTab==='bp'){
-      const items=[];(st.sgWardrobe||[]).filter(x=>x.source==='bp'&&!x.owned).forEach(it=>items.push({type:'wardrobe',it,price:it.price}));
+      const items=[];(st.sgWardrobe||[]).filter(item=>item.source==='bp'&&!item.owned).forEach(it=>items.push({type:'wardrobe',it,price:it.price}));
       (st.sgAttachments||[]).filter(a=>a.source==='bp'&&!a.owned).forEach(a=>items.push({type:'attachment',it:a,price:a.price}));
       (st.sgGear||[]).filter(g=>g.source==='bp'&&!g.owned).forEach(g=>items.push({type:'gear',it:g,price:g.price}));
       HEALS.forEach(h=>items.push({type:'heal',it:h,price:h.price}));items.sort((a,b)=>a.price-b.price);
-      html=items.length?items.map(x=>{const it=x.it;const thumb=x.type==='wardrobe'?getThumb(it):getThumb({...it,kind:x.type==='attachment'?'attachments':(x.type==='gear'?'gear':'heals'),id:it.id});const btn=x.type==='wardrobe'?`buyWardrobe('${it.id}')`:x.type==='attachment'?`buyAttachmentItem('${it.id}')`:x.type==='gear'?`buyGearItem('${it.id}')`:`buyHealItem('${it.id}')`;return `<div class="shop-card rar-${it.rarity||'common'}"><img src="${thumb}" alt=""><b>${it.name}</b><small class="rar-label">${rarLabel(it.rarity)}</small><div class="price-tag">${x.price.toLocaleString()} BP</div><button type="button" class="btn gold full" onclick="${btn}">شراء بـ BP</button></div>`}).join(''):'<p style="color:var(--muted);font-size:11px">تم امتلاك كل عناصر متجر BP.</p>';
+      html=items.length?items.map(entry=>{const it=entry.it;const thumb=entry.type==='wardrobe'?getThumb(it):getThumb({...it,kind:entry.type==='attachment'?'attachments':(entry.type==='gear'?'gear':'heals'),id:it.id});const btn=entry.type==='wardrobe'?`buyWardrobe('${it.id}')`:entry.type==='attachment'?`buyAttachmentItem('${it.id}')`:entry.type==='gear'?`buyGearItem('${it.id}')`:`buyHealItem('${it.id}')`;return `<div class="shop-card rar-${it.rarity||'common'}"><img src="${thumb}" alt=""><b>${it.name}</b><small class="rar-label">${rarLabel(it.rarity)}</small><div class="price-tag">${entry.price.toLocaleString()} BP</div><button type="button" class="btn gold full" onclick="${btn}">شراء بـ BP</button></div>`}).join(''):'<p style="color:var(--muted);font-size:11px">تم امتلاك كل عناصر متجر BP.</p>';
     }else if(shopTab==='silver'){
-      const items=[];(st.sgWardrobe||[]).filter(x=>x.source==='silver'&&!x.owned).forEach(it=>items.push({type:'wardrobe',it,price:it.price}));
+      const items=[];(st.sgWardrobe||[]).filter(item=>item.source==='silver'&&!item.owned).forEach(it=>items.push({type:'wardrobe',it,price:it.price}));
       (st.sgGear||[]).filter(g=>g.source==='silver'&&!g.owned).forEach(g=>items.push({type:'gear',it:g,price:g.price}));items.sort((a,b)=>a.price-b.price);
-      let grid=items.length?items.map(x=>{const it=x.it;const thumb=getThumb(x.type==='wardrobe'?it:{...it,kind:'gear',id:it.id});const btn=x.type==='wardrobe'?`buyWardrobeSilver('${it.id}')`:`buyGearSilver('${it.id}')`;return `<div class="shop-card rar-${it.rarity||'common'}"><img src="${thumb}" alt=""><b>${it.name}</b><small class="rar-label">${rarLabel(it.rarity)}</small><div class="price-tag">${x.price.toLocaleString()} Silver</div><button type="button" class="btn gold full" onclick="${btn}">شراء بـ Silver</button></div>`}).join(''):'<p style="color:var(--muted);font-size:11px">تم امتلاك كل عناصر متجر Silver.</p>';
+      let grid=items.length?items.map(entry=>{const it=entry.it;const thumb=getThumb(entry.type==='wardrobe'?it:{...it,kind:'gear',id:it.id});const btn=entry.type==='wardrobe'?`buyWardrobeSilver('${it.id}')`:`buyGearSilver('${it.id}')`;return `<div class="shop-card rar-${it.rarity||'common'}"><img src="${thumb}" alt=""><b>${it.name}</b><small class="rar-label">${rarLabel(it.rarity)}</small><div class="price-tag">${entry.price.toLocaleString()} Silver</div><button type="button" class="btn gold full" onclick="${btn}">شراء بـ Silver</button></div>`}).join(''):'<p style="color:var(--muted);font-size:11px">تم امتلاك كل عناصر متجر Silver.</p>';
       grid+=`<div class="shop-card rar-rare"><img src="${drawCurrencyThumb('bp',1)}" alt=""><b>قسيمة صندوق عادي</b><small class="rar-label">نادر</small><div class="price-tag">1,200 Silver</div><button type="button" class="btn gold full" onclick="buyTicket('normal')">شراء</button></div><div class="shop-card rar-epic"><img src="${drawCurrencyThumb('uc',1)}" alt=""><b>قسيمة صندوق مميز</b><small class="rar-label">ملحمي</small><div class="price-tag">2,000 Silver</div><button type="button" class="btn gold full" onclick="buyTicket('premium')">شراء</button></div>`;html=grid;
     }else{
       html=`<div class="shop-grid">${UC_OFFERS.map(o=>{const bought=st.claimedOffers.includes(o.id);return `<div class="shop-card rar-${o.rarity}"><img src="${drawCurrencyThumb('uc',o.priceUC)}" alt=""><b>${o.title}</b><small class="rar-label">عرض خاص</small><small>${o.desc}</small><div class="price-tag">${o.priceUC} UC</div><button type="button" class="btn ${bought?'':'gold'} full" ${bought?'disabled':''} onclick="buyUcOffer('${o.id}')">${bought?'تم الشراء ✓':'فتح العرض'}</button></div>`}).join('')}</div>`;
@@ -1953,7 +1952,7 @@ window.switchInvKind=function(k){SoundFX.click();invTab=k;window.openPanel('inve
 window.switchShopTab=function(k){SoundFX.click();shopTab=k;window.openPanel('shop')};
 window.equipWardrobe=function(kind,id){const it=getWardrobeItem(id);if(!it||!it.owned)return;SoundFX.equip();st.sgEquipped[kind]=id;window.render();persistAll(true);window.openPanel('inventory');window.note('تم تجهيز: '+it.name)};
 window.unequipWardrobe=function(kind){
-  const defItem=(st.sgWardrobe||[]).find(x=>x.kind===kind&&x.source==='free');
+  const defItem=(st.sgWardrobe||[]).find(item=>item.kind===kind&&item.source==='free');
   if(!defItem)return;
   SoundFX.click();
   st.sgEquipped[kind]=defItem.id;
@@ -1968,10 +1967,10 @@ window.buyWardrobeSilver=function(id){const it=getWardrobeItem(id);if(!it||it.ow
 window.buyAttachmentItem=function(id){const a=getAttachmentDef(id);if(!a||a.owned)return;if((st.bp||0)<a.price)return window.note('رصيد BP غير كافٍ');SoundFX.equip();st.bp-=a.price;a.owned=true;st.sgEquippedAttachments[a.slot]=a.id;window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء الإضافة')};
 window.buyGearItem=function(id){const g=getGearDef(id);if(!g||g.owned)return;if((st.bp||0)<g.price)return window.note('رصيد BP غير كافٍ');SoundFX.equip();st.bp-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء المعدة')};
 window.buyGearSilver=function(id){const g=getGearDef(id);if(!g||g.owned||g.source!=='silver')return;if((st.silver||0)<g.price)return window.note('رصيد Silver غير كافٍ');SoundFX.equip();st.silver-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء المعدة')};
-window.buyHealItem=function(id){const h=HEALS.find(x=>x.id===id);if(!h)return;if((st.bp||0)<h.price)return window.note('رصيد BP غير كافٍ');SoundFX.equip();st.bp-=h.price;st.sgHeals[id]=(st.sgHeals[id]||0)+1;window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء '+h.name)};
+window.buyHealItem=function(id){const h=HEALS.find(item=>item.id===id);if(!h)return;if((st.bp||0)<h.price)return window.note('رصيد BP غير كافٍ');SoundFX.equip();st.bp-=h.price;st.sgHeals[id]=(st.sgHeals[id]||0)+1;window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء '+h.name)};
 window.buyTicket=function(type){if(type==='normal'){if((st.silver||0)<1200)return window.note('تحتاج 1200 Silver');st.silver-=1200;st.normal=(st.normal||0)+1}else{if((st.silver||0)<2000)return window.note('تحتاج 2000 Silver');st.silver-=2000;st.premium=(st.premium||0)+1}SoundFX.equip();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء القسيمة')};
-window.buyUcOffer=function(offerId){const o=UC_OFFERS.find(x=>x.id===offerId);if(!o||st.claimedOffers.includes(offerId))return;if((st.uc||0)<o.priceUC)return window.note('تحتاج '+o.priceUC+' UC');SoundFX.win();st.uc-=o.priceUC;st.claimedOffers.push(offerId);if(o.grants.bp)st.bp=(st.bp||0)+o.grants.bp;if(o.grants.uc)st.uc=(st.uc||0)+o.grants.uc;if(o.grants.outfits){const it=st.sgWardrobe.find(x=>x.kind==='outfits'&&x.name===o.grants.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}if(o.grants.head){const it=st.sgWardrobe.find(x=>x.kind==='head'&&x.name===o.grants.head);if(it){it.owned=true;st.sgEquipped.head=it.id}}if(o.grants.weaponSkins){const w=st.sgWeapons.find(x=>x.name===o.grants.weaponSkins);if(w){w.owned=true;st.sgEquippedWeapon=w.id}}window.render();persistAll(true);window.openPanel('shop');window.note('تم تفعيل: '+o.title)};
-window.claimSeasonTier=function(idx){const t=SEASON_TIERS[idx];if(!t)return;if((st.points||0)<t.pts||st.claimedSeasonTiers.includes(idx))return;SoundFX.win();st.claimedSeasonTiers.push(idx);if(t.reward.bp)st.bp=(st.bp||0)+t.reward.bp;if(t.reward.silver)st.silver=(st.silver||0)+t.reward.silver;if(t.reward.uc)st.uc=(st.uc||0)+t.reward.uc;if(t.reward.outfits){const it=st.sgWardrobe.find(x=>x.kind==='outfits'&&x.name===t.reward.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}window.render();persistAll(true);window.openPanel('season');window.note('تم استلام مكافأة '+t.name)};
+window.buyUcOffer=function(offerId){const o=UC_OFFERS.find(item=>item.id===offerId);if(!o||st.claimedOffers.includes(offerId))return;if((st.uc||0)<o.priceUC)return window.note('تحتاج '+o.priceUC+' UC');SoundFX.win();st.uc-=o.priceUC;st.claimedOffers.push(offerId);if(o.grants.bp)st.bp=(st.bp||0)+o.grants.bp;if(o.grants.uc)st.uc=(st.uc||0)+o.grants.uc;if(o.grants.outfits){const it=st.sgWardrobe.find(item=>item.kind==='outfits'&&item.name===o.grants.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}if(o.grants.head){const it=st.sgWardrobe.find(item=>item.kind==='head'&&item.name===o.grants.head);if(it){it.owned=true;st.sgEquipped.head=it.id}}if(o.grants.weaponSkins){const w=st.sgWeapons.find(item=>item.name===o.grants.weaponSkins);if(w){w.owned=true;st.sgEquippedWeapon=w.id}}window.render();persistAll(true);window.openPanel('shop');window.note('تم تفعيل: '+o.title)};
+window.claimSeasonTier=function(idx){const t=SEASON_TIERS[idx];if(!t)return;if((st.points||0)<t.pts||st.claimedSeasonTiers.includes(idx))return;SoundFX.win();st.claimedSeasonTiers.push(idx);if(t.reward.bp)st.bp=(st.bp||0)+t.reward.bp;if(t.reward.silver)st.silver=(st.silver||0)+t.reward.silver;if(t.reward.uc)st.uc=(st.uc||0)+t.reward.uc;if(t.reward.outfits){const it=st.sgWardrobe.find(item=>item.kind==='outfits'&&item.name===t.reward.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}window.render();persistAll(true);window.openPanel('season');window.note('تم استلام مكافأة '+t.name)};
 window.claimStudyTask=function(){if((st.kills||0)<5)return window.note('أنجز 5 صفحات أولاً');SoundFX.win();st.bp=(st.bp||0)+150;st.silver=(st.silver||0)+50;window.render();persistAll(true);window.note('تم استلام مكافأة المهام')};
 window.saveProfileDetails=function(){
   const val=($('editPlayerNameInput')?.value||'').trim();
@@ -2003,19 +2002,35 @@ window.addEventListener('DOMContentLoaded',()=>{
 (function(){
   'use strict';
   const DEV=window.SG_DEV_ACCOUNT||{username:"dev_master",email:"dev.master@studygaming.local",password:"DevMaster#2026!",playerName:"المطوّر الأعلى",role:"admin",banned:false,bp:10000000,silver:10000000,uc:10000000,normal:10000000,premium:10000000};
-  let auth=null,db=null,cloudReady=false,currentUid=null,currentAccountDoc=null,saveTimer=null;
+  let auth=null,db=null,cloudReady=false,currentUid=null,currentAccountDoc=null,saveTimer=null,authBusy=false;
+
   function isConfigValid(cfg){return cfg&&cfg.apiKey&&!String(cfg.apiKey).startsWith("PUT_YOUR_")&&cfg.projectId&&!String(cfg.projectId).startsWith("PUT_YOUR_")}
   function usernameToEmail(u){const c=String(u||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"_");return (c||"player")+"@players.studygaming.local"}
+  function updateCloudBadge(text,ok){const el=document.getElementById("cloudStatusBadge");if(!el)return;el.textContent=text;el.style.color=ok?"#4ade80":"#fbbf24"}
+  function setAuthMessage(msg,isErr){const el=document.getElementById("authStatusMsg");if(!el)return;el.textContent=msg||"";el.style.color=isErr?"#f87171":"#61d9e8"}
+  function hideLoginOverlay(){const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.remove("show")}
+  function showLoginOverlay(){const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.add("show")}
+
+  function withTimeout(promise,ms=4500){
+    return Promise.race([
+      promise,
+      new Promise((_,reject)=>setTimeout(()=>reject(new Error("انتهت مهلة الاتصال بالسحابة")),ms))
+    ]);
+  }
+
   function initCloud(){
     const cfg=window.SG_FIREBASE_CONFIG;
     if(!window.firebase||!isConfigValid(cfg)){cloudReady=false;updateCloudBadge("وضع غير متصل",false);return}
     try{
       if(!firebase.apps.length)firebase.initializeApp(cfg);
       auth=firebase.auth();db=firebase.firestore();cloudReady=true;updateCloudBadge("متصل بالسحابة • Firebase",true);
-      auth.onAuthStateChanged(async user=>{if(!user){currentUid=null;currentAccountDoc=null;return}currentUid=user.uid;await loadUserAccount(user.uid,user.email)});
+      auth.onAuthStateChanged(user=>{
+        if(!user){currentUid=null;currentAccountDoc=null;return}
+        currentUid=user.uid;
+      });
     }catch(err){cloudReady=false;updateCloudBadge("خطأ بالسحابة: "+err.message,false)}
   }
-  function updateCloudBadge(text,ok){const el=document.getElementById("cloudStatusBadge");if(!el)return;el.textContent=text;el.style.color=ok?"#4ade80":"#fbbf24"}
+
   function buildNewPlayerPayload(uid,username,playerName,email,extra={}){
     return {
       uid,username,playerName:playerName||username,email,
@@ -2033,6 +2048,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
     };
   }
+
   function buildDevPayload(uid,email){
     return {
       uid,username:DEV.username,playerName:DEV.playerName,email,
@@ -2049,8 +2065,9 @@ window.addEventListener('DOMContentLoaded',()=>{
       createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
     };
   }
+
   function applyAccountToGame(data){
-    if(!window.st)return;
+    if(!window.st||!data)return;
     window.st.playerName=data.playerName||data.username||"لاعب";
     if(data.collegeDivision)window.st.collegeDivision=data.collegeDivision;
     if(data.collegeName)window.st.collegeName=data.collegeName;
@@ -2073,19 +2090,35 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(typeof window.render==="function")window.render();
     if(window.charEngine&&typeof window.charEngine.rebuild==="function")window.charEngine.rebuild();
   }
+
   function toggleAdminButton(isAdmin){const btn=document.getElementById("adminPanelBtn");if(btn)btn.style.display=isAdmin?"inline-flex":"none"}
-  async function loadUserAccount(uid,email){
-    if(!db)return;const ref=db.collection("accounts").doc(uid);const snap=await ref.get();
-    if(!snap.exists){const isDev=(email===(DEV.email||usernameToEmail(DEV.username)));const payload=isDev?buildDevPayload(uid,email):buildNewPlayerPayload(uid,email.split("@")[0],email.split("@")[0],email);await ref.set(payload);const fresh=await ref.get();handleLoadedDoc(fresh.data());return}
-    handleLoadedDoc(snap.data());
+
+  async function loadUserAccountFast(uid,email,fallbackData){
+    if(fallbackData)applyAccountToGame(fallbackData);
+    if(!db)return;
+    const ref=db.collection("accounts").doc(uid);
+    try{
+      const snap=await withTimeout(ref.get(),3500);
+      if(!snap.exists){
+        const isDev=(email===(DEV.email||usernameToEmail(DEV.username)));
+        const payload=isDev?buildDevPayload(uid,email):buildNewPlayerPayload(uid,email.split("@")[0],email.split("@")[0],email);
+        await ref.set(payload,{merge:true});
+        applyAccountToGame(payload);
+        return;
+      }
+      const data=snap.data();
+      if(data.banned===true){
+        setAuthMessage("هذا الحساب محظور من قِبل الإدارة ولا يمكنه الدخول.",true);
+        if(auth)await auth.signOut();
+        showLoginOverlay();
+        return;
+      }
+      applyAccountToGame(data);
+    }catch(_err){}
   }
-  async function handleLoadedDoc(data){
-    if(!data)return;
-    if(data.banned===true){setAuthMessage("هذا الحساب محظور من قِبل الإدارة ولا يمكنه الدخول.",true);if(auth)await auth.signOut();return}
-    applyAccountToGame(data);const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.remove("show");
-  }
-  function setAuthMessage(msg,isErr){const el=document.getElementById("authStatusMsg");if(!el)return;el.textContent=msg||"";el.style.color=isErr?"#f87171":"#61d9e8"}
+
   async function cloudRegister(){
+    if(authBusy)return;
     if(!cloudReady){setAuthMessage("السحابة غير مهيأة بعد",true);return}
     const uEl=document.getElementById("authUsername"),pEl=document.getElementById("authPassword"),nEl=document.getElementById("authPlayerName");
     const username=(uEl?.value||"").trim().toLowerCase(),password=pEl?.value||"",playerName=(nEl?.value||"").trim();
@@ -2095,43 +2128,99 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(username.length<3||!/^[a-z0-9._-]+$/.test(username))return setAuthMessage("اسم المستخدم 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات.",true);
     if(username===DEV.username.toLowerCase())return setAuthMessage("هذا اسم المستخدم محجوز لحساب المطوّر.",true);
     if(password.length<6)return setAuthMessage("كلمة المرور 6 أحرف على الأقل.",true);
-    const email=usernameToEmail(username);setAuthMessage("جاري إنشاء الحساب...",false);
+    const email=usernameToEmail(username);
+    authBusy=true;
+    setAuthMessage("جاري إنشاء الحساب...",false);
     try{
-      const cred=await auth.createUserWithEmailAndPassword(email,password);const uid=cred.user.uid;
+      const cred=await withTimeout(auth.createUserWithEmailAndPassword(email,password),6000);
+      const uid=cred.user.uid;
+      currentUid=uid;
       const payload=buildNewPlayerPayload(uid,username,playerName||username,email,{collegeDivision,collegeName,academicYear});
-      await db.collection("accounts").doc(uid).set(payload);
-      applyAccountToGame(payload);setAuthMessage("تم إنشاء الحساب وتسجيل الدخول بنجاح!",false);
-      const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.remove("show");
-    }catch(err){setAuthMessage("تعذر إنشاء الحساب: "+err.message,true)}
+      applyAccountToGame(payload);
+      hideLoginOverlay();
+      setAuthMessage("",false);
+      db.collection("accounts").doc(uid).set(payload).catch(()=>{});
+    }catch(err){
+      setAuthMessage("تعذر إنشاء الحساب: "+err.message,true);
+    }finally{
+      authBusy=false;
+    }
   }
+
   async function cloudLogin(){
+    if(authBusy)return;
     if(!cloudReady){setAuthMessage("السحابة غير مهيأة بعد",true);return}
     const uEl=document.getElementById("authUsername"),pEl=document.getElementById("authPassword");
     const username=(uEl?.value||"").trim().toLowerCase(),password=pEl?.value||"";
     if(!username||!password)return setAuthMessage("أدخل اسم المستخدم وكلمة المرور.",true);
     const isDevLogin=(username===DEV.username.toLowerCase());
     const email=isDevLogin?(DEV.email||usernameToEmail(DEV.username)):usernameToEmail(username);
-    setAuthMessage("جاري التحقق من الحساب...",false);
+    authBusy=true;
+    setAuthMessage("جاري الدخول...",false);
     try{
-      let cred;try{cred=await auth.signInWithEmailAndPassword(email,password)}
-      catch(signErr){if(isDevLogin&&password===DEV.password){cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("accounts").doc(cred.user.uid).set(buildDevPayload(cred.user.uid,email))}else throw signErr}
-      await loadUserAccount(cred.user.uid,email);
-    }catch(err){setAuthMessage("فشل تسجيل الدخول: "+err.message,true)}
+      let cred;
+      try{
+        cred=await withTimeout(auth.signInWithEmailAndPassword(email,password),6000);
+      }catch(signErr){
+        if(isDevLogin&&password===DEV.password){
+          cred=await withTimeout(auth.createUserWithEmailAndPassword(email,password),6000);
+          await db.collection("accounts").doc(cred.user.uid).set(buildDevPayload(cred.user.uid,email));
+        }else throw signErr;
+      }
+      currentUid=cred.user.uid;
+      hideLoginOverlay();
+      setAuthMessage("",false);
+      await loadUserAccountFast(cred.user.uid,email,{username,playerName:username,email});
+    }catch(err){
+      showLoginOverlay();
+      setAuthMessage("فشل تسجيل الدخول: "+err.message,true);
+    }finally{
+      authBusy=false;
+    }
   }
-  async function cloudLogout(){if(auth&&cloudReady)await auth.signOut();toggleAdminButton(false);const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.add("show");setAuthMessage("تم تسجيل الخروج.",false)}
+
+  async function cloudLogout(){
+    if(auth&&cloudReady)try{await auth.signOut()}catch(_e){}
+    currentUid=null;currentAccountDoc=null;
+    toggleAdminButton(false);
+    showLoginOverlay();
+    setAuthMessage("تم تسجيل الخروج.",false);
+  }
+
   function syncAccountToCloud(){
-    if(!cloudReady||!db||!currentUid||!window.st)return;if(currentAccountDoc&&currentAccountDoc.banned===true)return;
+    if(!cloudReady||!db||!currentUid||!window.st)return;
+    if(currentAccountDoc&&currentAccountDoc.banned===true)return;
     clearTimeout(saveTimer);
-    saveTimer=setTimeout(async()=>{try{await db.collection("accounts").doc(currentUid).set({playerName:window.st.playerName||"",collegeDivision:window.st.collegeDivision||"general",collegeName:window.st.collegeName||"الصيدلة",academicYear:window.st.academicYear||"الفرقة الأولى",friends:window.st.friends||[],friendRequests:window.st.friendRequests||[],bp:Number(window.st.bp||0),silver:Number(window.st.silver||0),uc:Number(window.st.uc||0),normal:Number(window.st.normal||0),premium:Number(window.st.premium||0),points:Number(window.st.points||0),kills:Number(window.st.kills||0),rounds:Number(window.st.rounds||0),accountLevel:Number(window.st.accountLevel||1),accountXp:Number(window.st.accountXp||0),accountXpTotal:Number(window.st.accountXpTotal||0),map:Number(window.st.map||0),sgAppearance:window.st.sgAppearance||null,sgEquipped:window.st.sgEquipped||null,sgEquippedWeapon:window.st.sgEquippedWeapon||"",sgEquippedAttachments:window.st.sgEquippedAttachments||null,sgEquippedGear:window.st.sgEquippedGear||null,sgHeals:window.st.sgHeals||null,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}},350);
+    saveTimer=setTimeout(async()=>{
+      try{
+        await db.collection("accounts").doc(currentUid).set({
+          playerName:window.st.playerName||"",
+          collegeDivision:window.st.collegeDivision||"general",
+          collegeName:window.st.collegeName||"الصيدلة",
+          academicYear:window.st.academicYear||"الفرقة الأولى",
+          friends:window.st.friends||[],friendRequests:window.st.friendRequests||[],
+          bp:Number(window.st.bp||0),silver:Number(window.st.silver||0),uc:Number(window.st.uc||0),
+          normal:Number(window.st.normal||0),premium:Number(window.st.premium||0),
+          points:Number(window.st.points||0),kills:Number(window.st.kills||0),rounds:Number(window.st.rounds||0),
+          accountLevel:Number(window.st.accountLevel||1),accountXp:Number(window.st.accountXp||0),accountXpTotal:Number(window.st.accountXpTotal||0),
+          map:Number(window.st.map||0),sgAppearance:window.st.sgAppearance||null,sgEquipped:window.st.sgEquipped||null,
+          sgEquippedWeapon:window.st.sgEquippedWeapon||"",sgEquippedAttachments:window.st.sgEquippedAttachments||null,
+          sgEquippedGear:window.st.sgEquippedGear||null,sgHeals:window.st.sgHeals||null,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+        },{merge:true});
+      }catch(_e){}
+    },350);
   }
+
   async function searchCloudUser(queryStr){
     if(!cloudReady||!db)return null;
     try{
-      const snap=await db.collection("accounts").where("username","==",queryStr).limit(1).get();
+      const snap=await withTimeout(db.collection("accounts").where("username","==",queryStr).limit(1).get(),3500);
       if(!snap.empty){const d=snap.docs[0].data();return{uid:d.uid||snap.docs[0].id,username:d.username,playerName:d.playerName||d.username,collegeDivision:d.collegeDivision||"general",collegeName:d.collegeName||"الصيدلة",academicYear:d.academicYear||"الفرقة الأولى",outfitId:d.sgEquipped?.outfits||"o2"}}
-    }catch(e){}
+    }catch(_e){}
     return null;
   }
+
   async function openAdminDashboard(){
     if(!cloudReady||!db||currentAccountDoc?.role!=="admin"){if(typeof window.note==="function")window.note("هذه اللوحة متاحة لحساب المطوّر فقط");return}
     const modal=document.getElementById("modal"),title=document.getElementById("modalTitle"),body=document.getElementById("modalBody");
@@ -2142,6 +2231,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       body.innerHTML=`<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><b>إجمالي الحسابات:</b> <span style="color:var(--gold);font-size:16px">${rows.length}</span></div><button type="button" class="btn" onclick="window.sgCloud.openAdminDashboard()">↻ تحديث</button></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;background:#0d1b2a"><thead><tr style="background:#16293d;color:var(--gold);text-align:right"><th style="padding:8px;border:1px solid #ffffff22">المستخدم</th><th style="padding:8px;border:1px solid #ffffff22">الكلية</th><th style="padding:8px;border:1px solid #ffffff22">BP</th><th style="padding:8px;border:1px solid #ffffff22">Silver</th><th style="padding:8px;border:1px solid #ffffff22">UC</th><th style="padding:8px;border:1px solid #ffffff22">الحالة</th><th style="padding:8px;border:1px solid #ffffff22">إجراءات</th></tr></thead><tbody>${rows.map(r=>{const isBanned=r.banned===true,isSelf=r.id===currentUid;return `<tr><td style="padding:7px;border:1px solid #ffffff18"><b>${escapeHtml(r.username||r.playerName||r.id)}</b><br><small style="color:var(--muted)">${escapeHtml(r.playerName||"")}</small></td><td style="padding:7px;border:1px solid #ffffff18">${escapeHtml(r.collegeName||"الصيدلة")}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.bp||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.silver||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.uc||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18;color:${isBanned?"#f87171":"#4ade80"}">${isBanned?"محظور":"نشط"}</td><td style="padding:7px;border:1px solid #ffffff18;display:flex;gap:4px;flex-wrap:wrap"><button type="button" class="btn gold" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.grantRichBalance('${r.id}')">+10M</button>${isSelf?"<small style='color:var(--muted)'>حسابك</small>":`<button type="button" class="btn" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.setBanStatus('${r.id}', ${!isBanned})">${isBanned?"فك الحظر":"حظر"}</button><button type="button" class="btn red" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.deleteAccountDoc('${r.id}')">حذف</button>`}</td></tr>`}).join("")}</tbody></table></div>`;
     }catch(err){body.innerHTML=`<div class="card" style="color:#f87171">تعذر قراءة الحسابات: ${escapeHtml(err.message)}</div>`}
   }
+
   async function grantRichBalance(targetUid){
     if(!db||currentAccountDoc?.role!=="admin")return;
     await db.collection("accounts").doc(targetUid).update({bp:10000000,silver:10000000,uc:10000000,normal:1000000,premium:1000000,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
@@ -2156,4 +2246,4 @@ window.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 </body>
-    </html>
+  </html>
