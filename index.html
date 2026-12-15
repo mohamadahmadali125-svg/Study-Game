@@ -316,7 +316,7 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
   </div>
 
   <div class="top-right-quick">
-   <button type="button" class="lecture-main-fab" title="أداة شرح المحاضرات المجانية" onclick="openLectureStudio()"><span>📖</span><span>شرح المحاضرة</span></button>
+   <button type="button" class="lecture-main-fab" title="أداة شرح المحاضرات بالذكاء الاصطناعي" onclick="openLectureStudio()"><span>📖</span><span>شرح المحاضرة</span></button>
    <button type="button" class="quick-icon-btn" title="المتجر" onclick="openPanel('shop')">🛒</button>
    <button type="button" class="quick-icon-btn" title="الصناديق" onclick="openPanel('crates')">🎁</button>
    <button type="button" class="quick-icon-btn" title="الأسلحة والبدلات المطورة" onclick="openPanel('upgrades')">🛠️</button>
@@ -1419,6 +1419,8 @@ function createFreshPlayerState(overrides={}){
     collegeFriends:[],generalFriends:[],
     incomingFriendRequests:[],outgoingFriendRequests:[],
     companionFriend:null,
+    aiProvider:'gemini',
+    aiApiKey:'',
     ...overrides
   };
 }
@@ -1457,6 +1459,7 @@ window.st=st;
     return {...base,owned:base.owned||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))};
   });
   if(!st.sgWeapons.some(w=>w.id===st.sgEquippedWeapon)){
+    st.sgWeapons.find(w=>w.owned)||st.sgWeapons[0];
     st.sgEquippedWeapon=(st.sgWeapons.find(w=>w.owned)||st.sgWeapons[0]).id;
   }
 
@@ -1877,16 +1880,16 @@ function bindDrag(el,mode='char'){
   window.addEventListener('pointerup',()=>{charDragging=false;crateDragging=false});
 }
 
-/* ============ أداة شرح المحاضرات المجانية الموفرة للإنترنت ============ */
+/* ============ أداة شرح المحاضرات بالذكاء الاصطناعي الحقيقي (Gemini / ChatGPT / DeepSeek + PDF نصي ومصور) ============ */
 let lecSelectedSubjIdx=0;
 let lecSelectedNum=1;
-let lecRawPages=[];
+let lecPreparedPages=[]; // [{text:'', imageBase64:'', mimeType:'image/jpeg'}]
 let lecCurrentPageIdx=0;
 let lecGenerating=false;
 
 function lecStorageKey(subjName,lecNum){
   const u=(window.sgCloud&&window.sgCloud.getCurrentUsername&&window.sgCloud.getCurrentUsername())||'guest';
-  return `sg_lec_${u}_${st.educationStage}_${st.collegeName}_${st.academicYear}_${subjName}_L${lecNum}`;
+  return `sg_lec_v2_${u}_${st.educationStage}_${st.collegeName}_${st.academicYear}_${subjName}_L${lecNum}`;
 }
 function loadSavedLectureData(subjName,lecNum){
   try{
@@ -1950,7 +1953,7 @@ window.openLectureStudio=function(subjIdx=null,lecNum=null){
   else if(lecSelectedSubjIdx>=maps.length)lecSelectedSubjIdx=st.map||0;
   if(lecNum!==null)lecSelectedNum=lecNum;
   $('modal').classList.add('open');
-  $('modalTitle').textContent='📖 أداة شرح المحاضرات المجانية';
+  $('modalTitle').textContent='📖 أداة شرح المحاضرات بالذكاء الاصطناعي';
   renderLectureStudio();
 };
 
@@ -1962,10 +1965,8 @@ function renderLectureStudio(){
   const saved=loadSavedLectureData(subjName,lecSelectedNum);
 
   const stageLabel=STAGE_LABELS[st.educationStage]||'جامعي';
-  const ageAudience=st.educationStage==='primary'?'المرحلة الابتدائية (أسلوب مبسط وواضح يناسب سنهم)':
-    (st.educationStage==='preparatory'?'المرحلة الإعدادية (أسئلة امتحانات الشهادة والصفوف الإعدادية)':
-    (st.educationStage==='secondary'?'المرحلة الثانوية (أسئلة النظام الحديث والفهم والتطبيق)':
-    `المرحلة الجامعية (${st.collegeName} - ${st.academicYear})`));
+  const curProvider=st.aiProvider||'gemini';
+  const curKey=st.aiApiKey||'';
 
   let explanationHtml='';
   if(saved && Array.isArray(saved.explainedPages) && saved.explainedPages.length){
@@ -1983,20 +1984,16 @@ function renderLectureStudio(){
         </div>
         <div id="lecContentArea" class="lec-page-box">
           <div class="lec-sec">
-            <div class="lec-sec-title">1️⃣ الترجمة الحرفية للنص:</div>
-            <div style="white-space:pre-line;color:#e2e8f0">${escapeHtml(pg.literalTranslation||'')}</div>
+            <div class="lec-sec-title">1️⃣ الترجمة العربية للصفحة:</div>
+            <div style="white-space:pre-line;color:#e2e8f0">${escapeHtml(pg.translation||'')}</div>
           </div>
           <div class="lec-sec">
-            <div class="lec-sec-title">2️⃣ الشرح المبسط والمنظم:</div>
+            <div class="lec-sec-title">2️⃣ الشرح الكامل والواضح:</div>
             <div style="white-space:pre-line;color:#f8fafc">${escapeHtml(pg.explanation||'')}</div>
           </div>
           <div class="lec-sec">
-            <div class="lec-sec-title">3️⃣ أسئلة تطبيقية على الصفحة (مع الحل):</div>
-            <div style="white-space:pre-line;color:#bae6fd">${escapeHtml(pg.practiceQuestions||'')}</div>
-          </div>
-          <div class="lec-sec">
-            <div class="lec-sec-title">4️⃣ أهم أنواع الأسئلة المتوقعة والمشهورة في الامتحانات السابقة (${escapeHtml(ageAudience)}):</div>
-            <div style="white-space:pre-line;color:#fde68a">${escapeHtml(pg.examPatterns||'')}</div>
+            <div class="lec-sec-title">3️⃣ الأسئلة وإجاباتها المباشرة:</div>
+            <div style="white-space:pre-line;color:#fde68a">${escapeHtml(pg.questionsAndAnswers||'')}</div>
           </div>
         </div>
       </div>`;
@@ -2004,6 +2001,22 @@ function renderLectureStudio(){
 
   body.innerHTML=`
     ${renderLectureTimerStrip()}
+
+    <div class="card">
+      <h3>⚙️ إعداد محرك الذكاء الاصطناعي (Gemini / ChatGPT / DeepSeek)</h3>
+      <div style="display:grid;grid-template-columns:180px 1fr auto;gap:8px;align-items:center">
+        <select id="aiProviderSelect" onchange="saveAiConfig()">
+          <option value="gemini" ${curProvider==='gemini'?'selected':''}>Gemini</option>
+          <option value="openai" ${curProvider==='openai'?'selected':''}>ChatGPT (OpenAI)</option>
+          <option value="deepseek" ${curProvider==='deepseek'?'selected':''}>DeepSeek</option>
+        </select>
+        <input id="aiApiKeyInput" type="password" value="${escapeHtml(curKey)}" placeholder="أدخل مفتاح API الخاص بالنموذج المختار..." oninput="saveAiConfig()">
+        <button type="button" class="btn cyan" onclick="saveAiConfig();window.note('تم حفظ إعدادات الذكاء الاصطناعي')">حفظ المفتاح</button>
+      </div>
+      <small style="color:var(--muted);display:block;margin-top:4px">
+        يتم تحويل صفحات ملف الـ PDF إلى صور + استخراج النص إن وُجد ليعمل مع ملفات الـ PDF المصورة والنصية معاً.
+      </small>
+    </div>
 
     <div class="card">
       <h3>1️⃣ اختر المادة الدراسية (${escapeHtml(stageLabel)} • ${escapeHtml(st.academicYear)})</h3>
@@ -2020,22 +2033,19 @@ function renderLectureStudio(){
           const hasIt=Boolean(loadSavedLectureData(subjName,num));
           return `<button type="button" class="lec-num-btn ${num===lecSelectedNum?'active':''} ${hasIt?'has-saved':''}" onclick="selectLectureNumber(${num})">
             <b style="font-size:12px">محاضرة ${num}</b>
-            <small style="font-size:9px;color:${hasIt?'#4ade80':'#94a3b8'}">${hasIt?'✓ محفوظة مجاناً':'غير مرفوعة'}</small>
+            <small style="font-size:9px;color:${hasIt?'#4ade80':'#94a3b8'}">${hasIt?'✓ محفوظة':'غير مرفوعة'}</small>
           </button>`;
         }).join('')}
       </div>
     </div>
 
     <div class="card">
-      <h3>3️⃣ رفع محاضرة (${lecSelectedNum}) وتوليد الشرح المجاني الموحد</h3>
-      <p style="font-size:11px;color:var(--muted);margin:0 0 8px">
-        ارفع ملف المحاضرة (<b>PDF</b> أو <b>صور صفحات</b> أو <b>ملف نصي TXT</b>) أو الصق نص المحاضرة، وسيتم استخراج النص محلياً لتوفير الإنترنت وشرح كل صفحة بالترتيب الموحد مع ملخص وخريطة ذهنية في النهاية.
-      </p>
+      <h3>3️⃣ رفع محاضرة (${lecSelectedNum}) وتوليد الترجمة + الشرح + الأسئلة وإجاباتها</h3>
       <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:6px">
         <input type="file" id="lecFileInput" accept=".pdf,.txt,image/*" multiple onchange="handleLectureFilesUpload(this.files)">
-        <button type="button" class="btn gold" id="lecExplainStartBtn" ${lecGenerating?'disabled':''} onclick="runFreeLectureExplainer()">${lecGenerating?'⏳ جاري الشرح...':'✨ شرح المحاضرة الآن'}</button>
+        <button type="button" class="btn gold" id="lecExplainStartBtn" ${lecGenerating?'disabled':''} onclick="runRealLectureExplainer()">${lecGenerating?'⏳ جاري الشرح...':'✨ شرح المحاضرة الآن'}</button>
       </div>
-      <textarea id="lecManualText" rows="3" placeholder="أو الصق نص المحاضرة هنا مباشرة (افصل بين كل صفحة بسطر ===) — مستخرج حالياً: ${lecRawPages.length} صفحة">${escapeHtml(lecRawPages.join('\n===\n'))}</textarea>
+      <textarea id="lecManualText" rows="3" placeholder="أو الصق نص المحاضرة هنا مباشرة (افصل بين كل صفحة بسطر ===) — جاهز حالياً: ${lecPreparedPages.length} صفحة">${escapeHtml(lecPreparedPages.map(p=>p.text||'').join('\n===\n'))}</textarea>
       <div id="lecProgressMsg" style="font-size:11px;color:var(--cyan);margin-top:4px;font-weight:bold"></div>
     </div>
 
@@ -2043,12 +2053,21 @@ function renderLectureStudio(){
   `;
 }
 
+window.saveAiConfig=function(){
+  if(!window.st)return;
+  const provEl=$('aiProviderSelect');
+  const keyEl=$('aiApiKeyInput');
+  if(provEl)st.aiProvider=provEl.value||'gemini';
+  if(keyEl)st.aiApiKey=keyEl.value.trim();
+  persistAll(true);
+};
+
 window.selectLectureSubject=function(idx){
   SoundFX.click();
   lecSelectedSubjIdx=idx;
   st.map=idx;
   lecSelectedNum=1;
-  lecRawPages=[];
+  lecPreparedPages=[];
   lecCurrentPageIdx=0;
   window.render();
   renderLectureStudio();
@@ -2057,7 +2076,7 @@ window.selectLectureSubject=function(idx){
 window.selectLectureNumber=function(num){
   SoundFX.click();
   lecSelectedNum=num;
-  lecRawPages=[];
+  lecPreparedPages=[];
   lecCurrentPageIdx=0;
   renderLectureStudio();
 };
@@ -2081,13 +2100,13 @@ window.lecShowSummaryView=function(){
   const pts=Array.isArray(saved.summaryPoints)?saved.summaryPoints:[];
   area.innerHTML=`
     <div class="lec-sec">
-      <div class="lec-sec-title">📌 الملخص المركز للمحاضرة (${lecSelectedNum}) في نقاط بسيطة:</div>
+      <div class="lec-sec-title">📌 الملخص المركز للمحاضرة (${lecSelectedNum}):</div>
       <ul style="margin:6px 0;padding-right:18px;color:#f8fafc">
         ${pts.map(p=>`<li style="margin-bottom:5px">${escapeHtml(p)}</li>`).join('')}
       </ul>
     </div>
     <div class="lec-sec">
-      <div class="lec-sec-title">🧠 الخريطة الذهنية البصرية للمراجعة السريعة:</div>
+      <div class="lec-sec-title">🧠 الخريطة الذهنية للمراجعة السريعة:</div>
       <div class="mindmap-tree">
         <div class="mindmap-root">${escapeHtml(subjName)} — محاضرة ${lecSelectedNum}</div>
         <div class="mindmap-branches">
@@ -2097,11 +2116,24 @@ window.lecShowSummaryView=function(){
     </div>`;
 };
 
+function fileToBase64Data(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const res=String(reader.result||'');
+      const comma=res.indexOf(',');
+      resolve(comma>=0?res.slice(comma+1):res);
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 window.handleLectureFilesUpload=async function(fileList){
   if(!fileList||!fileList.length)return;
   const prog=$('lecProgressMsg');
-  if(prog)prog.textContent='⏳ جاري استخراج نص الصفحات محلياً (بدون استهلاك إنترنت)...';
-  const extracted=[];
+  if(prog)prog.textContent='⏳ جاري تجهيز الصفحات (نص + صور للملفات المصورة)...';
+  const prepared=[];
   for(const file of Array.from(fileList)){
     const name=file.name.toLowerCase();
     if(name.endsWith('.pdf')&&window.pdfjsLib){
@@ -2110,74 +2142,128 @@ window.handleLectureFilesUpload=async function(fileList){
         const buf=await file.arrayBuffer();
         const pdf=await pdfjsLib.getDocument({data:buf}).promise;
         for(let p=1;p<=pdf.numPages;p++){
+          if(prog)prog.textContent=`⏳ جاري تجهيز صفحة PDF رقم ${p} من ${pdf.numPages}...`;
           const page=await pdf.getPage(p);
-          const content=await page.getTextContent();
-          const str=content.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim();
-          extracted.push(str||`[صفحة PDF رقم ${p} — تحتوي على أشكال/رسوم]`);
+          let str='';
+          try{
+            const content=await page.getTextContent();
+            str=content.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim();
+          }catch(_e){}
+          let imgBase64='';
+          try{
+            const viewport=page.getViewport({scale:1.35});
+            const cv=document.createElement('canvas');
+            cv.width=Math.min(1280,Math.round(viewport.width));
+            cv.height=Math.min(1800,Math.round(viewport.height));
+            const ctx=cv.getContext('2d');
+            await page.render({canvasContext:ctx,viewport}).promise;
+            const dataUrl=cv.toDataURL('image/jpeg',0.72);
+            const comma=dataUrl.indexOf(',');
+            imgBase64=comma>=0?dataUrl.slice(comma+1):'';
+          }catch(_e){}
+          prepared.push({text:str,imageBase64,mimeType:'image/jpeg'});
         }
       }catch(err){
-        extracted.push(`تعذر قراءة PDF تلقائياً: ${err.message}`);
+        prepared.push({text:`تعذر قراءة PDF: ${err.message}`,imageBase64:'',mimeType:''});
       }
     }else if(name.endsWith('.txt')){
       const txt=await file.text();
-      txt.split(/\n={3,}\n|\f/).map(s=>s.trim()).filter(Boolean).forEach(p=>extracted.push(p));
+      txt.split(/\n={3,}\n|\f/).map(s=>s.trim()).filter(Boolean).forEach(p=>{
+        prepared.push({text:p,imageBase64:'',mimeType:''});
+      });
     }else if(file.type.startsWith('image/')){
-      extracted.push(`[صورة صفحة مرفوعة: ${file.name} — اكتب عنوانها أو محتواها المختصر إن كانت غير نصية]`);
+      const b64=await fileToBase64Data(file);
+      prepared.push({text:'',imageBase64:b64,mimeType:file.type||'image/jpeg'});
     }
   }
-  lecRawPages=extracted;
+  lecPreparedPages=prepared;
   const ta=$('lecManualText');
-  if(ta)ta.value=lecRawPages.join('\n===\n');
-  if(prog)prog.textContent=`✅ تم تجهيز ${lecRawPages.length} صفحة محلياً. اضغط الآن على "شرح المحاضرة الآن".`;
+  if(ta)ta.value=lecPreparedPages.map(p=>p.text||'').join('\n===\n');
+  if(prog)prog.textContent=`✅ تم تجهيز ${lecPreparedPages.length} صفحة. اضغط الآن على "شرح المحاضرة الآن".`;
 };
 
-async function fetchFreeAIExplanation(promptText){
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),18000);
-  try{
-    const res=await fetch('https://text.pollinations.ai/',{
+async function callSelectedAIModel(provider,apiKey,promptText,imageBase64='',mimeType='image/jpeg'){
+  if(!apiKey)throw new Error('أدخل مفتاح API الخاص بالنموذج أولاً.');
+
+  if(provider==='gemini'){
+    const url=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const parts=[{text:promptText}];
+    if(imageBase64){
+      parts.push({inlineData:{mimeType:mimeType||'image/jpeg',data:imageBase64}});
+    }
+    const res=await fetch(url,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        messages:[
-          {role:'system',content:'أنت أستاذ أكاديمي خبير تشرح المحاضرات بالعربية الفصحى المبسطة بدقة عالية وتلتزم تماماً بالأقسام الأربعة المطلوبة وبصيغة JSON صالحة فقط.'},
-          {role:'user',content:promptText}
-        ],
-        model:'openai',
-        jsonMode:true
-      }),
-      signal:controller.signal
+      body:JSON.stringify({contents:[{parts}]})
     });
-    clearTimeout(timer);
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const raw=await res.text();
-    const cleaned=raw.replace(/^```json\s*/i,'').replace(/```\s*$/,'').trim();
-    return JSON.parse(cleaned);
-  }catch(_e){
-    clearTimeout(timer);
-    return null;
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error?.message||'خطأ من Gemini API');
+    return data.candidates?.[0]?.content?.parts?.[0]?.text||'';
   }
+
+  const endpoint=provider==='openai'
+    ?'https://api.openai.com/v1/chat/completions'
+    :'https://api.deepseek.com/chat/completions';
+  const model=provider==='openai'?'gpt-4o-mini':'deepseek-chat';
+
+  const userContent=imageBase64
+    ?[
+        {type:'text',text:promptText},
+        {type:'image_url',image_url:{url:`data:${mimeType||'image/jpeg'};base64,${imageBase64}`}}
+      ]
+    :promptText;
+
+  const res=await fetch(endpoint,{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':`Bearer ${apiKey}`
+    },
+    body:JSON.stringify({
+      model,
+      messages:[{role:'user',content:userContent}],
+      temperature:0.3
+    })
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error?.message||'خطأ في الاتصال بالـ API');
+  return data.choices?.[0]?.message?.content||'';
 }
 
-function buildLocalFallbackPageAnalysis(pageText,subjName,pageNo){
-  const sentences=pageText.split(/[.؟!\n]+/).map(s=>s.trim()).filter(s=>s.length>4);
-  const keySentence=sentences[0]||pageText.slice(0,140);
-  const secondSentence=sentences[1]||sentences[0]||'راجع التعريفات الأساسية في هذه الصفحة.';
+function parseAIResponseSections(rawText){
+  const text=String(rawText||'').trim();
+  const transMatch=text.match(/(?:1[\).\-\s]*|###?\s*)الترجمة[^\n]*\n([\s\S]*?)(?=(?:2[\).\-\s]*|###?\s*)الشرح|$)/i);
+  const expMatch=text.match(/(?:2[\).\-\s]*|###?\s*)الشرح[^\n]*\n([\s\S]*?)(?=(?:3[\).\-\s]*|###?\s*)الأسئلة|$)/i);
+  const qaMatch=text.match(/(?:3[\).\-\s]*|###?\s*)الأسئلة[^\n]*\n([\s\S]*)$/i);
+
   return {
-    literalTranslation:`النص الأصلي / الترجمة المباشرة للصفحة (${pageNo}):\n${pageText}`,
-    explanation:`• الفكرة المحورية في هذه الصفحة من مادة (${subjName}): ${keySentence}.\n• التوضيح والتفصيل: ${secondSentence}.\n• نصيحة الحفظ: اربط المصطلحات الأساسية بالأمثلة التطبيقية الواردة في الفقرة.`,
-    practiceQuestions:`س1: ما المقصود بالفكرة الأساسية التالية: "${keySentence.slice(0,85)}..."؟\nج1: يُقصد بها القاعدة أو المفهوم الرئيسي الذي ترتكز عليه هذه الصفحة وتُبنى عليه التطبيقات التالية.\n\nس2: علل / فسّر أهمية ما ورد في: "${secondSentence.slice(0,85)}..."؟\nج2: لأنها توضح الآلية أو الشرط اللازم لصحة النتيجة العلمية في هذا الجزء من المنهج.`,
-    examPatterns:`• نمط الأسئلة المشهور في امتحانات السنوات السابقة لمادة (${subjName}):\n1. أسئلة الاختيار من متعدد (MCQ) على المصطلحات الدقيقة والاستثناءات.\n2. أسئلة «علل / قارن / ما النتائج المترتبة» على القواعد الأساسية.\n3. مسائل أو حالات تطبيقية قصيرة تقيس الفهم المباشر للصفحة.`
+    translation:(transMatch?transMatch[1]:text).trim(),
+    explanation:(expMatch?expMatch[1]:text).trim(),
+    questionsAndAnswers:(qaMatch?qaMatch[1]:'').trim()
   };
 }
 
-window.runFreeLectureExplainer=async function(){
+window.runRealLectureExplainer=async function(){
   if(lecGenerating)return;
-  const rawInput=($('lecManualText')?.value||'').trim();
-  if(!rawInput)return window.note('ارفع ملف المحاضرة أو الصق نصها أولاً');
+  saveAiConfig();
+  const provider=st.aiProvider||'gemini';
+  const apiKey=st.aiApiKey||'';
+  if(!apiKey)return window.note('أدخل مفتاح API أولاً ليقوم النموذج بالشرح والترجمة');
 
-  const pagesList=rawInput.split(/\n={3,}\n|\f/).map(s=>s.trim()).filter(Boolean);
-  if(!pagesList.length)return window.note('لا يوجد نص صالح للشرح');
+  const manualSplit=($('lecManualText')?.value||'').split(/\n={3,}\n|\f/).map(s=>s.trim());
+  let pagesToProcess=[];
+  if(lecPreparedPages.length){
+    pagesToProcess=lecPreparedPages.map((p,idx)=>({
+      text:(manualSplit[idx]!==undefined?manualSplit[idx]:p.text)||'',
+      imageBase64:p.imageBase64||'',
+      mimeType:p.mimeType||'image/jpeg'
+    }));
+  }else{
+    const nonEmpty=manualSplit.filter(Boolean);
+    pagesToProcess=nonEmpty.map(t=>({text:t,imageBase64:'',mimeType:'image/jpeg'}));
+  }
+
+  if(!pagesToProcess.length)return window.note('ارفع ملف المحاضرة أو الصق نصها أولاً');
 
   const curSubjObj=maps[lecSelectedSubjIdx]||maps[0];
   const subjName=curSubjObj.subj||curSubjObj.name;
@@ -2189,47 +2275,52 @@ window.runFreeLectureExplainer=async function(){
   const prog=$('lecProgressMsg');
 
   const explainedPages=[];
-  for(let i=0;i<pagesList.length;i++){
-    if(prog)prog.textContent=`⏳ جاري شرح الصفحة ${i+1} من ${pagesList.length} (ترجمة حرفية + شرح + أسئلة + أنماط امتحانات)...`;
-    const pText=pagesList[i].slice(0,2600);
-    const prompt=`المادة: ${subjName} | المرحلة: ${stageLabel} | السنة: ${st.academicYear} | الكلية/المسار: ${st.collegeName} | محاضرة رقم ${lecSelectedNum} - صفحة ${i+1}.
-اشرح نص الصفحة التالي وأعد كائن JSON يحتوي على المفاتيح الأربعة التالية فقط بالعربية:
-- "literalTranslation": ترجمة حرفية دقيقة للنص مع الحفاظ على المصطلحات العلمية بين قوسين.
-- "explanation": شرح مبسط ومنظم ومفصل للنقاط الأساسية في الصفحة.
-- "practiceQuestions": 3 أسئلة تطبيقية متدرجة على محتوى الصفحة مع إجاباتها النموذجية.
-- "examPatterns": أهم أنواع الأسئلة المتوقعة في الامتحانات المناسبة لسن الطالب ومرحلته والأسئلة المشهورة من السنوات السابقة في هذا الجزء.
+  try{
+    for(let i=0;i<pagesToProcess.length;i++){
+      if(prog)prog.textContent=`⏳ جاري شرح الصفحة ${i+1} من ${pagesToProcess.length} عبر (${provider.toUpperCase()})...`;
+      const pg=pagesToProcess[i];
+      const promptText=`المادة: ${subjName} | المرحلة: ${stageLabel} | السنة: ${st.academicYear} | محاضرة ${lecSelectedNum} - صفحة ${i+1}.
+اشرح هذه الصفحة بدقة ووضوح بدون أي قوالب جاهزة أو جمل عامة فارغة، والتزم بالعناوين الثلاثة التالية بالضبط:
 
-نص الصفحة:
-${pText}`;
+1) الترجمة العربية للصفحة:
+اكتب ترجمة عربية واضحة ودقيقة لكل ما في الصفحة (سواء من النص أو من الصورة المرفقة).
 
-    let result=await fetchFreeAIExplanation(prompt);
-    if(!result||!result.explanation){
-      result=buildLocalFallbackPageAnalysis(pText,subjName,i+1);
+2) الشرح الكامل والواضح:
+اشرح الأفكار والمفاهيم والمركبات أو القواعد الموجودة في الصفحة شرحاً حقيقياً ومفصلاً يناسب مستوى الطالب.
+
+3) الأسئلة وإجاباتها المباشرة:
+اكتب أسئلة تطبيقية وامتحانية حقيقية على محتوى هذه الصفحة، وضع الإجابة المباشرة والنموذجية أسفل كل سؤال مباشرة.
+
+${pg.text?'نص الصفحة:\n'+pg.text.slice(0,3000):''}`.trim();
+
+      const rawReply=await callSelectedAIModel(provider,apiKey,promptText,pg.imageBase64,pg.mimeType);
+      explainedPages.push(parseAIResponseSections(rawReply));
     }
-    explainedPages.push(result);
+
+    if(prog)prog.textContent='🧠 جاري إعداد الملخص النهائي ونقاط الخريطة الذهنية...';
+    const sumPrompt=`لخّص المحاضرة رقم ${lecSelectedNum} في مادة (${subjName}) في 5 إلى 7 نقاط واضحة ومركزة:\n${explainedPages.map((p,idx)=>`صفحة ${idx+1}: ${p.explanation}`).join('\n').slice(0,3500)}`;
+    const rawSum=await callSelectedAIModel(provider,apiKey,sumPrompt,'','');
+    const summaryPoints=rawSum.split('\n').map(l=>l.replace(/^[\s•\-*0-9.)]+/,'').trim()).filter(Boolean).slice(0,8);
+
+    saveLectureData(subjName,lecSelectedNum,{
+      subjName,
+      lecNum:lecSelectedNum,
+      explainedPages,
+      summaryPoints,
+      updatedAt:Date.now()
+    });
+
+    lecCurrentPageIdx=0;
+    SoundFX.win();
+    window.note(`✅ تم شرح وحفظ المحاضرة (${lecSelectedNum}) بالكامل (${explainedPages.length} صفحات)`);
+  }catch(err){
+    if(prog)prog.textContent='❌ خطأ: '+(err.message||'تعذر الاتصال بالنموذج');
+    window.note('خطأ: '+(err.message||'تعذر الشرح'));
+  }finally{
+    lecGenerating=false;
+    if(btn)btn.disabled=false;
+    renderLectureStudio();
   }
-
-  if(prog)prog.textContent='🧠 جاري إعداد الملخص النهائي ونقاط الخريطة الذهنية...';
-  const combinedExplanations=explainedPages.map((p,idx)=>`صفحة ${idx+1}: ${p.explanation}`).join('\n').slice(0,3000);
-  const sumPrompt=`لخّص المحاضرة رقم ${lecSelectedNum} في مادة (${subjName}) في 5 إلى 7 نقاط مركزة وبسيطة جداً تصلح لبناء خريطة ذهنية للمراجعة السريعة. أعد JSON بالمفتاح "summaryPoints" كمصفوفة نصوص:\n${combinedExplanations}`;
-  let sumRes=await fetchFreeAIExplanation(sumPrompt);
-  const summaryPoints=(sumRes&&Array.isArray(sumRes.summaryPoints)&&sumRes.summaryPoints.length)
-    ?sumRes.summaryPoints
-    :explainedPages.map((p,idx)=>`صفحة ${idx+1}: ${(p.explanation||'').split('\n')[0].replace(/^[•\-\d.)\s]+/,'').slice(0,110)}`);
-
-  saveLectureData(subjName,lecSelectedNum,{
-    subjName,
-    lecNum:lecSelectedNum,
-    explainedPages,
-    summaryPoints,
-    updatedAt:Date.now()
-  });
-
-  lecGenerating=false;
-  lecCurrentPageIdx=0;
-  SoundFX.win();
-  window.note(`✅ تم شرح وحفظ المحاضرة (${lecSelectedNum}) بالكامل (${explainedPages.length} صفحات)`);
-  renderLectureStudio();
 };
 
 /* ============ منطق اللعب والأصدقاء ============ */
@@ -2769,574 +2860,448 @@ window.openPanel=function(tab){
           <small style="color:var(--muted)">EXP الحالي: ${(st.accountXpTotal||0).toLocaleString()} / 250,000 EXP</small>
         </div>
         <div class="profile-stats-grid">
-          <div class="stat-box"><small>رتبة الموسم</small><b>${rk.name}</b></div>
+          <div class="stat-box"><small>الرتبة الحالية</small><b>${rk.name}</b></div>
           <div class="stat-box"><small>نقاط الموسم</small><b>${st.points||0}</b></div>
-          <div class="stat-box"><small>الصفحات المنجزة</small><b>${st.kills||0}</b></div>
-          <div class="stat-box"><small>الجولات</small><b>${st.rounds||0}</b></div>
+          <div class="stat-box"><small>إجمالي الصفحات</small><b>${st.kills||0}</b></div>
+          <div class="stat-box"><small>عدد الجولات</small><b>${st.rounds||0}</b></div>
         </div>
       </div>`;
-    if($('profStage'))$('profStage').value=st.educationStage||'university';
-    if($('profDivision'))$('profDivision').innerHTML=`<option value="general" ${st.collegeDivision==='general'?'selected':''}>عام</option><option value="azhar" ${st.collegeDivision==='azhar'?'selected':''}>أزهر</option>`;
-    onDivisionChanged('prof',st.academicYear);
-    if(isUni&&$('profCollege')){
-      const cols=getCollegesByDivision(st.collegeDivision||'general');
-      $('profCollege').innerHTML=cols.map(c=>`<option value="${c}" ${c===st.collegeName?'selected':''}>${c}</option>`).join('');
-      onCollegeChanged('prof',st.academicYear);
-    }
+    setTimeout(()=>{
+      if($('profStage'))$('profStage').value=st.educationStage||'university';
+      onStageChanged('prof',st.collegeName||'الصيدلة',st.academicYear||'');
+      if($('profDivision'))$('profDivision').value=st.collegeDivision||'general';
+      onDivisionChanged('prof',st.academicYear||'');
+    },0);
   }
   else if(tab==='settings'){
-    const dimPct=Math.round((Number(st.bgBrightness??0.35)/0.85)*100);
+    const dimVal=Math.round((st.bgBrightness??0.35)*100);
     body.innerHTML=`
       <div class="card">
-        <h3>⚙️ إعدادات الصوت وسطوع الخلفية</h3>
-        <button type="button" class="btn gold" onclick="toggleSound();openPanel('settings')">${st.soundOn?'🔊 إيقاف الصوت':'🔇 تشغيل الصوت'}</button>
-        <div style="margin-top:14px">
-          <label style="font-size:12px;display:flex;justify-content:space-between"><span>مستوى تعتيم / سطوع خلفية اللوبي</span><b style="color:var(--gold)">${dimPct}%</b></label>
-          <input type="range" min="0" max="85" value="${Math.round(Number(st.bgBrightness??0.35)*100)}" oninput="updateBgBrightness(this.value)">
-          <small style="color:var(--muted)">اسحب لليسار لإظهار الخلفية كاملة بوضوح عالٍ، ولليمين لتعتيمها.</small>
+        <h3>⚙️ الإعدادات</h3>
+        <label>لون البشرة:</label><input type="color" value="${st.sgAppearance.skin||'#e8b288'}" onchange="st.sgAppearance.skin=this.value;window.render();persistAll(true)">
+        <label>لون الشعر:</label><input type="color" value="${st.sgAppearance.hair||'#1e1b18'}" onchange="st.sgAppearance.hair=this.value;window.render();persistAll(true)">
+        <label style="margin-top:8px;display:block">إضاءة/تعتيم خلفية اللوبي: <b id="bgDimLbl">${dimVal}%</b></label>
+        <input type="range" min="0" max="85" value="${dimVal}" oninput="st.bgBrightness=this.value/100;$('bgDimLbl').textContent=this.value+'%';applyBgBrightness();persistAll(true)">
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn" onclick="st.soundOn=!st.soundOn;window.render();persistAll(true)">تبديل الصوت</button>
+          <button type="button" class="btn red" onclick="resetProgress()">إعادة ضبط التقدم</button>
         </div>
-      </div>
-      <div class="card" style="border-color:#ef444488">
-        <h3 style="color:#fca5a5">🗑️ حذف الحساب الحالي</h3>
-        <p style="font-size:11px;color:var(--muted);margin:0 0 8px">سيؤدي ذلك إلى حذف بيانات هذا الحساب من السحابة والجهاز نهائياً ولا يمكن التراجع عنه.</p>
-        <button type="button" class="btn red" onclick="window.sgCloud.deleteCurrentAccount()">حذف هذا الحساب نهائياً</button>
       </div>`;
   }
 };
 
-window.updateBgBrightness=function(val){st.bgBrightness=Math.max(0,Math.min(0.85,Number(val)/100));applyBgBrightness();persistAll(false);window.openPanel('settings')};
+window.saveProfileDetails=function(){
+  const nm=($('editPlayerNameInput')?.value||'').trim();
+  if(nm)st.playerName=nm;
+  const stg=$('profStage')?.value||'university';
+  const div=$('profDivision')?.value||'general';
+  const col=stg==='university'?($('profCollege')?.value||'الصيدلة'):(div==='azhar'?'أزهر':'عام');
+  const yr=$('profYear')?.value||'';
+  st.educationStage=stg;st.collegeDivision=div;st.collegeName=col;st.academicYear=yr;
+  st.map=0;
+  syncCollegeMapsToGame();
+  SoundFX.equip();persistAll(true);window.note('تم حفظ بياناتك وتحديث الخرائط');window.openPanel('profile');
+};
+
 window.switchInvKind=function(k){SoundFX.click();invTab=k;window.openPanel('inventory')};
+window.switchShopTab=function(k){SoundFX.click();shopTab=k;window.openPanel('shop')};
 window.equipWardrobe=function(kind,id){const it=getWardrobeItem(id);if(!it||!it.owned)return;st.sgEquipped[kind]=id;SoundFX.equip();window.render();persistAll(true);window.openPanel('inventory')};
-window.unequipWardrobe=function(kind){const def=(st.sgWardrobe||[]).find(x=>x.kind===kind&&x.owned)||(st.sgWardrobe||[]).find(x=>x.kind===kind);if(def){st.sgEquipped[kind]=def.id;SoundFX.click();window.render();persistAll(true);window.openPanel('inventory')}};
+window.unequipWardrobe=function(kind){
+  if(kind==='head'||kind==='accessories'){
+    const noneItem=(st.sgWardrobe||[]).find(x=>x.kind===kind&&x.style==='none');
+    st.sgEquipped[kind]=noneItem?noneItem.id:'';
+  }else{
+    const defItem=(st.sgWardrobe||[]).find(x=>x.kind===kind&&x.owned);
+    if(defItem)st.sgEquipped[kind]=defItem.id;
+  }
+  SoundFX.equip();window.render();persistAll(true);window.openPanel('inventory');
+};
 window.equipWeaponSkin=function(id){const w=getSkinDef(id);if(!w||!w.owned)return;st.sgEquippedWeapon=id;SoundFX.equip();window.render();persistAll(true);window.openPanel('inventory')};
 window.equipAtt=function(slot,id){const a=getAttachmentDef(id);if(!a||!a.owned)return;st.sgEquippedAttachments[slot]=id;SoundFX.equip();persistAll(true);window.openPanel('inventory')};
-window.equipGear=function(kind,id){const g=getGearDef(id);if(!g||!g.owned)return;st.sgEquippedGear[kind]=id;SoundFX.equip();persistAll(true);window.openPanel('inventory')};
-window.switchShopTab=function(t){SoundFX.click();shopTab=t;window.openPanel('shop')};
+window.equipGear=function(kind,id){const g=getGearDef(id);if(!g||!g.owned)return;st.sgEquippedGear[kind]=id;SoundFX.equip();window.render();persistAll(true);window.openPanel('inventory')};
 
-window.buyWardrobe=function(id){const it=getWardrobeItem(id);if(!it||it.owned)return;if((st.bp||0)<it.price)return window.note('تحتاج '+it.price+' BP');st.bp-=it.price;it.owned=true;st.sgEquipped[it.kind]=it.id;SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء وتجهيز '+it.name)};
-window.buyWardrobeSilver=function(id){const it=getWardrobeItem(id);if(!it||it.owned)return;if((st.silver||0)<it.price)return window.note('تحتاج '+it.price+' Silver');st.silver-=it.price;it.owned=true;st.sgEquipped[it.kind]=it.id;SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء وتجهيز '+it.name)};
-window.buyAttachmentItem=function(id){const a=getAttachmentDef(id);if(!a||a.owned)return;if((st.bp||0)<a.price)return window.note('تحتاج '+a.price+' BP');st.bp-=a.price;a.owned=true;st.sgEquippedAttachments[a.slot]=a.id;SoundFX.win();persistAll(true);window.openPanel('shop');window.note('تم شراء '+a.name)};
-window.buyGearItem=function(id){const g=getGearDef(id);if(!g||g.owned)return;if((st.bp||0)<g.price)return window.note('تحتاج '+g.price+' BP');st.bp-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;SoundFX.win();persistAll(true);window.openPanel('shop');window.note('تم شراء '+g.name)};
-window.buyGearSilver=function(id){const g=getGearDef(id);if(!g||g.owned)return;if((st.silver||0)<g.price)return window.note('تحتاج '+g.price+' Silver');st.silver-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;SoundFX.win();persistAll(true);window.openPanel('shop');window.note('تم شراء '+g.name)};
-window.buyHealItem=function(id){const h=HEALS.find(x=>x.id===id);if(!h)return;if((st.bp||0)<h.price)return window.note('تحتاج '+h.price+' BP');st.bp-=h.price;st.sgHeals[id]=(st.sgHeals[id]||0)+1;SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء '+h.name)};
-window.buyTicket=function(kind){const cost=kind==='normal'?1200:2000;if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver');st.silver-=cost;st[kind]=(st[kind]||0)+1;SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء القسيمة')};
+window.buyWardrobe=function(id){const it=getWardrobeItem(id);if(!it||it.owned)return;if((st.bp||0)<it.price)return window.note('تحتاج '+it.price+' BP');st.bp-=it.price;it.owned=true;st.sgEquipped[it.kind]=it.id;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء '+it.name)};
+window.buyWardrobeSilver=function(id){const it=getWardrobeItem(id);if(!it||it.owned)return;if((st.silver||0)<it.price)return window.note('تحتاج '+it.price+' Silver');st.silver-=it.price;it.owned=true;st.sgEquipped[it.kind]=it.id;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop');window.note('تم شراء '+it.name)};
+window.buyAttachmentItem=function(id){const a=getAttachmentDef(id);if(!a||a.owned)return;if((st.bp||0)<a.price)return window.note('تحتاج '+a.price+' BP');st.bp-=a.price;a.owned=true;st.sgEquippedAttachments[a.slot]=a.id;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop')};
+window.buyGearItem=function(id){const g=getGearDef(id);if(!g||g.owned)return;if((st.bp||0)<g.price)return window.note('تحتاج '+g.price+' BP');st.bp-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop')};
+window.buyGearSilver=function(id){const g=getGearDef(id);if(!g||g.owned)return;if((st.silver||0)<g.price)return window.note('تحتاج '+g.price+' Silver');st.silver-=g.price;g.owned=true;st.sgEquippedGear[g.kind]=g.id;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop')};
+window.buyHealItem=function(id){const h=HEALS.find(x=>x.id===id);if(!h)return;if((st.bp||0)<h.price)return window.note('تحتاج '+h.price+' BP');st.bp-=h.price;st.sgHeals[id]=(st.sgHeals[id]||0)+1;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop')};
+window.buyTicket=function(kind){const cost=kind==='normal'?1200:2000;if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver');st.silver-=cost;st[kind]=(st[kind]||0)+1;SoundFX.equip();window.render();persistAll(true);window.openPanel('shop')};
 window.buyUcOffer=function(offerId){
   const o=UC_OFFERS.find(x=>x.id===offerId);if(!o||st.claimedOffers.includes(offerId))return;
   if((st.uc||0)<o.priceUC)return window.note('تحتاج '+o.priceUC+' UC');
   st.uc-=o.priceUC;st.claimedOffers.push(offerId);
-  if(o.grants.outfits){const it=(st.sgWardrobe||[]).find(x=>x.kind==='outfits'&&x.name===o.grants.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}
-  if(o.grants.head){const it=(st.sgWardrobe||[]).find(x=>x.kind==='head'&&x.name===o.grants.head);if(it){it.owned=true;st.sgEquipped.head=it.id}}
-  if(o.grants.weaponSkins){const w=(st.sgWeapons||[]).find(x=>x.name===o.grants.weaponSkins);if(w){w.owned=true;st.sgEquippedWeapon=w.id}}
+  if(o.grants.outfits){const w=(st.sgWardrobe||[]).find(x=>x.kind==='outfits'&&x.name===o.grants.outfits);if(w){w.owned=true;st.sgEquipped.outfits=w.id}}
+  if(o.grants.head){const h=(st.sgWardrobe||[]).find(x=>x.kind==='head'&&x.name===o.grants.head);if(h){h.owned=true;st.sgEquipped.head=h.id}}
+  if(o.grants.weaponSkins){const ws=(st.sgWeapons||[]).find(x=>x.name===o.grants.weaponSkins);if(ws){ws.owned=true;st.sgEquippedWeapon=ws.id}}
   if(o.grants.bp)st.bp=(st.bp||0)+o.grants.bp;if(o.grants.uc)st.uc=(st.uc||0)+o.grants.uc;
-  SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم فتح '+o.title);
+  SoundFX.win();window.render();persistAll(true);window.openPanel('shop');window.note('تم فتح العرض: '+o.title);
 };
+
 window.claimSeasonTier=function(idx){
   const t=SEASON_TIERS[idx];if(!t||(st.points||0)<t.pts||st.claimedSeasonTiers.includes(idx))return;
-  st.claimedSeasonTiers.push(idx);if(t.reward.bp)st.bp=(st.bp||0)+t.reward.bp;if(t.reward.silver)st.silver=(st.silver||0)+t.reward.silver;if(t.reward.uc)st.uc=(st.uc||0)+t.reward.uc;
-  if(t.reward.outfits){const it=(st.sgWardrobe||[]).find(x=>x.kind==='outfits'&&x.name===t.reward.outfits);if(it){it.owned=true;st.sgEquipped.outfits=it.id}}
+  st.claimedSeasonTiers.push(idx);
+  if(t.reward.bp)st.bp=(st.bp||0)+t.reward.bp;if(t.reward.silver)st.silver=(st.silver||0)+t.reward.silver;if(t.reward.uc)st.uc=(st.uc||0)+t.reward.uc;
+  if(t.reward.outfits){const w=(st.sgWardrobe||[]).find(x=>x.kind==='outfits'&&x.name===t.reward.outfits);if(w){w.owned=true;st.sgEquipped.outfits=w.id}}
   SoundFX.win();window.render();persistAll(true);window.openPanel('season');window.note('تم استلام مكافأة '+t.name);
 };
-window.selectMap=function(i){st.map=i;SoundFX.click();window.render();persistAll(true);closePanel()};
-window.claimStudyTask=function(){if((st.kills||0)<5)return window.note('تحتاج 5 صفحات');st.bp=(st.bp||0)+150;st.silver=(st.silver||0)+50;SoundFX.win();window.render();persistAll(true);window.note('+150 BP و +50 Silver')};
-window.saveProfileDetails=function(){
-  const nm=($('editPlayerNameInput')?.value||'').trim();
-  const sVal=$('profStage')?.value||st.educationStage||'university';
-  const dVal=$('profDivision')?.value||st.collegeDivision||'general';
-  const cVal=sVal==='university'?($('profCollege')?.value||st.collegeName||'الصيدلة'):(dVal==='azhar'?'أزهر':'عام');
-  const yVal=$('profYear')?.value||st.academicYear||'';
-  if(nm)st.playerName=nm;
-  st.educationStage=sVal;st.collegeDivision=dVal;st.collegeName=cVal;st.academicYear=yVal;
-  syncCollegeMapsToGame();
-  SoundFX.win();window.render();persistAll(true);window.note('تم حفظ البيانات وتحديث الخرائط');
-};
-window.toggleSound=function(){st.soundOn=!st.soundOn;SoundFX.click();window.render();persistAll(true)};
-window.closePanel=function(){SoundFX.click();$('modal').classList.remove('open')};
 
-const lobbyCanvas=$('sgCharCanvas');
-if(lobbyCanvas){setup3DStage(lobbyCanvas,'lobby');bindDrag($('sgLobbyStage')||lobbyCanvas,'char')}
-animate3D();
-window.render();
-setTimeout(()=>{$('intro')&&$('intro').classList.add('hide')},750);
+window.selectMap=function(i){SoundFX.click();st.map=i;window.render();persistAll(true);window.closePanel();window.note('تم اختيار '+maps[i].name)};
+window.claimStudyTask=function(){if((st.kills||0)<5)return window.note('أكمل 5 صفحات أولاً');st.bp=(st.bp||0)+150;st.silver=(st.silver||0)+50;SoundFX.win();window.render();persistAll(true);window.note('تم استلام المكافأة')};
+window.toggleSound=function(){st.soundOn=!st.soundOn;if(st.soundOn)SoundFX.click();window.render();persistAll(true)};
+window.closePanel=function(){SoundFX.click();$('modal').classList.remove('open')};
+window.resetProgress=function(){
+  if(confirm('هل تريد تصفير جميع بيانات اللعب والبدء من جديد؟')){
+    st=createFreshPlayerState({educationStage:st.educationStage,collegeDivision:st.collegeDivision,collegeName:st.collegeName,academicYear:st.academicYear});
+    window.st=st;syncCollegeMapsToGame();window.render();persistAll(true);window.closePanel();
+  }
+};
+
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>$('intro').classList.add('hide'),900);
+  syncCollegeMapsToGame();window.render();
+  setup3DStage($('sgCharCanvas'),'lobby');bindDrag($('sgLobbyStage'),'char');animate3D();
+});
 })();
 </script>
 
 <script>
-(()=>{
-'use strict';
-const $=id=>document.getElementById(id);
-const cfg=window.SG_FIREBASE_CONFIG||{};
-const devAcc=window.SG_DEV_ACCOUNT||{};
+(()=>{'use strict';
+const DEV_CFG=window.SG_DEV_ACCOUNT||{};
+const DEV_USERNAME=(DEV_CFG.username||'dev_master').toLowerCase();
+const DEV_EMAIL=(DEV_CFG.email||'dev.master@studygaming.local').toLowerCase();
 
-let firebaseApp=null,auth=null,db=null,currentUid=null,currentRole='player',currentUsername='';
-let cloudReady=false,syncTimer=null,heartbeatTimer=null;
+function setAuthStatus(msg,color='#f4c34f'){const el=document.getElementById('authStatusMsg');if(el){el.style.color=color;el.textContent=msg}}
+function setCloudBadge(msg,color='#61d9e8'){const el=document.getElementById('cloudStatusBadge');if(el){el.style.color=color;el.textContent=msg}}
+function cleanUsername(raw){return String(raw||'').trim().toLowerCase().replace(/[^a-z0-9_.-]/g,'')}
+function usernameToEmail(uname){return `${uname}@studygaming.local`}
 
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function setBadge(txt,col='#61d9e8'){const b=$('cloudStatusBadge');if(b){b.textContent=txt;b.style.color=col}}
-function setAuthMsg(txt,col='#f87171'){const el=$('authStatusMsg');if(el){el.textContent=txt;el.style.color=col}}
-function normalizeUsername(u){return String(u||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,'')}
-function usernameToEmail(uname){return `${normalizeUsername(uname)}@studygaming.local`}
+let db=null,auth=null,currentUid=null,currentUsername='';
+let devBypassActive=false,heartbeatTimer=null;
 
-function buildCloudPayload(){
-  const s=window.st||{};
-  const ownedWardrobeIds=(s.sgWardrobe||[]).filter(i=>i.owned).map(i=>i.id);
-  const wardrobeLevels={};
-  (s.sgWardrobe||[]).forEach(i=>{if(i.owned&&(i.lv||1)>1)wardrobeLevels[i.id]=i.lv});
-  const ownedWeaponIds=(s.sgWeapons||[]).filter(w=>w.owned).map(w=>w.id);
-  const weaponLevels={};
-  (s.sgWeapons||[]).forEach(w=>{if(w.owned&&(w.lv||1)>1)weaponLevels[w.id]=w.lv});
-  const ownedAttachmentIds=(s.sgAttachments||[]).filter(a=>a.owned).map(a=>a.id);
-  const ownedGearIds=(s.sgGear||[]).filter(g=>g.owned).map(g=>g.id);
-  return {
-    username:currentUsername||normalizeUsername(s.playerName)||'player',
-    playerName:s.playerName||'لاعب جديد',
-    educationStage:s.educationStage||'university',
-    collegeDivision:s.collegeDivision||'general',
-    collegeName:s.collegeName||'الصيدلة',
-    academicYear:s.academicYear||'الفرقة الأولى',
-    role:currentRole||'player',
-    banned:false,
-    bannedUntil:0,
-    isOnline:true,
-    lastSeen:Date.now(),
-    bp:Number(s.bp||0),
-    silver:Number(s.silver||0),
-    uc:Number(s.uc||0),
-    normal:Number(s.normal||0),
-    premium:Number(s.premium||0),
-    points:Number(s.points||0),
-    kills:Number(s.kills||0),
-    rounds:Number(s.rounds||0),
-    accountLevel:Number(s.accountLevel||1),
-    accountXp:Number(s.accountXp||0),
-    accountXpTotal:Number(s.accountXpTotal||0),
-    map:Number(s.map||0),
-    claimedPass:s.claimedPass||[],
-    claimedLevels:s.claimedLevels||[],
-    claimedSeasonTiers:s.claimedSeasonTiers||[],
-    claimedOffers:s.claimedOffers||[],
-    sgAppearance:s.sgAppearance||{skin:'#e8b288',hair:'#1e1b18'},
-    sgEquipped:s.sgEquipped||{outfits:'o1',head:'h0',pants:'p0',shoes:'s0',accessories:'a0'},
-    sgEquippedWeapon:s.sgEquippedWeapon||'w1',
-    sgEquippedAttachments:s.sgEquippedAttachments||{muzzle:'',magazine:'',grip:'',scope:'',stock:''},
-    sgEquippedGear:s.sgEquippedGear||{helmet:'',vest:'',bag:'g_bag1'},
-    sgHeals:s.sgHeals||{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1},
-    ownedWardrobeIds,wardrobeLevels,ownedWeaponIds,weaponLevels,ownedAttachmentIds,ownedGearIds,
-    collegeFriends:s.collegeFriends||[],
-    generalFriends:s.generalFriends||[],
-    incomingFriendRequests:s.incomingFriendRequests||[],
-    outgoingFriendRequests:s.outgoingFriendRequests||[],
-    soundOn:Boolean(s.soundOn!==false),
-    bgBrightness:Number(s.bgBrightness??0.35),
-    updatedAt:Date.now()
-  };
-}
-
-function applyCloudDocToState(docData){
-  if(!docData)return;
-  currentRole=(docData.username===devAcc.username)?'admin':(docData.role||'player');
-  currentUsername=docData.username||currentUsername;
-  const s=window.st;
-  s.playerName=docData.playerName||s.playerName;
-  s.educationStage=docData.educationStage||s.educationStage||'university';
-  s.collegeDivision=docData.collegeDivision||s.collegeDivision||'general';
-  s.collegeName=docData.collegeName||s.collegeName||'الصيدلة';
-  s.academicYear=docData.academicYear||s.academicYear||'الفرقة الأولى';
-  s.bp=Number(docData.bp??s.bp);
-  s.silver=Number(docData.silver??s.silver);
-  s.uc=Number(docData.uc??s.uc);
-  s.normal=Number(docData.normal??s.normal);
-  s.premium=Number(docData.premium??s.premium);
-  s.points=Number(docData.points??s.points);
-  s.kills=Number(docData.kills??s.kills);
-  s.rounds=Number(docData.rounds??s.rounds);
-  s.accountXpTotal=Number(docData.accountXpTotal??s.accountXpTotal??0);
-  s.map=Number(docData.map??s.map);
-  s.claimedPass=Array.isArray(docData.claimedPass)?docData.claimedPass:[];
-  s.claimedLevels=Array.isArray(docData.claimedLevels)?docData.claimedLevels:[];
-  s.claimedSeasonTiers=Array.isArray(docData.claimedSeasonTiers)?docData.claimedSeasonTiers:[];
-  s.claimedOffers=Array.isArray(docData.claimedOffers)?docData.claimedOffers:[];
-  if(docData.sgAppearance)s.sgAppearance=docData.sgAppearance;
-  if(docData.sgEquipped)s.sgEquipped=docData.sgEquipped;
-  if(docData.sgEquippedWeapon)s.sgEquippedWeapon=docData.sgEquippedWeapon;
-  if(docData.sgEquippedAttachments)s.sgEquippedAttachments=docData.sgEquippedAttachments;
-  if(docData.sgEquippedGear)s.sgEquippedGear=docData.sgEquippedGear;
-  if(docData.sgHeals)s.sgHeals=docData.sgHeals;
-  if(Array.isArray(docData.ownedWardrobeIds)){
-    const setW=new Set(docData.ownedWardrobeIds);
-    const lvMap=docData.wardrobeLevels||{};
-    (s.sgWardrobe||[]).forEach(item=>{if(setW.has(item.id))item.owned=true;if(lvMap[item.id])item.lv=lvMap[item.id]});
+try{
+  if(window.firebase&&window.SG_FIREBASE_CONFIG&&window.SG_FIREBASE_CONFIG.apiKey){
+    const app=firebase.apps.length?firebase.app():firebase.initializeApp(window.SG_FIREBASE_CONFIG);
+    auth=firebase.auth();db=firebase.firestore();
+    setCloudBadge('متصل بالسحابة (Firebase) ☁️','#61d9e8');
+  }else{
+    setCloudBadge('وضع محلي (بدون Firebase)',' #f4c34f');
   }
-  if(Array.isArray(docData.ownedWeaponIds)){
-    const setWp=new Set(docData.ownedWeaponIds);
-    const wLvMap=docData.weaponLevels||{};
-    (s.sgWeapons||[]).forEach(w=>{if(setWp.has(w.id))w.owned=true;if(wLvMap[w.id])w.lv=wLvMap[w.id]});
-  }
-  if(Array.isArray(docData.ownedAttachmentIds)){
-    const setA=new Set(docData.ownedAttachmentIds);
-    (s.sgAttachments||[]).forEach(a=>{if(setA.has(a.id))a.owned=true});
-  }
-  if(Array.isArray(docData.ownedGearIds)){
-    const setG=new Set(docData.ownedGearIds);
-    (s.sgGear||[]).forEach(g=>{if(setG.has(g.id))g.owned=true});
-  }
-  if(Array.isArray(docData.collegeFriends))s.collegeFriends=docData.collegeFriends;
-  if(Array.isArray(docData.generalFriends))s.generalFriends=docData.generalFriends;
-  if(Array.isArray(docData.incomingFriendRequests))s.incomingFriendRequests=docData.incomingFriendRequests;
-  if(Array.isArray(docData.outgoingFriendRequests))s.outgoingFriendRequests=docData.outgoingFriendRequests;
-  if(typeof docData.soundOn==='boolean')s.soundOn=docData.soundOn;
-  if(typeof docData.bgBrightness==='number')s.bgBrightness=docData.bgBrightness;
+}catch(e){setCloudBadge('تعذر تهيئة Firebase — وضع محلي','#f87171')}
 
-  if(typeof window.syncCollegeMapsToGame==='function')window.syncCollegeMapsToGame();
-  try{localStorage.setItem('studyGamingFull',JSON.stringify(s))}catch(_e){}
-  const admBtn=$('adminPanelBtn');
-  if(admBtn)admBtn.style.display=(currentRole==='admin'||currentUsername===devAcc.username)?'inline-block':'none';
-  if(typeof window.render==='function')window.render();
-}
-
-async function syncAccountToCloud(immediate=false){
-  if(!cloudReady||!db||!currentUid)return;
-  const run=async()=>{
-    try{
-      await db.collection('users').doc(currentUid).set(buildCloudPayload(),{merge:true});
-      setBadge(`سحابة متصلة • ${currentUsername}`,'#4ade80');
-    }catch(_e){
-      setBadge('وضع محلي مؤقت','#facc15');
-    }
-  };
-  if(immediate)return run();
-  clearTimeout(syncTimer);
-  syncTimer=setTimeout(run,350);
+function updateAdminButton(){
+  const btn=document.getElementById('adminPanelBtn');
+  if(!btn)return;
+  const isAdmin=(devBypassActive||currentUsername===DEV_USERNAME||(window.st&&window.st.role==='admin'));
+  btn.style.display=isAdmin?'inline-block':'none';
 }
 
 function startPresenceHeartbeat(){
   clearInterval(heartbeatTimer);
-  heartbeatTimer=setInterval(()=>{
-    if(cloudReady&&db&&currentUid){
-      db.collection('users').doc(currentUid).set({isOnline:true,lastSeen:Date.now()},{merge:true}).catch(()=>{});
+  const beat=async()=>{
+    if(!db||!currentUid||devBypassActive)return;
+    try{
+      await db.collection('players').doc(currentUid).set({
+        isOnline:true,lastSeen:Date.now(),
+        outfitId:(window.st&&window.st.sgEquipped&&window.st.sgEquipped.outfits)||'o1',
+        collegeName:(window.st&&window.st.collegeName)||'',
+        playerName:(window.st&&window.st.playerName)||currentUsername
+      },{merge:true});
+    }catch(_e){}
+  };
+  beat();
+  heartbeatTimer=setInterval(beat,25000);
+  window.addEventListener('beforeunload',()=>{
+    if(db&&currentUid&&!devBypassActive){
+      db.collection('players').doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true}).catch(()=>{});
     }
-  },25000);
+  });
 }
 
-async function ensureDevMasterInCloud(){
-  if(!cloudReady||!db||!auth)return;
+function applyPlayerProfileToGame(data,uname){
+  const merged=window.createFreshPlayerState(data||{});
+  merged.playerName=data.playerName||uname||'لاعب';
+  merged.role=data.role||'player';
+  window.st=merged;
+  if(typeof window.syncCollegeMapsToGame==='function')window.syncCollegeMapsToGame();
+  if(typeof window.render==='function')window.render();
+  updateAdminButton();
+}
+
+async function syncAccountToCloud(){
+  if(!db||!currentUid||devBypassActive||!window.st)return;
   try{
-    const cred=await auth.signInWithEmailAndPassword(devAcc.email,devAcc.password);
-    const uid=cred.user.uid;
-    const ref=db.collection('users').doc(uid);
-    const snap=await ref.get();
-    if(!snap.exists){
-      const allW=(window.st.sgWardrobe||[]).map(i=>i.id);
-      const allWp=(window.st.sgWeapons||[]).map(w=>w.id);
-      const allA=(window.st.sgAttachments||[]).map(a=>a.id);
-      const allG=(window.st.sgGear||[]).map(g=>g.id);
-      await ref.set({
-        ...devAcc,
-        educationStage:'university',
-        collegeDivision:'general',
-        collegeName:'الصيدلة',
-        academicYear:'الفرقة الأولى',
-        isOnline:false,
-        lastSeen:Date.now(),
-        ownedWardrobeIds:allW,
-        ownedWeaponIds:allWp,
-        ownedAttachmentIds:allA,
-        ownedGearIds:allG,
-        sgEquipped:{outfits:'o24',head:'h4',pants:'p7',shoes:'s2',accessories:'a5'},
-        sgEquippedWeapon:'w7',
-        updatedAt:Date.now()
-      });
-    }
-    await auth.signOut();
+    await db.collection('players').doc(currentUid).set({
+      username:currentUsername,
+      playerName:window.st.playerName||currentUsername,
+      educationStage:window.st.educationStage||'university',
+      collegeDivision:window.st.collegeDivision||'general',
+      collegeName:window.st.collegeName||'الصيدلة',
+      academicYear:window.st.academicYear||'الفرقة الأولى',
+      bp:window.st.bp||0,silver:window.st.silver||0,uc:window.st.uc||0,
+      points:window.st.points||0,kills:window.st.kills||0,rounds:window.st.rounds||0,
+      accountLevel:window.st.accountLevel||1,accountXp:window.st.accountXp||0,accountXpTotal:window.st.accountXpTotal||0,
+      normal:window.st.normal||0,premium:window.st.premium||0,map:window.st.map||0,
+      claimedPass:window.st.claimedPass||[],claimedLevels:window.st.claimedLevels||[],
+      claimedSeasonTiers:window.st.claimedSeasonTiers||[],claimedOffers:window.st.claimedOffers||[],
+      sgAppearance:window.st.sgAppearance||{skin:'#e8b288',hair:'#1e1b18'},
+      sgEquipped:window.st.sgEquipped||{},sgEquippedWeapon:window.st.sgEquippedWeapon||'w1',
+      sgEquippedAttachments:window.st.sgEquippedAttachments||{},sgEquippedGear:window.st.sgEquippedGear||{},
+      sgHeals:window.st.sgHeals||{},
+      collegeFriends:window.st.collegeFriends||[],generalFriends:window.st.generalFriends||[],
+      incomingFriendRequests:window.st.incomingFriendRequests||[],
+      outgoingFriendRequests:window.st.outgoingFriendRequests||[],
+      companionFriend:window.st.companionFriend||null,
+      aiProvider:window.st.aiProvider||'gemini',
+      aiApiKey:window.st.aiApiKey||'',
+      isOnline:true,lastSeen:Date.now(),updatedAt:Date.now()
+    },{merge:true});
   }catch(_e){}
 }
 
-async function cloudLogin(){
-  const rawUser=($('authUsername')?.value||'').trim();
-  const pass=($('authPassword')?.value||'').trim();
-  const uname=normalizeUsername(rawUser);
-  if(!uname||!pass)return setAuthMsg('أدخل اسم المستخدم وكلمة المرور');
-  if(!cloudReady||!auth||!db)return setAuthMsg('جاري تهيئة الاتصال بالسحابة، حاول بعد ثوانٍ');
-  setAuthMsg('جاري تسجيل الدخول...','#61d9e8');
-  try{
-    let email=usernameToEmail(uname);
-    if(uname===devAcc.username||rawUser===devAcc.email)email=devAcc.email;
-    const cred=await auth.signInWithEmailAndPassword(email,pass);
-    currentUid=cred.user.uid;
-    currentUsername=uname;
-    const docRef=db.collection('users').doc(currentUid);
-    const snap=await docRef.get();
-    if(!snap.exists)return setAuthMsg('بيانات الحساب غير موجودة في قاعدة البيانات');
-    const d=snap.data();
-    if(d.banned&&(!d.bannedUntil||Date.now()<d.bannedUntil)){
+async function loadOrCreateCloudProfile(user,fallbackUsername){
+  if(!db||!user)return;
+  currentUid=user.uid;
+  const emailLower=(user.email||'').toLowerCase();
+  const uname=cleanUsername(fallbackUsername||(emailLower.includes('@')?emailLower.split('@')[0]:user.uid));
+  currentUsername=uname;
+  const ref=db.collection('players').doc(user.uid);
+  const snap=await ref.get();
+  if(snap.exists){
+    const d=snap.data()||{};
+    if(d.banned&&Number(d.bannedUntil||0)>Date.now()){
       await auth.signOut();
-      return setAuthMsg('هذا الحساب محظور حالياً');
+      throw new Error('هذا الحساب محظور مؤقتاً من قِبل الإدارة.');
     }
-    applyCloudDocToState(d);
-    await docRef.set({isOnline:true,lastSeen:Date.now()},{merge:true});
-    startPresenceHeartbeat();
-    $('loginScreen').classList.remove('show');
-    setAuthMsg('');
-    setBadge(`سحابة متصلة • ${currentUsername}`,'#4ade80');
-    window.note(`مرحباً ${d.playerName||uname}`);
+    applyPlayerProfileToGame(d,uname);
+    await ref.set({isOnline:true,lastSeen:Date.now()},{merge:true});
+  }else{
+    const stg=(document.getElementById('regStage')&&document.getElementById('regStage').value)||'university';
+    const div=(document.getElementById('regDivision')&&document.getElementById('regDivision').value)||'general';
+    const col=stg==='university'?((document.getElementById('regCollege')&&document.getElementById('regCollege').value)||'الصيدلة'):(div==='azhar'?'أزهر':'عام');
+    const yr=(document.getElementById('regYear')&&document.getElementById('regYear').value)||'الفرقة الأولى';
+    const pName=(document.getElementById('authPlayerName')&&document.getElementById('authPlayerName').value.trim())||uname;
+    const fresh=window.createFreshPlayerState({playerName:pName,educationStage:stg,collegeDivision:div,collegeName:col,academicYear:yr});
+    window.st=fresh;
+    await ref.set({...fresh,username:uname,role:'player',banned:false,bannedUntil:0,isOnline:true,lastSeen:Date.now(),createdAt:Date.now()});
+    applyPlayerProfileToGame(fresh,uname);
+  }
+  startPresenceHeartbeat();
+}
+
+function activateDevBypass(){
+  devBypassActive=true;
+  currentUid='dev_master_uid';
+  currentUsername=DEV_USERNAME;
+  const devState=window.createFreshPlayerState({
+    ...DEV_CFG,
+    playerName:DEV_CFG.playerName||'المطوّر الأعلى',
+    role:'admin',
+    sgWardrobe:window.createFreshPlayerState().sgWardrobe.map(x=>({...x,owned:true,lv:5})),
+    sgWeapons:window.createFreshPlayerState().sgWeapons.map(w=>({...w,owned:true,lv:5})),
+    sgAttachments:window.createFreshPlayerState().sgAttachments.map(a=>({...a,owned:true})),
+    sgGear:window.createFreshPlayerState().sgGear.map(g=>({...g,owned:true}))
+  });
+  window.st=devState;
+  if(typeof window.syncCollegeMapsToGame==='function')window.syncCollegeMapsToGame();
+  if(typeof window.render==='function')window.render();
+  updateAdminButton();
+  document.getElementById('loginScreen').classList.remove('show');
+  setCloudBadge('وضع المطوّر الأعلى (DEV) 🛡️','#f4c34f');
+}
+
+async function cloudLogin(){
+  const rawU=document.getElementById('authUsername').value.trim().toLowerCase();
+  const pw=document.getElementById('authPassword').value;
+  if(!rawU||!pw)return setAuthStatus('أدخل اسم المستخدم وكلمة المرور','#f87171');
+  if((rawU===DEV_USERNAME||rawU===DEV_EMAIL)&&DEV_CFG.password&&pw===DEV_CFG.password){
+    activateDevBypass();
+    if(typeof window.note==='function')window.note('تم الدخول بحساب المطوّر الأعلى');
+    return;
+  }
+  if(!auth||!db)return setAuthStatus('Firebase غير مهيأ حالياً','#f87171');
+  const uname=cleanUsername(rawU);
+  if(uname.length<2)return setAuthStatus('اسم المستخدم يجب أن يكون بالإنجليزية','#f87171');
+  setAuthStatus('جاري تسجيل الدخول...','#61d9e8');
+  try{
+    const cred=await auth.signInWithEmailAndPassword(usernameToEmail(uname),pw);
+    await loadOrCreateCloudProfile(cred.user,uname);
+    document.getElementById('loginScreen').classList.remove('show');
+    setAuthStatus('','#4ade80');
+    if(typeof window.note==='function')window.note('مرحباً '+window.st.playerName);
   }catch(err){
-    setAuthMsg('اسم المستخدم أو كلمة المرور غير صحيحة.');
+    setAuthStatus('فشل الدخول: تأكد من اسم المستخدم وكلمة المرور','#f87171');
   }
 }
 
 async function cloudRegister(){
-  const rawUser=($('authUsername')?.value||'').trim();
-  const pass=($('authPassword')?.value||'').trim();
-  const pName=($('authPlayerName')?.value||'').trim();
-  const stageVal=$('regStage')?.value||'university';
-  const divVal=$('regDivision')?.value||'general';
-  const colVal=stageVal==='university'?($('regCollege')?.value||'الصيدلة'):(divVal==='azhar'?'أزهر':'عام');
-  const yrVal=$('regYear')?.value||'الفرقة الأولى';
-
-  const uname=normalizeUsername(rawUser);
-  if(!uname||uname.length<3)return setAuthMsg('اسم المستخدم يجب أن يكون 3 أحرف إنجليزية أو أرقام فأكثر');
-  if(uname===devAcc.username)return setAuthMsg('هذا الاسم محجوز');
-  if(!pass||pass.length<6)return setAuthMsg('كلمة المرور يجب أن تكون 6 أحرف فأكثر');
-  if(!cloudReady||!auth||!db)return setAuthMsg('جاري تهيئة الاتصال بالسحابة، حاول بعد ثوانٍ');
-  setAuthMsg('جاري إنشاء الحساب الجديد...','#61d9e8');
+  if(!auth||!db)return setAuthStatus('Firebase غير مهيأ حالياً','#f87171');
+  const uname=cleanUsername(document.getElementById('authUsername').value);
+  const pw=document.getElementById('authPassword').value;
+  if(uname.length<2)return setAuthStatus('اسم المستخدم يجب أن يكون بالإنجليزية (حرفان فأكثر)','#f87171');
+  if(!pw||pw.length<6)return setAuthStatus('كلمة المرور يجب أن تكون 6 أحرف فأكثر','#f87171');
+  setAuthStatus('جاري إنشاء الحساب...','#61d9e8');
   try{
-    const email=usernameToEmail(uname);
-    let cred;
-    try{
-      cred=await auth.createUserWithEmailAndPassword(email,pass);
-    }catch(authErr){
-      if(authErr && authErr.code === 'auth/email-already-in-use'){
-        return setAuthMsg('اسم المستخدم هذا مستخدم بالفعل، اختر اسماً آخر');
-      }
-      throw authErr;
-    }
-
-    currentUid=cred.user.uid;
-    currentUsername=uname;
-    currentRole='player';
-    window.st=window.createFreshPlayerState({
-      playerName:pName||rawUser,
-      educationStage:stageVal,
-      collegeDivision:divVal,
-      collegeName:colVal,
-      academicYear:yrVal
-    });
-    window.syncCollegeMapsToGame();
-    window.render();
-    await syncAccountToCloud(true);
-    startPresenceHeartbeat();
-    $('loginScreen').classList.remove('show');
-    setAuthMsg('');
-    window.note(`تم إنشاء حسابك بنجاح • ${window.st.playerName}`);
+    const cred=await auth.createUserWithEmailAndPassword(usernameToEmail(uname),pw);
+    await loadOrCreateCloudProfile(cred.user,uname);
+    document.getElementById('loginScreen').classList.remove('show');
+    setAuthStatus('','#4ade80');
+    if(typeof window.note==='function')window.note('تم إنشاء حسابك بنجاح!');
   }catch(err){
-    const msg=(err&&err.message)?err.message:'تعذر إنشاء الحساب';
-    setAuthMsg('تعذر إنشاء الحساب: '+msg);
+    const msg=err.code==='auth/email-already-in-use'?'اسم المستخدم مستخدم بالفعل':'تعذر إنشاء الحساب: '+err.message;
+    setAuthStatus(msg,'#f87171');
   }
 }
 
 async function cloudLogout(){
   clearInterval(heartbeatTimer);
-  if(cloudReady&&db&&currentUid){
-    try{await db.collection('users').doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true})}catch(_e){}
+  if(db&&currentUid&&!devBypassActive){
+    try{await db.collection('players').doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true})}catch(_e){}
   }
+  devBypassActive=false;currentUid=null;currentUsername='';
+  updateAdminButton();
   if(auth){try{await auth.signOut()}catch(_e){}}
-  currentUid=null;
-  currentRole='player';
-  currentUsername='';
-  if($('adminPanelBtn'))$('adminPanelBtn').style.display='none';
-  setBadge('غير مسجل دخول','#facc15');
-  $('loginScreen').classList.add('show');
+  document.getElementById('loginScreen').classList.add('show');
 }
 
-async function deleteCurrentAccount(){
-  const ok=confirm('سيؤدي ذلك إلى حذف بيانات هذا الحساب من السحابة والجهاز نهائياً ولا يمكن التراجع عنه. هل تريد المتابعة؟');
-  if(!ok)return;
-  clearInterval(heartbeatTimer);
-  try{
-    if(cloudReady&&db&&currentUid){
-      await db.collection('users').doc(currentUid).delete().catch(()=>{});
-    }
-    if(auth&&auth.currentUser){
-      await auth.currentUser.delete().catch(async()=>{
-        await auth.signOut().catch(()=>{});
-      });
-    }
-  }catch(_e){}
-
-  try{
-    const prefix=`sg_lec_${currentUsername||'guest'}_`;
-    Object.keys(localStorage).forEach(k=>{if(k.startsWith(prefix))localStorage.removeItem(k)});
-    localStorage.removeItem('studyGamingFull');
-  }catch(_e){}
-
-  currentUid=null;
-  currentRole='player';
-  currentUsername='';
-  window.st=window.createFreshPlayerState();
-  if(typeof window.syncCollegeMapsToGame==='function')window.syncCollegeMapsToGame();
-  if($('modal'))$('modal').classList.remove('open');
-  if($('battleScreen'))$('battleScreen').classList.remove('show');
-  if($('adminPanelBtn'))$('adminPanelBtn').style.display='none';
-  if(typeof window.render==='function')window.render();
-  setAuthMsg('تم حذف الحساب نهائياً. يمكنك إنشاء حساب جديد الآن.','#4ade80');
-  setBadge('تم حذف الحساب','#facc15');
-  $('loginScreen').classList.add('show');
-  window.note('تم حذف الحساب نهائياً');
-}
-
-async function searchCloudUser(uname){
-  if(!cloudReady||!db)return null;
-  const clean=normalizeUsername(uname);
-  if(!clean)return null;
-  try{
-    const snap=await db.collection('users').where('username','==',clean).limit(1).get();
-    if(snap.empty)return null;
-    const d=snap.docs[0].data();
-    return {
-      uid:snap.docs[0].id,
-      username:d.username,
-      playerName:d.playerName||d.username,
-      collegeName:d.collegeName||'',
-      outfitId:(d.sgEquipped&&d.sgEquipped.outfits)||'o1',
-      isOnline:Boolean(d.isOnline),
-      lastSeen:Number(d.lastSeen||0)
-    };
-  }catch(_e){return null}
-}
-
-async function refreshFriendsOnlineStatus(){
-  if(!cloudReady||!db)return;
-  const s=window.st;
-  const allLists=[s.collegeFriends||[],s.generalFriends||[],s.incomingFriendRequests||[],s.outgoingFriendRequests||[]];
-  for(const arr of allLists){
-    for(const peer of arr){
-      if(!peer||!peer.username)continue;
-      const live=await searchCloudUser(peer.username);
-      if(live){
-        peer.isOnline=live.isOnline;
-        peer.lastSeen=live.lastSeen;
-        peer.outfitId=live.outfitId||peer.outfitId;
-        peer.collegeName=live.collegeName||peer.collegeName;
-      }
-    }
-  }
-  s.incomingFriendRequests=(s.incomingFriendRequests||[]).filter(r=>r.isOnline===true && (Date.now()-Number(r.lastSeen||0))<90000);
-  if(s.companionFriend){
-    const liveComp=await searchCloudUser(s.companionFriend.username);
-    if(!liveComp || !liveComp.isOnline || (Date.now()-Number(liveComp.lastSeen||0))>=90000){
-      s.companionFriend=null;
-      if(typeof window.syncCompanionInLobby==='function')window.syncCompanionInLobby();
-    }else{
-      s.companionFriend.isOnline=true;
-      s.companionFriend.lastSeen=liveComp.lastSeen;
-      s.companionFriend.outfitId=liveComp.outfitId||s.companionFriend.outfitId;
-    }
-  }
+async function searchCloudUser(usernameQuery){
+  if(!db)return null;
+  const q=cleanUsername(usernameQuery);
+  if(!q)return null;
+  const snap=await db.collection('players').where('username','==',q).limit(1).get();
+  if(snap.empty)return null;
+  const doc=snap.docs[0];
+  const d=doc.data()||{};
+  return {
+    uid:doc.id,
+    username:d.username||q,
+    playerName:d.playerName||d.username||q,
+    collegeName:d.collegeName||'',
+    outfitId:(d.sgEquipped&&d.sgEquipped.outfits)||'o1',
+    isOnline:Boolean(d.isOnline),
+    lastSeen:Number(d.lastSeen||0)
+  };
 }
 
 async function pushIncomingRequestToTarget(targetUid,scope){
-  if(!cloudReady||!db||!targetUid||!currentUid)return;
+  if(!db||!targetUid||!currentUid)return;
   try{
-    const myDoc=await db.collection('users').doc(currentUid).get();
-    const me=myDoc.exists?myDoc.data():{};
-    const targetRef=db.collection('users').doc(targetUid);
-    const targetDoc=await targetRef.get();
-    if(!targetDoc.exists)return;
-    const tData=targetDoc.data();
-    const inc=Array.isArray(tData.incomingFriendRequests)?tData.incomingFriendRequests.slice():[];
-    if(!inc.some(x=>x.username===currentUsername&&x.scope===scope)){
-      inc.push({
+    const targetRef=db.collection('players').doc(targetUid);
+    const snap=await targetRef.get();
+    if(!snap.exists)return;
+    const td=snap.data()||{};
+    const arr=Array.isArray(td.incomingFriendRequests)?td.incomingFriendRequests.slice():[];
+    if(!arr.some(r=>r.username===currentUsername&&r.scope===scope)){
+      arr.push({
         uid:currentUid,
         username:currentUsername,
-        playerName:me.playerName||window.st.playerName||currentUsername,
-        collegeName:me.collegeName||window.st.collegeName||'',
-        outfitId:(me.sgEquipped&&me.sgEquipped.outfits)||'o1',
+        playerName:(window.st&&window.st.playerName)||currentUsername,
+        collegeName:(window.st&&window.st.collegeName)||'',
+        outfitId:(window.st&&window.st.sgEquipped&&window.st.sgEquipped.outfits)||'o1',
+        scope,
         isOnline:true,
-        lastSeen:Date.now(),
-        scope
+        lastSeen:Date.now()
       });
-      await targetRef.set({incomingFriendRequests:inc},{merge:true});
+      await targetRef.set({incomingFriendRequests:arr},{merge:true});
     }
   }catch(_e){}
 }
 
-async function openAdminDashboard(){
-  if(currentRole!=='admin'&&currentUsername!==devAcc.username)return window.note('هذه اللوحة للمطوّر فقط');
-  if(!cloudReady||!db)return window.note('يلزم اتصال سحابي');
-  $('modal').classList.add('open');
-  $('modalTitle').textContent='🛡️ لوحة تحكم المطوّر الأعلى';
-  $('modalBody').innerHTML="<p style='color:var(--muted)'>جاري جلب قائمة اللاعبين...</p>";
-  try{
-    const snap=await db.collection('users').limit(50).get();
-    const rows=[];
-    snap.forEach(doc=>{const d=doc.data();if(d.username!==devAcc.username)rows.push({uid:doc.id,...d})});
-    $('modalBody').innerHTML=`<div class="card"><h3>الحسابات المسجلة (${rows.length})</h3>${rows.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #ffffff15"><div><b>${esc(r.playerName||r.username)}</b> <small style="color:var(--cyan)">(@${esc(r.username)})</small><br><small style="color:var(--muted)">${esc(r.collegeName||'')} • BP:${r.bp||0} • UC:${r.uc||0} • ${r.banned?'محظور':'نشط'}</small></div><div style="display:flex;gap:5px"><button type="button" class="btn gold" onclick="window.sgCloud.adminGift('${esc(r.uid)}',5000,500)">+5000 BP / +500 UC</button><button type="button" class="btn red" onclick="window.sgCloud.adminBan('${esc(r.uid)}',${!r.banned})">${r.banned?'فك الحظر':'حظر'}</button></div></div>`).join('')}</div>`;
-  }catch(err){
-    $('modalBody').innerHTML=`<p style='color:#f87171'>تعذر جلب القائمة: ${esc(err.message)}</p>`;
+async function refreshFriendsOnlineStatus(){
+  if(!db||!window.st)return;
+  const lists=[window.st.collegeFriends||[],window.st.generalFriends||[],window.st.incomingFriendRequests||[],window.st.outgoingFriendRequests||[]];
+  for(const arr of lists){
+    for(const item of arr){
+      if(!item.username)continue;
+      try{
+        const live=await searchCloudUser(item.username);
+        if(live){
+          item.isOnline=live.isOnline;
+          item.lastSeen=live.lastSeen;
+          item.outfitId=live.outfitId||item.outfitId;
+          item.playerName=live.playerName||item.playerName;
+        }
+      }catch(_e){}
+    }
+  }
+  if(window.st.companionFriend&&window.st.companionFriend.username){
+    const liveComp=await searchCloudUser(window.st.companionFriend.username);
+    if(liveComp&&liveComp.isOnline&&(Date.now()-liveComp.lastSeen)<90000){
+      window.st.companionFriend.isOnline=true;
+      window.st.companionFriend.lastSeen=liveComp.lastSeen;
+      window.st.companionFriend.outfitId=liveComp.outfitId||window.st.companionFriend.outfitId;
+    }else{
+      window.st.companionFriend=null;
+    }
+    if(typeof window.syncCompanionInLobby==='function')window.syncCompanionInLobby();
   }
 }
 
-async function adminGift(uid,bpAdd,ucAdd){
-  if(!db||!uid)return;
-  const ref=db.collection('users').doc(uid);const snap=await ref.get();if(!snap.exists)return;const d=snap.data();
-  await ref.set({bp:(d.bp||0)+bpAdd,uc:(d.uc||0)+ucAdd},{merge:true});
-  window.note('تم إرسال المكافأة');openAdminDashboard();
+async function openAdminDashboard(){
+  if(!(devBypassActive||currentUsername===DEV_USERNAME||(window.st&&window.st.role==='admin')))return;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modalTitle').textContent='🛡️ لوحة تحكم المطوّر الأعلى';
+  const body=document.getElementById('modalBody');
+  body.innerHTML=`<div class="card"><h3>إدارة حسابات اللاعبين</h3><div id="adminPlayersList"><small style="color:var(--muted)">جاري التحميل...</small></div></div>`;
+  if(!db){
+    document.getElementById('adminPlayersList').innerHTML='<small style="color:var(--muted)">وضع DEV المحلي نشط.</small>';
+    return;
+  }
+  try{
+    const snap=await db.collection('players').limit(50).get();
+    const rows=[];
+    snap.forEach(doc=>{
+      const d=doc.data()||{};
+      const uname=d.username||doc.id;
+      if(uname===DEV_USERNAME)return;
+      const isBanned=Boolean(d.banned)&&Number(d.bannedUntil||0)>Date.now();
+      rows.push(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff1a;flex-wrap:wrap"><div><b>${uname}</b> (${d.playerName||'-'}) • <small style="color:var(--cyan)">${d.collegeName||'-'}</small> • <small style="color:${isBanned?'#f87171':'#4ade80'}">${isBanned?'محظور':'نشط'}</small></div><div style="display:flex;gap:5px"><button type="button" class="btn gold" onclick="window.sgCloud.adminGift('${doc.id}',5000,2000,200)">+هدية</button><button type="button" class="btn red" onclick="window.sgCloud.adminBan('${doc.id}',${!isBanned})">${isBanned?'فك الحظر':'حظر 24س'}</button></div></div>`);
+    });
+    document.getElementById('adminPlayersList').innerHTML=rows.join('')||'<small style="color:var(--muted)">لا يوجد لاعبون مسجلون بعد.</small>';
+  }catch(e){
+    document.getElementById('adminPlayersList').innerHTML='<small style="color:#f87171">تعذر جلب الحسابات</small>';
+  }
 }
-async function adminBan(uid,state){
+
+async function adminGift(uid,bpAdd,silAdd,ucAdd){
   if(!db||!uid)return;
-  await db.collection('users').doc(uid).set({banned:Boolean(state),bannedUntil:state?Date.now()+7*86400000:0},{merge:true});
-  window.note(state?'تم حظر الحساب':'تم فك الحظر');openAdminDashboard();
+  const ref=db.collection('players').doc(uid);
+  const snap=await ref.get();if(!snap.exists)return;
+  const d=snap.data()||{};
+  await ref.set({bp:(d.bp||0)+bpAdd,silver:(d.silver||0)+silAdd,uc:(d.uc||0)+ucAdd},{merge:true});
+  if(typeof window.note==='function')window.note('تم إرسال الهدية السحابية');
+  openAdminDashboard();
+}
+
+async function adminBan(uid,ban){
+  if(!db||!uid)return;
+  await db.collection('players').doc(uid).set({banned:ban,bannedUntil:ban?(Date.now()+86400000):0},{merge:true});
+  if(typeof window.note==='function')window.note(ban?'تم حظر الحساب 24 ساعة':'تم فك الحظر');
+  openAdminDashboard();
+}
+
+if(auth){
+  auth.onAuthStateChanged(async user=>{
+    if(user){
+      try{
+        await loadOrCreateCloudProfile(user);
+        document.getElementById('loginScreen').classList.remove('show');
+      }catch(_e){
+        document.getElementById('loginScreen').classList.add('show');
+      }
+    }else if(!devBypassActive){
+      currentUid=null;currentUsername='';updateAdminButton();
+      document.getElementById('loginScreen').classList.add('show');
+    }
+  });
 }
 
 window.sgCloud={
-  cloudLogin,cloudRegister,cloudLogout,deleteCurrentAccount,syncAccountToCloud,
+  cloudLogin,cloudRegister,cloudLogout,syncAccountToCloud,
+  searchCloudUser,pushIncomingRequestToTarget,refreshFriendsOnlineStatus,
   openAdminDashboard,adminGift,adminBan,
-  searchCloudUser,refreshFriendsOnlineStatus,pushIncomingRequestToTarget,
-  getCurrentUsername(){return currentUsername}
+  getCurrentUsername:()=>currentUsername||(devBypassActive?DEV_USERNAME:'')
 };
-
-function initFirebase(){
-  try{
-    if(!window.firebase||!cfg.apiKey)return;
-    firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
-    auth=firebase.auth();
-    db=firebase.firestore();
-    cloudReady=true;
-    setBadge('جاهز لتسجيل الدخول','#61d9e8');
-    ensureDevMasterInCloud();
-    auth.onAuthStateChanged(async user=>{
-      if(!user){
-        currentUid=null;
-        $('loginScreen').classList.add('show');
-        return;
-      }
-      currentUid=user.uid;
-      try{
-        const ref=db.collection('users').doc(currentUid);
-        const snap=await ref.get();
-        if(snap.exists){
-          const d=snap.data();
-          if(d.banned&&(!d.bannedUntil||Date.now()<d.bannedUntil)){
-            await auth.signOut();
-            $('loginScreen').classList.add('show');
-            return;
-          }
-          applyCloudDocToState(d);
-          await ref.set({isOnline:true,lastSeen:Date.now()},{merge:true});
-          startPresenceHeartbeat();
-          $('loginScreen').classList.remove('show');
-          setBadge(`سحابة متصلة • ${currentUsername}`,'#4ade80');
-        }else{
-          $('loginScreen').classList.add('show');
-        }
-      }catch(_e){
-        $('loginScreen').classList.add('show');
-      }
-    });
-  }catch(_e){
-    setBadge('وضع محلي','#facc15');
-  }
-}
-initFirebase();
 })();
 </script>
 </body>
