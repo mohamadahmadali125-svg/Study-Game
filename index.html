@@ -1415,167 +1415,9 @@ function buildRealisticCharacter(){
 
   /* الرقبة والرأس */
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.056,0.064,0.13,14),skinMat);neck.position.y=1.545;group.add(neck);
-  const headGroup=oldbuildDetailedHead(skinMat,hairMat,skinDark,eqHead,eqAcc);
+  const headGroup=buildDetailedHead(skinMat,hairMat,skinDark,eqHead,eqAcc);
   headGroup.position.y=1.70;group.add(headGroup);
-function buildDetailedHead(skinMat,hairMat,skinDarkMat,eqHead,eqAcc){
-  const hg=new THREE.Group();
-  const eyeWhiteMat=new THREE.MeshStandardMaterial({color:'#f8f5f0',roughness:0.22});
-  const irisMat=new THREE.MeshStandardMaterial({color:'#3d2415',roughness:0.18});
-  const pupilMat=new THREE.MeshStandardMaterial({color:'#0a0705',roughness:0.1});
-  const lipMat=new THREE.MeshStandardMaterial({color:'#c0715c',roughness:0.48});
 
-  /* رأس بشري طبيعي (كرة بيضاوية واحدة - بدون فك بارز) */
-  const skull=new THREE.Mesh(new THREE.SphereGeometry(0.10,32,26),skinMat);
-  skull.scale.set(0.92,1.16,0.98);
-  hg.add(skull);
-
-  /* الأذنان */
-  [-0.094,0.094].forEach(ex=>{
-    const ear=new THREE.Mesh(new THREE.SphereGeometry(0.025,12,10),skinMat);
-    ear.scale.set(0.38,1.0,0.72);
-    ear.position.set(ex,-0.004,0.006);
-    hg.add(ear);
-  });
-
-  /* العيون */
-  [-0.036,0.036].forEach(ex=>{
-    const eyeWhite=new THREE.Mesh(new THREE.SphereGeometry(0.0185,16,14),eyeWhiteMat);
-    eyeWhite.scale.set(1.05,0.85,0.5);
-    eyeWhite.position.set(ex,0.008,0.078);
-    hg.add(eyeWhite);
-
-    const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.0085,12,10),pupilMat);
-    pupil.scale.set(1,1,0.5);
-    pupil.position.set(ex,0.008,0.087);
-    hg.add(pupil);
-
-    const glint=new THREE.Mesh(new THREE.SphereGeometry(0.0020,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));
-    glint.position.set(ex-0.003,0.011,0.091);
-    hg.add(glint);
-
-    const brow=new THREE.Mesh(new THREE.BoxGeometry(0.042,0.006,0.010),hairMat);
-    brow.position.set(ex,0.036,0.082);
-    brow.rotation.z=ex<0?-0.08:0.08;
-    hg.add(brow);
-  });
-
-  /* الأنف */
-  const noseBridge=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.045,0.020),skinMat);
-  noseBridge.position.set(0,-0.014,0.084);
-  hg.add(noseBridge);
-  const noseTip=new THREE.Mesh(new THREE.SphereGeometry(0.016,12,10),skinMat);
-  noseTip.scale.set(1.0,0.9,1.0);
-  noseTip.position.set(0,-0.043,0.092);
-  hg.add(noseTip);
-
-  /* الشفتان */
-  const upperLip=new THREE.Mesh(new THREE.BoxGeometry(0.048,0.007,0.010),lipMat);
-  upperLip.position.set(0,-0.072,0.078);
-  hg.add(upperLip);
-  const lowerLip=new THREE.Mesh(new THREE.BoxGeometry(0.044,0.009,0.010),lipMat);
-  lowerLip.position.set(0,-0.083,0.077);
-  hg.add(lowerLip);
-
-  /* الشعر */
-  const hairTop=new THREE.Mesh(
-    new THREE.SphereGeometry(0.100,28,20,0,Math.PI*2,0,Math.PI*0.5),
-    hairMat
-  );
-  hairTop.scale.set(0.94,1.16,1.0);
-  hairTop.position.set(0,0.015,-0.005);
-  hg.add(hairTop);
-
-  const hairBack=new THREE.Mesh(
-    new THREE.SphereGeometry(0.098,20,16,0,Math.PI*2,0,Math.PI*0.7),
-    hairMat
-  );
-  hairBack.scale.set(0.94,1.12,0.88);
-  hairBack.position.set(0,0.005,-0.030);
-  hg.add(hairBack);
-
-  for(let i=-3;i<=3;i++){
-    const bang=new THREE.Mesh(new THREE.ConeGeometry(0.014,0.038,6),hairMat);
-    const a=i*0.16;
-    bang.position.set(Math.sin(a)*0.055,0.090-Math.abs(i)*0.004,0.048);
-    bang.rotation.z=-Math.sin(a)*0.3;
-    bang.rotation.x=0.35;
-    hg.add(bang);
-  }
-
-  /* غطاء الرأس */
-  if(eqHead&&eqHead.style&&eqHead.style!=='none'){
-    const hc=eqHead.color||'#1d4ed8',ha=eqHead.accent||'#f4c34f',hs=eqHead.style;
-    if(hs==='cap'){
-      const d=new THREE.Mesh(new THREE.SphereGeometry(0.105,20,14,0,Math.PI*2,0,Math.PI*0.52),new THREE.MeshStandardMaterial({color:hc,roughness:0.65}));
-      d.scale.set(0.94,0.95,1.0);d.position.set(0,0.025,-0.005);hg.add(d);
-      const b=new THREE.Mesh(new THREE.BoxGeometry(0.20,0.010,0.09),new THREE.MeshStandardMaterial({color:ha,roughness:0.55}));
-      b.position.set(0,0.020,0.13);b.rotation.x=0.08;hg.add(b);
-    }else if(hs==='gradcap'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.45});
-      const c=new THREE.Mesh(new THREE.CylinderGeometry(0.095,0.100,0.045,18),m);c.position.set(0,0.10,0);hg.add(c);
-      const b=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.012,0.25),m);b.position.set(0,0.125,0);hg.add(b);
-      const t=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.10,6),new THREE.MeshStandardMaterial({color:ha}));t.position.set(0.10,0.08,0.08);hg.add(t);
-    }else if(hs==='helmet'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.36,metalness:0.45});
-      const d=new THREE.Mesh(new THREE.SphereGeometry(0.120,22,16,0,Math.PI*2,0,Math.PI*0.65),m);d.scale.set(0.94,0.98,1.0);d.position.set(0,0.025,-0.004);hg.add(d);
-      const v=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.045,0.03),new THREE.MeshStandardMaterial({color:ha,roughness:0.2,metalness:0.5}));v.position.set(0,0.008,0.100);hg.add(v);
-    }else if(hs==='crown'){
-      const gm=new THREE.MeshStandardMaterial({color:hc,metalness:0.86,roughness:0.26});
-      const r=new THREE.Mesh(new THREE.CylinderGeometry(0.092,0.090,0.058,18,1,true),gm);r.position.set(0,0.11,0);hg.add(r);
-      for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const sp=new THREE.Mesh(new THREE.ConeGeometry(0.016,0.055,6),gm);sp.position.set(Math.cos(a)*0.088,0.155,Math.sin(a)*0.088);hg.add(sp)}
-      const gem=new THREE.Mesh(new THREE.OctahedronGeometry(0.016),new THREE.MeshStandardMaterial({color:ha,emissive:ha,emissiveIntensity:0.4}));gem.position.set(0,0.135,0.092);hg.add(gem);
-    }else if(hs==='nemes'){
-      const gm=new THREE.MeshStandardMaterial({color:hc,metalness:0.8,roughness:0.3});
-      const bm=new THREE.MeshStandardMaterial({color:eqHead.color2||'#1e3a8a',roughness:0.45,metalness:0.3});
-      const top=new THREE.Mesh(new THREE.CylinderGeometry(0.094,0.108,0.070,18),bm);top.position.set(0,0.108,-0.004);hg.add(top);
-      const band=new THREE.Mesh(new THREE.TorusGeometry(0.100,0.014,8,24),gm);band.rotation.x=Math.PI/2;band.position.set(0,0.082,0);hg.add(band);
-      [-1,1].forEach(s=>{
-        const f=new THREE.Mesh(new THREE.BoxGeometry(0.038,0.20,0.092),gm);f.position.set(s*0.097,-0.03,0);f.rotation.z=s*0.08;hg.add(f);
-        const st2=new THREE.Mesh(new THREE.BoxGeometry(0.042,0.030,0.096),bm);st2.position.set(s*0.098,0.01,0);hg.add(st2);
-      });
-      const cobra=new THREE.Mesh(new THREE.ConeGeometry(0.015,0.07,7),gm);cobra.position.set(0,0.09,0.098);cobra.rotation.x=0.35;hg.add(cobra);
-    }else if(hs==='fedora'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.62});
-      const d=new THREE.Mesh(new THREE.CylinderGeometry(0.086,0.100,0.085,16),m);d.position.set(0,0.095,0);hg.add(d);
-      const b=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.17,0.014,20),m);b.position.set(0,0.052,0);hg.add(b);
-      const band=new THREE.Mesh(new THREE.CylinderGeometry(0.101,0.101,0.02,16),new THREE.MeshStandardMaterial({color:ha}));band.position.set(0,0.058,0);hg.add(band);
-    }else if(hs==='turban'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.68});
-      const t=new THREE.Mesh(new THREE.SphereGeometry(0.112,18,14),m);t.scale.set(1.05,0.82,1.05);t.position.set(0,0.075,0);hg.add(t);
-      const j=new THREE.Mesh(new THREE.OctahedronGeometry(0.02),new THREE.MeshStandardMaterial({color:ha,metalness:0.8}));j.position.set(0,0.080,0.112);hg.add(j);
-    }else if(hs==='pirate'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.6});
-      const d=new THREE.Mesh(new THREE.CylinderGeometry(0.094,0.114,0.075,16),m);d.position.set(0,0.10,0);hg.add(d);
-      const b=new THREE.Mesh(new THREE.CylinderGeometry(0.165,0.185,0.016,18),m);b.position.set(0,0.058,0);hg.add(b);
-    }else if(hs==='halo'){
-      const h=new THREE.Mesh(new THREE.TorusGeometry(0.10,0.012,8,24),new THREE.MeshStandardMaterial({color:ha,emissive:ha,emissiveIntensity:0.8}));h.rotation.x=Math.PI/2;h.position.set(0,0.19,0);hg.add(h);
-    }else if(hs==='headset'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.5});
-      const b=new THREE.Mesh(new THREE.TorusGeometry(0.105,0.012,8,20,Math.PI),m);b.position.set(0,0.015,0);hg.add(b);
-      [-0.098,0.098].forEach(x=>{const cup=new THREE.Mesh(new THREE.CylinderGeometry(0.033,0.033,0.028,12),new THREE.MeshStandardMaterial({color:ha}));cup.rotation.z=Math.PI/2;cup.position.set(x,-0.005,0);hg.add(cup)});
-    }else if(hs==='beret'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.72});
-      const b=new THREE.Mesh(new THREE.SphereGeometry(0.108,18,14),m);b.scale.set(1.12,0.42,1.12);b.position.set(0.015,0.10,-0.006);b.rotation.z=-0.16;hg.add(b);
-    }else if(hs==='hood'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.8});
-      const d=new THREE.Mesh(new THREE.SphereGeometry(0.115,18,14,0,Math.PI*2,0,Math.PI*0.72),m);d.position.set(0,0.025,-0.008);hg.add(d);
-    }
-  }
-
-  /* إكسسوارات الوجه */
-  if(eqAcc){
-    const as=eqAcc.style;
-    if(as==='glasses'||as==='sunglasses'){
-      const fm=new THREE.MeshStandardMaterial({color:as==='sunglasses'?'#0a0d12':(eqAcc.color||'#67e8f9'),roughness:0.25,metalness:0.4,transparent:as==='glasses',opacity:0.8});
-      [-0.036,0.036].forEach(gx=>{const l=new THREE.Mesh(new THREE.BoxGeometry(0.052,0.030,0.008),fm);l.position.set(gx,0.008,0.096);hg.add(l)});
-      const br=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.007,0.008),fm);br.position.set(0,0.010,0.096);hg.add(br);
-    }else if(as==='mask'){
-      const m=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.060,0.03),new THREE.MeshStandardMaterial({color:eqAcc.color||'#93c5fd',roughness:0.7}));m.position.set(0,-0.028,0.09);hg.add(m);
-    }
-  }
-
-  return hg;
-       }
   /* الإكسسوارات الأخرى */
   if(eqAcc){
     const as=eqAcc.style;
@@ -1987,7 +1829,7 @@ function invTabsMeta(){
 }
 window.openPanel=function(tab){
   SoundFX.click();
-   $('modal').classList.add('open');
+ $('modal').classList.add('open');
   const titles={inventory:'المخزون',crates:'الصناديق',shop:'المتجر',tasks:'المهام',pass:'الرويال باس',season:'الموسم',profile:'الملف',settings:'الإعدادات',maps:'الخرائط'};
   $('modalTitle').textContent=titles[tab]||'اللوحة';
   const body=$('modalBody');
@@ -2563,4 +2405,4 @@ window.addEventListener('DOMContentLoaded',()=>{
 })();
 </script>
 </body>
-     </html>
+ </html>
