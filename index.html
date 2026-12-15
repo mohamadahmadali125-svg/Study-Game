@@ -63,7 +63,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   display:flex;flex-direction:column;align-items:flex-start;gap:6px;
 }
 .map-chip{
-  display:flex;align-items:center;gap:6px;max-width:260px;
+  display:flex;align-items:center;gap:6px;max-width:290px;
   padding:4px 8px;border-radius:4px;
   background:rgba(6,15,26,.88);border:1px solid #d7ad5988;
   font-size:10px;font-weight:bold;color:#f5e6be;
@@ -125,7 +125,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .close{background:#602c35;border:1px solid #bb6269;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:bold}
 .card{background:#111d2c;border:1px solid var(--line);padding:12px;margin-bottom:10px;border-radius:6px}
 .card h3{color:var(--gold);font-size:13px;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}
 .item{background:#18283a;border:1px solid var(--line);padding:9px 7px;border-radius:6px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
 .item.active-item{border-color:var(--gold);box-shadow:0 0 12px #f4c34f66}
 .item .art{font-size:26px;line-height:1.1}
@@ -149,8 +149,6 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
 .rar-legendary{border-color:#ec4899!important;background:linear-gradient(160deg,#3a1030,#1a0614)!important}
 .rar-mythic{border-color:#ef4444!important;background:linear-gradient(160deg,#3a0d14,#1c0407)!important}
 .rar-label{font-size:8px!important;font-weight:900}
-.rar-common .rar-label{color:#cbd5e1}.rar-uncommon .rar-label{color:#86efac}.rar-rare .rar-label{color:#93c5fd}
-.rar-epic .rar-label{color:#d8b4fe}.rar-legendary .rar-label{color:#f9a8d4}.rar-mythic .rar-label{color:#fca5a5}
 
 .sg-inv-layout{display:grid;grid-template-columns:132px 1fr;gap:10px;align-items:start}
 .sg-inv-side{display:flex;flex-direction:column;gap:5px;background:#0a1624;border:1px solid #d7ad5944;border-radius:8px;padding:6px;max-height:76vh;overflow-y:auto}
@@ -212,7 +210,7 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
 .toast.show{opacity:1}
 .game-overlay{position:absolute;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 35%,#183b55 0%,#08111e 60%,#03070d 100%)}
 .game-overlay.show{display:flex}
-.login-card{width:min(440px,95%);padding:16px;border:1px solid #f4c34f88;border-radius:14px;background:#0b1726f5;text-align:center;max-height:92vh;overflow:auto}
+.login-card{width:min(460px,95%);padding:16px;border:1px solid #f4c34f88;border-radius:14px;background:#0b1726f5;text-align:center;max-height:92vh;overflow:auto}
 .login-title{font-size:22px;font-weight:1000;color:var(--gold);letter-spacing:2px}
 .auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .auth-tab{padding:7px;border-radius:6px;border:1px solid #ffffff33;background:#12243a;font-size:12px;font-weight:bold}
@@ -359,21 +357,25 @@ input[type="range"]{padding:2px;background:transparent;border:0;accent-color:var
    <input id="authPassword" type="password" maxlength="40" placeholder="كلمة المرور (6 أحرف فأكثر)">
    <div id="registerExtraFields" style="display:none;text-align:right">
     <input id="authPlayerName" maxlength="24" placeholder="الاسم داخل اللعبة (اختياري)">
-    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">القسم الجامعي:</label>
-    <select id="regDivision" onchange="populateCollegeSelect('regDivision','regCollege')">
-     <option value="general">كلية عامة</option>
-     <option value="azhar">كلية أزهرية</option>
+
+    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">المرحلة الدراسية:</label>
+    <select id="regStage" onchange="onStageChanged('reg')">
+     <option value="university">جامعي</option>
+     <option value="primary">ابتدائي</option>
+     <option value="preparatory">إعدادي</option>
+     <option value="secondary">ثانوي</option>
     </select>
-    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">الكلية:</label>
-    <select id="regCollege" onchange="syncCollegeMapsToGame()"></select>
-    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">السنة الدراسية:</label>
-    <select id="regYear">
-     <option value="الفرقة الأولى">الفرقة الأولى</option>
-     <option value="الفرقة الثانية">الفرقة الثانية</option>
-     <option value="الفرقة الثالثة">الفرقة الثالثة</option>
-     <option value="الفرقة الرابعة">الفرقة الرابعة</option>
-     <option value="الفرقة الخامسة">الفرقة الخامسة</option>
-    </select>
+
+    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">المسار / القسم:</label>
+    <select id="regDivision" onchange="onDivisionChanged('reg')"></select>
+
+    <div id="regCollegeWrap">
+     <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">الكلية:</label>
+     <select id="regCollege" onchange="onCollegeChanged('reg')"></select>
+    </div>
+
+    <label style="font-size:10.5px;color:#dbeafe;display:block;margin-top:4px">السنة / الصف الدراسي:</label>
+    <select id="regYear" onchange="syncCollegeMapsToGame()"></select>
    </div>
    <div id="authStatusMsg" style="min-height:18px;font-size:11px;margin:6px 0;font-weight:bold"></div>
    <button type="button" id="authActionBtn" class="btn gold full" onclick="window.sgCloud.cloudLogin()">تسجيل الدخول ▶</button>
@@ -446,6 +448,7 @@ window.SG_DEV_ACCOUNT = {
   playerName: "المطوّر الأعلى",
   role: "admin",
   banned: false,
+  bannedUntil: 0,
   bp: 10000000,
   silver: 10000000,
   uc: 10000000,
@@ -475,61 +478,639 @@ const SoundFX=(()=>{
   return{click(){tone(560,0.045,'triangle',0.045,740)},move(){tone(150,0.055,'sine',0.04,95)},equip(){tone(440,0.08,'triangle',0.06,660)},crateTick(){tone(780,0.035,'square',0.03,520)},win(){tone(523,0.09,'triangle',0.07,659);setTimeout(()=>tone(784,0.14,'triangle',0.07,1046),90)}}
 })();
 
-/* ============ الكليات والخرائط (مواد الصيدلة نظري + عملي وخريطة لكل كلية أخرى) ============ */
-const PHARMACY_MAPS=[
-  {name:'Pharmaceutical Organic Chemistry (نظري)',mins:70,bonus:20},
-  {name:'Pharmaceutical Organic Chemistry (عملي)',mins:45,bonus:16},
-  {name:'Pharmaceutical Analytical Chemistry (نظري)',mins:70,bonus:20},
-  {name:'Pharmaceutical Analytical Chemistry (عملي)',mins:45,bonus:16},
-  {name:'Medicinal Plants (نظري)',mins:65,bonus:15},
-  {name:'Medicinal Plants (عملي)',mins:40,bonus:14},
-  {name:'Pharmacy Orientation (نظري)',mins:65,bonus:15},
-  {name:'Medical Terminology (نظري)',mins:60,bonus:18},
-  {name:'Problem Solving (نظري)',mins:50,bonus:16},
-  {name:'Math (نظري)',mins:55,bonus:17},
-  {name:'IT (نظري)',mins:45,bonus:14},
-  {name:'قضايا مجتمعية (نظري)',mins:40,bonus:12}
-];
-
-const COLLEGE_SINGLE_MAPS={
-  'الطب البشري':[{name:'خريطة الطب البشري — قاعة التشريح والمختبر',mins:70,bonus:24}],
-  'الهندسة':[{name:'خريطة الهندسة — معمل التصميم والميكانيكا',mins:65,bonus:20}],
-  'الحاسبات والمعلومات':[{name:'خريطة الحاسبات — مختبر الخوارزميات والأنظمة',mins:65,bonus:22}],
-  'العلوم':[{name:'خريطة العلوم — مختبر الكيمياء والفيزياء',mins:60,bonus:18}],
-  'التجارة':[{name:'خريطة التجارة — قاعة المحاسبة والاقتصاد',mins:50,bonus:16}],
-  'الحقوق':[{name:'خريطة الحقوق — قاعة القانون والمرافعات',mins:45,bonus:14}],
-  'الآداب والتربية':[{name:'خريطة الآداب والتربية — قاعة الدراسات التربوية',mins:45,bonus:14}],
-  'طب الأزهر':[{name:'خريطة طب الأزهر — قاعة التشريح والعلوم الطبية',mins:70,bonus:24}],
-  'هندسة الأزهر':[{name:'خريطة هندسة الأزهر — معمل الهندسة والإنشاءات',mins:65,bonus:20}],
-  'الشريعة والقانون':[{name:'خريطة الشريعة والقانون — قاعة الفقه والأصول',mins:65,bonus:20}],
-  'اللغة العربية':[{name:'خريطة اللغة العربية — قاعة النحو والبلاغة',mins:50,bonus:16}],
-  'أصول الدين':[{name:'خريطة أصول الدين — قاعة التفسير والحديث',mins:50,bonus:16}]
+/* ============ المراحل، الكليات، السنوات، والمواد وخرائطها ============ */
+const STAGE_LABELS={
+  university:'جامعي',
+  primary:'ابتدائي',
+  preparatory:'إعدادي',
+  secondary:'ثانوي'
 };
 
-const COLLEGE_LIST_BY_DIV={
-  general:['الصيدلة','الطب البشري','الهندسة','الحاسبات والمعلومات','العلوم','التجارة','الحقوق','الآداب والتربية'],
-  azhar:['صيدلة الأزهر','طب الأزهر','هندسة الأزهر','الشريعة والقانون','اللغة العربية','أصول الدين']
+const COLLEGE_PROFILES={
+  // عام
+  'الصيدلة':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة','الفرقة الخامسة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'Pharmaceutical Organic Chemistry (نظري)',mins:75,bonus:22},
+        {subj:'Pharmaceutical Organic Chemistry (عملي)',mins:50,bonus:18},
+        {subj:'Pharmaceutical Analytical Chemistry (نظري)',mins:70,bonus:20},
+        {subj:'Pharmaceutical Analytical Chemistry (عملي)',mins:45,bonus:16},
+        {subj:'Medicinal Plants (نظري)',mins:65,bonus:16},
+        {subj:'Medicinal Plants (عملي)',mins:40,bonus:14},
+        {subj:'Pharmacy Orientation',mins:55,bonus:14},
+        {subj:'Medical Terminology',mins:50,bonus:15},
+        {subj:'Problem Solving',mins:50,bonus:16},
+        {subj:'Math',mins:55,bonus:17},
+        {subj:'IT',mins:45,bonus:14},
+        {subj:'قضايا مجتمعية',mins:40,bonus:12}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Pharmacognosy & Phytochemistry I (نظري)',mins:75,bonus:22},
+        {subj:'Pharmacognosy I (عملي)',mins:45,bonus:16},
+        {subj:'Physical Pharmacy (نظري)',mins:70,bonus:20},
+        {subj:'Physical Pharmacy (عملي)',mins:45,bonus:16},
+        {subj:'Microbiology & Immunology',mins:65,bonus:18},
+        {subj:'Biochemistry I',mins:70,bonus:20}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Pharmacology I',mins:80,bonus:24},
+        {subj:'Pharmaceutics I (نظري)',mins:70,bonus:20},
+        {subj:'Pharmaceutics I (عملي)',mins:45,bonus:16},
+        {subj:'Medicinal Chemistry I',mins:75,bonus:22},
+        {subj:'Pathology',mins:60,bonus:17}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Clinical Pharmacy & Pharmacotherapy',mins:80,bonus:24},
+        {subj:'Biopharmaceutics & Pharmacokinetics',mins:75,bonus:22},
+        {subj:'Pharmaceutical Analysis & QC',mins:70,bonus:20},
+        {subj:'Toxicology & Forensic Pharmacy',mins:60,bonus:18}
+      ],
+      'الفرقة الخامسة':[
+        {subj:'Hospital & Clinical Training',mins:75,bonus:24},
+        {subj:'Community Pharmacy Practice',mins:60,bonus:18},
+        {subj:'Regulatory Affairs & Drug Design',mins:70,bonus:20}
+      ]
+    }
+  },
+  'الطب البشري':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة','الفرقة الخامسة','الفرقة السادسة','سنة الامتياز'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'Human Anatomy (نظري)',mins:85,bonus:26},
+        {subj:'Human Anatomy (عملي)',mins:55,bonus:20},
+        {subj:'Histology & Cell Biology',mins:70,bonus:20},
+        {subj:'Medical Physiology I',mins:75,bonus:22},
+        {subj:'Medical Biochemistry',mins:75,bonus:22}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Medical Physiology II',mins:80,bonus:24},
+        {subj:'Pathology & Pathophysiology',mins:85,bonus:26},
+        {subj:'Medical Microbiology',mins:70,bonus:20},
+        {subj:'Pharmacology Basics',mins:75,bonus:22}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Internal Medicine Foundations',mins:85,bonus:26},
+        {subj:'General Surgery Foundations',mins:80,bonus:24},
+        {subj:'Clinical Pathology',mins:65,bonus:18}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Internal Medicine (باطنة)',mins:90,bonus:28},
+        {subj:'General Surgery (جراحة)',mins:85,bonus:26},
+        {subj:'Pediatrics (طب الأطفال)',mins:75,bonus:22}
+      ],
+      'الفرقة الخامسة':[
+        {subj:'Obstetrics & Gynecology (نساء وتوليد)',mins:80,bonus:24},
+        {subj:'Ophthalmology & ENT',mins:65,bonus:19},
+        {subj:'Community Medicine & Public Health',mins:60,bonus:17}
+      ],
+      'الفرقة السادسة':[
+        {subj:'Emergency & Critical Care Medicine',mins:85,bonus:26},
+        {subj:'Neurology & Psychiatry',mins:75,bonus:22},
+        {subj:'Forensic Medicine & Toxicology',mins:65,bonus:18}
+      ],
+      'سنة الامتياز':[
+        {subj:'Clinical Rotations — Internal & Surgery',mins:75,bonus:25},
+        {subj:'Clinical Rotations — Pediatrics & OB/GYN',mins:70,bonus:24}
+      ]
+    }
+  },
+  'الهندسة':{
+    div:'general',
+    years:['الفرقة الإعدادية','الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الإعدادية':[
+        {subj:'Engineering Mathematics I',mins:80,bonus:24},
+        {subj:'Engineering Physics',mins:75,bonus:22},
+        {subj:'Engineering Drawing & Projection',mins:70,bonus:20},
+        {subj:'Mechanics (Statics & Dynamics)',mins:75,bonus:22},
+        {subj:'Introduction to Programming',mins:60,bonus:18}
+      ],
+      'الفرقة الأولى':[
+        {subj:'Engineering Mathematics II',mins:80,bonus:24},
+        {subj:'Strength of Materials',mins:75,bonus:22},
+        {subj:'Electrical Circuits',mins:70,bonus:20},
+        {subj:'Thermodynamics',mins:70,bonus:20}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Fluid Mechanics',mins:75,bonus:22},
+        {subj:'Structural Analysis / Electronics',mins:75,bonus:22},
+        {subj:'Numerical Methods & Programming',mins:65,bonus:19}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Control Systems & Signals',mins:80,bonus:24},
+        {subj:'Design of Machine / Structural Elements',mins:75,bonus:22},
+        {subj:'Engineering Economics & Management',mins:55,bonus:16}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Graduation Project & Applied Systems',mins:85,bonus:26},
+        {subj:'Advanced Specialization Elective',mins:75,bonus:22}
+      ]
+    }
+  },
+  'الحاسبات والمعلومات':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'Programming Fundamentals (C++ / Python)',mins:75,bonus:22},
+        {subj:'Discrete Mathematics',mins:70,bonus:20},
+        {subj:'Logic Design',mins:65,bonus:19},
+        {subj:'Calculus & Linear Algebra',mins:70,bonus:20}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Data Structures & Algorithms',mins:80,bonus:24},
+        {subj:'Object-Oriented Programming (OOP)',mins:70,bonus:20},
+        {subj:'Computer Organization & Architecture',mins:70,bonus:20},
+        {subj:'Database Systems',mins:65,bonus:19}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Operating Systems',mins:75,bonus:22},
+        {subj:'Computer Networks',mins:70,bonus:20},
+        {subj:'Software Engineering',mins:65,bonus:18},
+        {subj:'Artificial Intelligence',mins:75,bonus:22}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Machine Learning & Deep Learning',mins:80,bonus:24},
+        {subj:'Information Security & Cryptography',mins:70,bonus:20},
+        {subj:'Distributed Systems & Cloud',mins:70,bonus:20}
+      ]
+    }
+  },
+  'العلوم':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'General Chemistry (نظري + عملي)',mins:75,bonus:22},
+        {subj:'General Physics (ميكانيكا وكهربية)',mins:75,bonus:22},
+        {subj:'Calculus & Analytical Geometry',mins:70,bonus:20},
+        {subj:'General Botany & Zoology',mins:60,bonus:17}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Organic & Inorganic Chemistry',mins:75,bonus:22},
+        {subj:'Electromagnetism & Optics',mins:70,bonus:20},
+        {subj:'Differential Equations',mins:70,bonus:20}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Quantum Mechanics & Thermodynamics',mins:80,bonus:24},
+        {subj:'Analytical & Physical Chemistry',mins:75,bonus:22},
+        {subj:'Molecular Biology & Genetics',mins:65,bonus:19}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Advanced Specialization Research',mins:80,bonus:24},
+        {subj:'Applied & Computational Sciences',mins:70,bonus:20}
+      ]
+    }
+  },
+  'التجارة':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'مبادئ المحاسبة المالية',mins:65,bonus:19},
+        {subj:'مبادئ الاقتصاد الجزئي والكلي',mins:65,bonus:19},
+        {subj:'مبادئ الإدارة والأعمال',mins:55,bonus:16},
+        {subj:'الرياضيات والإحصاء التجاري',mins:65,bonus:19}
+      ],
+      'الفرقة الثانية':[
+        {subj:'المحاسبة المتوسطة والشركات',mins:70,bonus:20},
+        {subj:'النقود والبنوك والاقتصاد الدولي',mins:65,bonus:19},
+        {subj:'الإدارة المالية والتسويق',mins:60,bonus:17}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'محاسبة التكاليف والإدارية',mins:75,bonus:22},
+        {subj:'المراجعة والضرائب',mins:70,bonus:20},
+        {subj:'دراسات الجدوى والأسواق المالية',mins:65,bonus:19}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'المحاسبة الحكومية والقومية',mins:70,bonus:20},
+        {subj:'الإدارة الاستراتيجية والسياسات الاقتصادية',mins:65,bonus:19}
+      ]
+    }
+  },
+  'الحقوق':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'المدخل لدراسة القانون',mins:65,bonus:19},
+        {subj:'النظم السياسية والقانون الدستوري',mins:65,bonus:19},
+        {subj:'تاريخ القانون والمنظمات الدولية',mins:60,bonus:17},
+        {subj:'الاقتصاد السياسي',mins:60,bonus:17}
+      ],
+      'الفرقة الثانية':[
+        {subj:'القانون المدني (الالتزامات)',mins:75,bonus:22},
+        {subj:'القانون الجنائي (القسم العام)',mins:75,bonus:22},
+        {subj:'القانون الإداري',mins:65,bonus:19}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'القانون المدني (العقود والملكية)',mins:75,bonus:22},
+        {subj:'القانون الجنائي (القسم الخاص)',mins:75,bonus:22},
+        {subj:'القانون التجاري والبحري',mins:70,bonus:20}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'قانون المرافعات المدنية والتجارية',mins:75,bonus:22},
+        {subj:'القانون الدولي الخاص والعمل',mins:65,bonus:19},
+        {subj:'أصول الفقه والشريعة الإسلامية',mins:70,bonus:20}
+      ]
+    }
+  },
+  'الآداب والتربية':{
+    div:'general',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'أصول التربية وعلم النفس التربوي',mins:60,bonus:17},
+        {subj:'النحو والصرف والتذوق الأدبي',mins:65,bonus:19},
+        {subj:'التاريخ والجغرافيا الحديثة',mins:60,bonus:17},
+        {subj:'مهارات التدريس واللغة الأجنبية',mins:55,bonus:16}
+      ],
+      'الفرقة الثانية':[
+        {subj:'علم النفس النمو والقياس النفسي',mins:65,bonus:19},
+        {subj:'مناهج وطرق التدريس العامة',mins:65,bonus:19},
+        {subj:'الدراسات الأدبية والنقدية',mins:60,bonus:17}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'الصحة النفسية والإرشاد التربوي',mins:65,bonus:19},
+        {subj:'تكنولوجيا التعليم والوسائل',mins:60,bonus:17},
+        {subj:'قضايا التخصص المتقدمة',mins:65,bonus:19}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'التربية العملية والممارسة الميدانية',mins:70,bonus:20},
+        {subj:'بحث التخرج وتقويم الأداء',mins:65,bonus:19}
+      ]
+    }
+  },
+
+  // أزهر — عدد سنوات دقيق لكل كلية أزهرية
+  'صيدلة الأزهر':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة','الفرقة الخامسة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'Pharmaceutical Organic Chemistry (نظري)',mins:75,bonus:22},
+        {subj:'Pharmaceutical Organic Chemistry (عملي)',mins:50,bonus:18},
+        {subj:'Pharmaceutical Analytical Chemistry',mins:70,bonus:20},
+        {subj:'Medicinal Plants & Botany',mins:65,bonus:17},
+        {subj:'Pharmacy Orientation & Terminology',mins:55,bonus:15}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Pharmacognosy & Phytochemistry',mins:75,bonus:22},
+        {subj:'Physical Pharmacy & Biochemistry',mins:70,bonus:20},
+        {subj:'Microbiology & Immunology',mins:65,bonus:18}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Pharmacology & Therapeutics',mins:80,bonus:24},
+        {subj:'Pharmaceutics & Industrial Pharmacy',mins:75,bonus:22},
+        {subj:'Medicinal Chemistry',mins:75,bonus:22}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Clinical Pharmacy & Pharmacokinetics',mins:80,bonus:24},
+        {subj:'Drug Analysis & Quality Control',mins:70,bonus:20},
+        {subj:'Toxicology & Hospital Pharmacy',mins:65,bonus:18}
+      ],
+      'الفرقة الخامسة':[
+        {subj:'Clinical Training & Case Studies',mins:75,bonus:23},
+        {subj:'Pharmaceutical Care & Regulations',mins:65,bonus:19}
+      ]
+    }
+  },
+  'طب الأزهر':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة','الفرقة الخامسة','الفرقة السادسة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'Human Anatomy (نظري + عملي)',mins:85,bonus:26},
+        {subj:'Histology & Embryology',mins:70,bonus:20},
+        {subj:'Medical Physiology & Biochemistry',mins:75,bonus:22}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Pathology & Pathophysiology',mins:85,bonus:26},
+        {subj:'Pharmacology & Microbiology',mins:75,bonus:22},
+        {subj:'Parasitology & Immunology',mins:65,bonus:18}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Internal Medicine & Cardiology',mins:85,bonus:26},
+        {subj:'General Surgery & Orthopedics',mins:80,bonus:24},
+        {subj:'Clinical Pathology',mins:65,bonus:18}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Pediatrics & Neonatology',mins:75,bonus:22},
+        {subj:'Obstetrics & Gynecology',mins:80,bonus:24},
+        {subj:'Community & Occupational Medicine',mins:65,bonus:18}
+      ],
+      'الفرقة الخامسة':[
+        {subj:'Neurology, Psychiatry & Dermatology',mins:75,bonus:22},
+        {subj:'Ophthalmology, ENT & Urology',mins:70,bonus:20}
+      ],
+      'الفرقة السادسة':[
+        {subj:'Forensic Medicine & Toxicology',mins:70,bonus:20},
+        {subj:'Emergency & Comprehensive Clinical Case',mins:85,bonus:26}
+      ]
+    }
+  },
+  'هندسة الأزهر':{
+    div:'azhar',
+    years:['الفرقة الإعدادية','الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الإعدادية':[
+        {subj:'Engineering Mathematics & Mechanics',mins:80,bonus:24},
+        {subj:'Engineering Physics & Chemistry',mins:75,bonus:22},
+        {subj:'Engineering Drawing & Projection',mins:70,bonus:20},
+        {subj:'Computer Programming Basics',mins:60,bonus:18}
+      ],
+      'الفرقة الأولى':[
+        {subj:'Advanced Engineering Math',mins:80,bonus:24},
+        {subj:'Mechanics of Materials & Statics',mins:75,bonus:22},
+        {subj:'Electrical Circuits & Thermodynamics',mins:70,bonus:20}
+      ],
+      'الفرقة الثانية':[
+        {subj:'Fluid Mechanics & Structural Analysis',mins:75,bonus:22},
+        {subj:'Electronics & Digital Systems',mins:70,bonus:20}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'Control Systems & Structural Design',mins:80,bonus:24},
+        {subj:'Applied Engineering & Project Prep',mins:75,bonus:22}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'Graduation Project & Applied Design',mins:85,bonus:26},
+        {subj:'Specialized Engineering Seminar',mins:70,bonus:20}
+      ]
+    }
+  },
+  // علوم الأزهر: ٤ فرق دراسية فقط كما أشار المستخدم
+  'علوم الأزهر':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'الكيمياء العامة والعضوية',mins:75,bonus:22},
+        {subj:'الفيزياء العامة (ميكانيكا وكهربية)',mins:75,bonus:22},
+        {subj:'التفاضل والتكامل والجبر',mins:70,bonus:20},
+        {subj:'النبات والحيوان العام',mins:65,bonus:18}
+      ],
+      'الفرقة الثانية':[
+        {subj:'الكيمياء التحليلية والفيزيائية',mins:75,bonus:22},
+        {subj:'الديناميكا الحرارية والضوء والكهربية',mins:70,bonus:20},
+        {subj:'المعادلات التفاضلية والجيولوجيا',mins:65,bonus:19}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'ميكانيكا الكم والكيمياء المتقدمة',mins:80,bonus:24},
+        {subj:'البيولوجيا الجزيئية والوراثة',mins:70,bonus:20},
+        {subj:'التحليل العددي والبرمجة العلمية',mins:65,bonus:19}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'موضوعات متقدمة وبحث التخرج',mins:80,bonus:24},
+        {subj:'التطبيقات المعملية المتخصصة',mins:75,bonus:22}
+      ]
+    }
+  },
+  'الشريعة والقانون':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'الفقه الحنفي أو الشافعي (عبادات ومعاملات)',mins:75,bonus:22},
+        {subj:'أصول الفقه ومصادر التشريع',mins:75,bonus:22},
+        {subj:'المدخل لدراسة القانون والقانون الدستوري',mins:65,bonus:19},
+        {subj:'القرآن الكريم واللغة العربية',mins:60,bonus:17}
+      ],
+      'الفرقة الثانية':[
+        {subj:'الفقه الإسلامي (الأحوال الشخصية والمعاملات)',mins:75,bonus:22},
+        {subj:'أصول الفقه (الأدلة والقواعد)',mins:70,bonus:20},
+        {subj:'القانون المدني والجنائي',mins:75,bonus:22}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'الفقه المقارن والمواريث والوصايا',mins:80,bonus:24},
+        {subj:'القانون الإداري والتجاري',mins:70,bonus:20},
+        {subj:'قانون المرافعات والإثبات',mins:70,bonus:20}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'الفقه الجنائي الإسلامي والقانون الدولي',mins:75,bonus:22},
+        {subj:'قضايا فقهية وقانونية معاصرة',mins:70,bonus:20}
+      ]
+    }
+  },
+  'اللغة العربية':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'النحو والصرف',mins:75,bonus:22},
+        {subj:'البلاغة والأدب العربي',mins:70,bonus:20},
+        {subj:'العروض والقافية والقرآن الكريم',mins:60,bonus:17}
+      ],
+      'الفرقة الثانية':[
+        {subj:'النحو المتقدم والصرف',mins:75,bonus:22},
+        {subj:'البلاغة (البيان والبديع والمعاني)',mins:70,bonus:20},
+        {subj:'الأدب العباسي والنقد الأدبي',mins:65,bonus:19}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'فقه اللغة واللهجات العربية',mins:65,bonus:19},
+        {subj:'الأدب الأندلسي والحديث',mins:65,bonus:19},
+        {subj:'النحو والدراسات اللغوية',mins:75,bonus:22}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'الدراسات النحوية والبلاغية العليا',mins:80,bonus:24},
+        {subj:'الأدب المقارن وبحث التخرج',mins:70,bonus:20}
+      ]
+    }
+  },
+  'أصول الدين':{
+    div:'azhar',
+    years:['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة'],
+    subjectsByYear:{
+      'الفرقة الأولى':[
+        {subj:'التفسير وعلوم القرآن',mins:75,bonus:22},
+        {subj:'الحديث وعلومه',mins:75,bonus:22},
+        {subj:'العقيدة والتوحيد والمنطق',mins:70,bonus:20}
+      ],
+      'الفرقة الثانية':[
+        {subj:'التفسير التحليلي والموضوعي',mins:75,bonus:22},
+        {subj:'الحديث الشريف ومصطلح الحديث',mins:75,bonus:22},
+        {subj:'الفلسفة الإسلامية وعلم الكلام',mins:70,bonus:20}
+      ],
+      'الفرقة الثالثة':[
+        {subj:'تفسير آيات الأحكام والحديث النبوي',mins:75,bonus:22},
+        {subj:'الملل والنحل والتصوف الإسلامي',mins:65,bonus:19}
+      ],
+      'الفرقة الرابعة':[
+        {subj:'الدعوة والثقافة الإسلامية',mins:65,bonus:19},
+        {subj:'بحوث التفسير والحديث والعقيدة',mins:80,bonus:24}
+      ]
+    }
+  }
 };
 
-function getMapsForCollege(div,col){
-  if(col==='الصيدلة'||col==='صيدلة الأزهر')return PHARMACY_MAPS.map(m=>({...m}));
-  const custom=COLLEGE_SINGLE_MAPS[col];
-  if(custom&&custom.length)return custom.map(m=>({...m}));
-  return [{name:`خريطة ${col||'الكلية'} — ساحة المذاكرة`,mins:60,bonus:18}];
+// المراحل المدرسية (ابتدائي، إعدادي، ثانوي — عام وأزهر) بصفوفها وموادها الحالية
+const SCHOOL_PROFILES={
+  primary:{
+    years:['الصف الأول الابتدائي','الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي'],
+    subjectsByDiv:{
+      general:[
+        {subj:'اللغة العربية',mins:50,bonus:15},
+        {subj:'الرياضيات',mins:55,bonus:17},
+        {subj:'اللغة الإنجليزية (Connect)',mins:45,bonus:14},
+        {subj:'العلوم / اكتشف',mins:45,bonus:14},
+        {subj:'الدراسات الاجتماعية',mins:45,bonus:14},
+        {subj:'التربية الدينية والقيم',mins:40,bonus:12}
+      ],
+      azhar:[
+        {subj:'القرآن الكريم والمحفوظات',mins:50,bonus:16},
+        {subj:'اللغة العربية',mins:55,bonus:17},
+        {subj:'الرياضيات',mins:55,bonus:17},
+        {subj:'اللغة الإنجليزية',mins:45,bonus:14},
+        {subj:'التربية الإسلامية (فقه وحديث وسيرة)',mins:50,bonus:15}
+      ]
+    }
+  },
+  preparatory:{
+    years:['الصف الأول الإعدادي','الصف الثاني الإعدادي','الصف الثالث الإعدادي'],
+    subjectsByDiv:{
+      general:[
+        {subj:'اللغة العربية',mins:60,bonus:18},
+        {subj:'الجبر والإحصاء',mins:65,bonus:20},
+        {subj:'الهندسة وحساب المثلثات',mins:65,bonus:20},
+        {subj:'العلوم',mins:65,bonus:20},
+        {subj:'الدراسات الاجتماعية',mins:60,bonus:18},
+        {subj:'اللغة الأجنبية الأولى',mins:55,bonus:17}
+      ],
+      azhar:[
+        {subj:'القرآن الكريم وتجويده',mins:55,bonus:18},
+        {subj:'النحو والصرف والمطالعة والنصوص',mins:65,bonus:20},
+        {subj:'الفقه وأصول الدين (توحيد وسيرة وحديث)',mins:65,bonus:20},
+        {subj:'الرياضيات (جبر وهندسة)',mins:65,bonus:20},
+        {subj:'العلوم والدراسات الاجتماعية',mins:60,bonus:18},
+        {subj:'اللغة الأجنبية',mins:55,bonus:17}
+      ]
+    }
+  },
+  secondary:{
+    years:['الصف الأول الثانوي','الصف الثاني الثانوي','الصف الثالث الثانوي'],
+    subjectsByDiv:{
+      general:[
+        {subj:'اللغة العربية',mins:75,bonus:22},
+        {subj:'اللغة الأجنبية الأولى',mins:70,bonus:20},
+        {subj:'الرياضيات البحتة والتطبيقية',mins:80,bonus:24},
+        {subj:'الفيزياء',mins:75,bonus:22},
+        {subj:'الكيمياء',mins:75,bonus:22},
+        {subj:'الأحياء / التاريخ والجغرافيا',mins:70,bonus:20}
+      ],
+      azhar:[
+        {subj:'القرآن الكريم وحفظه وتجويده',mins:65,bonus:20},
+        {subj:'النحو والصرف والبلاغة والأدب',mins:80,bonus:24},
+        {subj:'التفسير والحديث والفقه والتوحيد',mins:80,bonus:24},
+        {subj:'الرياضيات / الفيزياء / الكيمياء / الأحياء',mins:75,bonus:22},
+        {subj:'اللغة الأجنبية والتاريخ والجغرافيا',mins:65,bonus:19}
+      ]
+    }
+  }
+};
+
+function getCollegesByDivision(div){
+  return Object.entries(COLLEGE_PROFILES)
+    .filter(([,cfg])=>cfg.div===div)
+    .map(([name])=>name);
 }
 
-let maps=PHARMACY_MAPS.map(m=>({...m}));
+function getYearsForSelection(stage,div,collegeName){
+  if(stage==='university'){
+    const prof=COLLEGE_PROFILES[collegeName]||COLLEGE_PROFILES['الصيدلة'];
+    return prof.years.slice();
+  }
+  const sProf=SCHOOL_PROFILES[stage]||SCHOOL_PROFILES.primary;
+  return sProf.years.slice();
+}
 
-window.populateCollegeSelect=function(divId,colId,selectedCol){
-  const divEl=$(divId),colEl=$(colId);
-  if(!divEl||!colEl)return;
-  const cols=COLLEGE_LIST_BY_DIV[divEl.value]||COLLEGE_LIST_BY_DIV.general;
-  colEl.innerHTML=cols.map(c=>`<option value="${c}" ${c===selectedCol?'selected':''}>${c}</option>`).join('');
+function buildMapsFromSelection(stage,div,collegeName,yearName){
+  if(stage==='university'){
+    const prof=COLLEGE_PROFILES[collegeName]||COLLEGE_PROFILES['الصيدلة'];
+    const yr=prof.years.includes(yearName)?yearName:prof.years[0];
+    const list=prof.subjectsByYear[yr]||prof.subjectsByYear[prof.years[0]]||[];
+    return list.map(item=>({
+      name:`${item.subj} (${yr})`,
+      mins:item.mins,
+      bonus:item.bonus
+    }));
+  }
+  const sProf=SCHOOL_PROFILES[stage]||SCHOOL_PROFILES.primary;
+  const yr=sProf.years.includes(yearName)?yearName:sProf.years[0];
+  const dKey=(div==='azhar')?'azhar':'general';
+  const list=sProf.subjectsByDiv[dKey]||sProf.subjectsByDiv.general;
+  return list.map(item=>({
+    name:`${item.subj} (${yr})`,
+    mins:item.mins,
+    bonus:item.bonus
+  }));
+}
+
+let maps=buildMapsFromSelection('university','general','الصيدلة','الفرقة الأولى');
+
+window.onStageChanged=function(prefix,presetCol,presetYear){
+  const stageEl=$(prefix+'Stage');
+  const divEl=$(prefix+'Division');
+  const colWrap=$(prefix+'CollegeWrap');
+  if(!stageEl||!divEl)return;
+  const stage=stageEl.value||'university';
+  divEl.innerHTML=`<option value="general">عام</option><option value="azhar">أزهر</option>`;
+  if(stage==='university'){
+    if(colWrap)colWrap.style.display='block';
+    const cols=getCollegesByDivision('general');
+    const colEl=$(prefix+'College');
+    if(colEl){
+      const chosen=(presetCol&&cols.includes(presetCol))?presetCol:cols[0];
+      colEl.innerHTML=cols.map(c=>`<option value="${c}" ${c===chosen?'selected':''}>${c}</option>`).join('');
+    }
+  }else{
+    if(colWrap)colWrap.style.display='none';
+  }
+  onDivisionChanged(prefix,presetYear);
+};
+
+window.onDivisionChanged=function(prefix,presetYear){
+  const stageEl=$(prefix+'Stage');
+  const divEl=$(prefix+'Division');
+  const colEl=$(prefix+'College');
+  const yrEl=$(prefix+'Year');
+  if(!stageEl||!divEl||!yrEl)return;
+  const stage=stageEl.value||'university';
+  const div=divEl.value||'general';
+  if(stage==='university'&&colEl){
+    const cols=getCollegesByDivision(div);
+    const curVal=colEl.value;
+    const chosen=cols.includes(curVal)?curVal:cols[0];
+    colEl.innerHTML=cols.map(c=>`<option value="${c}" ${c===chosen?'selected':''}>${c}</option>`).join('');
+  }
+  const years=getYearsForSelection(stage,div,colEl?colEl.value:'الصيدلة');
+  const chosenYear=(presetYear&&years.includes(presetYear))?presetYear:years[0];
+  yrEl.innerHTML=years.map(y=>`<option value="${y}" ${y===chosenYear?'selected':''}>${y}</option>`).join('');
+  if(prefix==='reg')syncCollegeMapsToGame();
+};
+
+window.onCollegeChanged=function(prefix,presetYear){
+  onDivisionChanged(prefix,presetYear);
 };
 
 window.syncCollegeMapsToGame=function(){
   if(!window.st)return;
-  maps=getMapsForCollege(st.collegeDivision||'general',st.collegeName||'الصيدلة');
+  const regStage=$('regStage')?.value;
+  if(regStage&&document.getElementById('registerExtraFields')?.style.display!=='none'){
+    const sVal=regStage;
+    const dVal=$('regDivision')?.value||'general';
+    const cVal=sVal==='university'?($('regCollege')?.value||'الصيدلة'):(dVal==='azhar'?'أزهر':'عام');
+    const yVal=$('regYear')?.value||'';
+    maps=buildMapsFromSelection(sVal,dVal,cVal,yVal);
+  }else{
+    maps=buildMapsFromSelection(
+      st.educationStage||'university',
+      st.collegeDivision||'general',
+      st.collegeName||'الصيدلة',
+      st.academicYear||''
+    );
+  }
   if((st.map||0)>=maps.length)st.map=0;
   if(typeof window.render==='function')window.render();
 };
@@ -568,7 +1149,6 @@ function getSeasonMultiplierForPoints(pts){
   }
   return currentMult;
 }
-
 function currentSeasonTier(){
   let cur=SEASON_TIERS[0],next=null;
   for(let i=0;i<SEASON_TIERS.length;i++){
@@ -584,7 +1164,6 @@ function rankInfo(){
   const pct=next?Math.min(100,Math.max(0,Math.round(((st.points-base)/Math.max(1,max-base))*100))):100;
   return{name:cur.name,pct};
 }
-
 function expRequiredForLevel(lv){
   if(lv<=1)return 0;
   if(lv>=100)return 250000;
@@ -604,7 +1183,7 @@ function recalcLevelFromTotalXp(totalXp){
   return{level:lv,inLvXp,span,totalXp:clamped};
 }
 
-/* ============ التطوير والعناصر ============ */
+/* ============ التطوير والعناصر (الحساب الجديد يحصل على ٢ تيشرت و٢ بنطلون متوسط/رديء فقط) ============ */
 const RARITY_DEF={common:{label:'عادي',color:'#94a3b8'},uncommon:{label:'غير شائع',color:'#22c55e'},rare:{label:'نادر',color:'#3b82f6'},epic:{label:'ملحمي',color:'#a855f7'},legendary:{label:'أسطوري',color:'#ec4899'},mythic:{label:'ميثيك',color:'#ef4444'}};
 const RARITY_RANK={mythic:6,legendary:5,epic:4,rare:3,uncommon:2,common:1};
 function rarLabel(r){return (RARITY_DEF[r]||RARITY_DEF.common).label}
@@ -612,8 +1191,10 @@ function rarLabel(r){return (RARITY_DEF[r]||RARITY_DEF.common).label}
 const MAX_UPGRADE_LV=5;
 function getUpgradeCost(lv){return (lv||1)*900}
 
+// أول ٢ تيشرت (o1, o2) متوسط/رديء، الباقي تبدأ غير مملوكة للحساب الجديد
 const OUTFIT_DEFS=[
-  ['الزي الافتراضي (تيشيرت مخطط + كاكي)','pubg_default','#2f8f5b','#b3a173','#f2f6ef','common','free',0,true,''],
+  ['تيشرت دراسة رديء (بالي)','pubg_default','#6b7280','#4b5563','#9ca3af','common','free',0,true,''],
+  ['تيشرت تدريب متوسط','vest','#4b6b58','#374151','#d1d5db','common','free',0,true,''],
   ['البدلة البنفسجية (PUBG Purple)','pubg_purple','#4a3994','#1e2334','#39d7f7','rare','bp',4500,false,''],
   ['الزي الأبيض والسترة البرتقالية','vest','#eef3f9','#ea580c','#ea580c','rare','bp',5200,false,''],
   ['زي الغابة التكتيكي (Level 3)','tactical','#37423d','#1a2e05','#eab308','epic','silver',4800,false,''],
@@ -635,7 +1216,7 @@ const OUTFIT_DEFS=[
   ['عباءة الساحر الأزرق','armor','#1e3a8a','#60a5fa','#e0f2fe','epic','bp',8500,false,''],
   ['بدلة رمسيس الثاني','pharaoh','#eab308','#1e3a8a','#fde047','epic','silver',5800,false,''],
   ['زي كليوباترا الملكي','pharaoh','#f59e0b','#0f172a','#38bdf8','legendary','crate',0,false,''],
-  ['بدلة الفرعون الذهبية','pharaoh','#171a24','#eab308','#3b82f6','mythic','uc',800,true,''],
+  ['بدلة الفرعون الذهبية','pharaoh','#171a24','#eab308','#3b82f6','mythic','uc',800,false,''],
   ['درع التنين الذهبي','armor','#1e3a8a','#f4c34f','#fde047','mythic','crate',0,false,''],
   ['زي ملك الجليد','armor','#0ea5e9','#e0f2fe','#ffffff','legendary','crate',0,false,''],
   ['عباءة الفضاء','armor','#0f172a','#6366f1','#22d3ee','legendary','crate',0,false,''],
@@ -663,7 +1244,7 @@ const OUTFITS=OUTFIT_DEFS.map((d,i)=>({id:'o'+(i+1),name:d[0],kind:'outfits',gro
 
 const HEAD_DEFS=[
   ['بدون غطاء','none','#000000','#000000','#000000','common','free',0,true,'🧑'],
-  ['طاقية الأكاديمية','cap','#1d4ed8','#0f172a','#f4c34f','common','free',0,true,'🧢'],
+  ['طاقية الأكاديمية','cap','#1d4ed8','#0f172a','#f4c34f','common','bp',900,false,'🧢'],
   ['قبعة التخرج الملكية','gradcap','#0f172a','#000000','#f4c34f','rare','bp',3800,false,'🎓'],
   ['خوذة الساحة المستوى 3','helmet','#334155','#0f172a','#38bdf8','epic','silver',4500,false,'🪖'],
   ['تاج الغازي الذهبي','crown','#f4c34f','#b45309','#38bdf8','mythic','crate',0,false,'👑'],
@@ -681,9 +1262,10 @@ const HEAD_DEFS=[
 ];
 const HEADS=HEAD_DEFS.map((d,i)=>({id:'h'+i,name:d[0],kind:'head',style:d[1],color:d[2],color2:d[3],accent:d[4],rarity:d[5],source:d[6],price:d[7],owned:d[8],lv:1,icon:d[9]}));
 
+// أول ٢ بنطلون (p0, p1) متوسط/رديء، الباقي تبدأ غير مملوكة للحساب الجديد
 const PANT_DEFS=[
-  ['بنطال الدراسة الكلاسيكي','pants','#1e242b','#000000','common','free',0,true],
-  ['بنطال كاكي بجيوب (PUBG)','cargo','#b3a173','#8f7e57','common','free',0,true],
+  ['بنطال رديء قديم','pants','#52525b','#3f3f46','common','free',0,true],
+  ['بنطال كاكي متوسط','cargo','#9e906b','#7d7050','common','free',0,true],
   ['بنطال رياضي داكن','joggers','#0f172a','#38bdf8','uncommon','silver',900,false],
   ['بنطال تكتيكي متعدد الجيوب','cargo','#3f4b3a','#eab308','epic','bp',3800,false],
   ['بنطال بدلة رسمية','pants','#111827','#f4c34f','rare','bp',2400,false],
@@ -697,8 +1279,8 @@ const PANT_DEFS=[
 const PANTS=PANT_DEFS.map((d,i)=>({id:'p'+i,name:d[0],kind:'pants',style:d[1],color:d[2],accent:d[3],rarity:d[4],source:d[5],price:d[6],owned:d[7],lv:1,icon:'👖'}));
 
 const SHOE_DEFS=[
-  ['حذاء الساحة الأبيض','sneakers','#f8fafc','#94a3b8','common','free',0,true],
-  ['أقدام حافية (PUBG)','barefoot','#e8b288','#000000','common','free',0,true],
+  ['حذاء أساسي بسيط','sneakers','#cbd5e1','#94a3b8','common','free',0,true],
+  ['أقدام حافية','barefoot','#e8b288','#000000','common','bp',400,false],
   ['حذاء الميدان الذهبي','boots','#d97706','#1f2937','epic','bp',3600,false],
   ['بوت تكتيكي أسود','boots','#111827','#38bdf8','epic','silver',4400,false],
   ['حذاء رسمي لامع','dress','#0f172a','#f4c34f','rare','bp',2200,false],
@@ -710,7 +1292,7 @@ const SHOES=SHOE_DEFS.map((d,i)=>({id:'s'+i,name:d[0],kind:'shoes',style:d[1],co
 
 const ACC_DEFS=[
   ['بدون إكسسوار','none','#000000','#000000','common','free',0,true],
-  ['نظارة المختبر الواقية','glasses','#67e8f9','#0f172a','rare','free',0,true],
+  ['نظارة المختبر الواقية','glasses','#67e8f9','#0f172a','rare','bp',1500,false],
   ['نظارة شمسية تكتيكية','sunglasses','#090d16','#f4c34f','rare','bp',1800,false],
   ['سماعة طبية احترافية','stethoscope','#38bdf8','#e2e8f0','epic','bp',4200,false],
   ['حقيبة الكتب المستوى 3','backpack','#b45309','#f4c34f','epic','silver',3600,false],
@@ -731,7 +1313,7 @@ const WEAPON_DEFS=[
   ['M416 Pharaoh','AR',38,'legendary','crate',0,false,'#eab308','#1e3a8a','#38bdf8','🔫'],
   ['AKM Frozen','AR',42,'mythic','crate',0,false,'#bae6fd','#0ea5e9','#ffffff','🔫'],
   ['Kar98k Neon','Sniper',52,'legendary','crate',0,false,'#0f172a','#a855f7','#22d3ee','🎯'],
-  ['P92 Default','مسدس',15,'common','free',0,true,'#475569','#1f2937','#94a3b8','🔫']
+  ['P92 Default','مسدس',15,'common','free',0,false,'#475569','#1f2937','#94a3b8','🔫']
 ];
 const WEAPON_SKINS=WEAPON_DEFS.map((d,i)=>({id:'w'+(i+1),name:d[0],kind:'weaponSkins',type:d[1],dmg:d[2],rarity:d[3],source:d[4],price:d[5],owned:d[6],color:d[7],color2:d[8],accent:d[9],lv:1,icon:d[10]}));
 
@@ -786,78 +1368,91 @@ const UC_OFFERS=[
   {id:'offer_s19',title:'عرض الموسم 19 الجليدي',desc:'S19 Frozen Monarch + تاج S19 + سكينة AKM Frozen',priceUC:1000,rarity:'mythic',grants:{outfits:'S19 Frozen Monarch',head:'تاج S19 Frozen',weaponSkins:'AKM Frozen'}}
 ];
 
-const DEFAULTS={
-  playerName:'لاعب جديد',collegeDivision:'general',collegeName:'الصيدلة',academicYear:'الفرقة الأولى',
-  bp:1200,silver:800,uc:0,points:0,kills:0,rounds:0,
-  accountLevel:1,accountXp:0,accountXpTotal:0,normal:2,premium:1,map:0,
-  claimedPass:[],claimedLevels:[],claimedSeasonTiers:[],claimedOffers:[],
-  sgAppearance:{skin:'#e8b288',hair:'#1e1b18'},
-  sgWeapons:null,sgAttachments:null,sgGear:null,
-  sgHeals:{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1},
-  sgEquippedWeapon:'w1',sgEquippedAttachments:{muzzle:'',magazine:'',grip:'',scope:'',stock:''},
-  sgEquippedGear:{helmet:'',vest:'',bag:'g_bag1'},
-  soundOn:true,bgBrightness:0.35,
-  friends:[],friendRequests:[],companionFriend:null
-};
-let st;try{st={...DEFAULTS,...JSON.parse(localStorage.getItem('studyGamingFull')||'{}')}}catch(e){st={...DEFAULTS}}
+function createFreshPlayerState(overrides={}){
+  const freshWardrobe=[...OUTFITS,...HEADS,...PANTS,...SHOES,...ACCS].map(item=>({...item,owned:Boolean(item.owned),lv:1}));
+  const freshWeapons=WEAPON_SKINS.map(w=>({...w,owned:Boolean(w.owned),lv:1}));
+  const freshAtt=ATTACHMENTS.map(a=>({...a,owned:Boolean(a.owned)}));
+  const freshGear=GEARS.map(g=>({...g,owned:Boolean(g.owned)}));
+  const stage=overrides.educationStage||'university';
+  const div=overrides.collegeDivision||'general';
+  const col=overrides.collegeName||(stage==='university'?'الصيدلة':(div==='azhar'?'أزهر':'عام'));
+  const yr=overrides.academicYear||getYearsForSelection(stage,div,col)[0]||'الفرقة الأولى';
+  return {
+    playerName:'لاعب جديد',
+    educationStage:stage,
+    collegeDivision:div,
+    collegeName:col,
+    academicYear:yr,
+    bp:1200,silver:800,uc:0,points:0,kills:0,rounds:0,
+    accountLevel:1,accountXp:0,accountXpTotal:0,normal:2,premium:1,map:0,
+    claimedPass:[],claimedLevels:[],claimedSeasonTiers:[],claimedOffers:[],
+    sgAppearance:{skin:'#e8b288',hair:'#1e1b18'},
+    sgWardrobe:freshWardrobe,
+    sgEquipped:{outfits:'o1',head:'h0',pants:'p0',shoes:'s0',accessories:'a0'},
+    sgWeapons:freshWeapons,
+    sgAttachments:freshAtt,
+    sgGear:freshGear,
+    sgHeals:{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1},
+    sgEquippedWeapon:'w1',
+    sgEquippedAttachments:{muzzle:'',magazine:'',grip:'',scope:'',stock:''},
+    sgEquippedGear:{helmet:'',vest:'',bag:'g_bag1'},
+    soundOn:true,bgBrightness:0.35,
+    collegeFriends:[],generalFriends:[],
+    incomingFriendRequests:[],outgoingFriendRequests:[],
+    companionFriend:null,
+    ...overrides
+  };
+}
+
+let st=createFreshPlayerState();
+try{
+  const raw=localStorage.getItem('studyGamingFull');
+  if(raw){
+    const parsed=JSON.parse(raw);
+    st=createFreshPlayerState(parsed);
+  }
+}catch(e){st=createFreshPlayerState()}
 window.st=st;
 
-(function migrateWardrobe(){
-  const oldList=Array.isArray(st.sgWardrobe)?st.sgWardrobe:[];const oldEquipped=st.sgEquipped||{};
-  const oldMap=new Map(oldList.map(item=>[item.kind+'|'+item.name,item]));
-  const oldById=new Map(oldList.map(item=>[item.id,item]));
-  const full=[...OUTFITS,...HEADS,...PANTS,...SHOES,...ACCS];
-  const seen=new Set(),unique=[];
-  full.forEach(item=>{
-    const k=item.kind+'|'+item.name;
-    if(seen.has(k))return;seen.add(k);
-    const prev=oldMap.get(k)||oldById.get(item.id);
-    unique.push({...item,owned:Boolean(item.owned)||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))});
+(function hydrateCollections(){
+  const oldWard=Array.isArray(st.sgWardrobe)?st.sgWardrobe:[];
+  const oldWardMap=new Map(oldWard.map(i=>[i.kind+'|'+i.name,i]));
+  st.sgWardrobe=[...OUTFITS,...HEADS,...PANTS,...SHOES,...ACCS].map(base=>{
+    const prev=oldWardMap.get(base.kind+'|'+base.name);
+    return {...base,owned:base.owned||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))};
   });
-  st.sgWardrobe=unique;st.sgEquipped=st.sgEquipped||{};
-  ['outfits','head','pants','shoes','accessories'].forEach(kind=>{
-    const oldId=oldEquipped[kind],oldItem=oldList.find(item=>item.id===oldId);
-    const byName=oldItem?unique.find(item=>item.kind===kind&&item.name===oldItem.name):null;
-    const existing=unique.find(item=>item.id===st.sgEquipped[kind]);
-    if(byName)st.sgEquipped[kind]=byName.id;
-    else if(!existing||existing.kind!==kind){const defOwned=unique.find(item=>item.kind===kind&&item.owned);st.sgEquipped[kind]=(defOwned||unique.find(item=>item.kind===kind)).id}
+  st.sgEquipped=st.sgEquipped||{};
+  ['outfits','head','pants','shoes','accessories'].forEach(k=>{
+    const found=st.sgWardrobe.find(x=>x.id===st.sgEquipped[k]&&x.kind===k);
+    if(!found){
+      const def=st.sgWardrobe.find(x=>x.kind===k&&x.owned)||st.sgWardrobe.find(x=>x.kind===k);
+      st.sgEquipped[k]=def.id;
+    }
   });
-})();
 
-(function migrateWeapons(){
-  const oldList=Array.isArray(st.sgWeapons)?st.sgWeapons:[];
-  const oldByName=new Map(oldList.map(w=>[w.name,w]));
-  const mapOld={w_p92:'P92 Default',w_ump45:'UMP45 Neon',w_s686:'S686 Gold',w_m416:'M416 Default',w_akm:'AKM Bumblebee',w_kar98k:'Kar98k Viking',w_awm:'AWM Dragon'};
-  const oldEq=st.sgEquippedWeapon;
-  st.sgWeapons=WEAPON_SKINS.map(s=>{
-    const prev=oldByName.get(s.name)||oldList.find(w=>mapOld[w.id]===s.name);
-    return {...s,owned:Boolean(s.owned)||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))};
+  const oldWeap=Array.isArray(st.sgWeapons)?st.sgWeapons:[];
+  const oldWeapMap=new Map(oldWeap.map(w=>[w.name,w]));
+  st.sgWeapons=WEAPON_SKINS.map(base=>{
+    const prev=oldWeapMap.get(base.name);
+    return {...base,owned:base.owned||Boolean(prev&&prev.owned),lv:Math.min(MAX_UPGRADE_LV,Math.max(1,Number(prev&&prev.lv)||1))};
   });
-  const mappedName=mapOld[oldEq];const mappedSkin=st.sgWeapons.find(s=>s.name===mappedName);
-  st.sgEquippedWeapon=mappedSkin?mappedSkin.id:(st.sgWeapons.find(s=>s.owned)||st.sgWeapons[0]).id;
-})();
+  if(!st.sgWeapons.some(w=>w.id===st.sgEquippedWeapon)){
+    st.sgEquippedWeapon=(st.sgWeapons.find(w=>w.owned)||st.sgWeapons[0]).id;
+  }
 
-(function migrateRest(){
-  const oldAtt=Array.isArray(st.sgAttachments)?st.sgAttachments:[];const oldAttNames=new Set(oldAtt.filter(a=>a.owned).map(a=>a.name));
-  st.sgAttachments=ATTACHMENTS.map(a=>({...a,owned:a.owned||oldAttNames.has(a.name)||(st.sgEquippedAttachments&&Object.values(st.sgEquippedAttachments).includes(a.id))}));
-  const oldGear=Array.isArray(st.sgGear)?st.sgGear:[];const oldGearNames=new Set(oldGear.filter(g=>g.owned).map(g=>g.name));
-  st.sgGear=GEARS.map(g=>({...g,owned:g.owned||oldGearNames.has(g.name)||(st.sgEquippedGear&&Object.values(st.sgEquippedGear).includes(g.id))}));
-  if(!st.sgHeals)st.sgHeals={h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1};
-  if(!st.sgEquippedAttachments)st.sgEquippedAttachments={muzzle:'',magazine:'',grip:'',scope:'',stock:''};
-  if(!st.sgEquippedGear)st.sgEquippedGear={helmet:'',vest:'',bag:'g_bag1'};
-  if(!Array.isArray(st.claimedSeasonTiers))st.claimedSeasonTiers=[];
-  if(!Array.isArray(st.claimedOffers))st.claimedOffers=[];
-  if(!Array.isArray(st.claimedPass))st.claimedPass=[];
-  if(!Array.isArray(st.claimedLevels))st.claimedLevels=[];
-  if(!Array.isArray(st.friends))st.friends=[];
-  if(!Array.isArray(st.friendRequests))st.friendRequests=[];
-  if(!st.collegeDivision)st.collegeDivision='general';
-  if(!st.collegeName)st.collegeName='الصيدلة';
-  if(!st.academicYear)st.academicYear='الفرقة الأولى';
-  if(!st.sgAppearance)st.sgAppearance={skin:'#e8b288',hair:'#1e1b18'};
-  if(typeof st.soundOn!=='boolean')st.soundOn=true;
-  if(typeof st.bgBrightness!=='number'||Number.isNaN(st.bgBrightness))st.bgBrightness=0.35;
-  maps=getMapsForCollege(st.collegeDivision,st.collegeName);
+  const oldAtt=Array.isArray(st.sgAttachments)?st.sgAttachments:[];
+  const oldAttMap=new Map(oldAtt.map(a=>[a.id,a]));
+  st.sgAttachments=ATTACHMENTS.map(base=>({...base,owned:base.owned||Boolean(oldAttMap.get(base.id)&&oldAttMap.get(base.id).owned)}));
+
+  const oldGear=Array.isArray(st.sgGear)?st.sgGear:[];
+  const oldGearMap=new Map(oldGear.map(g=>[g.id,g]));
+  st.sgGear=GEARS.map(base=>({...base,owned:base.owned||Boolean(oldGearMap.get(base.id)&&oldGearMap.get(base.id).owned)}));
+
+  if(!Array.isArray(st.collegeFriends))st.collegeFriends=[];
+  if(!Array.isArray(st.generalFriends))st.generalFriends=[];
+  if(!Array.isArray(st.incomingFriendRequests))st.incomingFriendRequests=[];
+  if(!Array.isArray(st.outgoingFriendRequests))st.outgoingFriendRequests=[];
+  maps=buildMapsFromSelection(st.educationStage,st.collegeDivision,st.collegeName,st.academicYear);
 })();
 
 function getWardrobeItem(id){return (st.sgWardrobe||[]).find(w=>w.id===id)||null}
@@ -886,6 +1481,7 @@ function animateYellowGainBar(pointsDelta){
   });
 }
 
+/* ============ الثيمات والصور المصغرة ============ */
 const THUMB_CACHE=new Map();
 function drawRounded(ctx,px,py,w,h,r){ctx.beginPath();ctx.moveTo(px+r,py);ctx.lineTo(px+w-r,py);ctx.quadraticCurveTo(px+w,py,px+w,py+r);ctx.lineTo(px+w,py+h-r);ctx.quadraticCurveTo(px+w,py+h,px+w-r,py+h);ctx.lineTo(px+r,py+h);ctx.quadraticCurveTo(px,py+h,px,py+h-r);ctx.lineTo(px,py+r);ctx.quadraticCurveTo(px,py,px+r,py);ctx.closePath()}
 function drawOutfitThumb(ctx,it){
@@ -910,7 +1506,7 @@ function drawHeadThumb(ctx,it){
   else if(it.style==='nemes'){ctx.fillStyle=c;ctx.fillRect(36,44,56,18);ctx.fillRect(28,44,16,50);ctx.fillRect(84,44,16,50);ctx.fillStyle=a;ctx.fillRect(34,60,60,5)}
   else if(it.style==='halo'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(64,40,30,10,0,0,Math.PI*2);ctx.stroke()}
   else if(it.style==='headset'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,64,28,Math.PI,0);ctx.stroke();ctx.fillStyle=a;ctx.fillRect(30,58,12,20);ctx.fillRect(86,58,12,20)}
-  else{ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,58,28,Math.PI,0);ctx.lineTo(92,64);ctx.lineTo(36,64);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(30,62,68,8);if(it.style==='gradcap'){ctx.fillStyle=c;ctx.fillRect(26,54,76,6)}if(it.style==='pirate'){ctx.fillStyle=a;ctx.beginPath();ctx.arc(64,52,5,0,Math.PI*2);ctx.fill()}}
+  else{ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,58,28,Math.PI,0);ctx.lineTo(92,64);ctx.lineTo(36,64);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(30,62,68,8)}
 }
 function drawPantsThumb(ctx,it){
   const c=it.color||'#1e242b',a=it.accent||'#000';ctx.fillStyle=c;
@@ -922,35 +1518,23 @@ function drawPantsThumb(ctx,it){
 }
 function drawShoesThumb(ctx,it){
   const c=it.color||'#f8fafc',a=it.accent||'#94a3b8';
-  if(it.style==='barefoot'){ctx.fillStyle='#e8b288';drawRounded(ctx,34,54,58,26,12);ctx.fill();for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(38+i*11,54,6,0,Math.PI*2);ctx.fill()}return}
+  if(it.style==='barefoot'){ctx.fillStyle='#e8b288';drawRounded(ctx,34,54,58,26,12);ctx.fill();return}
   ctx.fillStyle=c;drawRounded(ctx,28,50,68,30,12);ctx.fill();drawRounded(ctx,54,30,40,30,10);ctx.fill();ctx.fillStyle=a;ctx.fillRect(26,78,74,10);
-  if(it.style==='sandals'){ctx.fillStyle=c;ctx.fillRect(46,52,10,22);ctx.fillRect(70,52,10,22)}
-  if(it.style==='boots'){ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fillRect(58,34,4,26)}
 }
 function drawAccThumb(ctx,it){
   const c=it.color||'#38bdf8',a=it.accent||'#f4c34f';
   if(it.style==='none'){ctx.strokeStyle='#94a3b8';ctx.lineWidth=4;ctx.beginPath();ctx.arc(64,64,26,0,Math.PI*2);ctx.stroke();return}
-  if(it.style==='glasses'||it.style==='sunglasses'){ctx.fillStyle=c;drawRounded(ctx,24,50,34,26,8);ctx.fill();drawRounded(ctx,70,50,34,26,8);ctx.fill();ctx.fillRect(56,60,16,5);if(it.style==='sunglasses'){ctx.strokeStyle=a;ctx.lineWidth=3;drawRounded(ctx,24,50,34,26,8);ctx.stroke();drawRounded(ctx,70,50,34,26,8);ctx.stroke()}return}
-  if(it.style==='backpack'){ctx.fillStyle=c;drawRounded(ctx,36,30,56,68,14);ctx.fill();ctx.fillStyle=a;drawRounded(ctx,44,66,40,22,8);ctx.fill();ctx.strokeStyle='#00000055';ctx.lineWidth=3;ctx.beginPath();ctx.arc(64,36,18,Math.PI,0);ctx.stroke();return}
-  if(it.style==='stethoscope'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,50,26,Math.PI*0.15,Math.PI*0.85);ctx.stroke();ctx.beginPath();ctx.moveTo(40,54);ctx.lineTo(54,96);ctx.moveTo(88,54);ctx.lineTo(74,96);ctx.stroke();ctx.fillStyle='#e2e8f0';ctx.beginPath();ctx.arc(64,100,10,0,Math.PI*2);ctx.fill();return}
-  if(it.style==='chain'){ctx.strokeStyle=c;ctx.lineWidth=6;ctx.beginPath();ctx.arc(64,44,34,0.2,Math.PI-0.2);ctx.stroke();ctx.fillStyle=a;ctx.beginPath();ctx.arc(64,86,9,0,Math.PI*2);ctx.fill();return}
-  if(it.style==='cape'){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(28,34);ctx.lineTo(100,34);ctx.lineTo(86,108);ctx.lineTo(64,94);ctx.lineTo(42,108);ctx.closePath();ctx.fill();ctx.strokeStyle=a;ctx.lineWidth=4;ctx.stroke();return}
-  if(it.style==='mask'){ctx.fillStyle=c;drawRounded(ctx,32,50,64,34,12);ctx.fill();ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(36,60);ctx.lineTo(92,60);ctx.moveTo(36,72);ctx.lineTo(92,72);ctx.stroke();return}
+  if(it.style==='glasses'||it.style==='sunglasses'){ctx.fillStyle=c;drawRounded(ctx,24,50,34,26,8);ctx.fill();drawRounded(ctx,70,50,34,26,8);ctx.fill();ctx.fillRect(56,60,16,5);return}
+  ctx.fillStyle=c;drawRounded(ctx,36,30,56,68,14);ctx.fill();ctx.fillStyle=a;drawRounded(ctx,44,66,40,22,8);ctx.fill();
 }
 function drawWeaponThumb(ctx,it){
   const c=it.color||'#1e293b',c2=it.color2||'#0f172a',a=it.accent||'#38bdf8';
   ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(62,68);ctx.lineTo(82,68);ctx.lineTo(78,98);ctx.lineTo(58,94);ctx.closePath();ctx.fill();
   ctx.fillStyle=c;drawRounded(ctx,26,50,66,16,4);ctx.fill();ctx.fillStyle=c2;drawRounded(ctx,10,46,24,20,4);ctx.fill();
-  ctx.fillStyle=c2;drawRounded(ctx,86,55,30,7,3);ctx.fill();ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(38,64);ctx.lineTo(52,64);ctx.lineTo(46,84);ctx.lineTo(34,80);ctx.closePath();ctx.fill();
-  ctx.fillStyle=a;ctx.fillRect(34,54,44,3);
+  ctx.fillStyle=c2;drawRounded(ctx,86,55,30,7,3);ctx.fill();ctx.fillStyle=a;ctx.fillRect(34,54,44,3);
 }
-function drawAttThumb(ctx){ctx.fillStyle='#334155';drawRounded(ctx,30,42,68,44,10);ctx.fill();ctx.fillStyle='#f4c34f';ctx.beginPath();ctx.arc(64,64,14,0,Math.PI*2);ctx.fill();ctx.fillStyle='#0f172a';ctx.beginPath();ctx.arc(64,64,7,0,Math.PI*2);ctx.fill()}
-function drawGearThumb(ctx,it){
-  const c=it.kind==='helmet'?'#334155':(it.kind==='vest'?'#3f4b3a':'#b45309'),a='#f4c34f';
-  if(it.kind==='helmet'){ctx.fillStyle=c;ctx.beginPath();ctx.arc(64,66,32,Math.PI,0);ctx.lineTo(96,84);ctx.lineTo(32,84);ctx.closePath();ctx.fill();ctx.fillStyle=a;ctx.fillRect(46,68,36,8)}
-  else if(it.kind==='vest'){ctx.fillStyle=c;drawRounded(ctx,32,36,64,64,12);ctx.fill();ctx.fillStyle=a;ctx.fillRect(56,40,16,56);ctx.fillRect(40,60,48,8)}
-  else{ctx.fillStyle=c;drawRounded(ctx,34,32,60,72,14);ctx.fill();ctx.fillStyle=a;drawRounded(ctx,44,66,40,22,8);ctx.fill()}
-}
+function drawAttThumb(ctx){ctx.fillStyle='#334155';drawRounded(ctx,30,42,68,44,10);ctx.fill();ctx.fillStyle='#f4c34f';ctx.beginPath();ctx.arc(64,64,14,0,Math.PI*2);ctx.fill()}
+function drawGearThumb(ctx,it){const c=it.kind==='helmet'?'#334155':(it.kind==='vest'?'#3f4b3a':'#b45309');ctx.fillStyle=c;drawRounded(ctx,32,36,64,64,12);ctx.fill()}
 function drawHealThumb(ctx,it){const c=it.id==='h_medkit'?'#dc2626':(it.id==='h_firstaid'?'#f97316':'#38bdf8');ctx.fillStyle='#e2e8f0';drawRounded(ctx,26,40,76,52,10);ctx.fill();ctx.fillStyle=c;ctx.fillRect(56,44,16,44);ctx.fillRect(42,58,44,16)}
 function drawCurrencyThumb(cur,amount){
   const key='cur_'+cur+'_'+amount;if(THUMB_CACHE.has(key))return THUMB_CACHE.get(key);
@@ -967,7 +1551,7 @@ function getThumb(item){
   if(THUMB_CACHE.has(key))return THUMB_CACHE.get(key);
   const c=document.createElement('canvas');c.width=128;c.height=128;const ctx=c.getContext('2d');
   const rar=RARITY_DEF[item.rarity]||RARITY_DEF.common;
-  const g=ctx.createLinearGradient(0,0,128,128);g.addColorStop(0,'rgba(255,255,255,0.07)');g.addColorStop(1,'rgba(0,0,0,0.25)');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
+  ctx.fillStyle='#101b29';ctx.fillRect(0,0,128,128);
   ctx.strokeStyle=rar.color;ctx.globalAlpha=0.5;ctx.lineWidth=4;drawRounded(ctx,4,4,120,120,14);ctx.stroke();ctx.globalAlpha=1;
   if(item.kind==='outfits')drawOutfitThumb(ctx,item);
   else if(item.kind==='head')drawHeadThumb(ctx,item);
@@ -978,19 +1562,18 @@ function getThumb(item){
   else if(item.kind==='attachments')drawAttThumb(ctx,item);
   else if(item.kind==='gear')drawGearThumb(ctx,item);
   else if(item.kind==='heals')drawHealThumb(ctx,item);
-  else{ctx.fillStyle='#f4c34f';ctx.beginPath();ctx.arc(64,64,30,0,Math.PI*2);ctx.fill()}
   const url=c.toDataURL('image/png');THUMB_CACHE.set(key,url);return url;
 }
 
-/* ============ 3D: تحكم يدوي فقط + أرضية + صديق متصل باللوبي ============ */
+/* ============ محرك 3D ============ */
 let charYaw=0.25,charDragging=false,lastX=0,crateYaw=0.5,crateDragging=false,lastCX=0;
 let lobbyRenderer=null,lobbyScene=null,lobbyCamera=null,lobbyChar=null,lobbyCompanion=null;
 let invRenderer=null,invScene=null,invCamera=null,invChar=null;
 let crateRenderer=null,crateScene=null,crateCamera=null,crateMesh=null;
 
 function makeCanvasTex(draw,size=256){const cv=document.createElement('canvas');cv.width=size;cv.height=size;draw(cv.getContext('2d'),size);const t=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
-function texStripedTee(base,stripe){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.fillStyle=stripe;for(let y=0;y<256;y+=18)ctx.fillRect(0,y,256,7);for(let i=0;i<260;i++){ctx.fillStyle=Math.random()>0.5?'rgba(255,255,255,0.035)':'rgba(0,0,0,0.045)';ctx.fillRect(Math.random()*256,Math.random()*256,2,2)}})}
-function texCargoPants(base,blotch){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.globalAlpha=0.4;for(let i=0;i<50;i++){ctx.fillStyle=blotch;ctx.beginPath();ctx.ellipse(Math.random()*256,Math.random()*256,9+Math.random()*20,6+Math.random()*12,Math.random()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;ctx.strokeStyle='rgba(0,0,0,0.22)';ctx.lineWidth=2;for(let px=0;px<256;px+=64){ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,256);ctx.stroke()}})}
+function texStripedTee(base,stripe){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.fillStyle=stripe;for(let y=0;y<256;y+=18)ctx.fillRect(0,y,256,7)})}
+function texCargoPants(base,blotch){return makeCanvasTex(ctx=>{ctx.fillStyle=base;ctx.fillRect(0,0,256,256);ctx.globalAlpha=0.4;for(let i=0;i<40;i++){ctx.fillStyle=blotch;ctx.beginPath();ctx.ellipse(Math.random()*256,Math.random()*256,9+Math.random()*18,6+Math.random()*10,Math.random()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1})}
 
 function makeLoftGeometry(sections,radialSegs=20){
   const sorted=sections.slice().sort((a,b)=>(a.y||0)-(b.y||0));
@@ -1017,47 +1600,25 @@ function buildRifleFromSkin(skin){
   const lv=Math.min(MAX_UPGRADE_LV,Math.max(1,Number(skin.lv)||1));
   const boost=(lv-1)*0.16;
   const isPistol=skin.type==='مسدس',isSniper=skin.type==='Sniper';
-  const bodyMat=new THREE.MeshStandardMaterial({
-    color:skin.color||'#1e293b',
-    roughness:Math.max(0.14,0.38-boost*0.4),
-    metalness:Math.min(0.95,0.7+boost*0.5),
-    emissive:skin.accent||'#38bdf8',
-    emissiveIntensity:boost*0.35
-  });
+  const bodyMat=new THREE.MeshStandardMaterial({color:skin.color||'#1e293b',roughness:Math.max(0.14,0.38-boost*0.4),metalness:Math.min(0.95,0.7+boost*0.5),emissive:skin.accent||'#38bdf8',emissiveIntensity:boost*0.35});
   const darkMat=new THREE.MeshStandardMaterial({color:skin.color2||'#0f172a',roughness:0.45,metalness:Math.min(0.95,0.55+boost*0.4)});
-  const accentMat=new THREE.MeshStandardMaterial({
-    color:skin.accent||'#38bdf8',
-    emissive:skin.accent||'#38bdf8',
-    emissiveIntensity:0.35+boost*1.2,
-    roughness:0.2,
-    metalness:0.75
-  });
+  const accentMat=new THREE.MeshStandardMaterial({color:skin.accent||'#38bdf8',emissive:skin.accent||'#38bdf8',emissiveIntensity:0.35+boost*1.2,roughness:0.2,metalness:0.75});
   if(isPistol){
     const rec=new THREE.Mesh(new THREE.BoxGeometry(0.034,0.05,0.16),bodyMat);rec.position.set(0,0.01,0.02);g.add(rec);
-    const grip=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.09,0.045),darkMat);grip.position.set(0,-0.075,-0.03);grip.rotation.x=0.24;g.add(grip);
-    const br=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.011,0.13,10),darkMat);br.rotation.x=Math.PI/2;br.position.set(0,0.014,0.16);g.add(br);return g;
+    const grip=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.09,0.045),darkMat);grip.position.set(0,-0.075,-0.03);grip.rotation.x=0.24;g.add(grip);return g;
   }
   const rec=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.07,0.33),bodyMat);rec.position.set(0,0,0.02);g.add(rec);
   const stockLen=isSniper?0.26:0.20;
   const stock=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.085,stockLen),darkMat);stock.position.set(0,-0.006,-0.155-stockLen*0.5);g.add(stock);
-  const butt=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.105,0.026),darkMat);butt.position.set(0,-0.006,-0.155-stockLen-0.01);g.add(butt);
   const grip=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.10,0.046),darkMat);grip.position.set(0,-0.085,-0.06);grip.rotation.x=0.24;g.add(grip);
-  const magLen=isSniper?0.07:0.14;
-  const mag=new THREE.Mesh(new THREE.BoxGeometry(0.03,magLen,0.06),darkMat);mag.position.set(0,-0.055-magLen*0.5,0.08);mag.rotation.x=0.16;g.add(mag);
-  const hgLen=isSniper?0.25:0.21;
-  const hg=new THREE.Mesh(new THREE.BoxGeometry(0.044,0.044,hgLen),bodyMat);hg.position.set(0,0.004,0.185+hgLen*0.5);g.add(hg);
-  const barrelLen=isSniper?0.34:0.22;
-  const br=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.012,barrelLen,10),darkMat);br.rotation.x=Math.PI/2;br.position.set(0,0.008,0.185+hgLen+barrelLen*0.5);g.add(br);
-  const muz=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.055,10),accentMat);muz.rotation.x=Math.PI/2;muz.position.set(0,0.008,0.185+hgLen+barrelLen+0.026);g.add(muz);
+  const mag=new THREE.Mesh(new THREE.BoxGeometry(0.03,isSniper?0.07:0.14,0.06),darkMat);mag.position.set(0,-0.09,0.08);mag.rotation.x=0.16;g.add(mag);
+  const hg=new THREE.Mesh(new THREE.BoxGeometry(0.044,0.044,isSniper?0.25:0.21),bodyMat);hg.position.set(0,0.004,0.29);g.add(hg);
+  const br=new THREE.Mesh(new THREE.CylinderGeometry(0.011,0.012,isSniper?0.34:0.22,10),darkMat);br.rotation.x=Math.PI/2;br.position.set(0,0.008,0.50);g.add(br);
   const glowStrip=new THREE.Mesh(new THREE.BoxGeometry(0.054,0.012+boost*0.008,0.20),accentMat);glowStrip.position.set(0,0.012,0.02);g.add(glowStrip);
-  if(lv>=3){
-    const haloRing=new THREE.Mesh(new THREE.TorusGeometry(0.032,0.005,8,18),accentMat);
-    haloRing.position.set(0,0.008,0.22);g.add(haloRing);
-  }
   return g;
 }
 
-function buildDetailedHead(skinMat,hairMat,skinDarkMat,eqHead,eqAcc){
+function buildDetailedHead(skinMat,hairMat,eqHead,eqAcc){
   const hg=new THREE.Group();
   const eyeWhiteMat=new THREE.MeshStandardMaterial({color:'#f6f3ee',roughness:0.25});
   const irisMat=new THREE.MeshStandardMaterial({color:'#3a2416',roughness:0.2});
@@ -1069,47 +1630,29 @@ function buildDetailedHead(skinMat,hairMat,skinDarkMat,eqHead,eqAcc){
     {y:-0.040,rx:0.073,rz:0.081,z:0.004,pow:2.25,front:0.002},{y:-0.014,rx:0.077,rz:0.087,z:0.001,pow:2.3,front:0.003},
     {y:0.012,rx:0.080,rz:0.091,z:0,pow:2.3,front:0.004},{y:0.038,rx:0.081,rz:0.092,z:-0.001,pow:2.25,front:0.002},
     {y:0.064,rx:0.078,rz:0.088,z:-0.003,pow:2.2},{y:0.092,rx:0.066,rz:0.076,z:-0.005,pow:2.15},
-    {y:0.116,rx:0.046,rz:0.054,z:-0.006,pow:2.1},{y:0.131,rx:0.016,rz:0.020,z:-0.007},
-    {y:0.134,rx:0.004,rz:0.005,z:-0.007}
+    {y:0.116,rx:0.046,rz:0.054,z:-0.006,pow:2.1},{y:0.131,rx:0.016,rz:0.020,z:-0.007}
   ];
   const headMesh=new THREE.Mesh(makeLoftGeometry(rows,28),skinMat);headMesh.castShadow=true;hg.add(headMesh);
-  [-0.080,0.080].forEach(ex=>{
-    const ear=new THREE.Mesh(new THREE.SphereGeometry(0.024,12,10),skinMat);ear.scale.set(0.34,1.05,0.70);ear.position.set(ex,0.006,-0.002);hg.add(ear);
-  });
   [-0.032,0.032].forEach(ex=>{
     const white=new THREE.Mesh(new THREE.SphereGeometry(0.0155,16,14),eyeWhiteMat);white.scale.set(1.02,0.82,0.52);white.position.set(ex,0.012,0.083);hg.add(white);
     const iris=new THREE.Mesh(new THREE.SphereGeometry(0.0076,14,12),irisMat);iris.scale.set(1,1,0.34);iris.position.set(ex,0.012,0.0885);hg.add(iris);
     const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.0040,10,8),pupilMat);pupil.scale.set(1,1,0.32);pupil.position.set(ex,0.012,0.0910);hg.add(pupil);
     const brow=new THREE.Mesh(new THREE.BoxGeometry(0.040,0.0065,0.009),hairMat);brow.position.set(ex,0.036,0.084);brow.rotation.z=ex<0?0.06:-0.06;hg.add(brow);
   });
-  const noseTip=new THREE.Mesh(new THREE.SphereGeometry(0.015,12,10),skinMat);noseTip.scale.set(1.05,0.85,0.95);noseTip.position.set(0,-0.032,0.098);hg.add(noseTip);
   const lipUp=new THREE.Mesh(new THREE.SphereGeometry(0.022,14,10),lipMat);lipUp.scale.set(1.0,0.17,0.30);lipUp.position.set(0,-0.050,0.0865);hg.add(lipUp);
   const hairTop=new THREE.Mesh(new THREE.SphereGeometry(0.088,24,18,0,Math.PI*2,0,Math.PI*0.42),hairMat);hairTop.scale.set(0.97,1.0,1.12);hairTop.position.set(0,0.045,-0.004);hg.add(hairTop);
   const hairBack=new THREE.Mesh(new THREE.SphereGeometry(0.086,20,16),hairMat);hairBack.scale.set(0.95,0.98,0.85);hairBack.position.set(0,-0.010,-0.028);hg.add(hairBack);
 
   if(eqHead&&eqHead.style&&eqHead.style!=='none'){
     const hc=eqHead.color||'#1d4ed8',ha=eqHead.accent||'#f4c34f',hs=eqHead.style;
-    if(hs==='cap'){
-      const d=new THREE.Mesh(new THREE.SphereGeometry(0.089,20,14,0,Math.PI*2,0,Math.PI*0.46),new THREE.MeshStandardMaterial({color:hc,roughness:0.65}));d.scale.set(0.98,0.95,1.02);d.position.set(0,0.058,-0.005);hg.add(d);
-      const b=new THREE.Mesh(new THREE.BoxGeometry(0.165,0.010,0.085),new THREE.MeshStandardMaterial({color:ha,roughness:0.55}));b.position.set(0,0.056,0.118);b.rotation.x=0.06;hg.add(b);
-    }else if(hs==='gradcap'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.45});
-      const c=new THREE.Mesh(new THREE.CylinderGeometry(0.084,0.088,0.040,18),m);c.position.set(0,0.105,0);hg.add(c);
-      const b=new THREE.Mesh(new THREE.BoxGeometry(0.23,0.010,0.23),m);b.position.set(0,0.128,0);hg.add(b);
-    }else if(hs==='helmet'||hs==='hood'){
-      const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.36,metalness:0.45});
-      const d=new THREE.Mesh(new THREE.SphereGeometry(0.102,22,16,0,Math.PI*2,0,Math.PI*0.64),m);d.scale.set(0.98,1.0,1.02);d.position.set(0,0.050,-0.004);hg.add(d);
-    }else if(hs==='crown'){
+    if(hs==='crown'){
       const gm=new THREE.MeshStandardMaterial({color:hc,metalness:0.86,roughness:0.26});
       const r=new THREE.Mesh(new THREE.CylinderGeometry(0.078,0.076,0.050,18,1,true),gm);r.position.set(0,0.118,0);hg.add(r);
-      for(let i=0;i<5;i++){const a=i/5*Math.PI*2;const sp=new THREE.Mesh(new THREE.ConeGeometry(0.014,0.048,6),gm);sp.position.set(Math.cos(a)*0.074,0.155,Math.sin(a)*0.074);hg.add(sp)}
     }else if(hs==='nemes'){
       const gm=new THREE.MeshStandardMaterial({color:hc,metalness:0.86,roughness:0.24});
       const bm=new THREE.MeshStandardMaterial({color:eqHead.color2||'#1e3a8a',roughness:0.4,metalness:0.4});
       const top=new THREE.Mesh(new THREE.CylinderGeometry(0.082,0.096,0.060,18),bm);top.position.set(0,0.114,-0.004);hg.add(top);
       [-1,1].forEach(s=>{const f=new THREE.Mesh(new THREE.BoxGeometry(0.034,0.185,0.085),gm);f.position.set(s*0.086,-0.030,0);f.rotation.z=s*0.07;hg.add(f)});
-    }else if(hs==='halo'){
-      const h=new THREE.Mesh(new THREE.TorusGeometry(0.088,0.011,8,24),new THREE.MeshStandardMaterial({color:ha,emissive:ha,emissiveIntensity:0.8}));h.rotation.x=Math.PI/2;h.position.set(0,0.205,0);hg.add(h);
     }else{
       const m=new THREE.MeshStandardMaterial({color:hc,roughness:0.6});
       const d=new THREE.Mesh(new THREE.SphereGeometry(0.089,18,14,0,Math.PI*2,0,Math.PI*0.46),m);d.position.set(0,0.058,-0.005);hg.add(d);
@@ -1131,25 +1674,21 @@ function buildArmIK(parent,shoulder,hand,bendHint,sleeveMat,skinMat,coverage){
   if(perp.lengthSq()<1e-5){perp=new THREE.Vector3(0,-1,0);perp.sub(dir.clone().multiplyScalar(perp.dot(dir)))}
   perp.normalize();
   const elbow=shoulder.clone().add(dir.clone().multiplyScalar(upperLen*Math.cos(ang))).add(perp.clone().multiplyScalar(upperLen*Math.sin(ang)));
-  const armMat=coverage>=0.9?sleeveMat:skinMat,foreMat=coverage>=0.9?sleeveMat:skinMat;
+  const armMat=coverage>=0.9?sleeveMat:skinMat;
   const upperG=new THREE.Group();upperG.position.copy(shoulder);upperG.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),elbow.clone().sub(shoulder).normalize());
-  upperG.add(new THREE.Mesh(makeLoftGeometry([{y:0.02,rx:0.07,rz:0.072,pow:2.1},{y:-upperLen*0.3,rx:0.064,rz:0.067,pow:2.1},{y:-upperLen*0.7,rx:0.055,rz:0.058},{y:-upperLen,rx:0.05,rz:0.052}],16),armMat));
+  upperG.add(new THREE.Mesh(makeLoftGeometry([{y:0.02,rx:0.07,rz:0.072,pow:2.1},{y:-upperLen*0.5,rx:0.06,rz:0.063,pow:2.1},{y:-upperLen,rx:0.05,rz:0.052}],16),armMat));
   parent.add(upperG);
   const foreG=new THREE.Group();foreG.position.copy(elbow);foreG.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),handPos.clone().sub(elbow).normalize());
-  foreG.add(new THREE.Mesh(makeLoftGeometry([{y:0.01,rx:0.05,rz:0.052},{y:-foreLen*0.3,rx:0.054,rz:0.056,pow:2.05},{y:-foreLen*0.7,rx:0.042,rz:0.044},{y:-foreLen,rx:0.033,rz:0.036}],16),foreMat));
+  foreG.add(new THREE.Mesh(makeLoftGeometry([{y:0.01,rx:0.05,rz:0.052},{y:-foreLen*0.5,rx:0.048,rz:0.05,pow:2.05},{y:-foreLen,rx:0.033,rz:0.036}],16),armMat));
   parent.add(foreG);
 }
 
 function buildFoot(legGroup,eqShoes,skinMat){
-  const style=eqShoes?.style||'barefoot';
+  const style=eqShoes?.style||'sneakers';
   if(style==='barefoot'){
     const foot=new THREE.Mesh(new THREE.BoxGeometry(0.076,0.042,0.19),skinMat);foot.position.set(0,-0.872,0.052);legGroup.add(foot);
-  }else if(style==='sandals'){
-    const m=new THREE.MeshStandardMaterial({color:eqShoes?.color||'#eab308',roughness:0.4,metalness:0.65});
-    const sole=new THREE.Mesh(new THREE.BoxGeometry(0.084,0.012,0.21),m);sole.position.set(0,-0.892,0.05);legGroup.add(sole);
-    const foot=new THREE.Mesh(new THREE.BoxGeometry(0.074,0.036,0.185),skinMat);foot.position.set(0,-0.868,0.05);legGroup.add(foot);
   }else{
-    const shoeMat=new THREE.MeshStandardMaterial({color:eqShoes?.color||'#f8fafc',roughness:0.5,metalness:0.25});
+    const shoeMat=new THREE.MeshStandardMaterial({color:eqShoes?.color||'#cbd5e1',roughness:0.5,metalness:0.25});
     const boot=new THREE.Mesh(new THREE.BoxGeometry(0.086,0.058,0.20),shoeMat);boot.position.set(0,-0.845,0.048);legGroup.add(boot);
     const sole=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.018,0.208),new THREE.MeshStandardMaterial({color:'#14181f',roughness:0.85}));sole.position.set(0,-0.888,0.048);legGroup.add(sole);
   }
@@ -1159,7 +1698,6 @@ function buildRealisticCharacter(overrideOutfitId=null,overrideWeaponId=null){
   const group=new THREE.Group();
   const skinCol=st.sgAppearance?.skin||'#e8b288',hairCol=st.sgAppearance?.hair||'#1e1b18';
   const skinMat=new THREE.MeshStandardMaterial({color:skinCol,roughness:0.62,metalness:0.03});
-  const skinDark=new THREE.MeshStandardMaterial({color:new THREE.Color(skinCol).multiplyScalar(0.78),roughness:0.7,metalness:0.02});
   const hairMat=new THREE.MeshStandardMaterial({color:hairCol,roughness:0.86,metalness:0.02,side:THREE.DoubleSide});
   const mat=(c,r=0.65,m=0.05,em=null,ei=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m,emissive:em||'#000000',emissiveIntensity:ei});
 
@@ -1170,24 +1708,16 @@ function buildRealisticCharacter(overrideOutfitId=null,overrideWeaponId=null){
 
   const lv=Math.min(MAX_UPGRADE_LV,Math.max(1,Number(eqOutfit&&eqOutfit.lv)||1));
   const upgBoost=(lv-1)*0.15;
-
   const style=eqOutfit?.style||'pubg_default';
-  const c1=eqOutfit?.color||'#2f8f5b';
-  const c2=eqOutfit?.color2||'#b3a173';
-  const accent=eqOutfit?.accent||'#f2f6ef';
+  const c1=eqOutfit?.color||'#6b7280';
+  const c2=eqOutfit?.color2||'#4b5563';
+  const accent=eqOutfit?.accent||'#9ca3af';
 
   let topMat,sleeveMat,sleeveCoverage=0;
   if(style==='pubg_default'){const tex=texStripedTee(c1,accent);tex.repeat.set(2,1.5);topMat=new THREE.MeshStandardMaterial({map:tex,roughness:0.8});sleeveMat=topMat;sleeveCoverage=0.42}
-  else if(style==='pharaoh'){
-    topMat=mat(c1,Math.max(0.2,0.48-upgBoost*0.4),Math.min(0.95,0.45+upgBoost*0.6),accent,upgBoost*0.45);
-    sleeveMat=skinMat;sleeveCoverage=0;
-  }else if(style==='armor'){
-    topMat=mat(c1,Math.max(0.15,0.35-upgBoost*0.3),Math.min(0.96,0.65+upgBoost*0.4),accent,upgBoost*0.5);
-    sleeveMat=topMat;sleeveCoverage=1;
-  }else{
-    topMat=mat(c1,Math.max(0.2,0.62-upgBoost*0.4),Math.min(0.9,0.12+upgBoost*0.6),accent,upgBoost*0.3);
-    sleeveMat=topMat;sleeveCoverage=0.85;
-  }
+  else if(style==='pharaoh'){topMat=mat(c1,Math.max(0.2,0.48-upgBoost*0.4),Math.min(0.95,0.45+upgBoost*0.6),accent,upgBoost*0.45);sleeveMat=skinMat;sleeveCoverage=0}
+  else if(style==='armor'){topMat=mat(c1,Math.max(0.15,0.35-upgBoost*0.3),Math.min(0.96,0.65+upgBoost*0.4),accent,upgBoost*0.5);sleeveMat=topMat;sleeveCoverage=1}
+  else{topMat=mat(c1,Math.max(0.2,0.62-upgBoost*0.4),Math.min(0.9,0.12+upgBoost*0.6),accent,upgBoost*0.3);sleeveMat=topMat;sleeveCoverage=0.85}
 
   const torsoRows=[
     {y:0.88,rx:0.150,rz:0.112,pow:2.1},{y:0.97,rx:0.166,rz:0.120,pow:2.2,back:0.012},
@@ -1201,29 +1731,15 @@ function buildRealisticCharacter(overrideOutfitId=null,overrideWeaponId=null){
   group.add(new THREE.Mesh(makeLoftGeometry(shirtRows,24),topMat));
 
   if(style==='pharaoh'){
-    const goldMat=mat(c2,Math.max(0.15,0.28-upgBoost*0.25),Math.min(0.98,0.85+upgBoost*0.2),accent,0.2+upgBoost*0.6);
-    const blueMat=mat(accent,0.38,0.45);
-    [[0.155,0.030,1.50,goldMat],[0.125,0.024,1.525,blueMat],[0.095,0.020,1.548,goldMat]].forEach(([r,t,y,m])=>{
-      const tor=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,26),m);tor.rotation.x=Math.PI/2;tor.position.set(0,y,0.02);group.add(tor);
-    });
+    const goldMat=mat(c2,0.28,0.85,accent,0.3);
     const belt=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.07,0.24),goldMat);belt.position.set(0,0.92,0.01);group.add(belt);
-    if(lv>=2){
-      [-1,1].forEach(s=>{
-        const ep=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.04,0.16),goldMat);
-        ep.position.set(s*0.23,1.48,0);ep.rotation.z=-s*0.22;group.add(ep);
-      });
-    }
-    if(lv>=4){
-      const aura=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.007,8,32),mat(accent,0.2,0.8,accent,0.9));
-      aura.rotation.x=Math.PI/2;aura.position.set(0,1.22,0);group.add(aura);
-    }
   }
 
   const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.056,0.064,0.13,14),skinMat);neck.position.y=1.545;group.add(neck);
-  const headGroup=buildDetailedHead(skinMat,hairMat,skinDark,eqHead,eqAcc);headGroup.position.y=1.70;group.add(headGroup);
+  const headGroup=buildDetailedHead(skinMat,hairMat,eqHead,eqAcc);headGroup.position.y=1.70;group.add(headGroup);
 
-  const pantsStyle=eqPants?.style||'pants';const pantsBase=eqPants?.color||'#b3a173';
-  let pantsMat=(pantsStyle==='cargo')?(()=>{const tex=texCargoPants(pantsBase,eqPants?.accent||'#8f7e57');tex.repeat.set(2,2);return new THREE.MeshStandardMaterial({map:tex,roughness:0.84,metalness:0.02})})():new THREE.MeshStandardMaterial({color:pantsBase,roughness:0.82,metalness:0.02});
+  const pantsStyle=eqPants?.style||'pants';const pantsBase=eqPants?.color||'#52525b';
+  let pantsMat=(pantsStyle==='cargo')?(()=>{const tex=texCargoPants(pantsBase,eqPants?.accent||'#7d7050');tex.repeat.set(2,2);return new THREE.MeshStandardMaterial({map:tex,roughness:0.84,metalness:0.02})})():new THREE.MeshStandardMaterial({color:pantsBase,roughness:0.82,metalness:0.02});
   const thighRows=[{y:0.02,rx:0.088,rz:0.094,pow:2.1},{y:-0.10,rx:0.086,rz:0.092,pow:2.15,front:0.006},{y:-0.24,rx:0.078,rz:0.084},{y:-0.36,rx:0.066,rz:0.071},{y:-0.44,rx:0.064,rz:0.068}];
   const calfRows=[{y:-0.42,rx:0.064,rz:0.068},{y:-0.50,rx:0.068,rz:0.074,z:-0.008,back:0.014},{y:-0.60,rx:0.060,rz:0.066,z:-0.004},{y:-0.74,rx:0.044,rz:0.046},{y:-0.84,rx:0.038,rz:0.041}];
   [-1,1].forEach(side=>{
@@ -1258,12 +1774,8 @@ function build3DEnvironmentGround(scene){
   const groundMat=new THREE.MeshStandardMaterial({color:0x2b3c29,roughness:0.92,metalness:0.04,transparent:true,opacity:0.82});
   const ground=new THREE.Mesh(new THREE.CircleGeometry(4.2,64),groundMat);
   ground.rotation.x=-Math.PI/2;ground.position.y=0;ground.receiveShadow=true;scene.add(ground);
-
   const ring=new THREE.Mesh(new THREE.RingGeometry(1.15,1.22,48),new THREE.MeshBasicMaterial({color:0xf4c34f,side:THREE.DoubleSide,transparent:true,opacity:0.35}));
   ring.rotation.x=-Math.PI/2;ring.position.y=0.003;scene.add(ring);
-
-  const shadow=new THREE.Mesh(new THREE.CircleGeometry(0.45,32),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.45}));
-  shadow.rotation.x=-Math.PI/2;shadow.position.y=0.005;scene.add(shadow);
 }
 
 function isPeerCurrentlyOnline(peer){
@@ -1271,14 +1783,14 @@ function isPeerCurrentlyOnline(peer){
   if(peer.isOnline!==true)return false;
   const last=Number(peer.lastSeen||0);
   if(!last)return false;
-  return (Date.now()-last) < 2*60*1000;
+  return (Date.now()-last) < 90*1000;
 }
 
-function syncCompanionInLobby(){
+window.syncCompanionInLobby=function(){
   if(!lobbyScene)return;
   if(lobbyCompanion){lobbyScene.remove(lobbyCompanion);lobbyCompanion=null}
   if(st.companionFriend && isPeerCurrentlyOnline(st.companionFriend)){
-    const comp=buildRealisticCharacter(st.companionFriend.outfitId||'o2','w2');
+    const comp=buildRealisticCharacter(st.companionFriend.outfitId||'o1','w1');
     comp.position.set(0.88,0,-0.15);
     comp.rotation.y=-0.25;
     comp.scale.setScalar(0.95);
@@ -1287,7 +1799,7 @@ function syncCompanionInLobby(){
   }else if(st.companionFriend){
     st.companionFriend=null;
   }
-}
+};
 
 function setup3DStage(canvas,kind='lobby'){
   if(!window.THREE||!canvas)return;
@@ -1298,7 +1810,7 @@ function setup3DStage(canvas,kind='lobby'){
   const camera=new THREE.PerspectiveCamera(35,canvas.clientWidth/(canvas.clientHeight||1),0.1,50);
   scene.add(new THREE.AmbientLight(0xffffff,0.92));
   scene.add(new THREE.HemisphereLight(0xd9f1ff,0x162230,0.75));
-  const dir=new THREE.DirectionalLight(0xffe9a6,1.4);dir.position.set(2.5,4.5,3.5);dir.castShadow=true;dir.shadow.mapSize.set(1024,1024);scene.add(dir);
+  const dir=new THREE.DirectionalLight(0xffe9a6,1.4);dir.position.set(2.5,4.5,3.5);dir.castShadow=true;scene.add(dir);
   const rim=new THREE.PointLight(0x61d9e8,1.0,8);rim.position.set(-2,2,-2);scene.add(rim);
 
   if(kind==='crate'){
@@ -1345,12 +1857,12 @@ function bindDrag(el,mode='char'){
   window.addEventListener('pointerup',()=>{charDragging=false;crateDragging=false});
 }
 
-/* ============ الجولة، الصحة، المعادلات، والأصدقاء ============ */
+/* ============ منطق اللعب والأصدقاء (مفصولان بالكامل + اشتراط الاتصال الفعلي) ============ */
 let invTab='outfits',shopTab='bp',activeCrateType='normal',selectedPrizeIdx=0,crateSpinning=false;
 let roundActive=false,roundElapsedSec=0,roundTargetSec=70*60,roundPages=0,roundStudyPages=0,roundReviewPages=0,hp=100,energy=100,roundInterval=null;
 let lastSeasonDelta=0;
 
-window.note=function(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.note._tm);window.note._tm=setTimeout(()=>t.classList.remove('show'),2600)};
+window.note=function(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(window.note._tm);window.note._tm=setTimeout(()=>t.classList.remove('show'),2700)};
 
 function totalWeaponBonus(){
   const w=getSkinDef(st.sgEquippedWeapon);
@@ -1364,46 +1876,25 @@ function totalWeaponBonus(){
 }
 
 window.upgradeWardrobeItem=function(id){
-  const it=getWardrobeItem(id);
-  if(!it||!it.owned)return;
-  const lv=it.lv||1;
-  if(lv>=MAX_UPGRADE_LV)return window.note('وصل هذا العنصر لأقصى مستوى تطوير');
-  const cost=getUpgradeCost(lv);
-  if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver للتطوير');
-  st.silver-=cost;
-  it.lv=lv+1;
-  SoundFX.win();
-  window.render();
-  persistAll(true);
-  window.openPanel('upgrades');
-  window.note(`تم تطوير ${it.name} إلى Lv.${it.lv} وتحديث الماتريال`);
+  const it=getWardrobeItem(id);if(!it||!it.owned)return;
+  const lv=it.lv||1;if(lv>=MAX_UPGRADE_LV)return window.note('وصل هذا العنصر لأقصى مستوى تطوير');
+  const cost=getUpgradeCost(lv);if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver للتطوير');
+  st.silver-=cost;it.lv=lv+1;SoundFX.win();window.render();persistAll(true);window.openPanel('upgrades');
+  window.note(`تم تطوير ${it.name} إلى Lv.${it.lv}`);
 };
 
 window.upgradeWeaponSkin=function(id){
-  const w=getSkinDef(id);
-  if(!w||!w.owned)return;
-  const lv=w.lv||1;
-  if(lv>=MAX_UPGRADE_LV)return window.note('وصل هذا السلاح لأقصى مستوى تطوير');
-  const cost=getUpgradeCost(lv);
-  if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver للتطوير');
-  st.silver-=cost;
-  w.lv=lv+1;
-  SoundFX.win();
-  window.render();
-  persistAll(true);
-  window.openPanel('upgrades');
-  window.note(`تم تطوير ${w.name} إلى Lv.${w.lv} وتحديث الماتريال`);
+  const w=getSkinDef(id);if(!w||!w.owned)return;
+  const lv=w.lv||1;if(lv>=MAX_UPGRADE_LV)return window.note('وصل هذا السلاح لأقصى مستوى تطوير');
+  const cost=getUpgradeCost(lv);if((st.silver||0)<cost)return window.note('تحتاج '+cost+' Silver للتطوير');
+  st.silver-=cost;w.lv=lv+1;SoundFX.win();window.render();persistAll(true);window.openPanel('upgrades');
+  window.note(`تم تطوير ${w.name} إلى Lv.${w.lv}`);
 };
 
 function awardLevelRewardsUpTo(level){
   let gained=false;
   for(let lv=2;lv<=level;lv++){
-    if(!st.claimedLevels.includes(lv)){
-      st.claimedLevels.push(lv);
-      st.bp=(st.bp||0)+lv*150;
-      st.silver=(st.silver||0)+lv*60;
-      gained=true;
-    }
+    if(!st.claimedLevels.includes(lv)){st.claimedLevels.push(lv);st.bp=(st.bp||0)+lv*150;st.silver=(st.silver||0)+lv*60;gained=true}
   }
   if(gained)persistAll(true);
 }
@@ -1411,13 +1902,11 @@ function awardLevelRewardsUpTo(level){
 function addExpFromPages(pagesCount,mode,minutesSpent){
   if(!pagesCount||pagesCount<=0)return 0;
   const lvlInfo=recalcLevelFromTotalXp(st.accountXpTotal||0);
-  const lv=lvlInfo.level;
   const mins=Math.max(0.5,minutesSpent||1);
-  const gainedExp=Math.round(((pagesCount*lv*70*2)/100)*mins);
+  const gainedExp=Math.round(((pagesCount*lvlInfo.level*70*2)/100)*mins);
   st.accountXpTotal=(st.accountXpTotal||0)+gainedExp;
   const after=recalcLevelFromTotalXp(st.accountXpTotal);
-  st.accountLevel=after.level;
-  st.accountXp=after.inLvXp;
+  st.accountLevel=after.level;st.accountXp=after.inLvXp;
   awardLevelRewardsUpTo(after.level);
   return gainedExp;
 }
@@ -1432,8 +1921,7 @@ function updateBattleHUD(){
   const hpFill=$('hpFill');
   if(hpFill){
     const clampedHp=Math.max(0,Math.min(100,hp));
-    hpFill.style.width=clampedHp+'%';
-    hpFill.classList.toggle('low',clampedHp<=30);
+    hpFill.style.width=clampedHp+'%';hpFill.classList.toggle('low',clampedHp<=30);
     $('hpTxt').textContent=`${Math.round(clampedHp)} / 100 • طاقة ${Math.round(energy)}`;
   }
   $('battlePages').textContent=roundPages;
@@ -1444,14 +1932,11 @@ function updateBattleHUD(){
 }
 
 function handlePlayerEliminated(){
-  clearInterval(roundInterval);
-  roundActive=false;
+  clearInterval(roundInterval);roundActive=false;
   const mins=Math.max(0.25,roundElapsedSec/60);
   const expGain=addExpFromPages(roundPages,'study',mins);
   roundElapsedSec=0;roundPages=0;roundStudyPages=0;roundReviewPages=0;hp=100;
-  $('battleScreen').classList.remove('show');
-  window.render();
-  persistAll(true);
+  $('battleScreen').classList.remove('show');window.render();persistAll(true);
   window.note(`💀 انتهت صحتك وخرجت من الجولة! (+${expGain} EXP)`);
 }
 
@@ -1461,8 +1946,7 @@ function startRoundTicker(){
     if(!roundActive)return;
     roundElapsedSec+=1;
     if(roundElapsedSec%6===0){
-      hp=Math.max(0,hp-2);
-      energy=Math.max(0,energy-2);
+      hp=Math.max(0,hp-2);energy=Math.max(0,energy-2);
       if(hp<=0){handlePlayerEliminated();return}
     }
     updateBattleHUD();
@@ -1506,7 +1990,12 @@ window.setAuthTab=function(mode){
   $('tabLoginBtn').classList.toggle('active',!isReg);
   $('tabRegisterBtn').classList.toggle('active',isReg);
   $('registerExtraFields').style.display=isReg?'block':'none';
-  if(isReg)populateCollegeSelect('regDivision','regCollege',st.collegeName||'الصيدلة');
+  if(isReg){
+    if($('regStage'))$('regStage').value=st.educationStage||'university';
+    onStageChanged('reg',st.collegeName||'الصيدلة',st.academicYear||'');
+  }else{
+    syncCollegeMapsToGame();
+  }
   $('authActionBtn').textContent=isReg?'إنشاء حساب جديد ▶':'تسجيل الدخول ▶';
   $('authActionBtn').onclick=isReg?window.sgCloud.cloudRegister:window.sgCloud.cloudLogin;
   $('authStatusMsg').textContent='';
@@ -1515,19 +2004,15 @@ window.setAuthTab=function(mode){
 window.addPage=function(mode='study'){
   SoundFX.click();
   const isReview=(mode==='review');
-  st.kills=(st.kills||0)+1;
-  st.bp=(st.bp||0)+15;
+  st.kills=(st.kills||0)+1;st.bp=(st.bp||0)+15;
   if(roundActive){
     roundPages+=1;
-    if(isReview)roundReviewPages+=1;
-    else roundStudyPages+=1;
-    hp=Math.min(100,hp+5);
-    updateBattleHUD();
+    if(isReview)roundReviewPages+=1;else roundStudyPages+=1;
+    hp=Math.min(100,hp+5);updateBattleHUD();
   }
   const minsSpent=Math.max(0.5,roundElapsedSec/60)||1;
   const expGain=addExpFromPages(1,mode,minsSpent);
-  window.render();
-  persistAll(true);
+  window.render();persistAll(true);
   window.note(`+1 صفحة ${isReview?'مراجعة':'دراسة'} • +5 صحة • +${expGain} EXP`);
 };
 
@@ -1550,161 +2035,154 @@ window.finishRound=function(){
   const studyP=roundStudyPages||roundPages;
   const revP=roundReviewPages||0;
   const tierMult=getSeasonMultiplierForPoints(st.points||0);
-  const rawSeasonPts=((studyP*8)+(revP*4))*tierMult/elapsedMins;
-  const seasonDelta=Math.max(5,Math.round(rawSeasonPts));
+  const seasonDelta=Math.max(5,Math.round(((studyP*8)+(revP*4))*tierMult/elapsedMins));
   const expGain=addExpFromPages(roundPages,'study',elapsedMins);
   const sil=100+(roundPages*10);
 
   roundActive=false;roundElapsedSec=0;roundPages=0;roundStudyPages=0;roundReviewPages=0;hp=100;
-  st.points=(st.points||0)+seasonDelta;
-  st.silver=(st.silver||0)+sil;
-  lastSeasonDelta=seasonDelta;
-  $('battleScreen').classList.remove('show');
-  window.render();
-  animateYellowGainBar(seasonDelta);
-  persistAll(true);
+  st.points=(st.points||0)+seasonDelta;st.silver=(st.silver||0)+sil;lastSeasonDelta=seasonDelta;
+  $('battleScreen').classList.remove('show');window.render();animateYellowGainBar(seasonDelta);persistAll(true);
   window.note(`أنهيت الجولة! +${seasonDelta} نقاط موسم • +${expGain} EXP • +${sil} Silver`);
 };
 
-window.requestExitRound=function(){
-  SoundFX.click();
-  if(!roundActive){window.note('لا توجد جولة نشطة للخروج منها');return}
-  $('exitConfirmModal').classList.add('show');
-};
-window.cancelExitRound=function(){
-  SoundFX.click();
-  $('exitConfirmModal').classList.remove('show');
-};
+window.requestExitRound=function(){SoundFX.click();if(!roundActive)return window.note('لا توجد جولة نشطة');$('exitConfirmModal').classList.add('show')};
+window.cancelExitRound=function(){SoundFX.click();$('exitConfirmModal').classList.remove('show')};
 window.confirmExitRound=function(){
-  SoundFX.click();
-  $('exitConfirmModal').classList.remove('show');
-  clearInterval(roundInterval);
+  SoundFX.click();$('exitConfirmModal').classList.remove('show');clearInterval(roundInterval);
   const elapsedMins=Math.max(0.1,roundElapsedSec/60);
-  const totalMins=Math.max(1,roundTargetSec/60);
-  const ratio=elapsedMins/totalMins;
-  let penalty=0;
-  if(ratio<0.5){
-    penalty=Math.round(ratio*200);
-  }
-  const studyBonus=roundPages*2;
-  const netSeasonChange=studyBonus-penalty;
+  const ratio=elapsedMins/Math.max(1,roundTargetSec/60);
+  const penalty=ratio<0.5?Math.round(ratio*200):0;
+  const netSeasonChange=(roundPages*2)-penalty;
   const expGain=addExpFromPages(roundPages,'study',elapsedMins);
-
   roundActive=false;roundElapsedSec=0;roundPages=0;roundStudyPages=0;roundReviewPages=0;hp=100;
-  st.points=Math.max(0,(st.points||0)+netSeasonChange);
-  lastSeasonDelta=netSeasonChange;
-  $('battleScreen').classList.remove('show');
-  window.render();
-  animateYellowGainBar(netSeasonChange);
-  persistAll(true);
-  window.note(`تم الخروج (${netSeasonChange>=0?'+':' '}${netSeasonChange} موسم • +${expGain} EXP)`);
+  st.points=Math.max(0,(st.points||0)+netSeasonChange);lastSeasonDelta=netSeasonChange;
+  $('battleScreen').classList.remove('show');window.render();animateYellowGainBar(netSeasonChange);persistAll(true);
+  window.note(`تم الخروج (${netSeasonChange>=0?'+':''}${netSeasonChange} موسم • +${expGain} EXP)`);
 };
 
-/* ============ الأصدقاء والدعوات: لا يُقبل ولا يُدعى إلا المتصل حالياً ============ */
+/* ============ الأصدقاء: قائمتان منفصلتان تماماً + طلبات صادرة/واردة للمتصل فقط ============ */
 window.openFriendsModal=async function(filterMode='general'){
   SoundFX.click();
-  if(filterMode==='college'&&(!st.collegeName||st.collegeName==='غير محددة')){
-    window.openPanel('profile');
-    window.note('اختر كليتك أولاً من الملف الشخصي');
-    return;
+  if(filterMode==='college'&&st.educationStage==='university'&&(!st.collegeName||st.collegeName==='غير محددة')){
+    window.openPanel('profile');return window.note('اختر كليتك أولاً من الملف الشخصي');
   }
   $('modal').classList.add('open');
-  $('modalTitle').textContent=filterMode==='college'?`🎓 أصدقاء نفس الكلية (${st.collegeName})`:'🌐 أصدقاء عامة';
-  $('modalBody').innerHTML="<p style='color:var(--muted)'>جاري تحديث حالة الاتصال للأصدقاء...</p>";
+  const scopeLabel=filterMode==='college'
+    ?`🎓 أصدقاء نفس الكلية (${st.collegeName})`:'🌐 أصدقاء عامة';
+  $('modalTitle').textContent=scopeLabel;
+  $('modalBody').innerHTML="<p style='color:var(--muted)'>جاري التحقق من حالة الاتصال...</p>";
 
   if(window.sgCloud&&typeof window.sgCloud.refreshFriendsOnlineStatus==='function'){
     await window.sgCloud.refreshFriendsOnlineStatus();
   }
 
-  const friends=(st.friends||[]).filter(f=>filterMode==='general'||f.collegeName===st.collegeName);
-  const reqs=(st.friendRequests||[]).filter(r=>isPeerCurrentlyOnline(r));
+  const listArr=(filterMode==='college')?(st.collegeFriends||[]):(st.generalFriends||[]);
+  const incoming=(st.incomingFriendRequests||[]).filter(r=>r.scope===filterMode&&isPeerCurrentlyOnline(r));
+  const outgoing=(st.outgoingFriendRequests||[]).filter(r=>r.scope===filterMode);
 
   $('modalBody').innerHTML=`
     <div class="card">
-      <h3>🔍 البحث عن لاعب متصل وإرسال دعوة صداقة</h3>
+      <h3>🔍 البحث عن لاعب متصل وإرسال طلب صداقة (${scopeLabel})</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <input id="friendSearchInput" placeholder="اكتب اسم المستخدم للبحث..." style="flex:1;min-width:180px">
-        <button type="button" class="btn gold" onclick="searchAndRequestFriend('${filterMode}')">إرسال دعوة (للمتصل فقط)</button>
+        <button type="button" class="btn gold" onclick="sendFriendRequestByScope('${filterMode}')">إرسال طلب صداقة</button>
       </div>
+      <small style="color:var(--muted);display:block;margin-top:4px">${filterMode==='college'?'يتم البحث في طلاب نفس الكلية فقط.':'يتم البحث في قائمة الأصدقاء العامة فقط.'}</small>
     </div>
-    ${reqs.length?`<div class="card"><h3>📩 دعوات الصداقة الواردة من متصلين (${reqs.length})</h3>${reqs.map((r,idx)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff15"><span>🟢 <b>${escapeHtml(r.playerName||r.username)}</b> <small style="color:var(--muted)">(${escapeHtml(r.collegeName||'')})</small></span><button type="button" class="btn gold" onclick="acceptFriendRequest(${idx},'${filterMode}')">قبول</button></div>`).join('')}</div>`:''}
+
+    ${incoming.length?`<div class="card"><h3>📩 طلبات صداقة واردة من متصلين (${incoming.length})</h3>${incoming.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ffffff15"><span>🟢 <b>${escapeHtml(r.playerName||r.username)}</b> <small style="color:var(--muted)">(${escapeHtml(r.collegeName||'')})</small></span><button type="button" class="btn gold" onclick="acceptIncomingRequest('${escapeHtml(r.username)}','${filterMode}')">قبول الطلب</button></div>`).join('')}</div>`:''}
+
+    ${outgoing.length?`<div class="card"><h3>📤 طلبات صداقة صادرة بانتظار رد الطرف الآخر (${outgoing.length})</h3>${outgoing.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff15"><span><b>${escapeHtml(r.playerName||r.username)}</b></span><small style="color:var(--cyan)">قيد الانتظار...</small></div>`).join('')}</div>`:''}
+
     <div class="card">
-      <h3>👥 القائمة (${friends.length}) ${st.companionFriend&&isPeerCurrentlyOnline(st.companionFriend)?`• المرافق المتصل باللوبي: <span style="color:var(--gold)">${escapeHtml(st.companionFriend.playerName)}</span> <button type="button" class="btn red" style="padding:3px 8px;font-size:10px" onclick="clearLobbyCompanion('${filterMode}')">إزالة من اللوبي</button>`:''}</h3>
-      ${friends.length?`<div class="grid">${friends.map(f=>{
+      <h3>👥 القائمة (${listArr.length}) ${st.companionFriend&&isPeerCurrentlyOnline(st.companionFriend)?`• المرافق المتصل باللوبي: <span style="color:var(--gold)">${escapeHtml(st.companionFriend.playerName)}</span> <button type="button" class="btn red" style="padding:3px 8px;font-size:10px" onclick="clearLobbyCompanion('${filterMode}')">إزالة من اللوبي</button>`:''}</h3>
+      ${listArr.length?`<div class="grid">${listArr.map(f=>{
         const online=isPeerCurrentlyOnline(f);
-        return `<div class="item"><div class="art">${online?'🟢':'⚫'}</div><b>${escapeHtml(f.playerName||f.username)}</b><small style="color:${online?'#4ade80':'#94a3b8'}">${online?'متصل الآن':'غير متصل'}</small><small>${escapeHtml(f.collegeName||'')}</small><button type="button" class="btn ${online?'cyan':''} full" ${online?'':'disabled'} onclick="summonFriendToLobby('${escapeHtml(f.uid||f.username)}')">${online?'دعوة للوبي واللعب معاً':'غير متصل — لا يمكن دعوته'}</button></div>`;
+        return `<div class="item"><div class="art">${online?'🟢':'⚫'}</div><b>${escapeHtml(f.playerName||f.username)}</b><small style="color:${online?'#4ade80':'#94a3b8'}">${online?'متصل الآن':'غير متصل'}</small><small>${escapeHtml(f.collegeName||'')}</small><button type="button" class="btn ${online?'cyan':''} full" ${online?'':'disabled'} onclick="summonFriendToLobby('${escapeHtml(f.username)}','${filterMode}')">${online?'دعوة للوبي واللعب معاً':'غير متصل — لا يمكن دخوله'}</button></div>`;
       }).join('')}</div>`:'<p style="color:var(--muted);font-size:11px">لا يوجد أصدقاء في هذه القائمة بعد.</p>'}
     </div>
   `;
 };
 
-window.searchAndRequestFriend=async function(filterMode){
+window.sendFriendRequestByScope=async function(filterMode){
   const q=($('friendSearchInput')?.value||'').trim().toLowerCase();
   if(!q)return window.note('أدخل اسم المستخدم للبحث');
   if(!window.sgCloud||typeof window.sgCloud.searchCloudUser!=='function'){
-    return window.note('السحابة غير متاحة للتحقق من حالة الاتصال');
+    return window.note('يلزم اتصال سحابي للتحقق من وجود الحساب واتصاله');
   }
   const found=await window.sgCloud.searchCloudUser(q);
-  if(!found){
-    return window.note('هذا الحساب غير موجود على السحابة');
+  if(!found)return window.note('هذا الحساب غير موجود');
+  if(found.username===window.sgCloud.getCurrentUsername()){
+    return window.note('لا يمكنك إرسال طلب صداقة لحسابك نفسه');
+  }
+  if(filterMode==='college'&&found.collegeName!==st.collegeName){
+    return window.note(`هذا الحساب في كلية (${found.collegeName}) وليس في كليتك (${st.collegeName}) — استخدم أصدقاء عامة`);
   }
   if(!isPeerCurrentlyOnline(found)){
     return window.note(`الحساب (${found.playerName||found.username}) غير متصل حالياً — لا يمكن إرسال الدعوة`);
   }
-  st.friendRequests=st.friendRequests||[];
-  if(!st.friends.some(x=>x.username===found.username)&&!st.friendRequests.some(x=>x.username===found.username)){
-    st.friendRequests.push(found);
-    persistAll(true);
-    window.note(`تم إرسال الدعوة إلى ${found.playerName||found.username} لأنه متصل حالياً`);
-    openFriendsModal(filterMode);
-  }else{
-    window.note('هذا اللاعب موجود بالفعل في قائمتك أو دعواتك');
-  }
-};
+  const targetList=(filterMode==='college')?(st.collegeFriends||[]):(st.generalFriends||[]);
+  if(targetList.some(x=>x.username===found.username))return window.note('هذا اللاعب صديقك بالفعل في هذه القائمة');
 
-window.acceptFriendRequest=async function(idx,filterMode){
-  const req=(st.friendRequests||[])[idx];
-  if(!req)return;
-  if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
-    const live=await window.sgCloud.searchCloudUser(req.username);
-    if(!live||!isPeerCurrentlyOnline(live)){
-      st.friendRequests.splice(idx,1);
-      persistAll(true);
-      window.note('اللاعب أصبح غير متصل الآن، تم إلغاء الدعوة');
-      openFriendsModal(filterMode);
-      return;
-    }
-    req.isOnline=live.isOnline;
-    req.lastSeen=live.lastSeen;
+  st.outgoingFriendRequests=st.outgoingFriendRequests||[];
+  if(st.outgoingFriendRequests.some(x=>x.username===found.username&&x.scope===filterMode)){
+    return window.note('تم إرسال طلب الصداقة مسبقاً وهو بانتظار رد اللاعب الآخر');
   }
-  st.friendRequests.splice(idx,1);
-  st.friends=st.friends||[];
-  st.friends.push(req);
+
+  // تسجيل طلب صادر لدي، وإرسال طلب وارد إلى حساب اللاعب الآخر فقط (وليس لدي)
+  st.outgoingFriendRequests.push({...found,scope:filterMode});
+  if(typeof window.sgCloud.pushIncomingRequestToTarget==='function'){
+    await window.sgCloud.pushIncomingRequestToTarget(found.uid,filterMode);
+  }
   persistAll(true);
-  window.note(`أصبح ${req.playerName||req.username} صديقك الآن`);
+  window.note(`تم إرسال طلب الصداقة إلى ${found.playerName||found.username}`);
   openFriendsModal(filterMode);
 };
 
-window.summonFriendToLobby=async function(uidOrUser){
-  const f=(st.friends||[]).find(x=>(x.uid===uidOrUser||x.username===uidOrUser));
+window.acceptIncomingRequest=async function(targetUsername,filterMode){
+  const idx=(st.incomingFriendRequests||[]).findIndex(r=>r.username===targetUsername&&r.scope===filterMode);
+  if(idx===-1)return;
+  const req=st.incomingFriendRequests[idx];
+  if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
+    const live=await window.sgCloud.searchCloudUser(req.username);
+    if(!live||!isPeerCurrentlyOnline(live)){
+      st.incomingFriendRequests.splice(idx,1);
+      persistAll(true);
+      window.note('اللاعب غير متصل الآن ولا يمكن إتمام القبول');
+      return openFriendsModal(filterMode);
+    }
+    req.isOnline=live.isOnline;req.lastSeen=live.lastSeen;req.outfitId=live.outfitId||req.outfitId;
+  }
+  st.incomingFriendRequests.splice(idx,1);
+  if(filterMode==='college'){
+    st.collegeFriends=st.collegeFriends||[];
+    if(!st.collegeFriends.some(x=>x.username===req.username))st.collegeFriends.push(req);
+  }else{
+    st.generalFriends=st.generalFriends||[];
+    if(!st.generalFriends.some(x=>x.username===req.username))st.generalFriends.push(req);
+  }
+  persistAll(true);
+  window.note(`تمت إضافة ${req.playerName||req.username} إلى القائمة`);
+  openFriendsModal(filterMode);
+};
+
+window.summonFriendToLobby=async function(username,filterMode){
+  const arr=(filterMode==='college')?(st.collegeFriends||[]):(st.generalFriends||[]);
+  const f=arr.find(x=>x.username===username);
   if(!f)return;
   if(window.sgCloud&&typeof window.sgCloud.searchCloudUser==='function'){
     const live=await window.sgCloud.searchCloudUser(f.username);
-    if(live){
-      f.isOnline=live.isOnline;
-      f.lastSeen=live.lastSeen;
-      f.outfitId=live.outfitId||f.outfitId;
-    }
+    if(live){f.isOnline=live.isOnline;f.lastSeen=live.lastSeen;f.outfitId=live.outfitId||f.outfitId}
   }
   if(!isPeerCurrentlyOnline(f)){
     persistAll(true);
     return window.note(`لا يمكن دخول ${f.playerName||f.username} لأنه غير متصل حالياً`);
   }
-  st.companionFriend={uid:f.uid,username:f.username,playerName:f.playerName||f.username,collegeName:f.collegeName||'',outfitId:f.outfitId||'o2',isOnline:true,lastSeen:Date.now()};
+  st.companionFriend={uid:f.uid,username:f.username,playerName:f.playerName||f.username,collegeName:f.collegeName||'',outfitId:f.outfitId||'o1',isOnline:true,lastSeen:Date.now(),scope:filterMode};
   syncCompanionInLobby();
   persistAll(true);
   closePanel();
-  window.note(`تمت دعوة المتصل ${st.companionFriend.playerName} للوبي!`);
+  window.note(`دخل ${st.companionFriend.playerName} معك في اللوبي لأنه متصل الآن`);
 };
 
 window.clearLobbyCompanion=function(filterMode){
@@ -1716,7 +2194,7 @@ window.clearLobbyCompanion=function(filterMode){
 
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* ============ الصناديق والمكافآت ============ */
+/* ============ الصناديق والمخزون والمتجر ============ */
 function resolveRef(ref){
   if(!ref)return null;
   if(ref.kind==='currency')return{title:(ref.currency==='uc'?'UC':(ref.currency==='bp'?'BP':'Silver'))+' +'+ref.amount,rarity:ref.currency==='uc'?'legendary':(ref.currency==='bp'?'rare':'uncommon'),thumb:drawCurrencyThumb(ref.currency,ref.amount),amount:ref.amount,currency:ref.currency};
@@ -1764,8 +2242,7 @@ function invTabsMeta(){return[
 ]}
 
 window.openPanel=function(tab){
-  SoundFX.click();
-  $('modal').classList.add('open');
+  SoundFX.click();$('modal').classList.add('open');
   const titles={inventory:'الاستوديو والمخزون',upgrades:'تطوير الأسلحة والبدلات المطورة',crates:'الصناديق',shop:'المتجر',tasks:'المهام',pass:'الرويال باس',season:'الموسم',profile:'ملف الحساب',settings:'الإعدادات',maps:'الخرائط'};
   $('modalTitle').textContent=titles[tab]||'اللوحة';const body=$('modalBody');
 
@@ -1774,8 +2251,7 @@ window.openPanel=function(tab){
     if(isWard){
       const eqId=st.sgEquipped[invTab];
       const list=(st.sgWardrobe||[]).filter(item=>item.kind===invTab&&item.owned).slice().sort((a,b)=>{
-        if(a.id===eqId)return -1;
-        if(b.id===eqId)return 1;
+        if(a.id===eqId)return -1;if(b.id===eqId)return 1;
         return (RARITY_RANK[b.rarity]||1)-(RARITY_RANK[a.rarity]||1);
       });
       cards=list.length?list.map(it=>{
@@ -1809,16 +2285,16 @@ window.openPanel=function(tab){
     const upgWeapons=(st.sgWeapons||[]).filter(w=>w.owned);
     body.innerHTML=`
       <div class="card">
-        <h3>👑 البدلات والأزياء المطورة (تطوير بالماتريال والرصيد Silver)</h3>
+        <h3>👑 البدلات والأزياء المطورة المملوكة</h3>
         <div class="shop-grid">
-          ${upgOutfits.map(it=>{
+          ${upgOutfits.length?upgOutfits.map(it=>{
             const lv=it.lv||1;const maxed=lv>=MAX_UPGRADE_LV;const cost=getUpgradeCost(lv);
             return `<div class="shop-card rar-${it.rarity}"><img src="${getThumb(it)}" alt=""><b>${it.name}</b><small class="rar-label">${rarLabel(it.rarity)} • Lv.${lv}/${MAX_UPGRADE_LV}</small><button type="button" class="btn ${maxed?'':'gold'} full" ${maxed?'disabled':''} onclick="upgradeWardrobeItem('${it.id}')">${maxed?'أقصى مستوى ✓':`تطوير (${cost} Silver)`}</button></div>`;
-          }).join('')}
+          }).join(''):'<p style="color:var(--muted);font-size:11px">لا تملك بدلات مطورة بعد.</p>'}
         </div>
       </div>
       <div class="card">
-        <h3>🔫 الأسلحة المطورة (تطوير بالماتريال والرصيد Silver)</h3>
+        <h3>🔫 الأسلحة المطورة المملوكة</h3>
         <div class="shop-grid">
           ${upgWeapons.map(w=>{
             const lv=w.lv||1;const maxed=lv>=MAX_UPGRADE_LV;const cost=getUpgradeCost(lv);
@@ -1855,9 +2331,7 @@ window.openPanel=function(tab){
   }
 
   if(tab==='pass'||tab==='season'){
-    const {cur,next}=currentSeasonTier();
-    const rk=rankInfo();
-    const gainPct=Math.min(100,Math.max(0,Math.abs(lastSeasonDelta)*2));
+    const {cur,next}=currentSeasonTier();const rk=rankInfo();const gainPct=Math.min(100,Math.max(0,Math.abs(lastSeasonDelta)*2));
     body.innerHTML=`
       <div class="season-banner">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -1876,41 +2350,49 @@ window.openPanel=function(tab){
     return;
   }
 
-  if(tab==='maps'){body.innerHTML=`<div class="card"><small style="color:var(--cyan)">القسم: ${st.collegeDivision==='azhar'?'كلية أزهرية':'كلية عامة'} • الكلية: ${st.collegeName} • ${st.academicYear}</small></div><div class="grid">${maps.map((m,i)=>`<div class="item ${st.map===i?'active-item':''}"><div class="art">🗺️</div><b>${m.name}</b><small>${m.mins} دقيقة • +${m.bonus}</small><button type="button" class="btn gold full" onclick="selectMap(${i})">اختيار</button></div>`).join('')}</div>`}
+  if(tab==='maps'){
+    const stgLabel=STAGE_LABELS[st.educationStage]||'جامعي';
+    const divLabel=st.collegeDivision==='azhar'?'أزهر':'عام';
+    body.innerHTML=`<div class="card"><small style="color:var(--cyan)">المرحلة: ${stgLabel} • المسار: ${divLabel} • ${st.educationStage==='university'?'الكلية: '+st.collegeName+' • ':''}${st.academicYear}</small></div><div class="grid">${maps.map((m,i)=>`<div class="item ${st.map===i?'active-item':''}"><div class="art">🗺️</div><b>${m.name}</b><small>${m.mins} دقيقة • +${m.bonus}</small><button type="button" class="btn gold full" onclick="selectMap(${i})">اختيار</button></div>`).join('')}</div>`;
+  }
   else if(tab==='tasks'){body.innerHTML=`<div class="card"><h3>🏆 المهام الدراسية</h3><p style="font-size:12px">الصفحات: <b>${st.kills||0}</b> • الجولات: <b>${st.rounds||0}</b></p><button type="button" class="btn gold" onclick="claimStudyTask()">استلام مكافأة 5 صفحات (+150 BP و +50 Silver)</button></div>`}
   else if(tab==='profile'){
-    const rk=rankInfo();
-    const lvl=recalcLevelFromTotalXp(st.accountXpTotal||0);
+    const rk=rankInfo();const lvl=recalcLevelFromTotalXp(st.accountXpTotal||0);
     const xpPct=Math.min(100,Math.round((lvl.inLvXp/lvl.span)*100));
+    const isUni=(st.educationStage||'university')==='university';
     body.innerHTML=`
       <div class="card">
-        <h3>👤 بيانات الحساب والمستوى والكلية</h3>
+        <h3>👤 بيانات الحساب والمستوى والمرحلة الدراسية</h3>
         <label style="font-size:11px">الاسم داخل اللعبة:</label>
         <input id="editPlayerNameInput" value="${escapeHtml(st.playerName||'')}" maxlength="24">
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px">
           <div>
-            <label style="font-size:10.5px">القسم الجامعي:</label>
-            <select id="profDivision" onchange="populateCollegeSelect('profDivision','profCollege')">
-              <option value="general" ${st.collegeDivision==='general'?'selected':''}>كلية عامة</option>
-              <option value="azhar" ${st.collegeDivision==='azhar'?'selected':''}>كلية أزهرية</option>
+            <label style="font-size:10.5px">المرحلة الدراسية:</label>
+            <select id="profStage" onchange="onStageChanged('prof')">
+              <option value="university" ${st.educationStage==='university'?'selected':''}>جامعي</option>
+              <option value="primary" ${st.educationStage==='primary'?'selected':''}>ابتدائي</option>
+              <option value="preparatory" ${st.educationStage==='preparatory'?'selected':''}>إعدادي</option>
+              <option value="secondary" ${st.educationStage==='secondary'?'selected':''}>ثانوي</option>
             </select>
           </div>
           <div>
+            <label style="font-size:10.5px">المسار:</label>
+            <select id="profDivision" onchange="onDivisionChanged('prof')"></select>
+          </div>
+          <div id="profCollegeWrap" style="display:${isUni?'block':'none'}">
             <label style="font-size:10.5px">الكلية:</label>
-            <select id="profCollege"></select>
+            <select id="profCollege" onchange="onCollegeChanged('prof')"></select>
           </div>
           <div>
-            <label style="font-size:10.5px">السنة الدراسية:</label>
-            <select id="profYear">
-              ${['الفرقة الأولى','الفرقة الثانية','الفرقة الثالثة','الفرقة الرابعة','الفرقة الخامسة'].map(y=>`<option value="${y}" ${st.academicYear===y?'selected':''}>${y}</option>`).join('')}
-            </select>
+            <label style="font-size:10.5px">السنة / الصف:</label>
+            <select id="profYear"></select>
           </div>
         </div>
-        <button type="button" class="btn gold" style="margin-top:8px" onclick="saveProfileDetails()">حفظ البيانات ومزامنتها سحابياً</button>
+        <button type="button" class="btn gold" style="margin-top:8px" onclick="saveProfileDetails()">حفظ البيانات وتحديث الخرائط</button>
         <div class="account-level" style="margin-top:12px">
           <div style="display:flex;justify-content:space-between;font-size:12px"><b>مستوى الحساب (من 1 إلى 100)</b><strong style="color:var(--gold)">Lv. ${lvl.level} / 100</strong></div>
           <div class="account-level-track"><i style="width:${xpPct}%"></i></div>
-          <small style="color:var(--muted)">EXP الحالي: ${(st.accountXpTotal||0).toLocaleString()} / 250,000 EXP (داخل المستوى: ${lvl.inLvXp} / ${lvl.span})</small>
+          <small style="color:var(--muted)">EXP الحالي: ${(st.accountXpTotal||0).toLocaleString()} / 250,000 EXP</small>
         </div>
         <div class="profile-stats-grid">
           <div class="stat-box"><small>رتبة الموسم</small><b>${rk.name}</b></div>
@@ -1919,7 +2401,14 @@ window.openPanel=function(tab){
           <div class="stat-box"><small>الجولات</small><b>${st.rounds||0}</b></div>
         </div>
       </div>`;
-    populateCollegeSelect('profDivision','profCollege',st.collegeName);
+    if($('profStage'))$('profStage').value=st.educationStage||'university';
+    if($('profDivision'))$('profDivision').innerHTML=`<option value="general" ${st.collegeDivision==='general'?'selected':''}>عام</option><option value="azhar" ${st.collegeDivision==='azhar'?'selected':''}>أزهر</option>`;
+    onDivisionChanged('prof',st.academicYear);
+    if(isUni&&$('profCollege')){
+      const cols=getCollegesByDivision(st.collegeDivision||'general');
+      $('profCollege').innerHTML=cols.map(c=>`<option value="${c}" ${c===st.collegeName?'selected':''}>${c}</option>`).join('');
+      onDivisionChanged('prof',st.academicYear);
+    }
   }
   else if(tab==='settings'){
     const dimPct=Math.round((Number(st.bgBrightness??0.35)/0.85)*100);
@@ -1933,28 +2422,27 @@ window.openPanel=function(tab){
         <select id="skinSel" onchange="changeAppearance()"><option value="#f5cba7" ${st.sgAppearance.skin==='#f5cba7'?'selected':''}>فاتح</option><option value="#e8b288" ${st.sgAppearance.skin==='#e8b288'?'selected':''}>قمحي</option><option value="#a0653a" ${st.sgAppearance.skin==='#a0653a'?'selected':''}>أسمر</option></select>
         <label style="font-size:11px;margin-top:8px;display:block">لون الشعر:</label>
         <select id="hairSel" onchange="changeAppearance()"><option value="#1e1b18" ${st.sgAppearance.hair==='#1e1b18'?'selected':''}>أسود</option><option value="#5c3a21" ${st.sgAppearance.hair==='#5c3a21'?'selected':''}>بني</option><option value="#d4af37" ${st.sgAppearance.hair==='#d4af37'?'selected':''}>ذهبي</option></select>
+      </div>
+      <div class="card" style="border-color:#ef444488">
+        <h3 style="color:#f87171">🗑️ حذف الحساب الحالي</h3>
+        <p style="font-size:11px;color:var(--muted)">سيؤدي ذلك إلى حذف بيانات هذا الحساب من السحابة والجهاز نهائياً ولا يمكن التراجع عنه.</p>
+        <button type="button" class="btn red" onclick="window.sgCloud.deleteMyCurrentAccount()">حذف هذا الحساب نهائياً</button>
       </div>`;
   }
 };
 
 window.changeBgBrightness=function(val){
   const num=Math.max(0,Math.min(85,Number(val)||0))/100;
-  st.bgBrightness=num;
-  applyBgBrightness();
+  st.bgBrightness=num;applyBgBrightness();
   if($('bgLightVal'))$('bgLightVal').textContent=(100-Math.round(num*100))+'% سطوع';
   persistAll(false);
 };
-
 window.switchInvKind=function(k){SoundFX.click();invTab=k;window.openPanel('inventory')};
 window.switchShopTab=function(k){SoundFX.click();shopTab=k;window.openPanel('shop')};
 window.equipWardrobe=function(kind,id){const it=getWardrobeItem(id);if(!it||!it.owned)return;SoundFX.equip();st.sgEquipped[kind]=id;window.render();persistAll(true);window.openPanel('inventory');window.note('تم تجهيز: '+it.name)};
 window.unequipWardrobe=function(kind){
-  const defItem=(st.sgWardrobe||[]).find(item=>item.kind===kind&&item.source==='free');
-  if(!defItem)return;
-  SoundFX.click();
-  st.sgEquipped[kind]=defItem.id;
-  window.render();persistAll(true);window.openPanel('inventory');
-  window.note('تم إلغاء التجهيز وإعادة العنصر لموضعه الأصلي');
+  const defItem=(st.sgWardrobe||[]).find(item=>item.kind===kind&&item.owned);
+  if(!defItem)return;SoundFX.click();st.sgEquipped[kind]=defItem.id;window.render();persistAll(true);window.openPanel('inventory');
 };
 window.equipWeaponSkin=function(id){const w=getSkinDef(id);if(!w||!w.owned)return;SoundFX.equip();st.sgEquippedWeapon=id;window.render();persistAll(true);window.openPanel('inventory');window.note('تم تجهيز السكينة: '+w.name)};
 window.equipAtt=function(slot,id){SoundFX.equip();st.sgEquippedAttachments[slot]=id;window.render();persistAll(true);window.openPanel('inventory');window.note('تم تركيب الإضافة')};
@@ -1974,19 +2462,20 @@ window.saveProfileDetails=function(){
   if(!val)return window.note('اكتب اسماً');
   SoundFX.equip();
   st.playerName=val;
+  st.educationStage=$('profStage')?.value||st.educationStage;
   st.collegeDivision=$('profDivision')?.value||st.collegeDivision;
-  st.collegeName=$('profCollege')?.value||st.collegeName;
+  st.collegeName=st.educationStage==='university'?($('profCollege')?.value||st.collegeName):(st.collegeDivision==='azhar'?'أزهر':'عام');
   st.academicYear=$('profYear')?.value||st.academicYear;
-  maps=getMapsForCollege(st.collegeDivision,st.collegeName);
+  maps=buildMapsFromSelection(st.educationStage,st.collegeDivision,st.collegeName,st.academicYear);
   st.map=0;
-  window.render();persistAll(true);window.note('تم حفظ البيانات وتحديث خرائط الكلية');
+  window.render();persistAll(true);window.note('تم حفظ البيانات وتحديث خرائط المرحلة');
 };
 window.changeAppearance=function(){SoundFX.equip();st.sgAppearance.skin=$('skinSel')?.value||st.sgAppearance.skin;st.sgAppearance.hair=$('hairSel')?.value||st.sgAppearance.hair;window.render();persistAll(true)};
 window.selectMap=function(i){SoundFX.equip();st.map=i;window.render();persistAll(true);closePanel();window.note('تم اختيار الخريطة: '+(maps[i]?.name||''))};
 window.closePanel=function(){SoundFX.click();$('modal').classList.remove('open')};
 window.toggleSound=function(){st.soundOn=!st.soundOn;if($('soundToggle'))$('soundToggle').textContent=st.soundOn?'🔊':'🔇';if(st.soundOn)SoundFX.click();persistAll(false);window.note(st.soundOn?'تم تشغيل الصوت':'تم كتم الصوت');if($('modal').classList.contains('open')&&$('modalTitle').textContent.includes('الإعدادات'))window.openPanel('settings')};
 window.addEventListener('DOMContentLoaded',()=>{
-  populateCollegeSelect('regDivision','regCollege','الصيدلة');
+  onStageChanged('reg','الصيدلة','الفرقة الأولى');
   const lobbyCanvas=$('sgCharCanvas');
   if(lobbyCanvas){setup3DStage(lobbyCanvas,'lobby');bindDrag(lobbyCanvas,'char')}
   animate3D();window.render();
@@ -1998,8 +2487,27 @@ window.addEventListener('DOMContentLoaded',()=>{
 <script>
 (function(){
   'use strict';
-  const DEV=window.SG_DEV_ACCOUNT||{username:"dev_master",email:"dev.master@studygaming.local",password:"DevMaster#2026!",playerName:"المطوّر الأعلى",role:"admin",banned:false,bp:10000000,silver:10000000,uc:10000000,normal:10000000,premium:10000000};
-  let auth=null,db=null,cloudReady=false,currentUid=null,currentAccountDoc=null,saveTimer=null,authBusy=false,heartbeatTimer=null;
+  const DEV=window.SG_DEV_ACCOUNT||{username:"dev_master",email:"dev.master@studygaming.local",password:"DevMaster#2026!",playerName:"المطوّر الأعلى",role:"admin",banned:false,bannedUntil:0,bp:10000000,silver:10000000,uc:10000000,normal:10000000,premium:10000000};
+  let auth=null,db=null,cloudReady=false,currentUid=null,currentUsername="",currentAccountDoc=null,saveTimer=null,authBusy=false,heartbeatTimer=null;
+
+  const BAN_DURATIONS_MS={
+    "1h": 1*60*60*1000,
+    "6h": 6*60*60*1000,
+    "24h": 24*60*60*1000,
+    "1m": 30*24*60*60*1000,
+    "1y": 365*24*60*60*1000,
+    "5y": 5*365*24*60*60*1000,
+    "10y": 10*365*24*60*60*1000
+  };
+  const BAN_LABELS={
+    "1h":"ساعة واحدة",
+    "6h":"٦ ساعات",
+    "24h":"٢٤ ساعة",
+    "1m":"شهر واحد",
+    "1y":"سنة واحدة",
+    "5y":"٥ سنوات",
+    "10y":"١٠ سنوات"
+  };
 
   function isConfigValid(cfg){return cfg&&cfg.apiKey&&!String(cfg.apiKey).startsWith("PUT_YOUR_")&&cfg.projectId&&!String(cfg.projectId).startsWith("PUT_YOUR_")}
   function usernameToEmail(u){const c=String(u||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"_");return (c||"player")+"@players.studygaming.local"}
@@ -2007,6 +2515,25 @@ window.addEventListener('DOMContentLoaded',()=>{
   function setAuthMessage(msg,isErr){const el=document.getElementById("authStatusMsg");if(!el)return;el.textContent=msg||"";el.style.color=isErr?"#f87171":"#61d9e8"}
   function hideLoginOverlay(){const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.remove("show")}
   function showLoginOverlay(){const loginScreen=document.getElementById("loginScreen");if(loginScreen)loginScreen.classList.add("show")}
+
+  function getActiveBanUntil(data){
+    if(!data)return 0;
+    const until=Number(data.bannedUntil||0);
+    if(until>Date.now())return until;
+    if(data.banned===true&&!until)return Number.MAX_SAFE_INTEGER;
+    return 0;
+  }
+
+  function formatBanRemaining(until){
+    if(until===Number.MAX_SAFE_INTEGER)return "دائم";
+    const diff=Math.max(0,until-Date.now());
+    const mins=Math.ceil(diff/60000);
+    if(mins<60)return mins+" دقيقة";
+    const hrs=Math.ceil(mins/60);
+    if(hrs<48)return hrs+" ساعة";
+    const days=Math.ceil(hrs/24);
+    return days+" يوم";
+  }
 
   function withTimeout(promise,ms=4500){
     return Promise.race([
@@ -2037,7 +2564,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       if(!firebase.apps.length)firebase.initializeApp(cfg);
       auth=firebase.auth();db=firebase.firestore();cloudReady=true;updateCloudBadge("متصل بالسحابة • Firebase",true);
       auth.onAuthStateChanged(user=>{
-        if(!user){currentUid=null;currentAccountDoc=null;clearInterval(heartbeatTimer);return}
+        if(!user){currentUid=null;currentUsername="";currentAccountDoc=null;clearInterval(heartbeatTimer);return}
         currentUid=user.uid;
         startOnlineHeartbeat();
       });
@@ -2045,17 +2572,19 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
 
   function buildNewPlayerPayload(uid,username,playerName,email,extra={}){
+    const stage=extra.educationStage||"university";
+    const div=extra.collegeDivision||"general";
+    const col=extra.collegeName||(stage==="university"?"الصيدلة":(div==="azhar"?"أزهر":"عام"));
+    const yr=extra.academicYear||getYearsForSelection(stage,div,col)[0]||"الفرقة الأولى";
     return {
       uid,username,playerName:playerName||username,email,
-      collegeDivision:extra.collegeDivision||"general",
-      collegeName:extra.collegeName||"الصيدلة",
-      academicYear:extra.academicYear||"الفرقة الأولى",
-      role:"player",banned:false,isOnline:true,lastSeen:Date.now(),
+      educationStage:stage,collegeDivision:div,collegeName:col,academicYear:yr,
+      role:"player",banned:false,bannedUntil:0,isOnline:true,lastSeen:Date.now(),
       bp:1200,silver:800,uc:0,normal:2,premium:1,points:0,kills:0,rounds:0,
       accountLevel:1,accountXp:0,accountXpTotal:0,map:0,
-      friends:[],friendRequests:[],
+      collegeFriends:[],generalFriends:[],incomingFriendRequests:[],outgoingFriendRequests:[],
       sgAppearance:{skin:"#e8b288",hair:"#1e1b18"},
-      sgEquipped:{outfits:"o1",head:"h0",accessories:"a0",pants:"p1",shoes:"s1"},
+      sgEquipped:{outfits:"o1",head:"h0",accessories:"a0",pants:"p0",shoes:"s0"},
       sgEquippedWeapon:"w1",sgEquippedAttachments:{muzzle:"",magazine:"",grip:"",scope:"",stock:""},
       sgEquippedGear:{helmet:"",vest:"",bag:"g_bag1"},
       sgHeals:{h_bandage:2,h_firstaid:1,h_medkit:0,h_painkiller:1,h_energy:1},
@@ -2066,15 +2595,15 @@ window.addEventListener('DOMContentLoaded',()=>{
   function buildDevPayload(uid,email){
     return {
       uid,username:DEV.username,playerName:DEV.playerName,email,
-      collegeDivision:"general",collegeName:"الصيدلة",academicYear:"الفرقة الأولى",
-      role:"admin",banned:false,isOnline:true,lastSeen:Date.now(),
+      educationStage:"university",collegeDivision:"general",collegeName:"الصيدلة",academicYear:"الفرقة الأولى",
+      role:"admin",banned:false,bannedUntil:0,isOnline:true,lastSeen:Date.now(),
       bp:DEV.bp,silver:DEV.silver,uc:DEV.uc,normal:DEV.normal,premium:DEV.premium,
       points:DEV.points||5000,kills:DEV.kills||999,rounds:DEV.rounds||150,
       accountLevel:DEV.accountLevel||100,accountXp:DEV.accountXp||0,accountXpTotal:DEV.accountXpTotal||250000,
-      map:0,friends:[],friendRequests:[],
+      map:0,collegeFriends:[],generalFriends:[],incomingFriendRequests:[],outgoingFriendRequests:[],
       sgAppearance:{skin:"#e8b288",hair:"#1e1b18"},
-      sgEquipped:{outfits:"o23",head:"h5",accessories:"a5",pants:"p7",shoes:"s6"},
-      sgEquippedWeapon:"w5",sgEquippedAttachments:{muzzle:"at_suppressor",magazine:"at_extquick",grip:"at_vertgrip",scope:"at_scope8x",stock:"at_stock"},
+      sgEquipped:{outfits:"o24",head:"h5",accessories:"a5",pants:"p7",shoes:"s6"},
+      sgEquippedWeapon:"w6",sgEquippedAttachments:{muzzle:"at_suppressor",magazine:"at_extquick",grip:"at_vertgrip",scope:"at_scope8x",stock:"at_stock"},
       sgEquippedGear:{helmet:"g_helmet3",vest:"g_vest3",bag:"g_bag3"},
       sgHeals:{h_bandage:99,h_firstaid:99,h_medkit:99,h_painkiller:99,h_energy:99},
       createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()
@@ -2083,12 +2612,21 @@ window.addEventListener('DOMContentLoaded',()=>{
 
   function applyAccountToGame(data){
     if(!window.st||!data)return;
+    // تطهير اللوبي السابق فوراً عند تحميل أي حساب
+    window.st.companionFriend=null;
+    if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby();
+
     window.st.playerName=data.playerName||data.username||"لاعب";
+    if(data.educationStage)window.st.educationStage=data.educationStage;
     if(data.collegeDivision)window.st.collegeDivision=data.collegeDivision;
     if(data.collegeName)window.st.collegeName=data.collegeName;
     if(data.academicYear)window.st.academicYear=data.academicYear;
-    if(Array.isArray(data.friends))window.st.friends=data.friends;
-    if(Array.isArray(data.friendRequests))window.st.friendRequests=data.friendRequests;
+
+    window.st.collegeFriends=Array.isArray(data.collegeFriends)?data.collegeFriends:[];
+    window.st.generalFriends=Array.isArray(data.generalFriends)?data.generalFriends:[];
+    window.st.incomingFriendRequests=Array.isArray(data.incomingFriendRequests)?data.incomingFriendRequests:[];
+    window.st.outgoingFriendRequests=Array.isArray(data.outgoingFriendRequests)?data.outgoingFriendRequests:[];
+
     if(typeof window.syncCollegeMapsToGame==="function")window.syncCollegeMapsToGame();
     window.st.bp=Number(data.bp??1200);window.st.silver=Number(data.silver??800);window.st.uc=Number(data.uc??0);
     window.st.normal=Number(data.normal??2);window.st.premium=Number(data.premium??1);
@@ -2101,7 +2639,9 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(data.sgEquippedAttachments)window.st.sgEquippedAttachments=data.sgEquippedAttachments;
     if(data.sgEquippedGear)window.st.sgEquippedGear=data.sgEquippedGear;
     if(data.sgHeals)window.st.sgHeals=data.sgHeals;
-    currentAccountDoc=data;toggleAdminButton(data.role==="admin");
+
+    currentAccountDoc=data;
+    toggleAdminButton(data.role==="admin");
     if(typeof window.render==="function")window.render();
     if(window.charEngine&&typeof window.charEngine.rebuild==="function")window.charEngine.rebuild();
   }
@@ -2122,192 +2662,315 @@ window.addEventListener('DOMContentLoaded',()=>{
         return;
       }
       const data=snap.data();
-      if(data.banned===true){
-        setAuthMessage("هذا الحساب محظور من قِبل الإدارة ولا يمكنه الدخول.",true);
+      currentUsername=(data.username||email.split("@")[0]||"").toLowerCase();
+      const banUntil=getActiveBanUntil(data);
+      if(banUntil>0){
+        setAuthMessage(`الحساب محظور (المتبقي: ${formatBanRemaining(banUntil)}).`,true);
         if(auth)await auth.signOut();
         showLoginOverlay();
         return;
       }
       await ref.set({isOnline:true,lastSeen:Date.now()},{merge:true});
       applyAccountToGame(data);
-    }catch(_err){}
-  }
-
-  async function cloudRegister(){
-    if(authBusy)return;
-    if(!cloudReady){setAuthMessage("السحابة غير مهيأة بعد",true);return}
-    const uEl=document.getElementById("authUsername"),pEl=document.getElementById("authPassword"),nEl=document.getElementById("authPlayerName");
-    const username=(uEl?.value||"").trim().toLowerCase(),password=pEl?.value||"",playerName=(nEl?.value||"").trim();
-    const collegeDivision=document.getElementById("regDivision")?.value||"general";
-    const collegeName=document.getElementById("regCollege")?.value||"الصيدلة";
-    const academicYear=document.getElementById("regYear")?.value||"الفرقة الأولى";
-    if(username.length<3||!/^[a-z0-9._-]+$/.test(username))return setAuthMessage("اسم المستخدم 3 أحرف إنجليزية/أرقام على الأقل بدون مسافات.",true);
-    if(username===DEV.username.toLowerCase())return setAuthMessage("هذا اسم المستخدم محجوز لحساب المطوّر.",true);
-    if(password.length<6)return setAuthMessage("كلمة المرور 6 أحرف على الأقل.",true);
-    const email=usernameToEmail(username);
-    authBusy=true;
-    setAuthMessage("جاري إنشاء الحساب...",false);
-    try{
-      const cred=await withTimeout(auth.createUserWithEmailAndPassword(email,password),6000);
-      const uid=cred.user.uid;
-      currentUid=uid;
-      const payload=buildNewPlayerPayload(uid,username,playerName||username,email,{collegeDivision,collegeName,academicYear});
-      applyAccountToGame(payload);
-      hideLoginOverlay();
-      setAuthMessage("",false);
-      startOnlineHeartbeat();
-      db.collection("accounts").doc(uid).set(payload).catch(()=>{});
-    }catch(err){
-      if(err&&err.code==="auth/email-already-in-use"){
-        setAuthMessage("اسم المستخدم مسجل مسبقاً! اختر اسماً آخر أو انتقل لتسجيل الدخول.",true);
-      }else{
-        setAuthMessage("تعذر إنشاء الحساب: "+(err.message||""),true);
-      }
-    }finally{
-      authBusy=false;
+    }catch(_e){
+      if(!fallbackData&&typeof window.render==="function")window.render();
     }
   }
 
   async function cloudLogin(){
     if(authBusy)return;
-    if(!cloudReady){setAuthMessage("السحابة غير مهيأة بعد",true);return}
-    const uEl=document.getElementById("authUsername"),pEl=document.getElementById("authPassword");
-    const username=(uEl?.value||"").trim().toLowerCase(),password=pEl?.value||"";
-    if(!username||!password)return setAuthMessage("أدخل اسم المستخدم وكلمة المرور.",true);
-    const isDevLogin=(username===DEV.username.toLowerCase());
-    const email=isDevLogin?(DEV.email||usernameToEmail(DEV.username)):usernameToEmail(username);
-    authBusy=true;
-    setAuthMessage("جاري الدخول...",false);
-    try{
-      let cred;
-      try{
-        cred=await withTimeout(auth.signInWithEmailAndPassword(email,password),6000);
-      }catch(signErr){
-        if(isDevLogin&&password===DEV.password){
-          cred=await withTimeout(auth.createUserWithEmailAndPassword(email,password),6000);
-          await db.collection("accounts").doc(cred.user.uid).set(buildDevPayload(cred.user.uid,email));
-        }else throw signErr;
+    const rawUser=(document.getElementById("authUsername")?.value||"").trim().toLowerCase();
+    const pass=document.getElementById("authPassword")?.value||"";
+    if(!rawUser||!pass){setAuthMessage("أدخل اسم المستخدم وكلمة المرور.",true);return}
+
+    // مسح حالة اللوبي السابق قبل الدخول
+    if(window.st){window.st.companionFriend=null;if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby()}
+
+    const isDevUser=(rawUser===DEV.username.toLowerCase());
+    if(isDevUser&&pass===DEV.password){
+      authBusy=true;setAuthMessage("جاري التحقق من حساب المطوّر...",false);
+      const devEmail=DEV.email||usernameToEmail(DEV.username);
+      const fastDev=buildDevPayload("dev_local",devEmail);
+      currentUid="dev_local";currentUsername=DEV.username.toLowerCase();
+      applyAccountToGame(fastDev);
+      hideLoginOverlay();
+      if(typeof window.note==="function")window.note("تم الدخول بحساب المطوّر الأعلى بنجاح");
+      if(cloudReady&&auth&&db){
+        try{
+          let cred;
+          try{cred=await withTimeout(auth.signInWithEmailAndPassword(devEmail,pass),3000)}
+          catch(_e){cred=await withTimeout(auth.createUserWithEmailAndPassword(devEmail,pass),3000)}
+          const uid=cred.user.uid;
+          currentUid=uid;
+          await withTimeout(db.collection("accounts").doc(uid).set(buildDevPayload(uid,devEmail),{merge:true}),3000);
+        }catch(_e){}
       }
-      currentUid=cred.user.uid;
+      authBusy=false;return;
+    }
+
+    if(!cloudReady||!auth||!db){setAuthMessage("تعذر الاتصال بالسحابة حالياً.",true);return}
+    authBusy=true;setAuthMessage("جاري تسجيل الدخول...",false);
+    try{
+      const email=usernameToEmail(rawUser);
+      const cred=await withTimeout(auth.signInWithEmailAndPassword(email,pass),4500);
+      const uid=cred.user.uid;
+      const snap=await withTimeout(db.collection("accounts").doc(uid).get(),4000);
+      const docData=snap.exists?snap.data():null;
+      const banUntil=getActiveBanUntil(docData);
+      if(banUntil>0){
+        await auth.signOut();
+        authBusy=false;
+        setAuthMessage(`هذا الحساب محظور (المدة المتبقية: ${formatBanRemaining(banUntil)}).`,true);
+        showLoginOverlay();
+        return;
+      }
+      currentUid=uid;currentUsername=rawUser;
+      await loadUserAccountFast(uid,email,docData);
       hideLoginOverlay();
       setAuthMessage("",false);
-      startOnlineHeartbeat();
-      await loadUserAccountFast(cred.user.uid,email,{username,playerName:username,email});
+      if(typeof window.note==="function")window.note("مرحباً بك " + (docData?.playerName||rawUser));
     }catch(err){
-      showLoginOverlay();
-      setAuthMessage("فشل تسجيل الدخول: "+(err.message||""),true);
-    }finally{
-      authBusy=false;
-    }
+      setAuthMessage("بيانات الدخول غير صحيحة أو الحساب غير موجود.",true);
+    }finally{authBusy=false}
+  }
+
+  async function cloudRegister(){
+    if(authBusy)return;
+    const rawUser=(document.getElementById("authUsername")?.value||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"");
+    const pass=document.getElementById("authPassword")?.value||"";
+    const playerName=(document.getElementById("authPlayerName")?.value||"").trim();
+    const stage=document.getElementById("regStage")?.value||"university";
+    const div=document.getElementById("regDivision")?.value||"general";
+    const col=stage==="university"?(document.getElementById("regCollege")?.value||"الصيدلة"):(div==="azhar"?"أزهر":"عام");
+    const yr=document.getElementById("regYear")?.value||getYearsForSelection(stage,div,col)[0]||"الفرقة الأولى";
+
+    if(rawUser.length<3){setAuthMessage("اسم المستخدم يجب أن يكون 3 أحرف إنجليزية على الأقل.",true);return}
+    if(pass.length<6){setAuthMessage("كلمة المرور يجب أن تكون 6 أحرف على الأقل.",true);return}
+    if(!cloudReady||!auth||!db){setAuthMessage("السحابة غير متاحة حالياً.",true);return}
+
+    authBusy=true;setAuthMessage("جاري إنشاء الحساب الجديد...",false);
+    try{
+      const email=usernameToEmail(rawUser);
+      const cred=await withTimeout(auth.createUserWithEmailAndPassword(email,pass),4500);
+      const uid=cred.user.uid;
+      currentUid=uid;currentUsername=rawUser;
+      const payload=buildNewPlayerPayload(uid,rawUser,playerName||rawUser,email,{educationStage:stage,collegeDivision:div,collegeName:col,academicYear:yr});
+      await withTimeout(db.collection("accounts").doc(uid).set(payload),4000);
+      // تهيئة حساب جديد نظيف تماماً (٢ تيشرت و٢ بنطلون فقط، بدون أي أزياء/سكاينات قديمة)
+      const freshLocal=createFreshPlayerState({
+        playerName:payload.playerName,
+        educationStage:stage,collegeDivision:div,collegeName:col,academicYear:yr
+      });
+      window.st=freshLocal;
+      try{localStorage.setItem("studyGamingFull",JSON.stringify(freshLocal))}catch(_e){}
+      applyAccountToGame(payload);
+      hideLoginOverlay();
+      setAuthMessage("",false);
+      if(typeof window.note==="function")window.note("تم إنشاء الحساب الجديد بنجاح");
+    }catch(err){
+      setAuthMessage(err.code==="auth/email-already-in-use"?"اسم المستخدم مستخدم بالفعل.":"تعذر إنشاء الحساب: "+err.message,true);
+    }finally{authBusy=false}
   }
 
   async function cloudLogout(){
+    if(window.st){window.st.companionFriend=null;if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby()}
     if(cloudReady&&db&&currentUid){
       try{await db.collection("accounts").doc(currentUid).set({isOnline:false,lastSeen:Date.now()},{merge:true})}catch(_e){}
     }
-    clearInterval(heartbeatTimer);
-    if(auth&&cloudReady)try{await auth.signOut()}catch(_e){}
-    currentUid=null;currentAccountDoc=null;
-    toggleAdminButton(false);
-    showLoginOverlay();
-    setAuthMessage("تم تسجيل الخروج.",false);
+    if(cloudReady&&auth){try{await auth.signOut()}catch(_e){}}
+    currentUid=null;currentUsername="";currentAccountDoc=null;toggleAdminButton(false);showLoginOverlay();
+    if(typeof window.note==="function")window.note("تم تسجيل الخروج وتطهير اللوبي");
   }
 
-  function syncAccountToCloud(){
+  async function syncAccountToCloud(){
     if(!cloudReady||!db||!currentUid||!window.st)return;
-    if(currentAccountDoc&&currentAccountDoc.banned===true)return;
     clearTimeout(saveTimer);
     saveTimer=setTimeout(async()=>{
       try{
+        const s=window.st;
         await db.collection("accounts").doc(currentUid).set({
-          playerName:window.st.playerName||"",
-          collegeDivision:window.st.collegeDivision||"general",
-          collegeName:window.st.collegeName||"الصيدلة",
-          academicYear:window.st.academicYear||"الفرقة الأولى",
+          playerName:s.playerName||currentUsername,
+          educationStage:s.educationStage||"university",
+          collegeDivision:s.collegeDivision||"general",
+          collegeName:s.collegeName||"الصيدلة",
+          academicYear:s.academicYear||"الفرقة الأولى",
           isOnline:true,lastSeen:Date.now(),
-          friends:window.st.friends||[],friendRequests:window.st.friendRequests||[],
-          bp:Number(window.st.bp||0),silver:Number(window.st.silver||0),uc:Number(window.st.uc||0),
-          normal:Number(window.st.normal||0),premium:Number(window.st.premium||0),
-          points:Number(window.st.points||0),kills:Number(window.st.kills||0),rounds:Number(window.st.rounds||0),
-          accountLevel:Number(window.st.accountLevel||1),accountXp:Number(window.st.accountXp||0),accountXpTotal:Number(window.st.accountXpTotal||0),
-          map:Number(window.st.map||0),sgAppearance:window.st.sgAppearance||null,sgEquipped:window.st.sgEquipped||null,
-          sgEquippedWeapon:window.st.sgEquippedWeapon||"",sgEquippedAttachments:window.st.sgEquippedAttachments||null,
-          sgEquippedGear:window.st.sgEquippedGear||null,sgHeals:window.st.sgHeals||null,
-          updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+          bp:Number(s.bp||0),silver:Number(s.silver||0),uc:Number(s.uc||0),
+          normal:Number(s.normal||0),premium:Number(s.premium||0),
+          points:Number(s.points||0),kills:Number(s.kills||0),rounds:Number(s.rounds||0),
+          accountLevel:Number(s.accountLevel||1),accountXp:Number(s.accountXp||0),accountXpTotal:Number(s.accountXpTotal||0),
+          map:Number(s.map||0),
+          collegeFriends:s.collegeFriends||[],
+          generalFriends:s.generalFriends||[],
+          incomingFriendRequests:s.incomingFriendRequests||[],
+          outgoingFriendRequests:s.outgoingFriendRequests||[],
+          sgAppearance:s.sgAppearance||{skin:"#e8b288",hair:"#1e1b18"},
+          sgEquipped:s.sgEquipped||{},sgEquippedWeapon:s.sgEquippedWeapon||"w1",
+          sgEquippedAttachments:s.sgEquippedAttachments||{},sgEquippedGear:s.sgEquippedGear||{},
+          sgHeals:s.sgHeals||{},updatedAt:firebase.firestore.FieldValue.serverTimestamp()
         },{merge:true});
       }catch(_e){}
-    },350);
+    },450);
   }
 
-  async function searchCloudUser(queryStr){
+  async function searchCloudUser(username){
     if(!cloudReady||!db)return null;
-    try{
-      const snap=await withTimeout(db.collection("accounts").where("username","==",queryStr).limit(1).get(),3500);
-      if(!snap.empty){
-        const d=snap.docs[0].data();
-        return{
-          uid:d.uid||snap.docs[0].id,
-          username:d.username,
-          playerName:d.playerName||d.username,
-          collegeDivision:d.collegeDivision||"general",
-          collegeName:d.collegeName||"الصيدلة",
-          academicYear:d.academicYear||"الفرقة الأولى",
-          outfitId:d.sgEquipped?.outfits||"o2",
-          isOnline:Boolean(d.isOnline),
-          lastSeen:Number(d.lastSeen||0)
-        };
-      }
-    }catch(_e){}
-    return null;
+    const u=String(username||"").trim().toLowerCase();
+    const snap=await db.collection("accounts").where("username","==",u).limit(1).get();
+    if(snap.empty)return null;
+    const d=snap.docs[0].data();
+    return{uid:d.uid||snap.docs[0].id,username:d.username,playerName:d.playerName||d.username,collegeName:d.collegeName||"",outfitId:d.sgEquipped?.outfits||"o1",isOnline:d.isOnline===true,lastSeen:Number(d.lastSeen||0)};
+  }
+
+  async function pushIncomingRequestToTarget(targetUid,scope){
+    if(!cloudReady||!db||!targetUid||!currentUid)return;
+    const me={
+      uid:currentUid,
+      username:currentUsername||(window.st?.playerName||"player"),
+      playerName:window.st?.playerName||currentUsername,
+      collegeName:window.st?.collegeName||"",
+      outfitId:window.st?.sgEquipped?.outfits||"o1",
+      isOnline:true,
+      lastSeen:Date.now(),
+      scope
+    };
+    await db.collection("accounts").doc(targetUid).set({
+      incomingFriendRequests:firebase.firestore.FieldValue.arrayUnion(me)
+    },{merge:true});
   }
 
   async function refreshFriendsOnlineStatus(){
-    if(!cloudReady||!db||!window.st||!Array.isArray(window.st.friends))return;
-    for(const f of window.st.friends){
-      if(!f.username)continue;
-      const live=await searchCloudUser(f.username);
-      if(live){
-        f.isOnline=live.isOnline;
-        f.lastSeen=live.lastSeen;
-        f.outfitId=live.outfitId||f.outfitId;
-      }else{
-        f.isOnline=false;
+    if(!cloudReady||!db||!window.st)return;
+    const allLists=[window.st.collegeFriends||[],window.st.generalFriends||[],window.st.incomingFriendRequests||[]];
+    for(const arr of allLists){
+      for(const item of arr){
+        if(!item.username)continue;
+        try{
+          const live=await searchCloudUser(item.username);
+          if(live){
+            item.isOnline=live.isOnline;
+            item.lastSeen=live.lastSeen;
+            item.outfitId=live.outfitId||item.outfitId;
+            item.collegeName=live.collegeName||item.collegeName;
+          }else{
+            item.isOnline=false;
+          }
+        }catch(_e){}
       }
     }
-    if(Array.isArray(window.st.friendRequests)){
-      for(const r of window.st.friendRequests){
-        if(!r.username)continue;
-        const live=await searchCloudUser(r.username);
-        r.isOnline=live?live.isOnline:false;
-        r.lastSeen=live?live.lastSeen:0;
-      }
+    if(window.st.companionFriend&&!isPeerCurrentlyOnline(window.st.companionFriend)){
+      window.st.companionFriend=null;
+      if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby();
     }
-    if(typeof window.syncCompanionInLobby==="function")window.syncCompanionInLobby();
+  }
+
+  async function deleteMyCurrentAccount(){
+    if(!cloudReady||!db||!auth)return window.note("السحابة غير متصلة");
+    if(!confirm("هل أنت متأكد من حذف هذا الحساب نهائياً من السحابة؟"))return;
+    try{
+      if(currentUid){await db.collection("accounts").doc(currentUid).delete().catch(()=>{})}
+      if(auth.currentUser){await auth.currentUser.delete().catch(()=>{})}
+      localStorage.removeItem("studyGamingFull");
+      window.st=createFreshPlayerState();
+      currentUid=null;currentUsername="";
+      toggleAdminButton(false);
+      if(typeof window.closePanel==="function")window.closePanel();
+      showLoginOverlay();
+      setAuthMessage("تم حذف الحساب من السحابة.",false);
+    }catch(err){
+      window.note("تعذر حذف الحساب: "+err.message);
+    }
   }
 
   async function openAdminDashboard(){
-    if(!cloudReady||!db||currentAccountDoc?.role!=="admin"){if(typeof window.note==="function")window.note("هذه اللوحة متاحة لحساب المطوّر فقط");return}
+    if(currentAccountDoc?.role!=="admin"&&currentUsername!==DEV.username.toLowerCase())return window.note("هذه اللوحة مخصصة للمطوّر فقط");
     const modal=document.getElementById("modal"),title=document.getElementById("modalTitle"),body=document.getElementById("modalBody");
     if(!modal||!title||!body)return;
-    title.textContent="🛡️ لوحة تحكم المطوّر — متابعة وإدارة الحسابات";body.innerHTML="<p style='color:var(--muted)'>جاري جلب الحسابات...</p>";modal.classList.add("open");
+    modal.classList.add("open");title.textContent="🛡️ لوحة تحكم المطوّر";
+    body.innerHTML="<p style='color:#c5cfda'>جاري تحميل الحسابات من السحابة...</p>";
+    if(!cloudReady||!db){body.innerHTML="<p style='color:#f87171'>السحابة غير متصلة.</p>";return}
     try{
-      const snap=await db.collection("accounts").get();const rows=[];snap.forEach(doc=>rows.push({id:doc.id,...doc.data()}));
-      body.innerHTML=`<div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><div><b>إجمالي الحسابات:</b> <span style="color:var(--gold);font-size:16px">${rows.length}</span></div><button type="button" class="btn" onclick="window.sgCloud.openAdminDashboard()">↻ تحديث</button></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;background:#0d1b2a"><thead><tr style="background:#16293d;color:var(--gold);text-align:right"><th style="padding:8px;border:1px solid #ffffff22">المستخدم</th><th style="padding:8px;border:1px solid #ffffff22">الكلية</th><th style="padding:8px;border:1px solid #ffffff22">BP</th><th style="padding:8px;border:1px solid #ffffff22">Silver</th><th style="padding:8px;border:1px solid #ffffff22">UC</th><th style="padding:8px;border:1px solid #ffffff22">الحالة</th><th style="padding:8px;border:1px solid #ffffff22">إجراءات</th></tr></thead><tbody>${rows.map(r=>{const isBanned=r.banned===true,isSelf=r.id===currentUid;return `<tr><td style="padding:7px;border:1px solid #ffffff18"><b>${escapeHtml(r.username||r.playerName||r.id)}</b><br><small style="color:var(--muted)">${escapeHtml(r.playerName||"")}</small></td><td style="padding:7px;border:1px solid #ffffff18">${escapeHtml(r.collegeName||"الصيدلة")}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.bp||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.silver||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18">${Number(r.uc||0).toLocaleString()}</td><td style="padding:7px;border:1px solid #ffffff18;color:${isBanned?"#f87171":"#4ade80"}">${isBanned?"محظور":"نشط"}</td><td style="padding:7px;border:1px solid #ffffff18;display:flex;gap:4px;flex-wrap:wrap"><button type="button" class="btn gold" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.grantRichBalance('${r.id}')">+10M</button>${isSelf?"<small style='color:var(--muted)'>حسابك</small>":`<button type="button" class="btn" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.setBanStatus('${r.id}', ${!isBanned})">${isBanned?"فك الحظر":"حظر"}</button><button type="button" class="btn red" style="padding:4px 8px;font-size:10px" onclick="window.sgCloud.deleteAccountDoc('${r.id}')">حذف</button>`}</td></tr>`}).join("")}</tbody></table></div>`;
-    }catch(err){body.innerHTML=`<div class="card" style="color:#f87171">تعذر قراءة الحسابات: ${escapeHtml(err.message)}</div>`}
+      const snap=await db.collection("accounts").get();const rows=[];
+      snap.forEach(doc=>{const d=doc.data();if(d.role==="admin")return;rows.push({...d,docId:doc.id})});
+      body.innerHTML=`<div class="card"><h3>إدارة حسابات اللاعبين (${rows.length})</h3>${rows.length?rows.map(r=>{
+        const banUntil=getActiveBanUntil(r);
+        const isBanned=banUntil>0;
+        return `<div style="border:1px solid #ffffff29;border-radius:8px;padding:10px;margin-bottom:8px;background:#16273a">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <div><b>${r.playerName||r.username}</b> <span style="color:#61d9e8">(@${r.username})</span> • <small style="color:#cbd5e1">${r.collegeName||""} - ${r.academicYear||""}</small></div>
+            <span style="color:${isBanned?'#f87171':'#4ade80'};font-weight:bold">${isBanned?'محظور ('+formatBanRemaining(banUntil)+')':'نشط'}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:6px;margin-top:8px">
+            <label style="font-size:10px">BP<input id="bp_${r.docId}" type="number" value="${r.bp||0}"></label>
+            <label style="font-size:10px">Silver<input id="sil_${r.docId}" type="number" value="${r.silver||0}"></label>
+            <label style="font-size:10px">UC<input id="uc_${r.docId}" type="number" value="${r.uc||0}"></label>
+            <label style="font-size:10px">مدة الحظر
+              <select id="dur_${r.docId}">
+                <option value="1h">ساعة (1h)</option>
+                <option value="6h">٦ ساعات (6h)</option>
+                <option value="24h">٢٤ ساعة (24h)</option>
+                <option value="1m">شهر (1m)</option>
+                <option value="1y">سنة (1y)</option>
+                <option value="5y">٥ سنين (5y)</option>
+                <option value="10y">١٠ سنين (10y)</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+            <button type="button" class="btn gold" onclick="window.sgCloud.adminSavePlayer('${r.docId}')">حفظ الأرصدة</button>
+            <button type="button" class="btn red" onclick="window.sgCloud.adminBanPlayerDuration('${r.docId}')">تطبيق الحظر بالمدة</button>
+            <button type="button" class="btn cyan" onclick="window.sgCloud.adminUnbanPlayer('${r.docId}')">فك الحظر</button>
+            <button type="button" class="btn red" onclick="window.sgCloud.adminDeletePlayerCloud('${r.docId}')">حذف الحساب من السحابة</button>
+          </div>
+        </div>`;
+      }).join(''):'<p style="color:#c5cfda">لا توجد حسابات لاعبين مسجلة حالياً.</p>'}</div>`;
+    }catch(err){body.innerHTML="<p style='color:#f87171'>خطأ: "+err.message+"</p>"}
   }
 
-  async function grantRichBalance(targetUid){
-    if(!db||currentAccountDoc?.role!=="admin")return;
-    await db.collection("accounts").doc(targetUid).update({bp:10000000,silver:10000000,uc:10000000,normal:1000000,premium:1000000,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-    if(targetUid===currentUid&&window.st){window.st.bp=10000000;window.st.silver=10000000;window.st.uc=10000000;window.st.normal=1000000;window.st.premium=1000000;if(typeof window.render==="function")window.render()}
-    if(typeof window.note==="function")window.note("تم منح رصيد 10,000,000");await openAdminDashboard();
+  async function adminSavePlayer(docId){
+    if(!cloudReady||!db)return;
+    const bp=Number(document.getElementById("bp_"+docId)?.value||0);
+    const silver=Number(document.getElementById("sil_"+docId)?.value||0);
+    const uc=Number(document.getElementById("uc_"+docId)?.value||0);
+    await db.collection("accounts").doc(docId).set({bp,silver,uc,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+    if(typeof window.note==="function")window.note("تم تحديث أرصدة اللاعب في السحابة");
+    openAdminDashboard();
   }
-  async function setBanStatus(targetUid,banned){if(!db||currentAccountDoc?.role!=="admin")return;await db.collection("accounts").doc(targetUid).update({banned:Boolean(banned),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});if(typeof window.note==="function")window.note(banned?"تم حظر الحساب":"تم فك الحظر");await openAdminDashboard()}
-  async function deleteAccountDoc(targetUid){if(!db||currentAccountDoc?.role!=="admin"||targetUid===currentUid)return;if(!confirm("هل أنت متأكد من حذف بيانات هذا الحساب نهائياً؟"))return;await db.collection("accounts").doc(targetUid).delete();if(typeof window.note==="function")window.note("تم حذف الحساب");await openAdminDashboard()}
-  function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-  window.addEventListener("DOMContentLoaded",()=>{initCloud()});
-  window.sgCloud={cloudRegister,cloudLogin,cloudLogout,syncAccountToCloud,openAdminDashboard,grantRichBalance,setBanStatus,deleteAccountDoc,searchCloudUser,refreshFriendsOnlineStatus};
+
+  async function adminBanPlayerDuration(docId){
+    if(!cloudReady||!db)return;
+    const durKey=document.getElementById("dur_"+docId)?.value||"1h";
+    const ms=BAN_DURATIONS_MS[durKey]||BAN_DURATIONS_MS["1h"];
+    const bannedUntil=Date.now()+ms;
+    await db.collection("accounts").doc(docId).set({banned:true,bannedUntil,banDurationKey:durKey,isOnline:false},{merge:true});
+    if(typeof window.note==="function")window.note("تم حظر الحساب لمدة: "+(BAN_LABELS[durKey]||durKey));
+    openAdminDashboard();
+  }
+
+  async function adminUnbanPlayer(docId){
+    if(!cloudReady||!db)return;
+    await db.collection("accounts").doc(docId).set({banned:false,bannedUntil:0,banDurationKey:""},{merge:true});
+    if(typeof window.note==="function")window.note("تم فك الحظر عن الحساب");
+    openAdminDashboard();
+  }
+
+  async function adminDeletePlayerCloud(docId){
+    if(!cloudReady||!db)return;
+    if(!confirm("تأكيد حذف هذا الحساب بالكامل من السحابة؟"))return;
+    await db.collection("accounts").doc(docId).delete();
+    if(typeof window.note==="function")window.note("تم حذف الحساب من السحابة");
+    openAdminDashboard();
+  }
+
+  window.sgCloud={
+    cloudLogin,cloudRegister,cloudLogout,syncAccountToCloud,
+    openAdminDashboard,adminSavePlayer,adminBanPlayerDuration,adminUnbanPlayer,adminDeletePlayerCloud,
+    deleteMyCurrentAccount,searchCloudUser,pushIncomingRequestToTarget,refreshFriendsOnlineStatus,
+    getCurrentUsername:()=>currentUsername
+  };
+  window.addEventListener("DOMContentLoaded",initCloud);
 })();
 </script>
+</div>
 </body>
-  </html>
+      </html>
